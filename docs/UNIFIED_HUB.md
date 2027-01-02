@@ -50,7 +50,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 | `her` | `assets/heritage/heritage.json` | 모형이 없는 유물 팝업 15건 |
 | `art` | `one-earth/data/art.json` → `items.json`, `text-*.json` | One Earth |
 | `oe` | `one-earth/data/items.json`, `text-*.json` | One Earth |
-| `fig` | `episodes/<편>/episode.json`의 `figures`, `assets/search/` | 지도의 '이 장면의 위인' |
+| `fig` | `episodes/<편>/episode.json`의 `figures` → `assets/people/people.json`, `assets/search/` | 지도의 위인 카드, 위인 창·연표, 3D 영상의 네임택 |
 | (초상화 전체) | `one-earth/data/hub-people.json` | One Earth 카드의 '지도 장면의 위인' |
 | (연결한 편) | `assets/hub/slice/<쪽>.json` | 지도 레이어 |
 

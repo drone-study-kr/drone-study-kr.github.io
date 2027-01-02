@@ -1,0 +1,643 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "napoleon",
+ "no": 2,
+ "status": "draft",
+ "title": {
+  "ko": "나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지",
+  "en": "The Napoleonic Wars — From Italy to St Helena",
+  "ja": "ナポレオン戦争 — イタリアからセントヘレナまで",
+  "zh-TW": "拿破崙戰爭 — 從義大利到聖赫勒拿",
+  "zh-CN": "拿破仑战争 — 从意大利到圣赫勒拿"
+ },
+ "years": [1796, 1815],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-25, -17, 39, 57],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "fra": {
+   "name": {"ko": "프랑스", "en": "France", "ja": "フランス", "zh-TW": "法國", "zh-CN": "法国"},
+   "color": "#5B9BE6"
+  },
+  "coa": {
+   "name": {"ko": "대프랑스 동맹", "en": "Coalition", "ja": "対仏大同盟", "zh-TW": "反法同盟", "zh-CN": "反法同盟"},
+   "color": "#D9655B"
+  },
+  "spa": {
+   "name": {"ko": "에스파냐·포르투갈", "en": "Spain and Portugal", "ja": "スペイン・ポルトガル", "zh-TW": "西班牙與葡萄牙", "zh-CN": "西班牙与葡萄牙"},
+   "color": "#E0A458"
+  }
+ },
+ "units": {
+  "nap": {
+   "name": {"ko": "나폴레옹의 군대", "en": "Napoleon’s army", "ja": "ナポレオン軍", "zh-TW": "拿破崙軍", "zh-CN": "拿破仑军"},
+   "faction": "fra"
+  },
+  "fleet": {
+   "name": {"ko": "프랑스 함대", "en": "French fleet", "ja": "フランス艦隊", "zh-TW": "法國艦隊", "zh-CN": "法国舰队"},
+   "faction": "fra"
+  },
+  "villen": {
+   "name": {"ko": "프랑스·에스파냐 연합 함대", "en": "Franco-Spanish fleet", "ja": "フランス・スペイン連合艦隊", "zh-TW": "法西聯合艦隊", "zh-CN": "法西联合舰队"},
+   "faction": "fra"
+  },
+  "nel": {
+   "name": {"ko": "넬슨의 함대", "en": "Nelson’s fleet", "ja": "ネルソン艦隊", "zh-TW": "納爾遜艦隊", "zh-CN": "纳尔逊舰队"},
+   "faction": "coa"
+  },
+  "rus": {
+   "name": {"ko": "러시아군", "en": "Russian army", "ja": "ロシア軍", "zh-TW": "俄軍", "zh-CN": "俄军"},
+   "faction": "coa"
+  },
+  "well": {
+   "name": {"ko": "웰링턴의 군대", "en": "Wellington’s army", "ja": "ウェリントン軍", "zh-TW": "威靈頓軍", "zh-CN": "威灵顿军"},
+   "faction": "coa"
+  },
+  "pru": {
+   "name": {"ko": "프로이센군", "en": "Prussian army", "ja": "プロイセン軍", "zh-TW": "普魯士軍", "zh-CN": "普鲁士军"},
+   "faction": "coa"
+  },
+  "exile": {
+   "name": {"ko": "나폴레옹을 태운 배", "en": "Ship carrying Napoleon", "ja": "ナポレオンを乗せた船", "zh-TW": "載著拿破崙的船", "zh-CN": "载着拿破仑的船"},
+   "faction": "fra"
+  }
+ },
+ "places": {
+  "nice": {
+   "name": {"ko": "니스", "en": "Nice", "ja": "ニース", "zh-TW": "尼斯", "zh-CN": "尼斯"},
+   "ll": [7.266,43.703],
+   "kind": "city"
+  },
+  "lodi": {
+   "name": {"ko": "로디", "en": "Lodi", "ja": "ローディ", "zh-TW": "洛迪", "zh-CN": "洛迪"},
+   "ll": [9.503,45.314],
+   "kind": "battle"
+  },
+  "rivoli": {
+   "name": {"ko": "리볼리", "en": "Rivoli", "ja": "リヴォリ", "zh-TW": "里沃利", "zh-CN": "里沃利"},
+   "ll": [10.812,45.571],
+   "kind": "battle"
+  },
+  "leoben": {
+   "name": {"ko": "레오벤", "en": "Leoben", "ja": "レオーベン", "zh-TW": "萊奧本", "zh-CN": "莱奥本"},
+   "ll": [15.094,47.382],
+   "kind": "city"
+  },
+  "toulon": {
+   "name": {"ko": "툴롱", "en": "Toulon", "ja": "トゥーロン", "zh-TW": "土倫", "zh-CN": "土伦"},
+   "ll": [5.931,43.117],
+   "kind": "port",
+   "anchor": [5.931,43.117]
+  },
+  "malta": {
+   "name": {"ko": "몰타", "en": "Malta", "ja": "マルタ", "zh-TW": "馬爾他", "zh-CN": "马耳他"},
+   "ll": [14.513,35.899],
+   "kind": "port",
+   "anchor": [14.5598,35.939]
+  },
+  "alexandria": {
+   "name": {"ko": "알렉산드리아", "en": "Alexandria", "ja": "アレクサンドリア", "zh-TW": "亞歷山卓", "zh-CN": "亚历山大"},
+   "ll": [29.900,31.200],
+   "kind": "port",
+   "anchor": [29.8933,31.2633]
+  },
+  "aboukir": {
+   "name": {"ko": "아부키르만", "en": "Aboukir Bay", "ja": "アブキール湾", "zh-TW": "阿布基爾灣", "zh-CN": "阿布基尔湾"},
+   "ll": [30.170,31.330],
+   "kind": "naval",
+   "anchor": [30.170,31.360]
+  },
+  "cairo": {
+   "name": {"ko": "카이로", "en": "Cairo", "ja": "カイロ", "zh-TW": "開羅", "zh-CN": "开罗"},
+   "ll": [31.236,30.044],
+   "kind": "city"
+  },
+  "embabeh": {
+   "name": {"ko": "엠바베(피라미드 전투)", "en": "Embabeh (Battle of the Pyramids)", "ja": "インババ(ピラミッドの戦い)", "zh-TW": "因巴拜（金字塔戰役）", "zh-CN": "因巴拜（金字塔战役）"},
+   "ll": [31.190,30.090],
+   "kind": "battle"
+  },
+  "boulogne": {
+   "name": {"ko": "불로뉴", "en": "Boulogne", "ja": "ブローニュ", "zh-TW": "布洛涅", "zh-CN": "布洛涅"},
+   "ll": [1.607,50.726],
+   "kind": "port"
+  },
+  "ulm": {
+   "name": {"ko": "울름", "en": "Ulm", "ja": "ウルム", "zh-TW": "烏爾姆", "zh-CN": "乌尔姆"},
+   "ll": [9.988,48.399],
+   "kind": "battle"
+  },
+  "vienna": {
+   "name": {"ko": "빈", "en": "Vienna", "ja": "ウィーン", "zh-TW": "維也納", "zh-CN": "维也纳"},
+   "ll": [16.372,48.208],
+   "kind": "capital"
+  },
+  "austerlitz": {
+   "name": {"ko": "아우스터리츠", "en": "Austerlitz", "ja": "アウステルリッツ", "zh-TW": "奧斯特里茨", "zh-CN": "奥斯特里茨"},
+   "ll": [16.764,49.128],
+   "kind": "battle"
+  },
+  "cadiz": {
+   "name": {"ko": "카디스", "en": "Cádiz", "ja": "カディス", "zh-TW": "加的斯", "zh-CN": "加的斯"},
+   "ll": [-6.289,36.530],
+   "kind": "port",
+   "anchor": [-6.3238,36.4805]
+  },
+  "trafalgar": {
+   "name": {"ko": "트라팔가르 앞바다", "en": "Off Trafalgar", "ja": "トラファルガー沖", "zh-TW": "特拉法加外海", "zh-CN": "特拉法加外海"},
+   "ll": [-6.250,36.290],
+   "kind": "naval",
+   "anchor": [-6.250,36.290]
+  },
+  "jena": {
+   "name": {"ko": "예나", "en": "Jena", "ja": "イエナ", "zh-TW": "耶拿", "zh-CN": "耶拿"},
+   "ll": [11.586,50.927],
+   "kind": "battle"
+  },
+  "berlin": {
+   "name": {"ko": "베를린", "en": "Berlin", "ja": "ベルリン", "zh-TW": "柏林", "zh-CN": "柏林"},
+   "ll": [13.405,52.520],
+   "kind": "capital"
+  },
+  "eylau": {
+   "name": {"ko": "아일라우", "en": "Eylau", "ja": "アイラウ", "zh-TW": "艾勞", "zh-CN": "艾劳"},
+   "ll": [20.630,54.383],
+   "kind": "battle"
+  },
+  "friedland": {
+   "name": {"ko": "프리틀란트", "en": "Friedland", "ja": "フリートラント", "zh-TW": "弗里德蘭", "zh-CN": "弗里德兰"},
+   "ll": [21.013,54.442],
+   "kind": "battle"
+  },
+  "bayonne": {
+   "name": {"ko": "바욘", "en": "Bayonne", "ja": "バイヨンヌ", "zh-TW": "巴約訥", "zh-CN": "巴约讷"},
+   "ll": [-1.475,43.493],
+   "kind": "city"
+  },
+  "madrid": {
+   "name": {"ko": "마드리드", "en": "Madrid", "ja": "マドリード", "zh-TW": "馬德里", "zh-CN": "马德里"},
+   "ll": [-3.704,40.417],
+   "kind": "capital"
+  },
+  "bailen": {
+   "name": {"ko": "바일렌", "en": "Bailén", "ja": "バイレン", "zh-TW": "拜倫", "zh-CN": "拜伦"},
+   "ll": [-3.777,38.096],
+   "kind": "battle"
+  },
+  "lisbon": {
+   "name": {"ko": "리스본", "en": "Lisbon", "ja": "リスボン", "zh-TW": "里斯本", "zh-CN": "里斯本"},
+   "ll": [-9.139,38.722],
+   "kind": "port"
+  },
+  "salamanca": {
+   "name": {"ko": "살라망카", "en": "Salamanca", "ja": "サラマンカ", "zh-TW": "薩拉曼卡", "zh-CN": "萨拉曼卡"},
+   "ll": [-5.625,40.890],
+   "kind": "battle"
+  },
+  "vitoria": {
+   "name": {"ko": "비토리아", "en": "Vitoria", "ja": "ビトリア", "zh-TW": "維多利亞", "zh-CN": "维多利亚"},
+   "ll": [-2.673,42.847],
+   "kind": "battle"
+  },
+  "kovno": {
+   "name": {"ko": "코브노(네만강)", "en": "Kovno (Niemen)", "ja": "コヴノ(ネマン川)", "zh-TW": "科夫諾（涅曼河）", "zh-CN": "科夫诺（涅曼河）"},
+   "ll": [23.900,54.890],
+   "kind": "pass"
+  },
+  "vilna": {
+   "name": {"ko": "빌나", "en": "Vilna", "ja": "ヴィルナ", "zh-TW": "維爾納", "zh-CN": "维尔纳"},
+   "ll": [25.280,54.687],
+   "kind": "city"
+  },
+  "smolensk": {
+   "name": {"ko": "스몰렌스크", "en": "Smolensk", "ja": "スモレンスク", "zh-TW": "斯摩稜斯克", "zh-CN": "斯摩棱斯克"},
+   "ll": [32.045,54.783],
+   "kind": "battle"
+  },
+  "borodino": {
+   "name": {"ko": "보로디노", "en": "Borodino", "ja": "ボロジノ", "zh-TW": "博羅金諾", "zh-CN": "博罗金诺"},
+   "ll": [35.821,55.519],
+   "kind": "battle"
+  },
+  "moscow": {
+   "name": {"ko": "모스크바", "en": "Moscow", "ja": "モスクワ", "zh-TW": "莫斯科", "zh-CN": "莫斯科"},
+   "ll": [37.618,55.752],
+   "kind": "city"
+  },
+  "maloyaro": {
+   "name": {"ko": "말로야로슬라베츠", "en": "Maloyaroslavets", "ja": "マロヤロスラヴェツ", "zh-TW": "馬洛亞羅斯拉韋茨", "zh-CN": "马洛亚罗斯拉韦茨"},
+   "ll": [36.460,55.012],
+   "kind": "battle"
+  },
+  "berezina": {
+   "name": {"ko": "베레지나강", "en": "Berezina River", "ja": "ベレジナ川", "zh-TW": "別列津納河", "zh-CN": "别列津纳河"},
+   "ll": [28.354,54.325],
+   "kind": "battle"
+  },
+  "dresden": {
+   "name": {"ko": "드레스덴", "en": "Dresden", "ja": "ドレスデン", "zh-TW": "德勒斯登", "zh-CN": "德累斯顿"},
+   "ll": [13.738,51.050],
+   "kind": "battle"
+  },
+  "leipzig": {
+   "name": {"ko": "라이프치히", "en": "Leipzig", "ja": "ライプツィヒ", "zh-TW": "萊比錫", "zh-CN": "莱比锡"},
+   "ll": [12.413,51.312],
+   "kind": "battle"
+  },
+  "paris": {
+   "name": {"ko": "파리", "en": "Paris", "ja": "パリ", "zh-TW": "巴黎", "zh-CN": "巴黎"},
+   "ll": [2.352,48.857],
+   "kind": "capital"
+  },
+  "fontainebleau": {
+   "name": {"ko": "퐁텐블로", "en": "Fontainebleau", "ja": "フォンテーヌブロー", "zh-TW": "楓丹白露", "zh-CN": "枫丹白露"},
+   "ll": [2.700,48.402],
+   "kind": "city"
+  },
+  "frejus": {
+   "name": {"ko": "프레쥐스", "en": "Fréjus", "ja": "フレジュス", "zh-TW": "弗雷瑞斯", "zh-CN": "弗雷瑞斯"},
+   "ll": [6.757,43.425],
+   "kind": "port",
+   "anchor": [6.7784,43.3592]
+  },
+  "elba": {
+   "name": {"ko": "엘바섬", "en": "Elba", "ja": "エルバ島", "zh-TW": "厄爾巴島", "zh-CN": "厄尔巴岛"},
+   "ll": [10.330,42.815],
+   "kind": "port",
+   "anchor": [10.330,42.815]
+  },
+  "antibes": {
+   "name": {"ko": "주앙만", "en": "Golfe-Juan", "ja": "ジュアン湾", "zh-TW": "茹安灣", "zh-CN": "茹安湾"},
+   "ll": [7.050,43.567],
+   "kind": "port",
+   "anchor": [7.0891,43.5115]
+  },
+  "charleroi": {
+   "name": {"ko": "샤를루아", "en": "Charleroi", "ja": "シャルルロワ", "zh-TW": "沙勒羅瓦", "zh-CN": "沙勒罗瓦"},
+   "ll": [4.444,50.411],
+   "kind": "city"
+  },
+  "waterloo": {
+   "name": {"ko": "워털루", "en": "Waterloo", "ja": "ワーテルロー", "zh-TW": "滑鐵盧", "zh-CN": "滑铁卢"},
+   "ll": [4.404,50.680],
+   "kind": "battle"
+  },
+  "wavre": {
+   "name": {"ko": "와브르", "en": "Wavre", "ja": "ワーヴル", "zh-TW": "瓦夫爾", "zh-CN": "瓦夫尔"},
+   "ll": [4.608,50.717],
+   "kind": "city"
+  },
+  "brussels": {
+   "name": {"ko": "브뤼셀", "en": "Brussels", "ja": "ブリュッセル", "zh-TW": "布魯塞爾", "zh-CN": "布鲁塞尔"},
+   "ll": [4.352,50.847],
+   "kind": "city"
+  },
+  "rochefort": {
+   "name": {"ko": "로슈포르 앞바다", "en": "Off Rochefort", "ja": "ロシュフォール沖", "zh-TW": "羅什福爾外海", "zh-CN": "罗什福尔外海"},
+   "ll": [-1.100,45.960],
+   "kind": "port",
+   "anchor": [-1.100,45.960]
+  },
+  "plymouth": {
+   "name": {"ko": "플리머스", "en": "Plymouth", "ja": "プリマス", "zh-TW": "普利茅斯", "zh-CN": "普利茅斯"},
+   "ll": [-4.143,50.360],
+   "kind": "port",
+   "anchor": [-4.143,50.360]
+  },
+  "sthelena": {
+   "name": {"ko": "세인트헬레나", "en": "St Helena", "ja": "セントヘレナ", "zh-TW": "聖赫勒拿", "zh-CN": "圣赫勒拿"},
+   "ll": [-5.716,-15.924],
+   "kind": "port",
+   "anchor": [-5.7236,-15.859]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1796, 1797],
+   "title": {"ko": "스물여섯 살의 사령관", "en": "A Commander at Twenty-Six", "ja": "二十六歳の司令官", "zh-TW": "二十六歲的統帥", "zh-CN": "二十六岁的统帅"},
+   "text": {
+    "ko": "이탈리아 방면군을 맡은 보나파르트는 로디와 리볼리에서 오스트리아군을 이기고 알프스 북쪽 레오벤까지 나아갔다.",
+    "en": "Given the Army of Italy, Bonaparte beat the Austrians at Lodi and Rivoli and pushed beyond the Alps as far as Leoben.",
+    "ja": "イタリア方面軍を率いたボナパルトは、ローディとリヴォリでオーストリア軍を破り、アルプスの北のレオーベンまで進んだ。",
+    "zh-TW": "波拿巴接掌義大利方面軍，在洛迪與里沃利擊敗奧軍，一路推進到阿爾卑斯山以北的萊奧本。",
+    "zh-CN": "波拿巴接掌意大利方面军，在洛迪与里沃利击败奥军，一路推进到阿尔卑斯山以北的莱奥本。"
+   },
+   "camera": {
+    "center": [11.180,45.543],
+    "span": 9.79
+   },
+   "pins": [
+    {"place": "nice", "date": {"y": 1796, "m": 3}},
+    {"place": "lodi", "date": {"y": 1796, "m": 5, "d": 10}},
+    {"place": "rivoli", "date": {"y": 1797, "m": 1, "d": 14}},
+    {"place": "leoben", "date": {"y": 1797, "m": 4, "d": 18}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "nap", "mode": "land", "from": "nice", "to": "lodi", "t": [5, 35], "path": [[7.266,43.703],[8.020,44.100],[9.503,45.314]]},
+    {"id": "r1-2", "unit": "nap", "mode": "land", "from": "lodi", "to": "rivoli", "t": [38, 62], "path": [[9.503,45.314],[10.000,45.200],[10.812,45.571]]},
+    {"id": "r1-3", "unit": "nap", "mode": "land", "from": "rivoli", "to": "leoben", "t": [65, 95], "path": [[10.812,45.571],[11.880,45.650],[13.240,46.070],[13.850,46.610],[15.094,47.382]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [1798, 1799],
+   "title": {"ko": "피라미드 아래, 불타는 함대", "en": "Below the Pyramids, a Fleet in Flames", "ja": "ピラミッドの下、燃える艦隊", "zh-TW": "金字塔下，燃燒的艦隊", "zh-CN": "金字塔下，燃烧的舰队"},
+   "text": {
+    "ko": "이집트에 상륙한 프랑스군은 카이로 맞은편 엠바베에서 이겼다. 열하루 뒤 넬슨이 아부키르만에서 프랑스 함대를 무너뜨려 바닷길이 끊겼다.",
+    "en": "The French landed in Egypt and won at Embabeh, across from Cairo. Eleven days later Nelson destroyed their fleet in Aboukir Bay and cut them off by sea.",
+    "ja": "エジプトに上陸したフランス軍はカイロの対岸インババで勝った。十一日後、ネルソンがアブキール湾でフランス艦隊を壊滅させ、海路は断たれた。",
+    "zh-TW": "登陸埃及的法軍在開羅對岸的因巴拜獲勝。十一天後，納爾遜在阿布基爾灣殲滅法國艦隊，切斷了海路。",
+    "zh-CN": "登陆埃及的法军在开罗对岸的因巴拜获胜。十一天后，纳尔逊在阿布基尔湾歼灭法国舰队，切断了海路。"
+   },
+   "camera": {
+    "center": [18.561,36.603],
+    "span": 31.57
+   },
+   "pins": [
+    {"place": "toulon", "date": {"y": 1798, "m": 5, "d": 19}},
+    {"place": "malta", "date": {"y": 1798, "m": 6}},
+    {"place": "alexandria", "date": {"y": 1798, "m": 7, "d": 2}},
+    {"place": "embabeh", "date": {"y": 1798, "m": 7, "d": 21}},
+    {"place": "aboukir", "date": {"y": 1798, "m": 8, "d": 1}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "fleet", "mode": "sea", "from": "toulon", "to": "alexandria", "t": [0, 45], "path": [[5.931,43.117],[7.0096,41.5479],[8.0882,39.9788],[8.0882,39.2729],[8.0882,39.116],[8.3235,38.8022],[9.7093,38.1485],[11.0952,37.4948],[12.481,36.8411],[13.893,36.2136],[14.2852,36.2136],[14.3637,36.1351],[14.5598,35.939],[16.4765,35.3545],[18.3932,34.7701],[20.3099,34.1856],[22.2265,33.6012],[24.1432,33.0167],[26.0599,32.4322],[27.9766,31.8478],[29.8933,31.2633]]},
+    {"id": "r2-2", "unit": "nap", "mode": "land", "from": "alexandria", "to": "embabeh", "t": [48, 66], "path": [[29.900,31.200],[30.470,31.040],[31.190,30.090]], "jump": true},
+    {"id": "r2-3", "unit": "fleet", "mode": "sea", "from": "alexandria", "to": "aboukir", "t": [50, 60], "path": [[29.8933,31.2633],[30.016,31.3397],[30.0297,31.3506],[30.0569,31.3615],[30.0651,31.3642],[30.170,31.360]]},
+    {"id": "r2-4", "unit": "nel", "mode": "sea", "from": "malta", "to": "aboukir", "t": [60, 88], "certainty": "estimated", "source": ["roberts"], "path": [[14.5598,35.939],[16.4765,35.3545],[18.3932,34.7701],[20.3099,34.1856],[22.2265,33.6012],[24.1432,33.0167],[26.0599,32.4322],[27.9766,31.8478],[29.8933,31.2633],[30.016,31.3397],[30.0297,31.3506],[30.0569,31.3615],[30.0651,31.3642],[30.170,31.360]]}
+   ],
+   "figures": [
+    {"label": {"ko": "싸움터에서 피라미드까지", "en": "From the battlefield to the pyramids", "ja": "戦場からピラミッドまで", "zh-TW": "戰場至金字塔的距離", "zh-CN": "战场至金字塔的距离"}, "n": 15, "unit": "km", "certainty": "estimated", "source": ["roberts"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [1805, 1805],
+   "title": {"ko": "바다의 패배, 땅의 승리", "en": "Lost at Sea, Won on Land", "ja": "海の敗北、陸の勝利", "zh-TW": "海上之敗，陸上之勝", "zh-CN": "海上之败，陆上之胜"},
+   "text": {
+    "ko": "10월 21일 넬슨이 트라팔가르에서 프랑스·에스파냐 함대를 이겼다. 불로뉴를 떠난 나폴레옹은 울름을 거쳐 12월 2일 아우스터리츠에서 러시아와 오스트리아를 꺾었다.",
+    "en": "On 21 October Nelson won at Trafalgar. Napoleon, marching from Boulogne by way of Ulm, beat Russia and Austria at Austerlitz on 2 December.",
+    "ja": "十月二十一日、ネルソンがトラファルガーで連合艦隊を破った。ブローニュを発ったナポレオンはウルムを経て、十二月二日にアウステルリッツでロシアとオーストリアを破った。",
+    "zh-TW": "10月21日，納爾遜在特拉法加擊敗法西艦隊。拿破崙自布洛涅出發，經烏爾姆，於12月2日在奧斯特里茨擊敗俄奧聯軍。",
+    "zh-CN": "10月21日，纳尔逊在特拉法加击败法西舰队。拿破仑自布洛涅出发，经乌尔姆，于12月2日在奥斯特里茨击败俄奥联军。"
+   },
+   "camera": {
+    "center": [5.220,43.508],
+    "span": 28.86
+   },
+   "pins": [
+    {"place": "boulogne", "date": {"y": 1805, "m": 8}},
+    {"place": "ulm", "date": {"y": 1805, "m": 10, "d": 20}},
+    {"place": "trafalgar", "date": {"y": 1805, "m": 10, "d": 21}},
+    {"place": "vienna", "date": {"y": 1805, "m": 11, "d": 13}},
+    {"place": "austerlitz", "date": {"y": 1805, "m": 12, "d": 2}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "nap", "mode": "land", "from": "boulogne", "to": "ulm", "t": [0, 35], "path": [[1.607,50.726],[2.8185,49.988],[4.030,49.250],[5.890,48.915],[7.750,48.580],[8.775,48.740],[9.800,48.900],[9.988,48.399]], "jump": true},
+    {"id": "r3-2", "unit": "villen", "mode": "sea", "from": "cadiz", "to": "trafalgar", "t": [30, 48], "path": [[-6.3238,36.4805],[-6.250,36.290]]},
+    {"id": "r3-3", "unit": "nap", "mode": "land", "from": "ulm", "to": "vienna", "t": [50, 72], "path": [[9.988,48.399],[11.580,48.140],[12.935,48.225],[14.290,48.310],[15.331,48.259],[16.372,48.208]]},
+    {"id": "r3-4", "unit": "nap", "mode": "land", "from": "vienna", "to": "austerlitz", "t": [75, 92], "path": [[16.372,48.208],[16.610,49.190],[16.764,49.128]]}
+   ],
+   "figures": [
+    {"label": {"ko": "아우스터리츠의 프랑스군", "en": "French at Austerlitz", "ja": "アウステルリッツのフランス軍", "zh-TW": "奧斯特里茨的法軍", "zh-CN": "奥斯特里茨的法军"}, "n": 73000, "unit": "people", "certainty": "estimated", "source": ["roberts"]},
+    {"label": {"ko": "아우스터리츠의 연합군", "en": "Allies at Austerlitz", "ja": "アウステルリッツの連合軍", "zh-TW": "奧斯特里茨的聯軍", "zh-CN": "奥斯特里茨的联军"}, "n": 86000, "unit": "people", "certainty": "estimated", "source": ["roberts"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [1806, 1807],
+   "title": {"ko": "예나에서 네만강까지", "en": "From Jena to the Niemen", "ja": "イエナからネマン川まで", "zh-TW": "從耶拿到涅曼河", "zh-CN": "从耶拿到涅曼河"},
+   "text": {
+    "ko": "예나에서 프로이센군을 무너뜨리고 베를린에 들어간 나폴레옹은 눈 쌓인 아일라우를 지나 이듬해 6월 프리틀란트에서 러시아군을 이겼다.",
+    "en": "After crushing the Prussians at Jena and entering Berlin, Napoleon fought through the snow at Eylau and beat the Russians at Friedland the next June.",
+    "ja": "イエナでプロイセン軍を破りベルリンに入ったナポレオンは、雪のアイラウを経て翌年六月、フリートラントでロシア軍を破った。",
+    "zh-TW": "拿破崙在耶拿擊潰普軍並進入柏林，歷經雪中的艾勞之戰，翌年6月在弗里德蘭擊敗俄軍。",
+    "zh-CN": "拿破仑在耶拿击溃普军并进入柏林，历经雪中的艾劳之战，翌年6月在弗里德兰击败俄军。"
+   },
+   "camera": {
+    "center": [18.433,52.807],
+    "span": 17.12
+   },
+   "pins": [
+    {"place": "jena", "date": {"y": 1806, "m": 10, "d": 14}},
+    {"place": "berlin", "date": {"y": 1806, "m": 10, "d": 27}},
+    {"place": "eylau", "date": {"y": 1807, "m": 2, "d": 8}},
+    {"place": "friedland", "date": {"y": 1807, "m": 6, "d": 14}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "nap", "mode": "land", "from": "jena", "to": "berlin", "t": [0, 25], "path": [[11.586,50.927],[12.370,51.340],[13.405,52.520]], "jump": true},
+    {"id": "r4-2", "unit": "nap", "mode": "land", "from": "berlin", "to": "eylau", "t": [30, 65], "path": [[13.405,52.520],[15.1675,52.460],[16.930,52.400],[18.290,52.3433],[19.650,52.2867],[21.010,52.230],[20.820,53.3065],[20.630,54.383]]},
+    {"id": "r4-3", "unit": "rus", "mode": "land", "from": "vilna", "to": "eylau", "t": [40, 65], "certainty": "estimated", "source": ["roberts"], "path": [[25.280,54.687],[23.890,54.3935],[22.500,54.100],[20.630,54.383]]},
+    {"id": "r4-4", "unit": "nap", "mode": "land", "from": "eylau", "to": "friedland", "t": [72, 90], "path": [[20.630,54.383],[21.013,54.442]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 5,
+   "years": [1808, 1813],
+   "title": {"ko": "이베리아의 오랜 싸움", "en": "The Long War in Iberia", "ja": "イベリアの長い戦い", "zh-TW": "伊比利的長期戰爭", "zh-CN": "伊比利亚的长期战争"},
+   "text": {
+    "ko": "에스파냐 왕위를 빼앗자 봉기가 번졌다. 바일렌에서 프랑스군이 항복했고, 리스본을 지킨 웰링턴은 살라망카와 비토리아를 거쳐 피레네로 밀고 올라갔다.",
+    "en": "Seizing the Spanish crown set off revolt. A French corps surrendered at Bailén, and Wellington, holding Lisbon, drove through Salamanca and Vitoria to the Pyrenees.",
+    "ja": "スペイン王位を奪うと蜂起が広がった。バイレンでフランス軍が降伏し、リスボンを守ったウェリントンはサラマンカ、ビトリアを経てピレネーへ押し上げた。",
+    "zh-TW": "奪取西班牙王位引發各地起義。法軍在拜倫投降，固守里斯本的威靈頓經薩拉曼卡與維多利亞推進到庇里牛斯山。",
+    "zh-CN": "夺取西班牙王位引发各地起义。法军在拜伦投降，固守里斯本的威灵顿经萨拉曼卡与维多利亚推进到比利牛斯山。"
+   },
+   "camera": {
+    "center": [-5.307,40.794],
+    "span": 9.58
+   },
+   "pins": [
+    {"place": "madrid", "date": {"y": 1808, "m": 5, "d": 2}},
+    {"place": "bailen", "date": {"y": 1808, "m": 7, "d": 19}},
+    {"place": "lisbon", "date": {"y": 1810, "m": 10}},
+    {"place": "salamanca", "date": {"y": 1812, "m": 7, "d": 22}},
+    {"place": "vitoria", "date": {"y": 1813, "m": 6, "d": 21}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "nap", "mode": "land", "from": "bayonne", "to": "madrid", "t": [0, 25], "path": [[-1.475,43.493],[-2.5875,42.9165],[-3.700,42.340],[-3.704,40.417]], "jump": true},
+    {"id": "r5-2", "unit": "nap", "mode": "land", "from": "madrid", "to": "bailen", "t": [28, 45], "path": [[-3.704,40.417],[-3.7405,39.2565],[-3.777,38.096]]},
+    {"id": "r5-3", "unit": "well", "mode": "land", "from": "lisbon", "to": "salamanca", "t": [50, 72], "path": [[-9.139,38.722],[-9.1293,39.0234],[-9.032,39.1595],[-8.016,39.5297],[-7.000,39.900],[-5.625,40.890]]},
+    {"id": "r5-4", "unit": "well", "mode": "land", "from": "salamanca", "to": "vitoria", "t": [75, 95], "path": [[-5.625,40.890],[-4.730,41.650],[-3.7015,42.2485],[-2.673,42.847]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [1812, 1812],
+   "title": {"ko": "모스크바로 가는 길", "en": "The Road to Moscow", "ja": "モスクワへの道", "zh-TW": "通往莫斯科之路", "zh-CN": "通往莫斯科之路"},
+   "text": {
+    "ko": "6월 24일 네만강을 건넌 대군은 보로디노를 지나 9월 14일 모스크바에 들어갔다. 도시는 비어 있었고 불이 번졌다.",
+    "en": "The Grande Armée crossed the Niemen on 24 June, fought at Borodino and entered Moscow on 14 September. The city was empty, and fires spread.",
+    "ja": "六月二十四日にネマン川を渡った大軍は、ボロジノを経て九月十四日にモスクワへ入った。街は空で、火が広がった。",
+    "zh-TW": "6月24日渡過涅曼河的大軍經博羅金諾，於9月14日進入莫斯科。城中空無一人，大火蔓延。",
+    "zh-CN": "6月24日渡过涅曼河的大军经博罗金诺，于9月14日进入莫斯科。城中空无一人，大火蔓延。"
+   },
+   "camera": {
+    "center": [30.759,55.195],
+    "span": 17.15
+   },
+   "pins": [
+    {"place": "kovno", "date": {"y": 1812, "m": 6, "d": 24}},
+    {"place": "vilna", "date": {"y": 1812, "m": 6, "d": 28}},
+    {"place": "smolensk", "date": {"y": 1812, "m": 8, "d": 17}},
+    {"place": "borodino", "date": {"y": 1812, "m": 9, "d": 7}},
+    {"place": "moscow", "date": {"y": 1812, "m": 9, "d": 14}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "nap", "mode": "land", "from": "kovno", "to": "smolensk", "t": [0, 45], "path": [[23.900,54.890],[25.280,54.687],[26.485,54.913],[27.690,55.139],[28.9475,55.1645],[30.205,55.190],[30.600,54.600],[32.045,54.783]], "jump": true},
+    {"id": "r6-2", "unit": "rus", "mode": "land", "from": "vilna", "to": "smolensk", "t": [10, 40], "certainty": "estimated", "source": ["roberts"], "path": [[25.280,54.687],[27.213,55.790],[28.785,55.490],[30.400,55.300],[31.300,55.000],[32.045,54.783]], "jump": true},
+    {"id": "r6-3", "unit": "nap", "mode": "land", "from": "smolensk", "to": "moscow", "t": [50, 90], "path": [[32.045,54.783],[33.1675,54.9965],[34.290,55.210],[35.821,55.519],[37.618,55.752]]}
+   ],
+   "figures": [
+    {"label": {"ko": "네만강을 건넌 병력(미나르)", "en": "Crossing the Niemen (Minard)", "ja": "ネマン川を渡った兵(ミナール)", "zh-TW": "渡過涅曼河的兵力（米納德）", "zh-CN": "渡过涅曼河的兵力（米纳德）"}, "n": 422000, "unit": "people", "certainty": "estimated", "source": ["minard"]},
+    {"label": {"ko": "뒤따른 부대까지 합친 수", "en": "Including later reinforcements", "ja": "後続部隊を含む総数", "zh-TW": "含後續部隊的總數", "zh-CN": "含后续部队的总数"}, "n": 615000, "unit": "people", "certainty": "estimated", "source": ["whe1812"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [1812, 1812],
+   "title": {"ko": "눈 속의 철수", "en": "Retreat through the Snow", "ja": "雪の中の撤退", "zh-TW": "雪中撤退", "zh-CN": "雪中撤退"},
+   "text": {
+    "ko": "10월 19일 모스크바를 떠난 군대는 말로야로슬라베츠에서 남쪽 길이 막혀 지나온 길로 돌아섰다. 추위와 굶주림, 베레지나강의 도하가 뒤따랐다.",
+    "en": "Leaving Moscow on 19 October, the army found the southern road blocked at Maloyaroslavets and turned back the way it had come, through hunger, cold and the Berezina crossing.",
+    "ja": "十月十九日にモスクワを発った軍は、マロヤロスラヴェツで南の道を阻まれ、来た道を引き返した。寒さと飢え、ベレジナ川の渡河が続いた。",
+    "zh-TW": "10月19日離開莫斯科的軍隊在馬洛亞羅斯拉韋茨南下受阻，只得循原路折返，接著是嚴寒、飢餓與別列津納河的強渡。",
+    "zh-CN": "10月19日离开莫斯科的军队在马洛亚罗斯拉韦茨南下受阻，只得循原路折返，接着是严寒、饥饿与别列津纳河的强渡。"
+   },
+   "camera": {
+    "center": [30.759,55.038],
+    "span": 17.15
+   },
+   "pins": [
+    {"place": "moscow", "date": {"y": 1812, "m": 10, "d": 19}},
+    {"place": "maloyaro", "date": {"y": 1812, "m": 10, "d": 24}},
+    {"place": "smolensk", "date": {"y": 1812, "m": 11, "d": 9}},
+    {"place": "berezina", "date": {"y": 1812, "m": 11, "d": 26}},
+    {"place": "kovno", "date": {"y": 1812, "m": 12, "d": 14}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "nap", "mode": "land", "from": "moscow", "to": "maloyaro", "t": [0, 15], "path": [[37.618,55.752],[36.460,55.012]]},
+    {"id": "r7-2", "unit": "nap", "mode": "land", "from": "maloyaro", "to": "smolensk", "t": [18, 45], "path": [[36.460,55.012],[35.000,55.500],[34.290,55.210],[33.1675,54.9965],[32.045,54.783]]},
+    {"id": "r7-3", "unit": "nap", "mode": "land", "from": "smolensk", "to": "berezina", "t": [48, 68], "path": [[32.045,54.783],[30.420,54.510],[29.387,54.4175],[28.354,54.325]]},
+    {"id": "r7-4", "unit": "nap", "mode": "land", "from": "berezina", "to": "kovno", "t": [72, 95], "path": [[28.354,54.325],[26.910,54.480],[25.280,54.687],[23.900,54.890]]}
+   ],
+   "figures": [
+    {"label": {"ko": "네만강으로 돌아온 병력(미나르)", "en": "Returning to the Niemen (Minard)", "ja": "ネマン川に戻った兵(ミナール)", "zh-TW": "返回涅曼河的兵力（米納德）", "zh-CN": "返回涅曼河的兵力（米纳德）"}, "n": 10000, "unit": "people", "certainty": "estimated", "source": ["minard"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [1813, 1814],
+   "title": {"ko": "라이프치히에서 엘바섬으로", "en": "From Leipzig to Elba", "ja": "ライプツィヒからエルバ島へ", "zh-TW": "從萊比錫到厄爾巴島", "zh-CN": "从莱比锡到厄尔巴岛"},
+   "text": {
+    "ko": "드레스덴에서 이긴 나폴레옹은 10월 라이프치히에서 여러 나라의 연합군에 밀려났다. 이듬해 파리가 함락되자 퇴위하고 엘바섬으로 갔다.",
+    "en": "Napoleon won at Dresden but was driven back at Leipzig in October by the allied armies. When Paris fell the next year he abdicated and sailed to Elba.",
+    "ja": "ドレスデンで勝ったナポレオンは、十月のライプツィヒで諸国の連合軍に押し返された。翌年パリが陥落すると退位し、エルバ島へ渡った。",
+    "zh-TW": "拿破崙在德勒斯登獲勝，10月卻在萊比錫被多國聯軍擊退。翌年巴黎陷落，他退位前往厄爾巴島。",
+    "zh-CN": "拿破仑在德累斯顿获胜，10月却在莱比锡被多国联军击退。翌年巴黎陷落，他退位前往厄尔巴岛。"
+   },
+   "camera": {
+    "center": [8.045,47.063],
+    "span": 14.87
+   },
+   "pins": [
+    {"place": "dresden", "date": {"y": 1813, "m": 8, "d": 27}},
+    {"place": "leipzig", "date": {"y": 1813, "m": 10, "d": 19}},
+    {"place": "paris", "date": {"y": 1814, "m": 3, "d": 31}},
+    {"place": "fontainebleau", "date": {"y": 1814, "m": 4, "d": 6}},
+    {"place": "elba", "date": {"y": 1814, "m": 5, "d": 4}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "nap", "mode": "land", "from": "dresden", "to": "leipzig", "t": [0, 18], "path": [[13.738,51.050],[12.413,51.312]], "jump": true},
+    {"id": "r8-2", "unit": "nap", "mode": "land", "from": "leipzig", "to": "fontainebleau", "t": [22, 52], "path": [[12.413,51.312],[10.6665,50.721],[8.920,50.130],[8.270,50.000],[6.315,49.480],[4.360,48.960],[3.356,48.9085],[2.352,48.857],[2.700,48.402]]},
+    {"id": "r8-3", "unit": "nap", "mode": "land", "from": "fontainebleau", "to": "frejus", "t": [58, 76], "path": [[2.700,48.402],[3.7675,47.081],[4.835,45.760],[5.1025,44.640],[5.370,43.520],[6.757,43.425]]},
+    {"id": "r8-4", "unit": "exile", "mode": "sea", "from": "frejus", "to": "elba", "t": [78, 95], "path": [[6.7784,43.3592],[7.9649,43.3535],[9.1515,43.3477],[9.7004,43.2186],[9.8941,43.2186],[10.217,42.8957],[10.3461,42.8311],[10.330,42.815]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 9,
+   "years": [1815, 1815],
+   "title": {"ko": "백일의 끝, 워털루", "en": "Waterloo, the End of the Hundred Days", "ja": "百日天下の終わり、ワーテルロー", "zh-TW": "百日終章，滑鐵盧", "zh-CN": "百日终章，滑铁卢"},
+   "text": {
+    "ko": "엘바섬을 빠져나온 나폴레옹은 20일 만에 파리로 돌아왔다. 6월 18일 워털루에서 웰링턴이 버티는 동안 블뤼허의 프로이센군이 동쪽에서 닿았다.",
+    "en": "Napoleon slipped away from Elba and reached Paris in twenty days. On 18 June, while Wellington held at Waterloo, Blücher’s Prussians arrived from the east.",
+    "ja": "エルバ島を抜け出したナポレオンは二十日でパリに戻った。六月十八日、ワーテルローでウェリントンが持ちこたえる間に、ブリュッヘルのプロイセン軍が東から着いた。",
+    "zh-TW": "拿破崙逃離厄爾巴島，二十天後重返巴黎。6月18日在滑鐵盧，威靈頓堅守之際，布呂歇爾的普軍自東面趕到。",
+    "zh-CN": "拿破仑逃离厄尔巴岛，二十天后重返巴黎。6月18日在滑铁卢，威灵顿坚守之际，布吕歇尔的普军自东面赶到。"
+   },
+   "camera": {
+    "center": [6.348,46.831],
+    "span": 14.06
+   },
+   "pins": [
+    {"place": "elba", "date": {"y": 1815, "m": 2, "d": 26}},
+    {"place": "antibes", "date": {"y": 1815, "m": 3, "d": 1}},
+    {"place": "paris", "date": {"y": 1815, "m": 3, "d": 20}},
+    {"place": "waterloo", "date": {"y": 1815, "m": 6, "d": 18}}
+   ],
+   "routes": [
+    {"id": "r9-1", "unit": "exile", "mode": "sea", "from": "elba", "to": "antibes", "t": [0, 15], "path": [[10.330,42.815],[10.3447,42.8297],[9.9028,43.2127],[8.496,43.3621],[7.0891,43.5115]]},
+    {"id": "r9-2", "unit": "nap", "mode": "land", "from": "antibes", "to": "waterloo", "t": [18, 70], "path": [[7.050,43.567],[5.725,45.190],[4.835,45.760],[3.5935,47.3085],[2.352,48.857],[3.398,49.634],[4.444,50.411],[4.404,50.680]], "jump": true},
+    {"id": "r9-3", "unit": "well", "mode": "land", "from": "brussels", "to": "waterloo", "t": [72, 90], "path": [[4.352,50.847],[4.404,50.680]], "jump": true},
+    {"id": "r9-4", "unit": "pru", "mode": "land", "from": "wavre", "to": "waterloo", "t": [78, 95], "path": [[4.608,50.717],[4.404,50.680]]}
+   ],
+   "figures": [
+    {"label": {"ko": "워털루의 프랑스군", "en": "French at Waterloo", "ja": "ワーテルローのフランス軍", "zh-TW": "滑鐵盧的法軍", "zh-CN": "滑铁卢的法军"}, "n": 73000, "unit": "people", "certainty": "estimated", "source": ["roberts"]},
+    {"label": {"ko": "웰링턴의 연합군", "en": "Wellington’s allied army", "ja": "ウェリントンの連合軍", "zh-TW": "威靈頓的聯軍", "zh-CN": "威灵顿的联军"}, "n": 68000, "unit": "people", "certainty": "estimated", "source": ["roberts"]}
+   ]
+  },
+  {
+   "no": 10,
+   "years": [1815, 1815],
+   "title": {"ko": "대서양의 섬", "en": "An Island in the Atlantic", "ja": "大西洋の島", "zh-TW": "大西洋上的島嶼", "zh-CN": "大西洋上的岛屿"},
+   "text": {
+    "ko": "영국 군함에 몸을 맡긴 나폴레옹은 플리머스 앞바다에서 배를 갈아타고 10월 세인트헬레나에 내렸다.",
+    "en": "Napoleon gave himself up to a British warship, changed ships off Plymouth, and landed on St Helena in October.",
+    "ja": "イギリスの軍艦に身を委ねたナポレオンは、プリマス沖で船を乗り換え、十月にセントヘレナへ上陸した。",
+    "zh-TW": "拿破崙登上英國軍艦投降，在普利茅斯外海換船，10月抵達聖赫勒拿島。",
+    "zh-CN": "拿破仑登上英国军舰投降，在普利茅斯外海换船，10月抵达圣赫勒拿岛。"
+   },
+   "camera": {
+    "center": [-12.550,17.218],
+    "span": 116.0
+   },
+   "pins": [
+    {"place": "rochefort", "date": {"y": 1815, "m": 7, "d": 15}},
+    {"place": "plymouth", "date": {"y": 1815, "m": 7, "d": 26}},
+    {"place": "sthelena", "date": {"y": 1815, "m": 10, "d": 15}}
+   ],
+   "routes": [
+    {"id": "r10-1", "unit": "exile", "mode": "sea", "from": "rochefort", "to": "plymouth", "t": [0, 25], "path": [[-1.100,45.960],[-1.4353,46.1631],[-1.503,46.1631],[-2.7469,46.7047],[-3.9907,47.2462],[-4.6168,47.8723],[-4.7692,48.0246],[-4.803,48.3292],[-4.8199,48.3969],[-4.8199,48.5154],[-4.143,50.360]], "jump": true},
+    {"id": "r10-2", "unit": "exile", "mode": "sea", "from": "plymouth", "to": "sthelena", "t": [30, 92], "certainty": "estimated", "source": ["roberts"], "path": [[-4.143,50.360],[-6.1072,48.770],[-8.0715,47.180],[-10.0358,45.590],[-12.000,44.000],[-12.4621,42.2182],[-12.9242,40.4364],[-13.3864,38.6546],[-13.8485,36.8727],[-14.3106,35.0909],[-14.7727,33.3091],[-16.3485,31.5394],[-17.9242,29.7697],[-19.500,28.000],[-20.000,26.000],[-20.500,24.000],[-21.000,22.000],[-21.500,20.000],[-22.000,18.000],[-22.500,16.000],[-23.000,14.000],[-23.500,12.000],[-24.000,10.000],[-23.3333,8.000],[-22.6667,6.000],[-22.000,4.000],[-21.3333,2.000],[-20.6667,0.000],[-20.000,-2.000],[-19.3333,-4.000],[-18.6667,-6.000],[-18.000,-8.000],[-16.2462,-9.1227],[-14.4925,-10.2454],[-12.7387,-11.3681],[-10.9849,-12.4909],[-9.2311,-13.6136],[-7.4774,-14.7363],[-5.7236,-15.859]]}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "나폴레옹은 유난히 키가 작았다.", "en": "Napoleon was unusually short.", "ja": "ナポレオンは特に背が低かった。", "zh-TW": "拿破崙身材特別矮小。", "zh-CN": "拿破仑身材特别矮小。"}, "adopted": {"ko": "죽은 뒤 잰 키 5피트 2인치는 프랑스 단위로 약 169cm이며 당시 프랑스 남성의 평균과 비슷하거나 조금 컸다.", "en": "The recorded 5 feet 2 inches was in French units, about 169 cm, around or slightly above average for a Frenchman of his day.", "ja": "死後に測った五ピエ二プスはフランスの単位で約169cm、当時のフランス人男性の平均並みかやや高い。", "zh-TW": "死後量得的5尺2寸是法國舊制，約169公分，與當時法國男性平均相當或略高。", "zh-CN": "死后量得的5尺2寸是法国旧制，约169厘米，与当时法国男性平均相当或略高。"}, "certainty": "confirmed", "source": ["roberts"]},
+  {"claim": {"ko": "나폴레옹의 군대가 대포로 스핑크스의 코를 부쉈다.", "en": "Napoleon’s troops shot off the Sphinx’s nose.", "ja": "ナポレオン軍が大砲でスフィンクスの鼻を壊した。", "zh-TW": "拿破崙的軍隊用大砲打掉了獅身人面像的鼻子。", "zh-CN": "拿破仑的军队用大炮打掉了狮身人面像的鼻子。"}, "adopted": {"ko": "1737년 노르덴이 그린 그림에 이미 코가 없다. 15세기 이집트 역사가 마크리지도 그보다 앞선 훼손을 적었다.", "en": "Norden’s drawing of 1737 already shows no nose, and the fifteenth-century historian al-Maqrizi records earlier damage.", "ja": "1737年のノルデンの図にすでに鼻がない。十五世紀の歴史家マクリーズィーもそれ以前の破壊を記している。", "zh-TW": "1737年諾登的畫中已無鼻子，15世紀史家馬克里齊也記載了更早的毀損。", "zh-CN": "1737年诺登的画中已无鼻子，15世纪史家马克里齐也记载了更早的毁损。"}, "certainty": "confirmed", "source": ["sphinx"]},
+  {"claim": {"ko": "아우스터리츠의 언 호수에서 20,000명이 빠져 죽었다.", "en": "20,000 men drowned in the frozen lakes at Austerlitz.", "ja": "アウステルリッツの凍った湖で20,000人が溺れ死んだ。", "zh-TW": "奧斯特里茨的冰湖中有20,000人溺斃。", "zh-CN": "奥斯特里茨的冰湖中有20,000人溺毙。"}, "adopted": {"ko": "나폴레옹의 발표에서 나온 부풀린 수다. 며칠 뒤 물을 뺀 연못에서 나온 시신은 두세 구였다.", "en": "The number comes from Napoleon’s own bulletin. When the ponds were drained days later, only two or three bodies were found.", "ja": "ナポレオンの公報による誇張である。数日後に水を抜いた池で見つかった遺体は二、三体だった。", "zh-TW": "此數出自拿破崙的公報，屬誇大。數日後排乾池水，只發現兩三具遺體。", "zh-CN": "此数出自拿破仑的公报，属夸大。数日后排干池水，只发现两三具遗体。"}, "certainty": "estimated", "source": ["rose"]},
+  {"claim": {"ko": "러시아 원정군은 한꺼번에 600,000명이 국경을 넘었다.", "en": "All 600,000 men crossed into Russia at once.", "ja": "ロシア遠征軍は600,000人が一度に国境を越えた。", "zh-TW": "遠征俄國的600,000人一次全部越過邊界。", "zh-CN": "远征俄国的600,000人一次全部越过边界。"}, "adopted": {"ko": "첫 도하와 뒤따른 부대를 나눠 적는다. 미나르의 도표는 첫 도하를 422,000명으로 보았고, 뒤의 증원까지 합친 수는 약 615,000명이다.", "en": "The map separates the first crossing (422,000 on Minard’s chart) from the total of about 615,000 that includes later reinforcements.", "ja": "最初の渡河と後続を分けて記す。ミナールの図は最初の渡河を422,000人とし、後の増援を含む総数は約615,000人である。", "zh-TW": "本圖區分首批渡河與後續部隊：米納德圖表的首批為422,000人，連同後續增援約615,000人。", "zh-CN": "本图区分首批渡河与后续部队：米纳德图表的首批为422,000人，连同后续增援约615,000人。"}, "certainty": "estimated", "source": ["minard", "whe1812"]}
+ ],
+ "sources": [
+  {"id": "roberts", "cite": "A. Roberts, Napoleon the Great (2014); D. G. Chandler, The Campaigns of Napoleon (1966)", "checked": "reference"},
+  {"id": "minard", "cite": "C. J. Minard, Carte figurative des pertes successives en hommes de l’armée française dans la campagne de Russie (1869)", "checked": "reference"},
+  {"id": "whe1812", "cite": "World History Encyclopedia, Napoleon’s Invasion of Russia", "url": "https://www.worldhistory.org/Napoleon's_Invasion_of_Russia/", "checked": "web"},
+  {"id": "rose", "cite": "The Ice Incident at Austerlitz — 연못을 뺀 뒤의 기록을 모은 논문", "url": "https://zenodo.org/record/2107068/files/article.pdf", "checked": "web"},
+  {"id": "sphinx", "cite": "F. L. Norden, Voyage d’Égypte et de Nubie (1755, 1737년 그림); U. Haarmann, Saeculum 29 (1978)", "checked": "reference"}
+ ]
+}

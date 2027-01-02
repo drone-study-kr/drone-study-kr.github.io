@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v4.9 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v5.0 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -301,7 +301,7 @@ function shown(e){ if(!e||!e.getClientRects().length) return false; for(var n=e;
 var LI=['ko','en','ja','zh-tw','zh-cn'];
 function li(){ var l=(root.lang||'ko').toLowerCase(), i=LI.indexOf(l); if(i>=0) return i; if(/^zh/.test(l)) return /tw|hk|hant/.test(l)?3:4; i=LI.indexOf(l.slice(0,2)); return i<0?1:i; }
 var TX={
- tl:['연표','Timeline','年表','年表','年表'], voc:['단어집','Glossary','用語集','詞彙','词汇'], lg:['범례','Legend','凡例','圖例','图例'], cap:['자막','Captions','字幕','字幕','字幕'],
+ people:['위인 연표','People timeline','人物年表','人物年表','人物年表'], tl:['연표','Timeline','年表','年表','年表'], voc:['단어집','Glossary','用語集','詞彙','词汇'], lg:['범례','Legend','凡例','圖例','图例'], cap:['자막','Captions','字幕','字幕','字幕'],
   lang:['언어','Language','言語','語言','语言'], set:['설정','Settings','設定','設定','设置'],
  bar:['보기 조작','View controls','表示の操作','檢視操作','视图操作'],
  gfx:['그래픽','Graphics','画質','畫質','画质'], auto:['자동','Auto','自動','自動','自动'], auto0:['자동 권장','Auto','自動（推奨）','自動（建議）','自动（推荐）'], ultra:['울트라','Ultra','ウルトラ','極致','极致'], std:['표준','Standard','標準','標準','标准'], eco:['절약','Saver','省電力','省電','省电'],
@@ -520,6 +520,7 @@ function rowsInit(){
   sw('next','next',function(){ return !!w.USN_NEXT&&!USN_NEXT.off(); },function(on){ USN_NEXT.off(!on); },function(){ return !!w.USN_NEXT; });   /* 다음 추천작 카드(S36): 끄면 7일 숨김, 여기서 다시 켠다 */
   var end=el('div','usn-ends'); opt.appendChild(end);
   function b2(k,fn,ok){ var q=el('button','usn-all'); q.addEventListener('click',function(e){ e.stopPropagation(); fn(); }); end.appendChild(q); paints.push(function(){ q.textContent=T(k); q.hidden=!!ok&&!ok(); }); }
+  if(MAP) b2('people',function(){ closeAll(); USN_PEOPLE.list(); },function(){ return !!w.USN_PEOPLE&&USN_PEOPLE.count()>0; });   /* 위인 연표: 장면 차례로 놓은 초상(assets/people/usn-people.js) */
   if(MAP) b2('lock',lockOn,function(){ return !!(w.UsannoteHUD&&UsannoteHUD.lock); });
   b2('capHome',function(){ USN_CAP.reset(); all(); },function(){ return !!w.USN_CAP&&USN_CAP.custom(); });   /* 자막·명언·설명 창을 옮기거나 키웠을 때만 */
   b2(MAP?'all':'view',function(){ if(MAP) allSet(); else U.settings(); },function(){ return MAP||!!U.picture; });
@@ -826,7 +827,7 @@ if(MAP) (function(){ var lg=$('#legend'), bd=$('.board'), sg='', mx=0; if(lg) lg
     if(g!==sg){ sg=g; mx=0; bd.style.removeProperty('min-height'); } if(!on) return; var h=Math.ceil(bd.getBoundingClientRect().height); if(h>mx+1){ mx=h; bd.style.setProperty('min-height',h+'px'); } }).observe(sd); })();
 
 /* 자막·명언 옮기기와 크기(S33) · 유물 팝업(S34) · 다음 추천작(S36). 전편이 이 한 줄로 함께 쓴다. 촬영 화면에서는 부르지 않는다 */
-if(!U.film&&!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) ['usn-caption.js?v=1.0','../heritage/usn-heritage.js?v=1.0','usn-next.js?v=1.0'].forEach(function(f){ var s=el('script'); s.src=new URL(f,SRC).href; s.async=false; d.head.appendChild(s); });
+if(!U.film&&!/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) ['usn-caption.js?v=1.0','../heritage/usn-heritage.js?v=1.1','usn-next.js?v=1.0'].concat(/-map$/.test(U.slug)?['../people/usn-people.js?v=1.0']:[]).forEach(function(f){ var s=el('script'); s.src=new URL(f,SRC).href; s.async=false; d.head.appendChild(s); });
 /* 서비스 워커 등록과 오프라인 저장. 화면에는 아무것도 그리지 않는다. 홈은 index.html 이 직접 부른다(pwa/INTEGRATION.md) */
 if(!d.querySelector('script[src*="usan-pwa.js"]')){ var pw=el('script'); pw.src=new URL('../../pwa/usan-pwa.js?v=1.0',SRC).href; pw.async=true; d.head.appendChild(pw); }
 

@@ -208,7 +208,7 @@
       var f = $('cF'); f.textContent = ''; f.hidden = true; if (!x.h) return;
       (pw = pw || get('hub-people.json').then(function (j) { PPL = j; })).then(function () {
         var L = PPL.links[x.id]; if (S.item !== x || !L || f.firstChild) return; f.appendChild(el('h3', '', t('folk'))); var u = el('ul');
-        L.forEach(function (k) { var p = PPL.people[k], l = el('li'), i = new Image(), b = el('div'); i.alt = ''; i.width = i.height = 44; i.loading = 'lazy'; i.decoding = 'async'; i.src = '../assets/portraits/512/' + p[3]; l.appendChild(i); b.appendChild(el('b', '', p[0][li])); b.appendChild(el('span', '', p[1][li] + (p[2] === 'im' ? ' · ' + t('im') : ''))); l.appendChild(b); u.appendChild(l); });
+        L.forEach(function (k) { var p = PPL.people[k], l = el('li'), i = new Image(), b = el('div'); i.alt = ''; i.width = i.height = 44; i.loading = 'lazy'; i.decoding = 'async'; i.src = '../assets/portraits/160/' + p[3]; l.appendChild(i); b.appendChild(el('b', '', p[0][li])); b.appendChild(el('span', '', p[1][li] + (p[2] === 'im' ? ' · ' + t('im') : ''))); l.appendChild(b); u.appendChild(l); });
         f.appendChild(u); f.hidden = false; seat();
       }).catch(function () { pw = null; });
     }

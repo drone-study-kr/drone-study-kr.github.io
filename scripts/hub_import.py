@@ -153,6 +153,10 @@ def build(old):
         if not wb: nm = [re.split(r'\s*(?:—|──|--)\s*', x) for x in pin5(E, no, pid, 'name')]
         name = wb['t'] if wb else [re.sub(r'\s*(함락|陥落|陷落)$|^Fall of |^攻占', '', c[0]) for c in nm]; d = wb['d'] if wb else [c[-1] for c in nm] if field == 'name' else pin5(E, no, pid, field)
         add({'id': 'port:' + k, 'kind': 'port', 'n': name, 'when': when, 'place': place, 'd': d, 'll': [round(v, 4) for v in ll], 'year': year, 'country': land, 'sure': 'approx', 'src': 'usn:%s#%s' % (page, pid or no), 'from': 'wordbook/maps:%s:%s' % (w, field[3:]) if wb else 'episodes/%s:%d:%s:%s' % (w, no, pid, field), 'review': 'wait', 'out': {'oe': {'id': 'port-' + k, 'h': '%s.html?scene=%d' % (page, no)}}})
+    for r in old['items']:                                    # 이미 있는 사람이 다른 편의 위인 카드에 새로 나오면 이어 주기만 한다. 이름과 직함은 건드리지 않는다
+        n = next((x for x in out if x['id'] == r['id']), None) if r['kind'] == 'person' else None
+        for w in n['out']['fig'] if n else []:
+            if w not in r['out']['fig']: r['out']['fig'][w] = {}; r['at'] += [a for a in n['at'] if a[0] == w and a not in r['at']]; print('  이음', r['id'], w)
     return [r for r in out if r['id'] not in have]
 
 

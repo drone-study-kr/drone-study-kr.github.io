@@ -3,7 +3,7 @@
    켜고 끄기   ⚙ 패널(새 지도 화면은 ⋯ 더보기)의 '지도 레이어' 한 줄. 처음에는 모두 꺼져 있고 편마다 기억한다(usannote_hub_v1:<쪽>). '유적 모형'은 원래 서 있던 3D 모형(assets/monuments)을 감추고 보이는 것이고 처음에는 켜져 있다
    보이는 것   slice/<쪽>.json 에 든 것만. 그 지역 안에 있고 그 장면의 때에 맞는 것을 scripts/hub.py 가 미리 골라 둔다. 재생이 아직 다다르지 않은 해의 것은 나오지 않고, 위인은 그 사람의 핀이 나온 뒤에 선다
    자리        언제나 실제 좌표. 이름표만 둘레의 빈자리로 비키고(글 · 단추 · 핀 · 모형과 겹침 0), 빈자리가 없으면 그리지 않는다. 한 번에 휴대폰 7개, 넓은 화면 12개까지
-   팝업        유물 팝업(assets/heritage/usn-heritage.js)이 아는 것은 그대로 맡기고, 나머지는 같은 모양의 창을 연다. 글씨 크기(− ↺ +)도 같은 값을 쓴다. 재생을 멈추지 않는다(S35). 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(S23)
+   팝업        유물 팝업(assets/heritage/usn-heritage.js)과 위인 창(assets/people/usn-people.js)이 아는 것은 그대로 맡기고, 나머지는 같은 모양의 창을 연다. 글씨 크기(− ↺ +)도 같은 값을 쓴다. 재생을 멈추지 않는다(S35). 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(S23)
    붙이는 법   <script src="assets/hub/usn-hub.js?v=1.0" data-slice="" defer></script> 한 줄. data-slice 의 값은 scripts/hub.py sync 가 채운다. ?clean=1 과 미리보기에는 붙지 않는다
    여기에 이름이나 사실을 적지 않는다 */
 (function(w,d){
@@ -71,7 +71,7 @@ function ready(x,s,pr){ if(x.k==='person'){ var e=d.querySelector('#globeOverlay
   var q=DATA.span[s]; return !q||x.y===undefined||x.k==='museum'||x.y<=q[0]||q[1]===q[0]||pr>=(x.y-q[0])/(q[1]-q[0]); }
 function spots(h,wd,k){ var g=k==='person'?15:8, o=[], i, r; for(i=0;i<(k==='person'?4:3);i++){ r=g+i*15; o.push([r,-h/2],[-wd-r,-h/2],[-wd/2,-h-r],[-wd/2,r],[r*.7,-h-r*.7],[-wd-r*.7,-h-r*.7],[r*.7,r*.7],[-wd-r*.7,r*.7]); } return o; }
 var RANK={person:0,museum:1,port:2,site:3};
-function make(x){ var b=el('button','hub-p '+x.k), m={x:x,b:b,dot:el('i','hub-d'),ln:d.createElementNS(NS,'line'),at:null,off:null,w:0}; if(x.k==='person'){ var i=new Image(); i.width=i.height=32; i.alt=''; i.decoding='async'; i.src=SITE+'assets/portraits/512/'+x.img; b.appendChild(i); } else b.innerHTML=svg(x.k); b.appendChild(el('span')); b.setAttribute('data-hub',x.id); b.tabIndex=-1;
+function make(x){ var b=el('button','hub-p '+x.k), m={x:x,b:b,dot:el('i','hub-d'),ln:d.createElementNS(NS,'line'),at:null,off:null,w:0}; if(x.k==='person'){ var i=new Image(); i.width=i.height=32; i.alt=''; i.decoding='async'; i.src=SITE+'assets/portraits/160/'+x.img; b.appendChild(i); } else b.innerHTML=svg(x.k); b.appendChild(el('span')); b.setAttribute('data-hub',x.id); b.tabIndex=-1;
   b.addEventListener('click',function(e){ e.stopPropagation(); e.preventDefault(); open(x.id,b); }); ['pointerdown','pointerup','mousedown','mouseup','touchstart','touchend','dblclick'].forEach(function(n){ b.addEventListener(n,function(e){ e.stopPropagation(); },{passive:true}); });
   L.appendChild(m.dot); L.appendChild(b); S.appendChild(m.ln); word(m); return m; }
 function word(m){ var n=m.x.n[li()]; m.b.lastChild.textContent=n; m.b.setAttribute('aria-label',T(m.x.k)+': '+n); m.w=0; }
@@ -99,7 +99,8 @@ var box=null, cid='', back=null, E={};
 function kk(v){ var o={}; try{ o=JSON.parse(localStorage.getItem(CAPK)||'{}')||{}; }catch(e){} if(v===undefined){ var k=o.her&&+o.her.k; return k>=.8&&k<=2?k:1; } if(Math.abs(v-1)<.005) delete o.her; else o.her={k:v}; try{ if(Object.keys(o).length) localStorage.setItem(CAPK,JSON.stringify(o)); else localStorage.removeItem(CAPK); }catch(e){} if(w.USN_CAP&&USN_CAP.keep) USN_CAP.keep('her',v); return v; }
 function size(v){ v=Math.round(Math.max(.8,Math.min(2,v))*10)/10; kk(v); scale(v); }
 function scale(v){ box.style.setProperty('--her-k',v); E.less.disabled=v<=.8; E.more.disabled=v>=2; E.home.disabled=v===1; }
-function open(id,from){ var x=by[id]; if(!x) return false; if(x.her&&w.USN_HERITAGE&&USN_HERITAGE.open(x.her,from)){ close(); return true; } if(w.USN_HERITAGE) USN_HERITAGE.close();
+function open(id,from){ var x=by[id]; if(!x) return false; if(x.k==='person'&&w.USN_PEOPLE&&USN_PEOPLE.open(id.slice(7),from)){ close(); return true; }   /* 위인은 자막 · 위인 연표와 같은 창(assets/people/usn-people.js)으로 */
+  if(x.her&&w.USN_HERITAGE&&USN_HERITAGE.open(x.her,from)){ close(); return true; } if(w.USN_HERITAGE) USN_HERITAGE.close();
   if(!box){ back=from||null; box=el('div','usn-her hub-x'); box.setAttribute('role','dialog'); box.setAttribute('data-usn-modal','hub'); box.setAttribute('aria-labelledby','usnHubT'); box.tabIndex=-1; var h=el('div','usn-her-h'); ['less','home','more','','close'].forEach(function(k){ if(!k){ var z=el('div'); z.style.flex='1'; h.appendChild(z); return; } var b=E[k]=el('button'); b.innerHTML=svg(k); b.setAttribute('data-k',k); h.appendChild(b); }); E.close.setAttribute('data-usn-close','');
     E.less.addEventListener('click',function(){ size(kk()-.1); }); E.more.addEventListener('click',function(){ size(kk()+.1); }); E.home.addEventListener('click',function(){ size(1); }); E.close.addEventListener('click',function(){ close(); }); E.b=el('div','usn-her-b'); box.appendChild(h); box.appendChild(E.b);
     ['pointerdown','pointerup','pointermove','mousedown','mouseup','touchstart','touchmove','touchend','wheel','click','dblclick'].forEach(function(n){ box.addEventListener(n,function(e){ e.stopPropagation(); },{passive:true}); }); box.addEventListener('keydown',function(e){ if(e.key==='Escape'){ e.preventDefault(); close(); } e.stopPropagation(); }); (d.getElementById('usnPop')||root).appendChild(box); }

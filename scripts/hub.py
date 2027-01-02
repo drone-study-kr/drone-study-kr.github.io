@@ -11,7 +11,7 @@
 내보내는 곳(모두 여기서 만든다. 직접 고치지 않는다)
   assets/monuments/data/<쪽>.json          지도와 실크로드 3D 에 서는 유적 모형      → scripts/build_heritage.py → assets/heritage/heritage.json(유물 팝업)
   one-earth/data/art.json                 명화(박물관 · 항구는 허브에서 바로 읽는다)     → one-earth/tools/build_items.py → items.json · text-*.json
-  episodes/<편>/episode.json 의 figures    위인 카드(이름 · 직함)                     → scripts/build_search.py
+  episodes/<편>/episode.json 의 figures    위인 카드(이름 · 직함)                     → scripts/build_people.py → assets/people/people.json(위인 창 · 연표 · 3D 영상 네임택), scripts/build_search.py
   one-earth/data/hub-people.json           One Earth 카드의 초상화
   assets/hub/slice/<쪽>.json               연결한 지도의 레이어(그 시대 · 그 지역만)
 칸의 뜻과 고르는 규칙은 docs/UNIFIED_HUB.md, 기계가 읽는 정의는 assets/hub/schema.json"""
@@ -217,7 +217,7 @@ def oe_people(d):
 
 def first(d): return {**monuments(d), **art(d), **figures(d)}
 def last(d): return {**slices(d), **oe_people(d)[0]}
-CHAIN = [['scripts/build_heritage.py'], ['one-earth/tools/build_items.py']]   # 허브 다음에 도는 원래 도구. 순서가 뜻이 있다(items 는 heritage.json 을 읽는다)
+CHAIN = [['scripts/build_heritage.py'], ['one-earth/tools/build_items.py'], ['scripts/build_people.py']]   # 허브 다음에 도는 원래 도구. 순서가 뜻이 있다(items 는 heritage.json 을 읽는다)
 
 
 def put(out):
@@ -253,6 +253,7 @@ def stamp(changed, d):
     n = []; J_ = []
     if any(p.startswith('assets/monuments/data/') for p in changed): J_.append('assets/monuments/monuments.js')
     if 'assets/heritage/heritage.json' in changed: J_.append('assets/heritage/usn-heritage.js')
+    if 'assets/people/people.json' in changed: J_.append('assets/people/usn-people.js')
     if J_:
         files = [os.path.relpath(os.path.join(a, f), ROOT) for a, D, F in os.walk(ROOT) if not [D.remove(x) for x in list(D) if x in ('.git', '_backup', 'node_modules', 'qa_out')] or True for f in F if f.endswith(('.html', '.js')) and os.path.getsize(os.path.join(a, f)) < 12e6]
         files = [f for f in files if '?v=' in open(P(f), encoding='utf-8', errors='ignore').read()]
@@ -276,11 +277,11 @@ def sync(quiet=False):
     d = read(); bad = validate(d)
     if bad: print('\n'.join('🔴 ' + b for b in bad[:30])); print('허브에 어긋난 곳이 있어 내보내지 않았다: %d건' % len(bad)); return 1
     if text('assets/hub/hub.json') != dump(d): write(d)
-    h0 = text('assets/heritage/heritage.json'); done = put(first(d))
+    K_ = ['assets/heritage/heritage.json', 'assets/people/people.json']; h0 = [text(p) for p in K_]; done = put(first(d))
     for c in CHAIN:
         q = subprocess.run([sys.executable] + c, cwd=ROOT, capture_output=True, text=True)
         if q.returncode: print(q.stdout, q.stderr); return 1
-    if text('assets/heritage/heritage.json') != h0: done.append('assets/heritage/heritage.json')
+    done += [p for p, s in zip(K_, h0) if text(p) != s]
     done += put(last(d)); done += stamp(done, d); done = list(dict.fromkeys(done))
     if any(p.startswith('episodes/') for p in done): subprocess.run([sys.executable, 'scripts/build_search.py'], cwd=ROOT, check=True, capture_output=True)
     if not quiet: print('허브 %d건 → ' % len(d['items']) + ('바뀐 파일 %d개\n  ' % len(done) + '\n  '.join(done) if done else '모든 출력이 이미 허브와 같다'))
@@ -346,7 +347,7 @@ def check():
         for c in CHAIN:
             q = subprocess.run([sys.executable] + c + ['--check'], cwd=ROOT, capture_output=True, text=True)
             if q.returncode: bad.append('%s --check: %s' % (c[0], (q.stdout + q.stderr).strip()[-300:]))
-        pic = {f[:-5] for f in os.listdir(P('assets/portraits/512')) if f.endswith('.webp')}; per = {key(r) for r in d['items'] if r['kind'] == 'person'}; her = {f[:-5] for f in os.listdir(P('assets/heritage/img')) if f.endswith('.webp')}; hh = {os.path.basename(r['img'])[:-5] for r in d['items'] if r['kind'] in ('site', 'relic') and 'img' in r}
+        pic = {f[:-5] for f in os.listdir(P('assets/portraits/512')) if f.endswith('.webp')}; per = {key(r) for r in d['items'] if r['kind'] == 'person'}; fig = {(w, k) for w in d['works'] for k in load('episodes/%s/episode.json' % w).get('figures', {})} - {(w, key(r)) for r in d['items'] for w in r['out'].get('fig', {})}; bad += ['허브에 이어지지 않은 위인 카드: %s %s (scripts/hub_import.py)' % x for x in sorted(fig)]; her = {f[:-5] for f in os.listdir(P('assets/heritage/img')) if f.endswith('.webp')}; hh = {os.path.basename(r['img'])[:-5] for r in d['items'] if r['kind'] in ('site', 'relic') and 'img' in r}
         bad += ['허브에 없는 초상화: ' + k for k in sorted(pic - per)] + ['허브에 없는 문화재 도해: ' + k for k in sorted(her - hh)]; left = oe_people(d)[1]
         if left: print('🟡 One Earth 에 그 장면의 항목이 없어 카드에 붙지 않은 초상화: ' + ', '.join(left))
     n = collections.Counter(r['kind'] for r in d['items']); print('\n'.join('🔴 ' + b for b in bad[:40])); print('허브 %d건 %s · 확인을 기다리는 글 %d건 · 어긋남 %d건' % (len(d['items']), dict(n), sum(r.get('review') == 'wait' for r in d['items']), len(bad))); return 1 if bad else 0
