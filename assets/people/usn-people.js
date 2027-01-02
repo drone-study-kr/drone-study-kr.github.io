@@ -6,7 +6,7 @@
    자료       people.json 은 scripts/build_people.py 가 episodes/<편>/episode.json 과 sources.json 에서 만든다. 여기에 이름이나 사실을 적지 않는다
    그림       목록과 네임택은 assets/portraits/160, 팝업은 512. 둘 다 scripts/portrait_mat.py 가 만든다
    재생       열고 닫는 동안 영상도 음성도 멈추지 않는다(규격 S35). 뒤로 가기는 assets/shell/usn-back.js 가 맡는다(S23). ?clean=1 에는 아무것도 나오지 않는다
-   쓰는 법     USN_PEOPLE.open('sejong') · list() · row(['sejong', …]) → 초상 줄 요소 · dots(요소, 장면) · ready(함수) */
+   쓰는 법     USN_PEOPLE.open('sejong') · list() · row(['sejong', …]) → 초상 줄 요소 · dots(요소, 장면) · scene(편, 번호) · ready(함수) */
 (function(w,d){
 'use strict';
 if(w.USN_PEOPLE||/[?&](clean|shorts|still|notext|embed|preview)\b/.test(location.search)) return;
@@ -91,6 +91,6 @@ function film(){ if(!w.__READY||!w.__U3D||!w.USN_HERITAGE||!USN_HERITAGE.state()
 function relang(){ if(!P) return; if(box){ close(); list(); } if(opener) seat(); if(tag){ cues=script(); shown='-'; } }
 new MutationObserver(relang).observe(root,{attributes:true,attributeFilter:['lang']});
 function go(){ fetch(BASE+'people.json?v='+V).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){ P=j.people; W=j.works; Object.keys(W).forEach(function(k){ if(W[k].p===SLUG||W[k].v===SLUG){ work=W[k]; work.id=k; } }); waits.forEach(function(f){ f(); }); waits=[]; if(!w.USN_HERITAGE){ var s=el('script'); s.src=ROOT+'assets/heritage/usn-heritage.js?v=1.1'; d.head.appendChild(s); } hand(); if(U3D) film(); else if(work) setInterval(figs,500); }).catch(function(){}); }
-w.USN_PEOPLE={version:V,open:open,list:list,close:close,row:row,dots:function(e,i){ if(P) dots(e,i); },count:function(){ return work?work.s.length:0; },ready:function(f){ if(P) f(); else waits.push(f); },data:function(){ return P; },cues:function(){ return cues; }};
+w.USN_PEOPLE={version:V,open:open,list:list,close:close,row:row,dots:function(e,i){ if(P) dots(e,i); },count:function(){ return work?work.s.length:0; },scene:function(q,n){ return W&&W[q]?W[q].s.filter(function(x){ return x.s===n; })[0]:null; }, ready:function(f){ if(P) f(); else waits.push(f); },data:function(){ return P; },cues:function(){ return cues; }};
 if(w.requestIdleCallback) requestIdleCallback(go,{timeout:2500}); else setTimeout(go,900);
 })(window,document);
