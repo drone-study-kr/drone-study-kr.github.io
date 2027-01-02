@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════════
-   우산노트 FX ③ fx-field-battle.js · 야전·기병 돌격  v1.0   (timeline-gate.js → fx-core.js 다음)
+   우산노트 FX ③ fx-field-battle.js · 야전·기병 돌격  v1.1   (timeline-gate.js → fx-core.js 다음)
    type
    · army   군단 행군·충돌. coords=진로, count=병사 수, unit=spear|sword|phalanx|archer|musket|cavalry, formation=line|wedge|column, depth=줄 수,
             bend=[처음,끝] 전열이 휘는 정도(+앞으로 볼록), clashPct 맞붙는 때, losses=0~1, breakPct+fleeTo=[경도,위도] 무너져 달아남, facing=보는 방위각
@@ -10,18 +10,24 @@
 (function(root){
 'use strict';
 var F=root.UsanFX,U=root.UsanTimelineGate.util,mix=U.mix,ss=U.ss,clamp=U.clamp,hash=U.hash,rgba=U.rgba,num=F.util.num,PI=Math.PI;
-var HORSE={cavalry:1};
-function setup(o,X){ var n=o.count,cav=HORSE[o.unit],gap=num(o.gap,cav?.98:.52)*o.size; o.gapU=gap; var d=o.depth||Math.max(2,Math.round(Math.sqrt(n/(cav?2.4:4)))),f=Math.max(1,Math.ceil(n/d)); o.files=f; o.ranks=d; o.half=(f-1)/2*gap||gap; o.sl=new Float32Array(n*4); o.fall=new Float32Array(n); for(var i=0;i<n;i++){ var r,c; if(o.formation==='wedge'){ r=Math.floor((Math.sqrt(8*i+1)-1)/2); c=i-r*(r+1)/2-r/2; } else if(o.formation==='column'){ var w=Math.max(3,Math.round(Math.sqrt(n/5))); r=Math.floor(i/w); c=i%w-(w-1)/2; } else { r=i%d; c=Math.floor(i/d)-(f-1)/2; } o.sl[i*4]=c*gap*(o.formation==='wedge'?1.05:1)+(hash(i,1)-.5)*gap*.32; o.sl[i*4+1]=-r*gap*(cav?1.45:1)+(hash(i,2)-.5)*gap*.32; o.sl[i*4+2]=hash(i,3); o.sl[i*4+3]=r; o.fall[i]=999; }
+var HORSE={cavalry:1}, TR=root.USAN_TROOPS;   /* 병사의 간격·전선·밀고 밀리기는 공용 모듈(assets/usan-world/troops.js, 규격 M07)을 따른다 */
+function setup(o,X){ var n=o.count,cav=HORSE[o.unit],gap=Math.max(.58,num(o.gap,cav?.98:.58))*o.size; o.gapU=gap; var d=o.depth||Math.max(2,Math.round(Math.sqrt(n/(cav?2.4:4)))),f=Math.max(1,Math.ceil(n/d)); o.files=f; o.ranks=d; o.half=(f-1)/2*gap||gap; o.sl=new Float32Array(n*4); o.fall=new Float32Array(n); for(var i=0;i<n;i++){ var r,c; if(o.formation==='wedge'){ r=Math.floor((Math.sqrt(8*i+1)-1)/2); c=i-r*(r+1)/2-r/2; } else if(o.formation==='column'){ var w=Math.max(3,Math.round(Math.sqrt(n/5))); r=Math.floor(i/w); c=i%w-(w-1)/2; } else { r=i%d; c=Math.floor(i/d)-(f-1)/2; } o.sl[i*4]=c*gap*(o.formation==='wedge'?1.05:1)+(hash(i,1)-.5)*gap*.10; o.sl[i*4+1]=-r*gap*(cav?1.45:1)+(hash(i,2)-.5)*gap*.10; o.sl[i*4+2]=hash(i,3); o.sl[i*4+3]=r; o.fall[i]=999; }
   o.front=o.formation==='wedge'?Math.ceil(Math.sqrt(2*n)):d; o.clash=num(o.clashPct,o.type==='charge'?mix(o.startPct,o.endPct,.92):999); var L=clamp(num(o.losses,0)); if(L>0){ var a=num(o.clashPct,o.startPct),b=num(o.lossToPct,o.breakPct!=null?o.breakPct+10:Math.min(100,o.endPct+20)); for(i=0;i<n;i++){ var h=hash(i,o.seed+5),q=o.sl[i*4+3]/Math.max(1,o.front); if(h<L) o.fall[i]=mix(a,b,clamp(.03+.97*Math.pow(hash(i,o.seed+6),.8)*(.45+.55*q))); } }
-  o.bnd=Array.isArray(o.bend)?o.bend:[num(o.bend,0),num(o.bend,0)]; if(o.fleeTo) o.flee=X.st.xz(o.fleeTo[0],o.fleeTo[1]); if(o.facing!=null) o.face=[Math.sin(o.facing*PI/180),-Math.cos(o.facing*PI/180)]; o.fast=o.type==='charge'; }
+  o.bnd=Array.isArray(o.bend)?o.bend:[num(o.bend,0),num(o.bend,0)]; if(o.fleeTo) o.flee=X.st.xz(o.fleeTo[0],o.fleeTo[1]); if(o.facing!=null) o.face=[Math.sin(o.facing*PI/180),-Math.cos(o.facing*PI/180)]; o.fast=o.type==='charge'; o.all=X.fx; }
+/* 맞붙는 상대(같은 clashPct, 다른 편)와 전선. 한 번만 셈한다: 가운데 m, 나에게서 상대 쪽 n, 맨 앞줄이 물러설 거리 b, 첫째인지 first */
+function face2(o){ if(o.fr!==undefined) return o.fr; if(!TR||!o.all) return o.fr=null; var L=o.all.filter(function(f){ return f.path&&(f.type==='army'||f.type==='charge'); }), P=TR.pairs(L.map(function(f){ return {clash:f.clashPct==null?null:f.clashPct,side:f.color,col:f.formation==='column'}; })), me=P[L.indexOf(o)]; if(!me||me.foe<0) return o.fr=null; var A=L[me.foe];
+  function q(x,k){ var z=x.path.k(k); return [z.x,z.z]; } var F=TR.front({from:q(o,.3),to:q(o,1)},{from:q(A,.3),to:q(A,1)}), g=function(x){ return (HORSE[x.unit]?.95:.5)*x.size*.8+(x.bnd?x.bnd[1]*x.half*.9:0); }, s0=q(o,0), b=g(o), to=[F.m[0]-F.n[0]*b,F.m[1]-F.n[1]*b]; return o.fr={foe:A,first:!!me.first,n:F.n,to:to,far:Math.max(o.half,(to[0]-s0[0])*F.n[0]+(to[1]-s0[1])*F.n[1])}; }
+function meet(o,k,m){ var f=face2(o); if(!f||o.face) return m; var w=ss(0,.6,k), d=TR.turn([m.tx,m.tz],f.n,w), e=f.far*(1-k); return {x:mix(m.x,f.to[0]-f.n[0]*e,w),z:mix(m.z,f.to[1]-f.n[1]*e,w),tx:d[0],tz:d[1]}; }
 function lead(o,p){ var k=clamp((p-o.startPct)/(o.endPct-o.startPct)); if(o.fast) k=mix(k,k*k*(1.6-.6*k),.75); return k; }
 var tmp={x:0,z:0,yaw:0,mv:0,fall:0,pct:0};
 /* 병사 한 명: 진행률만으로 정해진다. 결과는 재사용하는 객체에 담는다 */
-function man(o,i,p,m,mv,T,out){ out=out||tmp; var j=i*4,lx=o.sl[j],lz=o.sl[j+1],sd=o.sl[j+2],pf=Math.min(p,o.fall[i]),dead=p>o.fall[i]; var tx=o.face?o.face[0]:m.tx,tz=o.face?o.face[1]:m.tz, b=mix(o.bnd[0],o.bnd[1],ss(0,1,lead(o,pf))),u=lx/o.half; lz+=b*(1-u*u)*o.half*.9; var x=m.x+tx*lz-tz*lx,z=m.z+tz*lz+tx*lx,yaw=Math.atan2(tx,tz)+(sd-.5)*.3, sp=mv;
-  if(pf>o.clash){ var c=ss(o.clash,o.clash+4,pf),fr=1-ss(0,o.front*.7,o.sl[j+3]),w=T*(1.6+sd)+sd*40; if(dead) w=o.fall[i]*3+sd*40; x+=(tx*Math.sin(w)*.34+(hash(i,8)-.5)*1.6)*c*fr*o.gapU*2; z+=(tz*Math.sin(w)*.34+(hash(i,9)-.5)*1.6)*c*fr*o.gapU*2; yaw+=(hash(i,10)-.5)*1.5*c*fr; sp=Math.max(sp,.55*c*fr); }
-  if(o.flee&&o.breakPct!=null){ var t0=o.breakPct+sd*6+(o.sl[j+3]/o.front)*-3; if(pf>t0){ var q=ss(0,1,(pf-t0)/(26+10*hash(i,11))),fx=o.flee[0]+(hash(i,12)-.5)*o.half*1.5,fz=o.flee[1]+(hash(i,13)-.5)*o.half*1.5; yaw=Math.atan2(fx-x,fz-z)+(sd-.5)*.5; x=mix(x,fx,q); z=mix(z,fz,q); sp=q<.98?1.5:0; } }
+function man(o,i,p,m,mv,T,out){ out=out||tmp; var j=i*4,lx=o.sl[j],lz=o.sl[j+1],sd=o.sl[j+2],pf=Math.min(p,o.fall[i]),dead=p>o.fall[i]; var tx=o.face?o.face[0]:m.tx,tz=o.face?o.face[1]:m.tz, b=mix(o.bnd[0],o.bnd[1],ss(0,1,lead(o,pf))),u=lx/o.half; lz+=b*(1-u*u)*o.half*.9; var x=m.x+tx*lz-tz*lx,z=m.z+tz*lz+tx*lx,yaw=Math.atan2(tx,tz)+(sd-.5)*.16, sp=mv;
+  if(pf>o.clash){ /* 이웃과 함께 밀고 밀린다. 마주 선 두 군대가 같은 물결을 쓰므로 사이가 좁아지지 않는다 */ var c=ss(o.clash,o.clash+4,pf)*(o.breakPct!=null?1-ss(o.breakPct,o.breakPct+6,pf):1),sg=o.fr&&!o.fr.first?-1:1,h=TR?TR.push(dead?o.fall[i]*.36:T,sg*lx/o.gapU*.6)*sg*o.gapU*1.6*c:0; x+=tx*h; z+=tz*h; yaw+=(hash(i,10)-.5)*.3*c; sp=mv; }
+  if(o.flee&&o.breakPct!=null){ /* 뒷줄부터 차례로, 대열의 간격을 벌리며 달아난다 */ var t0=o.breakPct+sd*.6+(1-o.sl[j+3]/Math.max(1,o.front))*5; if(pf>t0){ var q=ss(0,1,(pf-t0)/30),fx=o.flee[0]+(x-m.x)*1.3,fz=o.flee[1]+(z-m.z)*1.3, a=Math.atan2(fx-x,fz-z); a-=Math.round((a-yaw)/(2*PI))*2*PI; yaw+=(a-yaw)*ss(0,.10,q); x=mix(x,fx,q); z=mix(z,fz,q); sp=1.5*ss(0,.06,q)*(1-ss(.9,1,q)); } }
   out.x=x; out.z=z; out.yaw=yaw; out.mv=dead?0:sp; out.fall=dead?ss(0,.7,(p-o.fall[i])):0; return out; }
-function frame(o,p){ var k=lead(o,p),m=o.path.k(k),on=k>0&&k<1, v=o.path.len/Math.max(1,(o.endPct-o.startPct)/100*36); return {m:m,mv:on?(o.fast?mix(.8,1.9,ss(.1,.6,k)):clamp(.45+v*.35,.5,1.2)):0,k:k}; }
+/* 길의 꺾인 마디에서 덜컥거리지 않게 앞뒤를 섞어 읽는다 */
+function even(P,k){ var o={x:0,z:0,tx:0,tz:0},w=[1,2,3,2,1],i,q,l; for(i=0;i<5;i++){ q=P.k(clamp(k+(i-2)*.012)); o.x+=q.x*w[i]/9; o.z+=q.z*w[i]/9; o.tx+=q.tx*w[i]; o.tz+=q.tz*w[i]; } l=Math.hypot(o.tx,o.tz)||1; o.tx/=l; o.tz/=l; return o; }
+function frame(o,p){ var k=lead(o,p),m=meet(o,k,even(o.path,k)),on=k>0&&k<1, v=o.path.len/Math.max(1,(o.endPct-o.startPct)/100*36); return {m:m,mv:(on?(o.fast?mix(.8,1.9,ss(.1,.6,k)):clamp(.45+v*.35,.5,1.2)):0)*ss(0,.04,k)*(1-ss(.94,1,k)),k:k}; }
 function byId(X,id){ return X.fx.filter(function(f){ return f.id===id&&(f.type==='army'||f.type==='charge'); })[0]; }
 
 /* ── 2D ── */

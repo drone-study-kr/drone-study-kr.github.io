@@ -77,6 +77,7 @@
     "M04": "7e2cc6c132e0aba4",
     "M05": "0d982774f0b3762d",
     "M06": "5228e2c4c9ccc0dd",
+    "M07": "0ca7d4d1dfc4b9c2",
     "P01": "0fb5dc714a556069",
     "P02": "0ccbd4b106315125",
     "P03": "cf62d61df67274ce",
@@ -133,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "a490dd637f92e41efa5a75cf8953bd4de9a4696b69213370e2751682a7914213"
+   "sha": "89264751c5e83425767086957b859bf4afc51d69ddba3330bd7dca7d4b63a025"
   },
   "engine.consts": {
    "kind": "consts",
@@ -413,6 +414,7 @@
     "M04": "bc32cd03a997c2ab",
     "M05": "912beb565f444ae2",
     "M06": "308e4616e7679289",
+    "M07": "237bebf108b6c9d1",
     "P01": "f0863bb45ed58f59",
     "P02": "c4783a182c232f40",
     "P03": "b3df76cd02f36cab",
@@ -469,13 +471,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "30fc7010e875a5d18973ad9a9c3eb08939ae8f6b1c539f408c6e7376cbb74e62"
+   "sha": "c57275634779bde065fff09f19f7187df87495c72bbd2774f0023ff4fc51d067"
   }
  },
- "blocks_sha": "40a2a58028425fe8608194417811ed85c719b2ca2fcb175bea55b3a11ddf3749",
+ "blocks_sha": "860673a528e069953ab9b2f926a5740c9d3617bfa254ede26a2aade3a953e533",
  "files": {
-  "CLAUDE.md": "a579e8ecee0487ecd644b4020debaa1b49b84f5065ed2387f2b7a71b9b45824f",
-  "scripts/usan_qa.py": "88636bd742fa6097037cf9679a2639fd9eb777cc343c9579ff0d95a851ce3a75"
+  "CLAUDE.md": "fe5e0e163e92729cff6b02d0c2b42d386b3da8233de963bc7c9db04ff1d12811",
+  "scripts/usan_qa.py": "f1e69e9188ce16b313977b32a3359a9234fca1da87cb31b6f12b6fcb98d4b51a"
  },
  "history": [
   {
@@ -950,7 +952,28 @@
   },
   {
    "action": "update",
-   "at": "2027-01-02 17:08:48 KST",
+   "at": "2027-01-02 15:09:55 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "M07",
+     "kind": "added",
+     "text": "규칙 M07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "M07",
+     "kind": "added",
+     "text": "규칙 M07 추가"
+    }
+   ],
+   "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 19:13:53 KST",
    "changes": [
     {
      "block": "claude.spec",
@@ -965,19 +988,11 @@
      "text": "규칙 S36 문구·정규식 변경"
     }
    ],
-   "new": "40a2a58028425fe8608194417811ed85c719b2ca2fcb175bea55b3a11ddf3749",
-   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
-   "reason": "S36·퀴즈: 지도의 추천작을 2~3편으로, 끝 퀴즈는 처음에 꺼짐. 2027-01-02 사람이 대화에서 요청(브랜치 feat/opt-in-quiz-and-ending-recs)"
-  },
-  {
-   "action": "update",
-   "at": "2027-01-02 17:54:55 KST",
-   "changes": [],
-   "new": "40a2a58028425fe8608194417811ed85c719b2ca2fcb175bea55b3a11ddf3749",
-   "prev": "40a2a58028425fe8608194417811ed85c719b2ca2fcb175bea55b3a11ddf3749",
-   "reason": "S36·퀴즈: 지도의 추천작을 2~3편으로, 끝 퀴즈는 처음에 꺼짐. 2027-01-02 사람이 대화에서 요청(브랜치 feat/opt-in-quiz-and-ending-recs)"
+   "new": "860673a528e069953ab9b2f926a5740c9d3617bfa254ede26a2aade3a953e533",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "S36·퀴즈: 지도의 추천작을 2~3편으로, 끝 퀴즈는 처음에 꺼짐. 2027-01-02 사람이 대화에서 요청(브랜치 feat/opt-in-quiz-and-ending-recs). 최신 main(M07)과 합침"
   }
  ],
- "updated_at": "2027-01-02 17:54:55 KST",
+ "updated_at": "2027-01-02 19:13:53 KST",
  "version": 1
 }
