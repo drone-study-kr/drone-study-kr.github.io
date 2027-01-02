@@ -80,8 +80,8 @@ def theme():
 
 
 # ───────── 글꼴 ─────────
-FONT = {'title': ['SourceSerif4*-Bold.ttf', 'Hahmlet*.ttf', 'NotoSerif-Bold.ttf', 'LiberationSerif-Bold.ttf', 'DejaVuSerif-Bold.ttf'],
-        'caption': ['Poppins-ExtraBold.ttf', 'Poppins-Bold.ttf', 'DejaVuSans-Bold.ttf'], 'kicker': ['Pretendard-SemiBold.*', 'Inter*-SemiBold.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf', 'DejaVuSans-Bold.ttf'],
+FONT = {'title': ['SourceSerif4*-Bold.ttf', 'Hahmlet*.ttf', 'NotoSerif-Bold.ttf', 'LiberationSerif-Bold.ttf', 'DejaVuSerif-Bold.ttf', 'NotoSerifCJK-Bold.ttc', 'NotoSansCJK-Bold.ttc'],
+        'caption': ['Poppins-ExtraBold.ttf', 'Poppins-Bold.ttf', 'DejaVuSans-Bold.ttf', 'LiberationSans-Bold.ttf', 'NotoSansCJK-Bold.ttc'], 'kicker': ['Pretendard-SemiBold.*', 'Inter*-SemiBold.ttf', 'Poppins-SemiBold.ttf', 'Poppins-Bold.ttf', 'DejaVuSans-Bold.ttf', 'LiberationSans-Bold.ttf', 'NotoSansCJK-Bold.ttc'],
         'cjk_serif': ['NotoSerifCJK-Bold.ttc'], 'cjk_sans': ['NotoSansCJK-Black.ttc', 'NotoSansCJK-Bold.ttc']}
 FACE = {'ja': 0, 'ko': 1, 'zh-CN': 2, 'zh-TW': 3}
 FONT_DIRS = ['/usr/share/fonts', os.path.expanduser('~/.fonts'), 'C:/Windows/Fonts', '/Library/Fonts']

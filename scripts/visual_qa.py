@@ -317,7 +317,9 @@ def static_bad(root):
         bad.append('usn-shell.js: 재생 바 색이 tone() 을 거치지 않음')
     if "USN_VIS.tone(r.getAttribute('data-bm'))" not in rd('index.html'):
         bad.append('index.html: 통합 연표 이름표의 색이 USN_VIS.tone 이 아님')
-    for k in T.cats:                                         # 남은 구간은 같은 색 24% + 어두운 바탕(core-v3.js 의 .ux-pg-seg)
+    for k, c in T.cats.items():                              # 남은 구간은 같은 색 24% + 어두운 바탕(core-v3.js 의 .ux-pg-seg)
+        if any(n not in T.token for n in c.get('bar') or ['']):   # 이름이 틀린 것은 위에서 이미 알렸다
+            continue
         for v in T.bar(k):
             rest = [v[i] * .24 + (12, 26, 44)[i] * .76 for i in range(3)]
             if ratio(float(lum(v)), float(lum(rest))) < 3:
