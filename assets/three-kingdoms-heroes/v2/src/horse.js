@@ -1,6 +1,6 @@
 // 군마: 걸음걸이 네 가지(보행, 속보, 구보, 질주)를 위상으로 섞고, 발굽은 땅에 붙인다.
 import * as T from 'three';
-import { uber } from './materials.js';
+import { uber, hair, hairAtlas, coat, furMaps } from './materials.js';
 import { stepSprings, initSprings } from './springs.js';
 const V = () => new T.Vector3(), Qn = () => new T.Quaternion(), TAU = Math.PI * 2, a = V(), b = V(), c = V(), d = V(), n1 = V(), q1 = Qn(), m1 = new T.Matrix4(), m2 = new T.Matrix4(), X = V(), Y = V(), Z = V(), e0 = new T.Euler();
 const basis = (m, y, n) => { Y.copy(y).normalize(); Z.copy(n).addScaledVector(Y, -n.dot(Y)).normalize(); X.crossVectors(Y, Z); return m.makeBasis(X, Y, Z); };
@@ -18,14 +18,15 @@ export const strideHz = v => v < .05 ? 0 : v < 1.6 ? .55 + v * .28 : v < 3.8 ? 1
 export function foot(v, ph, n) { v = Math.abs(v); let i = 0; while (i < 3 && v > GAITS[ORDER[i + 1]].v) i++; const A = GAITS[ORDER[i]], B = GAITS[ORDER[i + 1]], k = Math.min(1, Math.max(0, (v - A.v) / (B.v - A.v))), ks = k * k * (3 - 2 * k), duty = A.duty + (B.duty - A.duty) * ks, hz = strideHz(v), len = hz > 0 ? v / hz : 0; let dp = B.ph[n] - A.ph[n]; dp -= Math.round(dp); let q = (ph + A.ph[n] + dp * ks) % 1; if (q < 0) q++; return { q, duty, reach: Math.min(len * duty, n % 2 ? 1.15 : 1.10) * .5 }; }
 export const HOOF = [[.14, -.53], [.13, .475], [-.14, -.53], [-.13, .475]];
 export class Horse {
-  constructor(gltf, detail) {
+  constructor(gltf, detail, { low = false } = {}) {
     const g = this.group = gltf.scene, root = this.root = g.children[0]; this.info = root.userData; this.id = this.info.id; const B = this.bones = {}; g.traverse(o => { if (o.isBone) B[o.name] = o; });
-    this.lods = [0, 1, 2].map(i => [g.getObjectByName(`body_lod${i}`)]); this.mat = uber(detail, { edge: false }); for (const [o] of this.lods) { o.material = this.mat; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; }
+    this.lods = [0, 1, 2].map(i => ['body', 'coat', 'hair'].map(k => g.getObjectByName(`${k}_lod${i}`))); this.mat = uber(detail, { fine: !low }); const cm = coat(furMaps(low ? 256 : 512)), hm = hair(hairAtlas(low ? 512 : 1024)); for (const [b, c, h] of this.lods) { b.material = this.mat; c.material = cm; h.material = hm; for (const o of [b, c, h]) { o.frustumCulled = false; o.castShadow = o.receiveShadow = true; } }
+    { const c = this.lods[0][1], n = low ? 3 : 7, q = new T.InstancedBufferGeometry(); q.index = c.geometry.index; Object.assign(q.attributes, c.geometry.attributes); q.instanceCount = n; q.setAttribute('sh', new T.InstancedBufferAttribute(Float32Array.from({ length: n }, (_, i) => (i + 1) / n), 1)); const s = new T.SkinnedMesh(q, coat(furMaps(low ? 256 : 512), n)); s.name = 'fur'; s.bind(c.skeleton, c.bindMatrix); s.position.copy(c.position); s.quaternion.copy(c.quaternion); s.scale.copy(c.scale); s.frustumCulled = false; s.receiveShadow = true; c.parent.add(s); this.fur = s; }      // 가까이서만 보이는 짧은 털 껍질
     const ct = this.contact = g.getObjectByName('contact'); ct.material = new T.MeshBasicMaterial({ map: ct.material.map, color: 0, transparent: true, depthWrite: false, toneMapped: false }); ct.scale.set(1.25, 1, 1.25);
     this.p0 = {}; this.R = {}; this.W = {}; const walk = (o, p) => { const w = p.clone().add(o.position); this.p0[o.name] = w; this.R[o.name] = Qn(); this.W[o.name] = w.clone(); o.userData.l0 = o.position.clone(); for (const k of o.children) if (k.isBone) walk(k, w); }; walk(B.root, V());
     this.springs = initSprings(this.info.springs, this.p0); this.seat = new T.Object3D(); root.add(this.seat); this.wind = new T.Vector3(.2, 0, -.2); this.windPower = 1; this.lod = -1; this.setLod(0);
   }
-  setLod(i) { if (i === this.lod) return; this.lod = i; this.lods.forEach((l, k) => { l[0].visible = k === i; }); }
+  setLod(i) { if (i === this.lod) return; this.lod = i; this.lods.forEach((l, k) => l.forEach(o => { o.visible = k === i; })); this.fur.visible = i === 0; }
   get tris() { return this.info.tris[this.lod]; }
   fk(n, par, x = 0, y = 0, z = 0, off) { const R = this.R, W = this.W, o = this.bones[n]; q1.setFromEuler(e0.set(x, y, z, 'YXZ')); R[n].copy(R[par]).multiply(q1); W[n].copy(o.userData.l0); if (off) W[n].add(off); o.position.copy(W[n]); W[n].applyQuaternion(R[par]).add(W[par]); o.quaternion.copy(q1); }
   two(pr, A, M, E, target) {

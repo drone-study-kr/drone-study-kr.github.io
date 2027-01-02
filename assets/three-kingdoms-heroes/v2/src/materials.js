@@ -50,7 +50,7 @@ float roughnessFactor = clamp(vMat.y + metalK * (.03 + smud * .8 + soot * .34 - 
       .replace('#include <aomap_fragment>', `float ao = vMat.w * mix(.58, 1., min(dt.b * 1.5, 1.)); float aoV = pow(ao, 1.3);
 reflectedLight.indirectDiffuse *= aoV; reflectedLight.indirectSpecular *= mix(aoV * aoV, 1., .08); reflectedLight.directDiffuse *= mix(.55, 1., vMat.w); reflectedLight.directSpecular *= mix(.28, 1., vMat.w) * (1. - soot * .5);
 // 천은 쇠처럼 번득이지 않는다: 반사가 약하고 물든 빛을 띤다
-vec3 ct = mix(vec3(1.), (diffuseColor.rgb * 2.4 + .05) * (.30 + shn * .9), clothK); reflectedLight.directSpecular *= ct; reflectedLight.indirectSpecular *= ct; reflectedLight.indirectDiffuse *= mix(vec3(1.), vec3(1.14, .96, .90), skinK);`)
+vec3 ct = mix(vec3(1.), (diffuseColor.rgb * 2.2 + .13) * (.34 + shn * .9), clothK); reflectedLight.directSpecular *= ct; reflectedLight.indirectSpecular *= ct; reflectedLight.indirectDiffuse *= mix(vec3(1.), vec3(1.14, .96, .90), skinK);`)
       .replace('#include <opaque_fragment>', `float nv = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight += diffuseColor.rgb * shn * clothK * (pow(nv, 3.) * .9 + .015) * mix(.3, 1., vMat.w) * (.6 + .8 * mi.b);
 #include <opaque_fragment>`);
   }; m.customProgramCacheKey = () => 'tkh2-uber' + fine + edge; return m;
@@ -126,3 +126,42 @@ void RE_Direct_Hair( const in IncidentLight L, const in vec3 P, const in vec3 Nn
   }; m.defines = { ...m.defines, USE_TANGENT: '' }; m.customProgramCacheKey = () => 'tkh2-hair'; return m;
 }
 export const setKeyLight = () => { };      // 원본과 부르는 법을 맞춘다(개선판은 그림자를 받은 빛을 바로 쓴다)
+
+// 말의 몸 털. 결은 털이 눕는 방향(접선)을 따르고, 윤기는 결을 가로질러 띠로 흐른다. 껍질(sh)은 가까이서 털끝의 깊이를 만든다
+let FUR = new Map();
+export function furMaps(S = 512) {
+  if (FUR.has(S)) return FUR.get(S); const R = (i => () => (i = (i * 16807) % 2147483647) / 2147483647)(9091), mk = f => { const c = document.createElement('canvas'); c.width = c.height = S; f(c.getContext('2d')); const t = new T.CanvasTexture(c); t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t; }, k = S / 512;
+  const strand = mk(g => { g.fillStyle = 'rgb(112,112,112)'; g.fillRect(0, 0, S, S); g.lineCap = 'round'; for (let i = 0; i < 9000; i++) { const x = R() * S, y = R() * S, l = (26 + R() * 74) * k, b = Math.round(40 + R() * 190), w = (i < 1400 ? 3.2 + R() * 3 : .8 + R() * 1.5) * k, d = (R() - .5) * 13 * k, a = i < 1400 ? .20 : .55; for (const ox of [0, x < 14 * k ? S : x > S - 14 * k ? -S : 0]) for (const oy of [0, y + l > S ? -S : 0]) { if (!ox && !oy || ox || oy) { g.strokeStyle = `rgba(${b},${b},${b},${a})`; g.lineWidth = w; g.beginPath(); g.moveTo(x + ox, y + oy); g.quadraticCurveTo(x + ox + d * .2, y + oy + l * .5, x + ox + d, y + oy + l); g.stroke(); } if (!ox && !oy) break; } } });
+  const dots = mk(g => { g.fillStyle = '#000'; g.fillRect(0, 0, S, S); for (let i = 0; i < 15000; i++) { const x = R() * S, y = R() * S, b = Math.round(70 + R() * 185), r = (1.1 + R() * 1.3) * k; g.fillStyle = `rgb(${b},${b},${b})`; for (const ox of [0, x < 4 ? S : x > S - 4 ? -S : 0]) for (const oy of [0, y < 4 ? S : y > S - 4 ? -S : 0]) { g.beginPath(); g.arc(x + ox, y + oy, r, 0, 7); g.fill(); } } });
+  const o = { strand, dots }; FUR.set(S, o); return o;
+}
+export function coat(maps, shells = 0) {
+  const m = new T.MeshStandardMaterial({ vertexColors: true, roughness: .62, metalness: 0, ...(shells ? { alphaTest: .30, alphaToCoverage: true } : {}) }); m.defines = { USE_TANGENT: '', USE_UV: '', ...(shells ? { SHELL: '' } : {}) };
+  m.onBeforeCompile = s => {
+    Object.assign(s.uniforms, { tS: { value: maps.strand }, tD: { value: maps.dots } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec4 _rst; varying vec3 vR, vRN; varying float vH; varying vec3 vF;\n#ifdef SHELL\nattribute float sh;\n#endif').replace('#include <begin_vertex>', '#include <begin_vertex>\nvR = _rst.xyz * 2.5; vRN = normal; vF = tangent.xyz; vH = 0.;').replace('#include <skinning_vertex>', '#include <skinning_vertex>\n#ifdef SHELL\nvH = sh; transformed += normalize(objectNormal) * uv.x * sh * .80 + normalize(objectTangent) * uv.x * sh * sh * 1.1;\n#endif');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
+uniform sampler2D tS, tD; varying vec3 vR, vRN, vF; varying float vH; vec3 gT, gC; float gV, gG;
+vec2 furUV(vec3 p, vec3 n, vec3 f){ vec3 a = abs(n); if (a.x > max(a.y, a.z) * .85) { return abs(f.y) > .72 ? vec2(p.z, -p.y) : vec2(p.y * .95 - p.z * .30, -p.z * .95 - p.y * .30); } if (a.y > a.z) return vec2(p.x, -p.z); return vec2(p.x, -p.y); }`)
+      .replace('#include <lights_physical_pars_fragment>', PH + `
+#undef RE_Direct
+#define RE_Direct RE_Direct_Coat
+void RE_Direct_Coat( const in IncidentLight L, const in vec3 P, const in vec3 Nn, const in vec3 Vd, const in vec3 Nc, const in PhysicalMaterial material, inout ReflectedLight r ) {
+  if (gG < .5) { RE_Direct_Physical(L, P, Nn, Vd, Nc, material, r); return; }
+  float nl = dot(Nn, L.direction), w = clamp((nl + .16) / 1.16, 0., 1.); vec3 H = normalize(L.direction + Vd); float a = dot(normalize(gT + Nn * (.10 + (gV - .5) * .55)), H), b = dot(normalize(gT - Nn * (.14 - (gV - .5) * .55)), H); float sa = sqrt(max(1. - a * a, 0.)), sb = sqrt(max(1. - b * b, 0.)), k = smoothstep(-.05, .35, nl);
+  r.directDiffuse += w * L.color * gC * RECIPROCAL_PI; r.directSpecular += k * L.color * (pow(sa, 60.) * vec3(.040, .036, .032) + pow(sb, 14.) * (gC * .9 + .004) * .46) * (.25 + 1.1 * gV); }`)
+      .replace('#include <color_fragment>', `float fl = 1. - step(.5, vUv.y), eyeK = step(1.5, vUv.y); gG = fl; vec2 fu = furUV(vR, normalize(vRN), normalize(vF)); float s1 = texture2D(tS, fu / .17).r, s2 = texture2D(tS, fu / .61 + .37).r, s3 = texture2D(tS, fu * vec2(.55, .28) + .11).r; gV = clamp(s1 * .62 + s2 * .38, 0., 1.); float ao = vColor.a;
+diffuseColor.rgb = vColor.rgb; if (fl > .5) { float lu = dot(diffuseColor.rgb, vec3(.3, .6, .1)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(lu) * vec3(1.15, 1., .88), .26) * .78; diffuseColor.rgb *= mix(.50, 1.52, gV) * mix(.92, 1.08, s3); diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.18, 1.0, .82), smoothstep(.5, .8, gV) * .5); float dust = smoothstep(.62, .0, vR.y + s2 * .22 - .06); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(.19, .145, .10), dust * .40); } if (eyeK > .5) diffuseColor.rgb = vec3(.012, .007, .005);
+#ifdef SHELL
+if (fl < .5) discard; float d1 = texture2D(tD, fu / .36).r, cl_ = texture2D(tD, fu / 1.9 + .2).r * .5 + s2 * .5; float hh = d1 * (.62 + .55 * cl_); diffuseColor.a = smoothstep(vH * .92 - .10, vH * .92 + .16, hh) * (1. - vH * .25); diffuseColor.rgb *= mix(.62, 1.22, vH);
+#else
+diffuseColor.a = 1.; diffuseColor.rgb *= fl > .5 && uShell > .5 ? .86 : 1.;
+#endif
+gC = diffuseColor.rgb;`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = eyeK > .5 ? .16 : fl > .5 ? mix(.66, .46, gV) : .55;')
+      .replace('#include <normal_fragment_maps>', `gT = normalize(vTangent); { vec3 B_ = normalize(cross(normal, gT)); float e = 1.1 / 512.; float dx = texture2D(tS, fu / .17 + vec2(e, 0.)).r - s1; normal = normalize(normal + B_ * dx * -1.1 * fl); gT = normalize(gT + B_ * (s2 - .5) * .55); }`)
+      .replace('#include <aomap_fragment>', 'float aV = pow(ao, 1.2); reflectedLight.indirectDiffuse *= aV; reflectedLight.indirectSpecular *= aV * (fl > .5 ? .40 : 1.); reflectedLight.directDiffuse *= mix(.55, 1., ao); reflectedLight.directSpecular *= mix(.3, 1., ao);')
+      .replace('#include <opaque_fragment>', `if (fl > .5) { float nv = 1. - abs(dot(normal, normalize(vViewPosition))); outgoingLight += gC * (pow(nv, 2.6) * .24) * mix(.3, 1., ao) * (.5 + gV); }
+#include <opaque_fragment>`).replace('uShell > .5', 'false');
+  }; m.customProgramCacheKey = () => 'tkh2-coat' + (shells ? 1 : 0); return m;
+}

@@ -10,7 +10,7 @@ export class HeroPack {
   constructor({ base = './', detailSize = 512, version = '', low = false } = {}) { Object.assign(this, { base, detailSize, low, v: version ? '?v=' + version : '' }); this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.cache = new Map(); }
   detail() { return this._d || (this._d = loadDetail(this.resolve('textures/detail.webp'), this.detailSize)); }
   resolve(p) { return (this.files && this.files[p]) || this.base + p + this.v; }
-  load(id) { if (!this.cache.has(id)) this.cache.set(id, Promise.all([this.loader.loadAsync(this.resolve(`models/${id}.glb`)), this.detail()]).then(async ([g, d]) => { const h = g.scene.children[0].userData.horse ? new Horse(g, d) : new Hero(g, d, { low: this.low }); await h.ready; return h; })); return this.cache.get(id); }
+  load(id) { if (!this.cache.has(id)) this.cache.set(id, Promise.all([this.loader.loadAsync(this.resolve(`models/${id}.glb`)), this.detail()]).then(async ([g, d]) => { const h = g.scene.children[0].userData.horse ? new Horse(g, d, { low: this.low }) : new Hero(g, d, { low: this.low }); await h.ready; return h; })); return this.cache.get(id); }
 }
 // 사진관 조명: 그림 파일 없이 빛나는 판으로 환경광을 만든다
 export function studio(renderer) {
