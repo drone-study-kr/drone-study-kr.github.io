@@ -1,0 +1,741 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "huns-migration",
+ "no": 13,
+ "status": "draft",
+ "title": {
+  "ko": "훈족과 게르만 대이동 — 볼가강에서 브리튼까지",
+  "en": "Huns and the Great Migrations — From the Volga to Britain",
+  "ja": "フン族とゲルマン人の大移動 — ヴォルガ川からブリテンまで",
+  "zh-TW": "匈人與日耳曼民族大遷徙 — 從伏爾加河到不列顛",
+  "zh-CN": "匈人与日耳曼民族大迁徙 — 从伏尔加河到不列颠"
+ },
+ "years": [370, 500],
+ "theme": "navy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-11, 32, 49, 57],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "hun": {
+   "name": {"ko": "훈족", "en": "Huns", "ja": "フン族", "zh-TW": "匈人", "zh-CN": "匈人"},
+   "color": "#E0A458"
+  },
+  "goth": {
+   "name": {"ko": "고트족", "en": "Goths", "ja": "ゴート族", "zh-TW": "哥德人", "zh-CN": "哥特人"},
+   "color": "#5B9BE6"
+  },
+  "ger": {
+   "name": {"ko": "그 밖의 이주 집단", "en": "Other migrating groups", "ja": "その他の移動集団", "zh-TW": "其他遷徙群體", "zh-CN": "其他迁徙群体"},
+   "color": "#4FA98C"
+  },
+  "rom": {
+   "name": {"ko": "로마", "en": "Rome", "ja": "ローマ", "zh-TW": "羅馬", "zh-CN": "罗马"},
+   "color": "#D9655B"
+  }
+ },
+ "units": {
+  "huns": {
+   "name": {"ko": "훈족", "en": "Huns", "ja": "フン族", "zh-TW": "匈人", "zh-CN": "匈人"},
+   "faction": "hun"
+  },
+  "hunse": {
+   "name": {"ko": "캅카스를 넘은 훈족", "en": "Huns over the Caucasus", "ja": "カフカスを越えたフン族", "zh-TW": "越過高加索的匈人", "zh-CN": "越过高加索的匈人"},
+   "faction": "hun"
+  },
+  "atti": {
+   "name": {"ko": "아틸라의 군대", "en": "Attila’s army", "ja": "アッティラの軍", "zh-TW": "阿提拉的軍隊", "zh-CN": "阿提拉的军队"},
+   "faction": "hun"
+  },
+  "terv": {
+   "name": {"ko": "테르빙기 고트족", "en": "Tervingi Goths", "ja": "テルヴィンギ", "zh-TW": "瑟文吉哥德人", "zh-CN": "瑟文吉哥特人"},
+   "faction": "goth"
+  },
+  "alar": {
+   "name": {"ko": "알라리쿠스의 고트족", "en": "Alaric’s Goths", "ja": "アラリックのゴート族", "zh-TW": "亞拉里克的哥德人", "zh-CN": "亚拉里克的哥特人"},
+   "faction": "goth"
+  },
+  "visi": {
+   "name": {"ko": "툴루즈의 서고트족", "en": "Visigoths of Toulouse", "ja": "トゥールーズの西ゴート族", "zh-TW": "土魯斯的西哥德人", "zh-CN": "图卢兹的西哥特人"},
+   "faction": "goth"
+  },
+  "ostro": {
+   "name": {"ko": "동고트족", "en": "Ostrogoths", "ja": "東ゴート族", "zh-TW": "東哥德人", "zh-CN": "东哥特人"},
+   "faction": "goth"
+  },
+  "vand": {
+   "name": {"ko": "반달족", "en": "Vandals", "ja": "ヴァンダル族", "zh-TW": "汪達爾人", "zh-CN": "汪达尔人"},
+   "faction": "ger"
+  },
+  "suev": {
+   "name": {"ko": "수에비족", "en": "Suebi", "ja": "スエビ族", "zh-TW": "蘇維匯人", "zh-CN": "苏维汇人"},
+   "faction": "ger"
+  },
+  "alan": {
+   "name": {"ko": "알란족", "en": "Alans", "ja": "アラン族", "zh-TW": "阿蘭人", "zh-CN": "阿兰人"},
+   "faction": "ger"
+  },
+  "gepi": {
+   "name": {"ko": "게피드족", "en": "Gepids", "ja": "ゲピド族", "zh-TW": "格皮德人", "zh-CN": "格皮德人"},
+   "faction": "ger"
+  },
+  "angl": {
+   "name": {"ko": "앵글인의 배", "en": "Ships of the Angles", "ja": "アングル人の船", "zh-TW": "盎格魯人的船", "zh-CN": "盎格鲁人的船"},
+   "faction": "ger"
+  },
+  "saxo": {
+   "name": {"ko": "색슨인의 배", "en": "Ships of the Saxons", "ja": "サクソン人の船", "zh-TW": "撒克遜人的船", "zh-CN": "撒克逊人的船"},
+   "faction": "ger"
+  },
+  "vale": {
+   "name": {"ko": "발렌스의 로마군", "en": "Valens’ Roman army", "ja": "ウァレンスのローマ軍", "zh-TW": "瓦倫斯的羅馬軍", "zh-CN": "瓦伦斯的罗马军"},
+   "faction": "rom"
+  },
+  "aeti": {
+   "name": {"ko": "아에티우스의 군대", "en": "Aetius’ army", "ja": "アエティウスの軍", "zh-TW": "埃提烏斯的軍隊", "zh-CN": "埃提乌斯的军队"},
+   "faction": "rom"
+  },
+  "envoy": {
+   "name": {"ko": "동로마의 사절", "en": "East Roman envoys", "ja": "東ローマの使節", "zh-TW": "東羅馬使節", "zh-CN": "东罗马使节"},
+   "faction": "rom"
+  },
+  "leo": {
+   "name": {"ko": "레오 1세의 사절단", "en": "Leo I’s embassy", "ja": "レオ一世の使節団", "zh-TW": "利奧一世使團", "zh-CN": "利奥一世使团"},
+   "faction": "rom"
+  }
+ },
+ "places": {
+  "volga": {
+   "name": {"ko": "볼가강 하류", "en": "Lower Volga", "ja": "ヴォルガ川下流", "zh-TW": "伏爾加河下游", "zh-CN": "伏尔加河下游"},
+   "ll": [47.000,47.500],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["ammian"]
+  },
+  "tanais": {
+   "name": {"ko": "돈강 하류(타나이스)", "en": "Lower Don (Tanais)", "ja": "ドン川下流(タナイス)", "zh-TW": "頓河下游（塔奈斯）", "zh-CN": "顿河下游（塔奈斯）"},
+   "ll": [39.335,47.269],
+   "kind": "city"
+  },
+  "dniester": {
+   "name": {"ko": "드니스테르강", "en": "Dniester River", "ja": "ドニエストル川", "zh-TW": "聶斯特河", "zh-CN": "德涅斯特河"},
+   "ll": [29.500,46.900],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["ammian"]
+  },
+  "durostorum": {
+   "name": {"ko": "두로스토룸", "en": "Durostorum", "ja": "ドゥロストルム", "zh-TW": "杜羅斯托魯姆", "zh-CN": "杜罗斯托鲁姆"},
+   "ll": [27.261,44.117],
+   "kind": "pass"
+  },
+  "marcianople": {
+   "name": {"ko": "마르키아노폴리스", "en": "Marcianopolis", "ja": "マルキアノポリス", "zh-TW": "馬爾西安堡", "zh-CN": "马尔西安堡"},
+   "ll": [27.585,43.225],
+   "kind": "city"
+  },
+  "salices": {
+   "name": {"ko": "아드 살리케스", "en": "Ad Salices", "ja": "アド・サリケス", "zh-TW": "阿德薩利切斯", "zh-CN": "阿德萨利切斯"},
+   "ll": [28.450,44.250],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["ammian"]
+  },
+  "antioch": {
+   "name": {"ko": "안티오키아", "en": "Antioch", "ja": "アンティオキア", "zh-TW": "安條克", "zh-CN": "安条克"},
+   "ll": [36.160,36.200],
+   "kind": "city"
+  },
+  "constantinople": {
+   "name": {"ko": "콘스탄티노폴리스", "en": "Constantinople", "ja": "コンスタンティノープル", "zh-TW": "君士坦丁堡", "zh-CN": "君士坦丁堡"},
+   "ll": [28.970,41.010],
+   "kind": "capital"
+  },
+  "chalcedon": {
+   "name": {"ko": "칼케돈", "en": "Chalcedon", "ja": "カルケドン", "zh-TW": "卡爾西頓", "zh-CN": "卡尔西顿"},
+   "ll": [29.040,40.990],
+   "kind": "port"
+  },
+  "adrianople": {
+   "name": {"ko": "아드리아노폴리스", "en": "Adrianople", "ja": "アドリアノープル", "zh-TW": "阿德里安堡", "zh-CN": "阿德里安堡"},
+   "ll": [26.556,41.677],
+   "kind": "battle"
+  },
+  "darial": {
+   "name": {"ko": "캅카스의 고개", "en": "Caucasus passes", "ja": "カフカスの峠", "zh-TW": "高加索山口", "zh-CN": "高加索山口"},
+   "ll": [44.630,42.740],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["maenchen"]
+  },
+  "melitene": {
+   "name": {"ko": "멜리테네", "en": "Melitene", "ja": "メリテネ", "zh-TW": "梅利泰內", "zh-CN": "梅利泰内"},
+   "ll": [38.360,38.420],
+   "kind": "city"
+  },
+  "larissa": {
+   "name": {"ko": "테살리아(라리사)", "en": "Thessaly (Larissa)", "ja": "テッサリア(ラリサ)", "zh-TW": "色薩利（拉里薩）", "zh-CN": "色萨利（拉里萨）"},
+   "ll": [22.420,39.640],
+   "kind": "city"
+  },
+  "athens": {
+   "name": {"ko": "아테네", "en": "Athens", "ja": "アテナイ", "zh-TW": "雅典", "zh-CN": "雅典"},
+   "ll": [23.727,37.972],
+   "kind": "city"
+  },
+  "patras": {
+   "name": {"ko": "파트라스만 북쪽 기슭", "en": "North shore of the Gulf of Patras", "ja": "パトラ湾の北岸", "zh-TW": "帕特雷灣北岸", "zh-CN": "帕特雷湾北岸"},
+   "ll": [21.700,38.400],
+   "kind": "port",
+   "anchor": [21.687,38.342],
+   "certainty": "estimated",
+   "source": ["heather"]
+  },
+  "achaia": {
+   "name": {"ko": "아카이아 해안", "en": "Coast of Achaea", "ja": "アカイアの海岸", "zh-TW": "亞該亞海岸", "zh-CN": "亚该亚海岸"},
+   "ll": [21.600,38.150],
+   "kind": "port",
+   "anchor": [21.608,38.167],
+   "certainty": "estimated",
+   "source": ["heather"],
+   "shore": [21.597,38.149]
+  },
+  "epirus": {
+   "name": {"ko": "에페이로스", "en": "Epirus", "ja": "エペイロス", "zh-TW": "伊庇魯斯", "zh-CN": "伊庇鲁斯"},
+   "ll": [20.850,39.450],
+   "kind": "city"
+  },
+  "aquileia": {
+   "name": {"ko": "아퀼레이아", "en": "Aquileia", "ja": "アクイレイア", "zh-TW": "阿奎萊亞", "zh-CN": "阿奎莱亚"},
+   "ll": [13.371,45.769],
+   "kind": "battle"
+  },
+  "pollentia": {
+   "name": {"ko": "폴렌티아", "en": "Pollentia", "ja": "ポッレンティア", "zh-TW": "波倫提亞", "zh-CN": "波伦提亚"},
+   "ll": [7.895,44.686],
+   "kind": "battle"
+  },
+  "roncevaux": {
+   "name": {"ko": "피레네산맥의 고개", "en": "Pass in the Pyrenees", "ja": "ピレネー山脈の峠", "zh-TW": "庇里牛斯山口", "zh-CN": "比利牛斯山口"},
+   "ll": [-1.319,43.020],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["hydatius"]
+  },
+  "braga": {
+   "name": {"ko": "브라카라(브라가)", "en": "Bracara (Braga)", "ja": "ブラカラ(ブラガ)", "zh-TW": "布拉卡拉（布拉加）", "zh-CN": "布拉卡拉（布拉加）"},
+   "ll": [-8.426,41.550],
+   "kind": "city"
+  },
+  "emerita": {
+   "name": {"ko": "에메리타(메리다)", "en": "Emerita (Mérida)", "ja": "エメリタ(メリダ)", "zh-TW": "埃梅里塔（梅里達）", "zh-CN": "埃梅里塔（梅里达）"},
+   "ll": [-6.344,38.916],
+   "kind": "city"
+  },
+  "hispalis": {
+   "name": {"ko": "히스팔리스(세비야)", "en": "Hispalis (Seville)", "ja": "ヒスパリス(セビリア)", "zh-TW": "希斯帕利斯（塞維亞）", "zh-CN": "希斯帕利斯（塞维利亚）"},
+   "ll": [-5.990,37.390],
+   "kind": "city"
+  },
+  "traducta": {
+   "name": {"ko": "율리아 트라둑타", "en": "Iulia Traducta", "ja": "ユリア・トラドゥクタ", "zh-TW": "尤利亞特拉杜克塔", "zh-CN": "尤利亚特拉杜克塔"},
+   "ll": [-5.440,36.130],
+   "kind": "port",
+   "anchor": [-5.423,36.130],
+   "certainty": "estimated",
+   "source": ["hydatius"],
+   "shore": [-5.443,36.128]
+  },
+  "tingis": {
+   "name": {"ko": "팅기스", "en": "Tingis", "ja": "ティンギス", "zh-TW": "廷吉斯", "zh-CN": "廷吉斯"},
+   "ll": [-5.804,35.785],
+   "kind": "port",
+   "anchor": [-5.783,35.806],
+   "certainty": "estimated",
+   "source": ["hydatius"]
+  },
+  "hippo": {
+   "name": {"ko": "히포 레기우스", "en": "Hippo Regius", "ja": "ヒッポ・レギウス", "zh-TW": "希波", "zh-CN": "希波"},
+   "ll": [7.752,36.883],
+   "kind": "battle"
+  },
+  "tisza": {
+   "name": {"ko": "티서강 평원", "en": "Tisza plain", "ja": "ティサ川の平原", "zh-TW": "蒂薩河平原", "zh-CN": "蒂萨河平原"},
+   "ll": [20.200,46.600],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["maenchen"]
+  },
+  "viminacium": {
+   "name": {"ko": "비미나키움", "en": "Viminacium", "ja": "ウィミナキウム", "zh-TW": "維米納丘姆", "zh-CN": "维米纳丘姆"},
+   "ll": [21.230,44.737],
+   "kind": "battle"
+  },
+  "naissus": {
+   "name": {"ko": "나이수스", "en": "Naissus", "ja": "ナイッスス", "zh-TW": "奈蘇斯", "zh-CN": "奈苏斯"},
+   "ll": [21.903,43.320],
+   "kind": "battle"
+  },
+  "utus": {
+   "name": {"ko": "우투스강", "en": "Utus River", "ja": "ウトゥス川", "zh-TW": "烏圖斯河", "zh-CN": "乌图斯河"},
+   "ll": [24.750,43.600],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["maenchen"]
+  },
+  "thermopylae": {
+   "name": {"ko": "테르모필레", "en": "Thermopylae", "ja": "テルモピュライ", "zh-TW": "溫泉關", "zh-CN": "温泉关"},
+   "ll": [22.537,38.797],
+   "kind": "pass"
+  },
+  "serdica": {
+   "name": {"ko": "세르디카", "en": "Serdica", "ja": "セルディカ", "zh-TW": "塞爾迪卡", "zh-CN": "塞尔迪卡"},
+   "ll": [23.320,42.700],
+   "kind": "city"
+  },
+  "court": {
+   "name": {"ko": "아틸라의 궁정(추정)", "en": "Attila’s court (approximate)", "ja": "アッティラの宮廷(推定)", "zh-TW": "阿提拉的宮廷（推定）", "zh-CN": "阿提拉的宫廷（推定）"},
+   "ll": [20.000,47.300],
+   "kind": "capital",
+   "certainty": "estimated",
+   "source": ["priscus"]
+  },
+  "metz": {
+   "name": {"ko": "메스", "en": "Metz", "ja": "メス", "zh-TW": "梅斯", "zh-CN": "梅斯"},
+   "ll": [6.176,49.119],
+   "kind": "battle"
+  },
+  "orleans": {
+   "name": {"ko": "오를레앙", "en": "Orléans", "ja": "オルレアン", "zh-TW": "奧爾良", "zh-CN": "奥尔良"},
+   "ll": [1.909,47.903],
+   "kind": "battle"
+  },
+  "catalaun": {
+   "name": {"ko": "카탈라우니아 평원", "en": "Catalaunian Plains", "ja": "カタラウヌムの平原", "zh-TW": "卡塔勞尼亞平原", "zh-CN": "卡塔劳尼姆平原"},
+   "ll": [4.360,48.950],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["maenchen", "rome9"]
+  },
+  "arles": {
+   "name": {"ko": "아를", "en": "Arles", "ja": "アルル", "zh-TW": "亞爾", "zh-CN": "阿尔勒"},
+   "ll": [4.628,43.677],
+   "kind": "city"
+  },
+  "toulouse": {
+   "name": {"ko": "툴루즈", "en": "Toulouse", "ja": "トゥールーズ", "zh-TW": "土魯斯", "zh-CN": "图卢兹"},
+   "ll": [1.444,43.605],
+   "kind": "capital"
+  },
+  "milan": {
+   "name": {"ko": "밀라노", "en": "Milan", "ja": "ミラノ", "zh-TW": "米蘭", "zh-CN": "米兰"},
+   "ll": [9.190,45.460],
+   "kind": "city"
+  },
+  "mincio": {
+   "name": {"ko": "민초강", "en": "Mincio River", "ja": "ミンチョ川", "zh-TW": "明喬河", "zh-CN": "明乔河"},
+   "ll": [10.960,45.080],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["leo452"]
+  },
+  "rome": {
+   "name": {"ko": "로마", "en": "Rome", "ja": "ローマ", "zh-TW": "羅馬", "zh-CN": "罗马"},
+   "ll": [12.484,41.892],
+   "kind": "capital"
+  },
+  "nedao": {
+   "name": {"ko": "네다오강(위치 모름)", "en": "Nedao (site unknown)", "ja": "ネダオ川(場所不明)", "zh-TW": "尼達奧河（位置不明）", "zh-CN": "尼达奥河（位置不明）"},
+   "ll": [17.900,46.300],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["jordanes"]
+  },
+  "angeln": {
+   "name": {"ko": "앙겔른", "en": "Angeln", "ja": "アンゲルン", "zh-TW": "安格恩", "zh-CN": "安格恩"},
+   "ll": [9.700,54.700],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["bede"]
+  },
+  "eider": {
+   "name": {"ko": "아이더강 어귀", "en": "Mouth of the Eider", "ja": "アイダー川河口", "zh-TW": "艾德河口", "zh-CN": "艾德河口"},
+   "ll": [8.950,54.280],
+   "kind": "port",
+   "anchor": [8.865,54.280],
+   "certainty": "estimated",
+   "source": ["bede"]
+  },
+  "elbe": {
+   "name": {"ko": "엘베강 어귀", "en": "Mouth of the Elbe", "ja": "エルベ川河口", "zh-TW": "易北河口", "zh-CN": "易北河口"},
+   "ll": [8.700,53.860],
+   "kind": "port",
+   "anchor": [8.740,53.873],
+   "certainty": "estimated",
+   "source": ["bede"]
+  },
+  "humber": {
+   "name": {"ko": "험버강 어귀", "en": "Mouth of the Humber", "ja": "ハンバー川河口", "zh-TW": "亨伯河口", "zh-CN": "亨伯河口"},
+   "ll": [0.150,53.530],
+   "kind": "port",
+   "anchor": [0.150,53.530],
+   "certainty": "estimated",
+   "source": ["bede"]
+  },
+  "kent": {
+   "name": {"ko": "켄트", "en": "Kent", "ja": "ケント", "zh-TW": "肯特", "zh-CN": "肯特"},
+   "ll": [1.360,51.330],
+   "kind": "port",
+   "anchor": [1.393,51.313],
+   "certainty": "estimated",
+   "source": ["bede"]
+  },
+  "novae": {
+   "name": {"ko": "노바이", "en": "Novae", "ja": "ノウァエ", "zh-TW": "諾瓦", "zh-CN": "诺瓦"},
+   "ll": [25.395,43.614],
+   "kind": "city"
+  },
+  "sirmium": {
+   "name": {"ko": "시르미움", "en": "Sirmium", "ja": "シルミウム", "zh-TW": "錫爾米烏姆", "zh-CN": "锡尔米乌姆"},
+   "ll": [19.610,44.970],
+   "kind": "city"
+  },
+  "isonzo": {
+   "name": {"ko": "이손초강", "en": "Isonzo River", "ja": "イゾンツォ川", "zh-TW": "伊松佐河", "zh-CN": "伊松佐河"},
+   "ll": [13.510,45.850],
+   "kind": "battle"
+  },
+  "verona": {
+   "name": {"ko": "베로나", "en": "Verona", "ja": "ヴェローナ", "zh-TW": "維洛納", "zh-CN": "维罗纳"},
+   "ll": [10.993,45.438],
+   "kind": "battle"
+  },
+  "ravenna": {
+   "name": {"ko": "라벤나", "en": "Ravenna", "ja": "ラヴェンナ", "zh-TW": "拉溫納", "zh-CN": "拉文纳"},
+   "ll": [12.200,44.420],
+   "kind": "capital"
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [370, 375],
+   "title": {"ko": "동쪽에서 온 기병", "en": "Riders from the East", "ja": "東から来た騎兵", "zh-TW": "來自東方的騎兵", "zh-CN": "来自东方的骑兵"},
+   "text": {
+    "ko": "370년 무렵 훈족이 볼가강을 건너 알란족을 휩쓸고 흑해 북쪽의 고트족을 눌렀다. 드니스테르강의 방어선이 뚫리자 고트족은 다뉴브강으로 밀려났다.",
+    "en": "Around 370 the Huns crossed the Volga, overran the Alans and pressed the Goths north of the Black Sea. When the line on the Dniester broke, the Goths fell back to the Danube.",
+    "ja": "370年ごろ、フン族がヴォルガ川を渡ってアラン族を襲い、黒海北岸のゴート族を圧した。ドニエストル川の守りが破れると、ゴート族はドナウ川へ退いた。",
+    "zh-TW": "約370年，匈人渡過伏爾加河，席捲阿蘭人，並壓迫黑海以北的哥德人。聶斯特河防線失守後，哥德人退向多瑙河。",
+    "zh-CN": "约370年，匈人渡过伏尔加河，席卷阿兰人，并压迫黑海以北的哥特人。德涅斯特河防线失守后，哥特人退向多瑙河。"
+   },
+   "camera": {
+    "center": [37.130,46.008],
+    "span": 24.67
+   },
+   "pins": [
+    {"place": "volga", "date": {"y": 370}, "certainty": "estimated", "source": ["ammian", "maenchen"]},
+    {"place": "tanais", "date": {"y": 372}, "certainty": "estimated", "source": ["ammian"]},
+    {"place": "dniester", "date": {"y": 375}, "certainty": "estimated", "source": ["ammian"]}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "huns", "mode": "land", "from": "volga", "to": "tanais", "t": [0, 30], "certainty": "estimated", "source": ["ammian"], "path": [[47.000,47.500],[43.000,47.300],[39.335,47.269]]},
+    {"id": "r1-2", "unit": "huns", "mode": "land", "from": "tanais", "to": "dniester", "t": [36, 66], "certainty": "estimated", "source": ["ammian"], "path": [[39.335,47.269],[37.500,47.900],[35.100,47.850],[32.000,47.400],[29.500,46.900]]},
+    {"id": "r1-3", "unit": "terv", "mode": "land", "from": "dniester", "to": "durostorum", "t": [70, 94], "certainty": "estimated", "source": ["ammian"], "path": [[29.500,46.900],[28.300,45.900],[27.600,44.900],[27.261,44.117]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [376, 378],
+   "title": {"ko": "다뉴브강을 건넌 난민", "en": "Refugees across the Danube", "ja": "ドナウ川を渡った難民", "zh-TW": "渡過多瑙河的難民", "zh-CN": "渡过多瑙河的难民"},
+   "text": {
+    "ko": "376년 로마는 고트족이 강을 건너도록 허락했지만 굶주림과 횡포가 봉기를 불렀다. 378년 8월 9일 아드리아노폴리스에서 황제 발렌스가 전사했다.",
+    "en": "In 376 Rome let the Goths cross the river, but hunger and abuse drove them to revolt. On 9 August 378 the emperor Valens fell at Adrianople.",
+    "ja": "376年、ローマはゴート族の渡河を認めたが、飢えと横暴が反乱を招いた。378年八月九日、アドリアノープルで皇帝ウァレンスが戦死した。",
+    "zh-TW": "376年，羅馬准許哥德人渡河，但飢餓與欺壓激起叛亂。378年8月9日，皇帝瓦倫斯戰死於阿德里安堡。",
+    "zh-CN": "376年，罗马准许哥特人渡河，但饥饿与欺压激起叛乱。378年8月9日，皇帝瓦伦斯战死于阿德里安堡。"
+   },
+   "camera": {
+    "center": [31.396,40.225],
+    "span": 14.09
+   },
+   "pins": [
+    {"place": "durostorum", "date": {"y": 376}},
+    {"place": "marcianople", "date": {"y": 376}},
+    {"place": "salices", "date": {"y": 377}, "certainty": "estimated", "source": ["ammian"]},
+    {"place": "constantinople", "date": {"y": 378, "m": 5, "d": 30}},
+    {"place": "adrianople", "date": {"y": 378, "m": 8, "d": 9}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "terv", "mode": "land", "from": "durostorum", "to": "marcianople", "t": [0, 14], "path": [[27.261,44.117],[27.585,43.225]]},
+    {"id": "r2-2", "unit": "terv", "mode": "land", "from": "marcianople", "to": "salices", "t": [20, 34], "certainty": "estimated", "source": ["ammian"], "path": [[27.585,43.225],[28.450,44.250]]},
+    {"id": "r2-3", "unit": "vale", "mode": "land", "from": "antioch", "to": "chalcedon", "t": [24, 54], "certainty": "estimated", "source": ["ammian"], "path": [[36.160,36.200],[36.2352,36.6988],[36.186,36.830],[36.0384,36.9448],[34.900,37.000],[32.484,37.871],[30.520,39.780],[29.950,40.760],[29.040,40.990]]},
+    {"id": "r2-4", "unit": "vale", "mode": "strait", "from": "chalcedon", "to": "constantinople", "t": [56, 59], "path": [[29.040,40.990],[28.970,41.010]]},
+    {"id": "r2-5", "unit": "terv", "mode": "land", "from": "salices", "to": "adrianople", "t": [62, 86], "certainty": "estimated", "source": ["ammian"], "path": [[28.450,44.250],[27.000,42.600],[26.556,41.677]]},
+    {"id": "r2-6", "unit": "vale", "mode": "land", "from": "constantinople", "to": "adrianople", "t": [70, 86], "path": [[28.970,41.010],[28.300,41.140],[27.800,41.240],[26.556,41.677]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [395, 402],
+   "title": {"ko": "두 갈래 길", "en": "Two Roads", "ja": "二つの道", "zh-TW": "兩條路", "zh-CN": "两条路"},
+   "text": {
+    "ko": "395년 한 무리의 훈족이 캅카스를 넘어 시리아까지 내려갔다. 알라리쿠스의 고트족은 그리스를 지나 이탈리아로 향했고, 402년 폴렌티아에서 스틸리코에게 막혔다.",
+    "en": "In 395 a band of Huns rode over the Caucasus as far as Syria. Alaric’s Goths passed through Greece and on to Italy, where Stilicho checked them at Pollentia in 402.",
+    "ja": "395年、フン族の一団がカフカスを越えてシリアまで下った。アラリックのゴート族はギリシアを通ってイタリアへ向かい、402年ポッレンティアでスティリコに止められた。",
+    "zh-TW": "395年，一支匈人越過高加索，直抵敘利亞。亞拉里克率哥德人經希臘前往義大利，402年在波倫提亞被斯提里科擋下。",
+    "zh-CN": "395年，一支匈人越过高加索，直抵叙利亚。亚拉里克率哥特人经希腊前往意大利，402年在波伦提亚被斯提里科挡下。"
+   },
+   "camera": {
+    "center": [26.263,41.126],
+    "span": 45.92
+   },
+   "pins": [
+    {"place": "darial", "date": {"y": 395}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "antioch", "date": {"y": 395}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "athens", "date": {"y": 396}, "certainty": "estimated", "source": ["heather"]},
+    {"place": "epirus", "date": {"y": 397}, "certainty": "estimated", "source": ["heather"]},
+    {"place": "pollentia", "date": {"y": 402, "m": 4, "d": 6}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "hunse", "mode": "land", "from": "darial", "to": "melitene", "t": [0, 20], "certainty": "estimated", "source": ["maenchen"], "path": [[44.630,42.740],[43.500,41.000],[41.277,39.905],[38.360,38.420]]},
+    {"id": "r3-2", "unit": "hunse", "mode": "land", "from": "melitene", "to": "antioch", "t": [23, 36], "certainty": "estimated", "source": ["maenchen"], "path": [[38.360,38.420],[37.400,37.100],[36.160,36.200]]},
+    {"id": "r3-3", "unit": "alar", "mode": "land", "from": "marcianople", "to": "larissa", "t": [0, 18], "certainty": "estimated", "source": ["heather"], "path": [[27.585,43.225],[26.556,41.677],[24.800,41.100],[22.940,40.700],[22.5704,40.468],[22.300,39.980],[22.420,39.640]]},
+    {"id": "r3-4", "unit": "alar", "mode": "land", "from": "larissa", "to": "athens", "t": [21, 34], "certainty": "estimated", "source": ["heather"], "path": [[22.420,39.640],[22.420,38.870],[22.860,38.480],[23.727,37.972]]},
+    {"id": "r3-5", "unit": "alar", "mode": "land", "from": "athens", "to": "achaia", "t": [38, 52], "certainty": "estimated", "source": ["heather"], "path": [[23.727,37.972],[23.5651,38.0581],[22.990,37.935],[22.720,37.630],[22.200,37.600],[21.750,37.780],[21.597,38.149]]},
+    {"id": "r3-6", "unit": "alar", "mode": "sea", "from": "achaia", "to": "patras", "t": [54, 58], "certainty": "estimated", "source": ["heather"], "path": [[21.608,38.167],[21.687,38.342]]},
+    {"id": "r3-7", "unit": "alar", "mode": "land", "from": "patras", "to": "epirus", "t": [60, 66], "certainty": "estimated", "source": ["heather"], "path": [[21.700,38.400],[21.300,38.750],[21.1113,39.0873],[20.850,39.450]]},
+    {"id": "r3-8", "unit": "alar", "mode": "land", "from": "epirus", "to": "aquileia", "t": [70, 84], "certainty": "estimated", "source": ["heather"], "path": [[20.850,39.450],[21.400,41.000],[20.450,43.500],[18.000,45.300],[14.506,46.051],[13.371,45.769]]},
+    {"id": "r3-9", "unit": "alar", "mode": "land", "from": "aquileia", "to": "pollentia", "t": [86, 96], "certainty": "estimated", "source": ["heather"], "path": [[13.371,45.769],[13.0407,45.7921],[10.993,45.438],[9.190,45.460],[7.895,44.686]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [409, 430],
+   "title": {"ko": "이베리아를 나눈 사람들", "en": "Dividing Iberia", "ja": "イベリアを分けた人々", "zh-TW": "瓜分伊比利亞的人們", "zh-CN": "瓜分伊比利亚的人们"},
+   "text": {
+    "ko": "라인강을 건넌 집단들은 409년 가을 피레네를 넘어 이베리아를 나누어 살았다. 429년 게이세리쿠스의 반달족은 해협을 건너 히포를 에워쌌다.",
+    "en": "The peoples who had crossed the Rhine passed the Pyrenees in autumn 409 and shared out Iberia. In 429 Gaiseric’s Vandals crossed the strait and went on to besiege Hippo.",
+    "ja": "ライン川を渡った集団は409年の秋にピレネーを越え、イベリアを分け合って住んだ。429年、ガイセリックのヴァンダル族が海峡を渡り、ヒッポを囲んだ。",
+    "zh-TW": "渡過萊茵河的各群體於409年秋翻越庇里牛斯山，分居伊比利亞。429年，蓋薩里克率汪達爾人渡過海峽，圍攻希波。",
+    "zh-CN": "渡过莱茵河的各群体于409年秋翻越比利牛斯山，分居伊比利亚。429年，盖萨里克率汪达尔人渡过海峡，围攻希波。"
+   },
+   "camera": {
+    "center": [-0.337,38.910],
+    "span": 20.22
+   },
+   "pins": [
+    {"place": "roncevaux", "date": {"y": 409}, "certainty": "estimated", "source": ["hydatius"]},
+    {"place": "braga", "date": {"y": 411}, "certainty": "estimated", "source": ["hydatius"]},
+    {"place": "emerita", "date": {"y": 411}, "certainty": "estimated", "source": ["hydatius"]},
+    {"place": "hispalis", "date": {"y": 428}, "certainty": "estimated", "source": ["hydatius"]},
+    {"place": "traducta", "date": {"y": 429, "m": 5}, "certainty": "estimated", "source": ["hydatius"]},
+    {"place": "hippo", "date": {"y": 430}, "certainty": "estimated", "source": ["hydatius"]}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "suev", "mode": "land", "from": "roncevaux", "to": "braga", "t": [0, 24], "certainty": "estimated", "source": ["hydatius"], "path": [[-1.319,43.020],[-2.700,42.700],[-5.567,42.599],[-7.600,42.000],[-8.426,41.550]]},
+    {"id": "r4-2", "unit": "alan", "mode": "land", "from": "roncevaux", "to": "emerita", "t": [8, 32], "certainty": "estimated", "source": ["hydatius"], "path": [[-1.319,43.020],[-1.800,42.100],[-4.000,40.400],[-6.344,38.916]]},
+    {"id": "r4-3", "unit": "vand", "mode": "land", "from": "roncevaux", "to": "hispalis", "t": [36, 54], "certainty": "estimated", "source": ["hydatius"], "path": [[-1.319,43.020],[-1.300,41.650],[-2.000,39.200],[-3.700,37.950],[-5.990,37.390]]},
+    {"id": "r4-4", "unit": "vand", "mode": "land", "from": "hispalis", "to": "traducta", "t": [57, 64], "certainty": "estimated", "source": ["hydatius"], "path": [[-5.990,37.390],[-5.800,36.700],[-5.443,36.128]]},
+    {"id": "r4-5", "unit": "vand", "mode": "sea", "from": "traducta", "to": "tingis", "t": [66, 71], "certainty": "estimated", "source": ["hydatius"], "path": [[-5.423,36.130],[-5.4262,36.0692],[-5.783,35.806]]},
+    {"id": "r4-6", "unit": "vand", "mode": "land", "from": "tingis", "to": "hippo", "t": [74, 96], "certainty": "estimated", "source": ["hydatius"], "path": [[-5.804,35.785],[-5.400,35.300],[-2.000,34.800],[1.300,35.900],[5.400,36.200],[7.752,36.883]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 5,
+   "years": [441, 447],
+   "title": {"ko": "무너진 성들", "en": "The Fallen Cities", "ja": "崩れた城", "zh-TW": "陷落的城市", "zh-CN": "陷落的城市"},
+   "text": {
+    "ko": "훈족은 441년부터 비미나키움과 나이수스를 차례로 무너뜨렸다. 447년에는 우투스강에서 동로마군을 이기고 테르모필레까지 내려갔다.",
+    "en": "From 441 the Huns took Viminacium and then Naissus. In 447 they beat an East Roman army at the Utus and rode as far south as Thermopylae.",
+    "ja": "フン族は441年からウィミナキウム、ナイッススを次々に落とした。447年にはウトゥス川で東ローマ軍を破り、テルモピュライまで南下した。",
+    "zh-TW": "匈人自441年起先後攻破維米納丘姆與奈蘇斯。447年，他們在烏圖斯河擊敗東羅馬軍，南下直抵溫泉關。",
+    "zh-CN": "匈人自441年起先后攻破维米纳丘姆与奈苏斯。447年，他们在乌图斯河击败东罗马军，南下直抵温泉关。"
+   },
+   "camera": {
+    "center": [23.892,42.698],
+    "span": 13.66
+   },
+   "pins": [
+    {"place": "viminacium", "date": {"y": 441}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "naissus", "date": {"y": 442}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "utus", "date": {"y": 447}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "marcianople", "date": {"y": 447}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "thermopylae", "date": {"y": 447}, "certainty": "estimated", "source": ["maenchen"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "atti", "mode": "land", "from": "tisza", "to": "viminacium", "t": [0, 16], "certainty": "estimated", "source": ["maenchen"], "path": [[20.200,46.600],[20.900,45.500],[21.230,44.737]]},
+    {"id": "r5-2", "unit": "atti", "mode": "land", "from": "viminacium", "to": "naissus", "t": [20, 34], "certainty": "estimated", "source": ["maenchen"], "path": [[21.230,44.737],[21.300,44.000],[21.903,43.320]]},
+    {"id": "r5-3", "unit": "atti", "mode": "land", "from": "tisza", "to": "utus", "t": [42, 58], "certainty": "estimated", "source": ["maenchen"], "path": [[20.200,46.600],[21.700,45.000],[23.000,44.100],[24.750,43.600]], "jump": true},
+    {"id": "r5-4", "unit": "atti", "mode": "land", "from": "utus", "to": "marcianople", "t": [61, 74], "certainty": "estimated", "source": ["maenchen"], "path": [[24.750,43.600],[26.000,43.500],[27.585,43.225]]},
+    {"id": "r5-5", "unit": "atti", "mode": "land", "from": "marcianople", "to": "thermopylae", "t": [78, 96], "certainty": "estimated", "source": ["maenchen"], "path": [[27.585,43.225],[26.556,41.677],[24.800,41.200],[23.000,40.850],[22.543,40.4378],[22.420,39.640],[22.5282,38.8099],[22.537,38.797]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [449, 449],
+   "title": {"ko": "아틸라를 만나러 간 사절", "en": "The Envoys to Attila", "ja": "アッティラに会いに行った使節", "zh-TW": "前往會見阿提拉的使節", "zh-CN": "前往会见阿提拉的使节"},
+   "text": {
+    "ko": "449년 역사가 프리스쿠스가 사절을 따라 콘스탄티노폴리스를 떠났다. 그는 폐허가 된 나이수스를 지나 아틸라의 나무 궁전까지 간 길을 글로 남겼다.",
+    "en": "In 449 the historian Priscus left Constantinople with an embassy. He wrote down the road past ruined Naissus to Attila’s wooden palace.",
+    "ja": "449年、歴史家プリスクスが使節に同行してコンスタンティノープルを発った。廃墟となったナイッススを過ぎ、アッティラの木造の宮殿に至る道を書き残した。",
+    "zh-TW": "449年，史家普利斯庫斯隨使團離開君士坦丁堡，記下途經奈蘇斯廢墟、抵達阿提拉木造宮殿的旅程。",
+    "zh-CN": "449年，史家普利斯库斯随使团离开君士坦丁堡，记下途经奈苏斯废墟、抵达阿提拉木造宫殿的旅程。"
+   },
+   "camera": {
+    "center": [24.485,44.155],
+    "span": 11.21
+   },
+   "pins": [
+    {"place": "constantinople", "date": {"y": 449}},
+    {"place": "serdica", "date": {"y": 449}},
+    {"place": "naissus", "date": {"y": 449}},
+    {"place": "court", "date": {"y": 449}, "certainty": "estimated", "source": ["priscus"]}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "envoy", "mode": "land", "from": "constantinople", "to": "serdica", "t": [0, 32], "path": [[28.970,41.010],[28.300,41.140],[27.800,41.240],[26.556,41.677],[24.750,42.140],[23.320,42.700]]},
+    {"id": "r6-2", "unit": "envoy", "mode": "land", "from": "serdica", "to": "naissus", "t": [38, 54], "path": [[23.320,42.700],[21.903,43.320]]},
+    {"id": "r6-3", "unit": "envoy", "mode": "land", "from": "naissus", "to": "court", "t": [60, 92], "certainty": "estimated", "source": ["priscus"], "path": [[21.903,43.320],[21.700,44.500],[20.800,45.800],[20.000,47.300]]}
+   ],
+   "figures": [
+    {"label": {"ko": "세르디카까지 걸린 날", "en": "Days to Serdica", "ja": "セルディカまでの日数", "zh-TW": "到塞爾迪卡的天數", "zh-CN": "到塞尔迪卡的天数"}, "n": 13, "unit": "days", "certainty": "confirmed", "source": ["priscus"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [451, 452],
+   "title": {"ko": "오를레앙과 민초강", "en": "Orléans and the Mincio", "ja": "オルレアンとミンチョ川", "zh-TW": "奧爾良與明喬河", "zh-CN": "奥尔良与明乔河"},
+   "text": {
+    "ko": "451년 아틸라는 메스를 지나 오를레앙까지 갔다가 카탈라우니아 평원에서 막혔다. 이듬해 아퀼레이아를 무너뜨렸지만 굶주림과 병이 번져 민초강에서 돌아섰다.",
+    "en": "In 451 Attila rode past Metz to Orléans and was stopped on the Catalaunian Plains. The next year he destroyed Aquileia, but hunger and disease spread and he turned back at the Mincio.",
+    "ja": "451年、アッティラはメスを経てオルレアンまで進み、カタラウヌムの平原で止められた。翌年アクイレイアを破壊したが、飢えと病が広がり、ミンチョ川で引き返した。",
+    "zh-TW": "451年，阿提拉經梅斯抵達奧爾良，在卡塔勞尼亞平原受阻。次年他摧毀阿奎萊亞，但飢餓與疾病蔓延，遂於明喬河折返。",
+    "zh-CN": "451年，阿提拉经梅斯抵达奥尔良，在卡塔劳尼姆平原受阻。次年他摧毁阿奎莱亚，但饥饿与疾病蔓延，遂于明乔河折返。"
+   },
+   "camera": {
+    "center": [10.730,45.946],
+    "span": 23.67
+   },
+   "pins": [
+    {"place": "metz", "date": {"y": 451, "m": 4, "d": 7}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "orleans", "date": {"y": 451, "m": 6}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "catalaun", "date": {"y": 451, "m": 6, "d": 20}, "certainty": "estimated", "source": ["maenchen", "rome9"]},
+    {"place": "aquileia", "date": {"y": 452}, "certainty": "estimated", "source": ["maenchen"]},
+    {"place": "mincio", "date": {"y": 452}, "certainty": "estimated", "source": ["leo452"]}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "atti", "mode": "land", "from": "court", "to": "metz", "t": [0, 20], "certainty": "estimated", "source": ["maenchen"], "path": [[20.000,47.300],[16.372,48.208],[12.100,49.010],[8.270,50.000],[6.176,49.119]], "jump": true},
+    {"id": "r7-2", "unit": "atti", "mode": "land", "from": "metz", "to": "orleans", "t": [23, 34], "certainty": "estimated", "source": ["maenchen"], "path": [[6.176,49.119],[4.031,49.258],[2.950,48.500],[1.909,47.903]]},
+    {"id": "r7-3", "unit": "aeti", "mode": "land", "from": "arles", "to": "orleans", "t": [20, 36], "certainty": "estimated", "source": ["maenchen"], "path": [[4.628,43.677],[4.840,45.750],[3.160,46.990],[1.909,47.903]]},
+    {"id": "r7-4", "unit": "visi", "mode": "land", "from": "toulouse", "to": "orleans", "t": [22, 36], "certainty": "estimated", "source": ["maenchen"], "path": [[1.444,43.605],[1.261,45.833],[1.909,47.903]]},
+    {"id": "r7-5", "unit": "atti", "mode": "land", "from": "orleans", "to": "catalaun", "t": [39, 50], "certainty": "estimated", "source": ["maenchen"], "path": [[1.909,47.903],[3.300,48.200],[4.074,48.297],[4.360,48.950]]},
+    {"id": "r7-6", "unit": "atti", "mode": "land", "from": "tisza", "to": "aquileia", "t": [58, 74], "certainty": "estimated", "source": ["maenchen"], "path": [[20.200,46.600],[18.500,46.000],[16.370,46.300],[14.506,46.051],[13.371,45.769]], "jump": true},
+    {"id": "r7-7", "unit": "atti", "mode": "land", "from": "aquileia", "to": "milan", "t": [77, 84], "certainty": "estimated", "source": ["maenchen"], "path": [[13.371,45.769],[13.1247,45.7863],[11.870,45.450],[10.993,45.438],[9.190,45.460]]},
+    {"id": "r7-8", "unit": "leo", "mode": "land", "from": "rome", "to": "mincio", "t": [78, 94], "certainty": "estimated", "source": ["leo452"], "path": [[12.484,41.892],[11.900,43.460],[11.340,44.490],[10.960,45.080]]},
+    {"id": "r7-9", "unit": "atti", "mode": "land", "from": "milan", "to": "mincio", "t": [87, 94], "certainty": "estimated", "source": ["leo452"], "path": [[9.190,45.460],[10.020,45.130],[10.960,45.080]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [453, 493],
+   "title": {"ko": "무너진 제국, 떠난 동고트", "en": "After Attila, the Ostrogoths Move", "ja": "帝国の崩壊と東ゴート", "zh-TW": "帝國瓦解，東哥德西行", "zh-CN": "帝国瓦解，东哥特西行"},
+   "text": {
+    "ko": "453년 아틸라가 죽고 이듬해 네다오강에서 아들들이 졌다. 훈족에게서 벗어난 동고트족은 488년 노바이를 떠나 이탈리아로 갔고, 493년 라벤나가 열렸다.",
+    "en": "Attila died in 453 and his sons lost at the Nedao the next year. Free of the Huns, the Ostrogoths left Novae for Italy in 488, and Ravenna opened its gates in 493.",
+    "ja": "453年にアッティラが死に、翌年ネダオ川で息子たちが敗れた。フン族から離れた東ゴート族は488年にノウァエを発ってイタリアへ向かい、493年にラヴェンナが開城した。",
+    "zh-TW": "453年阿提拉去世，次年諸子敗於尼達奧河。擺脫匈人的東哥德人於488年離開諾瓦前往義大利，493年拉溫納開城。",
+    "zh-CN": "453年阿提拉去世，次年诸子败于尼达奥河。摆脱匈人的东哥特人于488年离开诺瓦前往意大利，493年拉文纳开城。"
+   },
+   "camera": {
+    "center": [20.247,45.657],
+    "span": 23.13
+   },
+   "pins": [
+    {"place": "nedao", "date": {"y": 454}, "certainty": "estimated", "source": ["jordanes"]},
+    {"place": "novae", "date": {"y": 488}},
+    {"place": "isonzo", "date": {"y": 489, "m": 8, "d": 28}},
+    {"place": "verona", "date": {"y": 489, "m": 9}, "certainty": "estimated", "source": ["wolfram"]},
+    {"place": "ravenna", "date": {"y": 493, "m": 3}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "huns", "mode": "land", "from": "tisza", "to": "nedao", "t": [0, 12], "certainty": "estimated", "source": ["jordanes"], "path": [[20.200,46.600],[17.900,46.300]], "jump": true},
+    {"id": "r8-2", "unit": "gepi", "mode": "land", "from": "tisza", "to": "nedao", "t": [14, 24], "certainty": "estimated", "source": ["jordanes"], "path": [[20.200,46.600],[19.800,45.900],[18.700,45.750],[17.900,46.300]]},
+    {"id": "r8-3", "unit": "huns", "mode": "land", "from": "nedao", "to": "dniester", "t": [28, 46], "certainty": "estimated", "source": ["jordanes"], "path": [[17.900,46.300],[20.300,47.700],[23.600,47.650],[26.500,47.600],[29.500,46.900]]},
+    {"id": "r8-4", "unit": "ostro", "mode": "land", "from": "novae", "to": "sirmium", "t": [54, 68], "certainty": "estimated", "source": ["wolfram"], "path": [[25.395,43.614],[23.500,43.800],[21.230,44.650],[19.610,44.970]]},
+    {"id": "r8-5", "unit": "ostro", "mode": "land", "from": "sirmium", "to": "isonzo", "t": [71, 80], "certainty": "estimated", "source": ["wolfram"], "path": [[19.610,44.970],[18.000,45.300],[14.506,46.000],[13.510,45.850]]},
+    {"id": "r8-6", "unit": "ostro", "mode": "land", "from": "isonzo", "to": "verona", "t": [82, 87], "path": [[13.510,45.850],[12.8604,45.7331],[11.870,45.500],[10.993,45.438]]},
+    {"id": "r8-7", "unit": "ostro", "mode": "land", "from": "verona", "to": "ravenna", "t": [90, 97], "certainty": "estimated", "source": ["wolfram"], "path": [[10.993,45.438],[11.340,44.490],[12.200,44.420]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 9,
+   "years": [449, 500],
+   "title": {"ko": "바다를 건넌 사람들", "en": "People over the Sea", "ja": "海を渡った人々", "zh-TW": "渡海的人們", "zh-CN": "渡海的人们"},
+   "text": {
+    "ko": "5세기 중반부터 앵글인과 색슨인이 북해를 건너 브리튼 동쪽에 자리 잡았다. 한 번의 침공이 아니라 여러 세대에 걸친 이주였다.",
+    "en": "From the middle of the fifth century Angles and Saxons crossed the North Sea and settled in eastern Britain, not in one invasion but over generations.",
+    "ja": "五世紀半ばからアングル人とサクソン人が北海を渡り、ブリテン東部に住みついた。一度の侵攻ではなく、幾世代にもわたる移住だった。",
+    "zh-TW": "自5世紀中葉起，盎格魯人與撒克遜人渡過北海，定居不列顛東部。這並非單次入侵，而是延續數代的遷徙。",
+    "zh-CN": "自5世纪中叶起，盎格鲁人与撒克逊人渡过北海，定居不列颠东部。这并非单次入侵，而是延续数代的迁徙。"
+   },
+   "camera": {
+    "center": [4.925,53.007],
+    "span": 11.94
+   },
+   "pins": [
+    {"place": "kent", "date": {"y": 449}, "certainty": "estimated", "source": ["bede"]},
+    {"place": "elbe", "date": {"y": 450}, "certainty": "estimated", "source": ["bede"]},
+    {"place": "eider", "date": {"y": 500}, "certainty": "estimated", "source": ["bede"]},
+    {"place": "humber", "date": {"y": 500}, "certainty": "estimated", "source": ["bede"]}
+   ],
+   "routes": [
+    {"id": "r9-1", "unit": "saxo", "mode": "sea", "from": "elbe", "to": "kent", "t": [0, 40], "certainty": "estimated", "source": ["bede"], "path": [[8.740,53.873],[8.3681,53.9822],[6.000,54.050],[4.000,52.800],[1.393,51.313]]},
+    {"id": "r9-2", "unit": "angl", "mode": "land", "from": "angeln", "to": "eider", "t": [20, 34], "certainty": "estimated", "source": ["bede"], "path": [[9.700,54.700],[8.950,54.280]]},
+    {"id": "r9-3", "unit": "angl", "mode": "sea", "from": "eider", "to": "humber", "t": [40, 84], "certainty": "estimated", "source": ["bede"], "path": [[8.865,54.280],[0.150,53.530]]}
+   ],
+   "figures": [
+    {"label": {"ko": "동부 잉글랜드 무덤의 대륙 계통 비율(최대)", "en": "Continental ancestry in eastern English graves (up to)", "ja": "東部イングランドの墓の大陸系の割合(最大)", "zh-TW": "英格蘭東部墓葬的歐陸血統比例（最高）", "zh-CN": "英格兰东部墓葬的欧陆血统比例（最高）"}, "n": 76, "unit": "percent", "certainty": "estimated", "source": ["gretz", "birm"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "훈족은 흉노의 후손이라는 것이 밝혀졌다.", "en": "It is proven that the Huns descended from the Xiongnu.", "ja": "フン族が匈奴の子孫であることは証明された。", "zh-TW": "匈人是匈奴後裔已獲證實。", "zh-CN": "匈人是匈奴后裔已获证实。"}, "adopted": {"ko": "2025년 유전체 연구에서 훈족 시대 무덤의 몇 사람이 흉노 상류층과 이어졌다. 그러나 대부분은 여러 계통이 섞여 있어, 훈족 전체가 흉노의 후손이라고 말할 수는 없다.", "en": "A 2025 genome study linked a few people in Hun-period graves to the Xiongnu elite. Most were of mixed origin, so the Huns as a whole cannot be called their descendants.", "ja": "2025年のゲノム研究で、フン時代の墓の数人が匈奴の上層とつながった。しかし多くは混じり合った系統で、フン族全体を匈奴の子孫とは言えない。", "zh-TW": "2025年的基因體研究顯示，匈人時期墓葬中有少數個體與匈奴上層有關。但多數人血統混雜，不能說匈人整體是匈奴後裔。", "zh-CN": "2025年的基因组研究显示，匈人时期墓葬中有少数个体与匈奴上层有关。但多数人血统混杂，不能说匈人整体是匈奴后裔。"}, "certainty": "estimated", "source": ["pnas2025", "mpg2025"]},
+  {"claim": {"ko": "406년 게르만족은 얼어붙은 라인강을 걸어서 건넜다.", "en": "In 406 the peoples walked across a frozen Rhine.", "ja": "406年、ゲルマン人は凍ったライン川を歩いて渡った。", "zh-TW": "406年，日耳曼人徒步越過結冰的萊茵河。", "zh-CN": "406年，日耳曼人徒步越过结冰的莱茵河。"}, "adopted": {"ko": "강이 얼었다고 적은 당대 기록은 없다. 18세기 역사가 기번의 추측이 사실처럼 퍼졌다. 지도와 해설에서 얼음을 그리지 않는다.", "en": "No source of the time says the river was frozen. It was a surmise by the eighteenth-century historian Gibbon, so the map shows no ice.", "ja": "川が凍っていたと記す当時の記録はない。十八世紀の歴史家ギボンの推測が事実のように広まった。地図と解説では氷を描かない。", "zh-TW": "當時並無河面結冰的記載，此說出自18世紀史家吉朋的推測。本圖與解說不描繪冰面。", "zh-CN": "当时并无河面结冰的记载，此说出自18世纪史家吉本的推测。本图与解说不描绘冰面。"}, "certainty": "confirmed", "source": ["rhine406", "morin"]},
+  {"claim": {"ko": "452년 교황 레오 1세가 혼자 아틸라를 설득해 물러나게 했다.", "en": "In 452 Pope Leo I alone persuaded Attila to withdraw.", "ja": "452年、教皇レオ一世が一人でアッティラを説得して退かせた。", "zh-TW": "452年，教宗利奧一世獨自說服阿提拉撤軍。", "zh-CN": "452年，教宗利奥一世独自说服阿提拉撤军。"}, "adopted": {"ko": "레오는 세 사람으로 된 사절단의 한 명이었다. 같은 시대의 히다티우스는 기근과 질병, 동로마군의 공격을 까닭으로 적었다.", "en": "Leo was one of three envoys. His contemporary Hydatius gives famine, disease and an attack by eastern Roman troops as the causes.", "ja": "レオは三人の使節の一人だった。同時代のヒュダティウスは飢饉と病、東ローマ軍の攻撃を理由に挙げる。", "zh-TW": "利奧是三人使團的一員。同時代的希達提烏斯則記為饑荒、疾病與東羅馬軍的攻擊所致。", "zh-CN": "利奥是三人使团的一员。同时代的希达提乌斯则记为饥荒、疾病与东罗马军的攻击所致。"}, "certainty": "estimated", "source": ["hyd452", "leo452"]},
+  {"claim": {"ko": "451년 아틸라의 군대는 500,000명이었다.", "en": "Attila’s army in 451 numbered 500,000.", "ja": "451年のアッティラの軍は500,000人だった。", "zh-TW": "451年阿提拉的軍隊有500,000人。", "zh-CN": "451年阿提拉的军队有500,000人。"}, "adopted": {"ko": "100년 뒤 요르다네스가 적은 과장된 수다. 믿을 만한 기록이 없어 지도에는 병력을 적지 않는다. 전투의 날짜와 장소도 확정되지 않았다.", "en": "The figure is an exaggeration by Jordanes, writing a century later. No reliable count survives, so the map gives none. The date and site of the battle are also uncertain.", "ja": "100年後にヨルダネスが記した誇張である。信頼できる記録がないため、地図に兵力は載せない。戦いの日付と場所も確定していない。", "zh-TW": "此為一百年後約達尼斯的誇大記述。因無可靠紀錄，本圖不標兵力。戰役的日期與地點亦未確定。", "zh-CN": "此为一百年后约达尼斯的夸大记述。因无可靠记录，本图不标兵力。战役的日期与地点亦未确定。"}, "certainty": "estimated", "source": ["jordanes", "maenchen"]},
+  {"claim": {"ko": "앵글로색슨인이 브리튼 사람을 모두 죽이거나 내쫓았다.", "en": "The Anglo-Saxons killed or drove out all the Britons.", "ja": "アングロ・サクソン人がブリトン人を皆殺しにするか追い出した。", "zh-TW": "盎格魯-撒克遜人殺光或趕走了所有不列顛人。", "zh-CN": "盎格鲁-撒克逊人杀光或赶走了所有不列颠人。"}, "adopted": {"ko": "2022년 유전체 연구는 큰 규모의 이주를 확인했지만(동부에서 최대 76%), 지역 차이가 컸고 토착민과 이주민의 후손이 같은 묘지에 섞여 묻혔다.", "en": "A 2022 genome study confirmed large-scale migration, up to 76% of ancestry in the east, but with wide regional variation and with locals and newcomers mixed in the same cemeteries.", "ja": "2022年のゲノム研究は大規模な移住を確かめたが(東部で最大76%)、地域差が大きく、先住の人々と移住者の子孫が同じ墓地に葬られていた。", "zh-TW": "2022年的基因體研究證實了大規模遷徙（東部最高76%），但地區差異很大，原住民與移民的後代混葬於同一墓地。", "zh-CN": "2022年的基因组研究证实了大规模迁徙（东部最高76%），但地区差异很大，原住民与移民的后代混葬于同一墓地。"}, "certainty": "confirmed", "source": ["gretz", "birm"]}
+ ],
+ "sources": [
+  {"id": "ammian", "cite": "Ammianus Marcellinus 31.2–13 — 훈족의 등장, 376년 도하, 아드리아노폴리스", "checked": "reference"},
+  {"id": "maenchen", "cite": "O. J. Maenchen-Helfen, The World of the Huns (1973)", "checked": "reference"},
+  {"id": "heather", "cite": "P. Heather, Goths and Romans 332–489 (1991); Empires and Barbarians (2009)", "checked": "reference"},
+  {"id": "hydatius", "cite": "Hydatius, Chronicle — 409년 피레네, 429년 바다를 건넘", "checked": "reference"},
+  {"id": "rome9", "cite": "우산노트 로마 제국 지도 9·10장면(라인강·카탈라우니아·라벤나)", "url": "https://usannote.com/roman-empire-map.html", "checked": "repo"},
+  {"id": "pnas2025", "cite": "G. A. Gnecchi-Ruscone et al., Ancient genomes reveal trans-Eurasian connections between the European Huns and the Xiongnu Empire, PNAS 122(9) (2025)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11892651", "checked": "web"},
+  {"id": "mpg2025", "cite": "Max Planck Society, Origin and diversity of Hun Empire populations (2025)", "url": "https://www.mpg.de/24237990/0221-evan-origin-and-diversity-of-hun-empire-populations-150495-x", "checked": "web"},
+  {"id": "rhine406", "cite": "Crossing of the Rhine — 얼음은 기번의 추측, 405년설과 406년설", "url": "https://en.wikipedia.org/wiki/Crossing_of_the_Rhine", "checked": "web"},
+  {"id": "morin", "cite": "M. S. Morin, Fleuve glacé, pont de glace — 라인강 결빙 기록 검토", "url": "https://rodin.uca.es/xmlui/handle/10498/18450?show=full", "checked": "web"},
+  {"id": "priscus", "cite": "Priscus at the court of Attila (J. B. Bury 번역)", "url": "https://www.asu.edu/lib/jod/texts/priscus.html", "checked": "web"},
+  {"id": "leo452", "cite": "Medievalists.net, Why did Attila leave Italy? (J. Linn 발표 요약)", "url": "https://www.medievalists.net/2015/05/why-did-attila-leave-italy/", "checked": "web"},
+  {"id": "hyd452", "cite": "Weapons and Warfare, 452년 히다티우스 기록 인용 — 기근·질병·마르키아누스의 군대", "url": "https://weaponsandwarfare.com/?p=10695", "checked": "web"},
+  {"id": "jordanes", "cite": "Jordanes, Getica 181, 217, 259–264 — 병력 500,000명, 네다오 전투", "checked": "reference"},
+  {"id": "gretz", "cite": "J. Gretzinger et al., The Anglo-Saxon migration and the formation of the early English gene pool, Nature 610 (2022)", "url": "https://pubmed.ncbi.nlm.nih.gov/36131019/", "checked": "web"},
+  {"id": "birm", "cite": "University of Birmingham 연구 목록 — 같은 논문의 초록(최대 76%)", "url": "https://research.birmingham.ac.uk/en/publications/the-anglo-saxon-migration-and-the-formation-of-the-early-english-/", "checked": "web"},
+  {"id": "bede", "cite": "Bede, Historia ecclesiastica 1.15; Gildas, De excidio 23–26", "checked": "reference"},
+  {"id": "wolfram", "cite": "H. Wolfram, History of the Goths (1988)", "checked": "reference"}
+ ]
+}
