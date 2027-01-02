@@ -7,6 +7,7 @@
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
   과학       100대 발명 · 전기의 밤 · 훈민정음
+  박물관     one-earth/data/museums.json(사람의 확인이 필요한 새 글). 이미 있는 그림 · 유물은 museum_links 가 저절로 잇는다
   탐험       내 연표의 항해 · 인류 최초의 대양 횡단 · 인류 대이동 · 등반의 역사
 나오는 파일: one-earth/data/items.json(좌표 메타) · text-<언어>.json(제목, 때, 곳, 설명). 칸의 뜻은 one-earth/SCHEMA.md
 --check 는 만들지 않고 지금 파일이 원본과 같은지만 본다"""
@@ -123,9 +124,25 @@ FICTION = {'moby-dick', 'nautilus'} | {'lit-' + i for i in ('odyssey-aeaea odyss
 assert not FICTION - {b['id'] for b in rd('one-earth/data/literary.json')['items'] if b['certainty'] == 'inferred'}
 for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), fiction=int(b['id'] in FICTION), country=b.get('country'))
 
+# ───── 세계 12대 박물관 ───── 대표 소장품은 이미 있는 항목을 먼저 잇고(hold), 없는 것만 museums.json 의 이름과 때를 보인다
+MUS = rd('one-earth/data/museums.json')['items']; EXTRA = {}
+def museum_links(m):
+    """hold = 소장품: ① 그림 · 유물의 '곳'에 박물관 이름(alias)이 적혀 있거나 ② 출처가 그 박물관의 사이트(host)이거나 ③ keep 에 적은 것. site = 박물관 자리 250m 안에 선 유적(건물)"""
+    hold, site = [], []
+    for it, t, y, p, d in ITEMS:
+        if it['category'] not in ('art', 'heritage'): continue
+        h = re.match(r'https://([^/]+)', it['source']); h = h and h.group(1); far = math.hypot(it['lat'] - m['lat'], (it['lon'] - m['lon']) * math.cos(math.radians(m['lat']))) * 111200
+        if any(a in p[0] for a in m['alias']) or h and (h == m['host'] or h.endswith('.' + m['host'])) or it['id'] in m.get('keep', []): hold.append(it)
+        elif it['category'] == 'heritage' and it['certainty'] == 'exact' and far < 250: site.append(it)
+    assert not set(m.get('keep', [])) - {i['id'] for i in hold}, m['id']; key = lambda i: (i['category'] != 'art', i['year'], i['id']); return [i['id'] for i in sorted(hold, key=key)], [i['id'] for i in sorted(site, key=key)]
+LINK = [museum_links(m) for m in MUS]; used = [i for h, _ in LINK for i in h]; assert len(used) == len(set(used)), '두 박물관에 걸린 소장품'
+for m, (hold, site) in zip(MUS, LINK):
+    assert hold or m['hl'], m['id']; assert all(len(a) == len(b) == 5 for a, b in m['hl']), m['id']
+    add('museum-' + m['id'], 'museum', m['lon'], m['lat'], m['year'], m['source'], 'exact', m['t'], m['y'], m['p'], m['d'], country=m['country'], m=m.get('m'), hold=hold, site=site, new=1); EXTRA['museum-' + m['id']] = m['hl']
+
 ITEMS.sort(key=lambda q: (q[0]['year'], q[0]['id'])); out = {}
 out['items.json'] = '{"_":"one-earth/tools/build_items.py 가 만든다. 손으로 고치지 않는다","schema":"usannote.place/1","items":[\n' + ',\n'.join(json.dumps(q[0], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n]}\n'
-for n, l in enumerate(LANG): out['text-%s.json' % l] = '{\n' + ',\n'.join(json.dumps(q[0]['id']) + ':' + json.dumps([q[1][n], q[2][n], q[3][n], q[4][n]], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n}\n'
+for n, l in enumerate(LANG): out['text-%s.json' % l] = '{\n' + ',\n'.join(json.dumps(q[0]['id']) + ':' + json.dumps([q[1][n], q[2][n], q[3][n], q[4][n]] + ([[[a[n], b[n]] for a, b in EXTRA[q[0]['id']]]] if q[0]['id'] in EXTRA else []), ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n}\n'
 bad = 0
 for f, s in out.items():
     p = os.path.join(HERE, f)

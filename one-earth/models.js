@@ -1,13 +1,13 @@
-/* One Earth 박물관 · 지구본 위의 모형 12점 (세계 10대 유적 + 백경 · 노틸러스호)
-   모형은 새로 만들지 않는다. 유적은 assets/monuments/aaa, 명작은 assets/literary-assets 의 것을 museum-lobby/exhibit-worker.js 가 지어 보내 준 덩어리를 그대로 쓴다
-   · 먼 모습 12점을 한 덩어리로 합쳐 그리기 2번(몸체 1 + 나뭇잎 1)에 모두 그린다. 모형마다의 자리와 크기는 uM[12], 재질 값은 tPar(7 × 576칸), 무늬는 그림 배열 한 벌
+/* One Earth 박물관 · 지구본 위의 모형 13점 (세계 10대 유적 + 백경 · 노틸러스호 + 루브르의 유리 피라미드)
+   모형은 새로 만들지 않는다. 유적은 assets/monuments/aaa, 명작은 assets/literary-assets 의 것을 museum-lobby/exhibit-worker.js 가 지어 보내 준 덩어리를 그대로 쓴다. 루브르의 유리 피라미드만 이 폴더의 louvre.js 가 같은 틀로 짓는다
+   · 먼 모습 13점을 한 덩어리로 합쳐 그리기 2번(몸체 1 + 나뭇잎 1)에 모두 그린다. 모형마다의 자리와 크기는 uM[13], 재질 값은 tPar(7 × 624칸), 무늬는 그림 배열 한 벌
    · 가까운 모습 고른 한 점만 따로 지어 1~2번에 그린다. 그동안 그 모형은 먼 덩어리에서 빠진다
    · 그늘과 스포트라이트의 그림자: 먼 모습은 꼭짓점에 미리 셈해 두고, 가까운 모습은 3D 격자(tVol)에서 읽는다
    · 세우는 법 좌표 위에만 세운다. 멀리서는 정수리만 보이지 않게 보는 쪽으로 몸을 기울이고, 다가가면 땅에 똑바로 선다. 겹치면 차례가 뒤인 모형이 물러나고 그 자리에는 핀이 남는다 */
 (function () {
   'use strict';
-  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = '../museum-lobby/exhibit-worker.js?v=1', BUILD = '../museum-lobby/exhibit-build.js?v=1', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
-  var V_HEAD = '#ifdef OE_BATCH\nuniform mat4 uM[12];attribute vec4 aX;flat varying float vRow;varying vec2 vBake;flat varying vec3 vSun;mat3 oeR;\n#else\nuniform vec3 uSunL;flat varying vec3 vSun;\n#endif\nattribute vec4 aTint;attribute float aMat;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;\n';
+  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = './model-worker.js?v=1', BUILD = './model-build.js?v=1', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
+  var V_HEAD = '#ifdef OE_BATCH\nuniform mat4 uM[13];attribute vec4 aX;flat varying float vRow;varying vec2 vBake;flat varying vec3 vSun;mat3 oeR;\n#else\nuniform vec3 uSunL;flat varying vec3 vSun;\n#endif\nattribute vec4 aTint;attribute float aMat;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;\n';
   var V_NORM = '#ifdef OE_BATCH\noeR=mat3(uM[int(aX.x+.5)]);float oeS=length(oeR[0]);objectNormal=oeR*objectNormal/max(oeS,1e-9);vRow=aX.x*48.;vBake=aX.yz/255.;vSun=normalize((viewMatrix*vec4(oeR*vec3(.46,.68,.57),0.)).xyz);\n#else\nvSun=normalize(normalMatrix*uSunL);vL=position;\n#endif\n';
   var V_POS = 'vL=position;vNL=normal;vTint=aTint;vMat=aMat;\n#ifdef OE_BATCH\ntransformed=(uM[int(aX.x+.5)]*vec4(position,1.)).xyz;vMat+=vRow;\n#endif\n';
   var F_HEAD = ['uniform sampler2DArray tA,tN;uniform sampler2D tMac,tPar;uniform float uShow,uTop;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;flat varying vec3 vSun;vec4 P0,P1,P2,P3,P4,P5,P6;float aaAO,aaTA,aaVis;vec4 aaNR;float aaMoss,aaD;',
@@ -19,6 +19,7 @@
     'vec4 aaT=texture2D(map,vMapUv);diffuseColor*=aaT;diffuseColor.rgb*=vTint.rgb*1.992;diffuseColor.a=(diffuseColor.a-.45)/max(fwidth(diffuseColor.a),.0001)+.5;if(diffuseColor.a<.5)discard;diffuseColor.a=1.;P0=vec4(1.,1.,1.,0.);P5=vec4(0.,1.,.6,0.);P6=vec4(0.,.45,0.,1.);aaTA=1.;aaNR=vec4(.5,.5,.92,0.);aaAO=mix(1.,aaVol(vL,normalize(aaN+vec3(0.,.8,0.))),.7);', '#else',
     'int aaI=int(vMat+.5);P0=texelFetch(tPar,ivec2(0,aaI),0);P1=texelFetch(tPar,ivec2(1,aaI),0);P2=texelFetch(tPar,ivec2(2,aaI),0);P3=texelFetch(tPar,ivec2(3,aaI),0);P4=texelFetch(tPar,ivec2(4,aaI),0);P5=texelFetch(tPar,ivec2(5,aaI),0);P6=texelFetch(tPar,ivec2(6,aaI),0);',
     'vec3 aaU=vec3(vMapUv,P5.w);vec4 aaT=texture(tA,aaU);aaNR=texture(tN,aaU);diffuseColor.rgb*=aaT.rgb*P0.rgb;aaTA=mix(vTint.a,1.,P6.x);aaAO=mix(1.,aaVol(vL,aaN),P5.y)*aaTA;diffuseColor.rgb*=vTint.rgb*1.992;',
+    '#ifdef AA_GLASS', 'diffuseColor.a=mix(.34,.92,pow(1.-abs(dot(normalize(vNormal),normalize(vViewPosition))),2.6));', '#endif',   /* 유리: 마주 보면 비치고 비스듬하면 하늘이 비친다 */
     'vec3 aaM=texture2D(tMac,vMapUv*P1.x).rgb;float aaUp=max(aaN.y,0.);diffuseColor.rgb*=1.+(aaM.r-.5)*2.*P1.y;',
     '#ifndef OE_BATCH', 'float aaS=texture2D(tMac,vec2(vMapUv.x*P1.x*2.7+.37,vMapUv.y*P1.x*.34)).g;diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*P2.rgb,smoothstep(.5,.82,aaS)*P1.z*(1.-aaUp));', '#endif',
     'diffuseColor.rgb*=mix(vec3(1.),mix(vec3(.50,.43,.36),vec3(1.),smoothstep(.05,.85,aaAO)),P1.w);aaMoss=smoothstep(.52,.74,aaM.b+aaUp*.17+(1.-aaAO)*.22-(1.-P2.w)*.5)*step(.001,P2.w);diffuseColor.rgb=mix(diffuseColor.rgb,P3.rgb*(.45+1.1*aaT.g),aaMoss*.82);',
@@ -32,18 +33,18 @@
 
   w.OE_MODELS = function (o) {
     /* o: { globe, items:[{ id, lat, lon }](차례 = 겹칠 때 먼저 서는 차례), mobile, calm, tier() } */
-    var G = o.globe, N = 12, size = o.mobile ? 128 : 256, LAY = 84, white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), X = { ready: 0, error: '', items: [], near: null }; white.needsUpdate = true;
+    var G = o.globe, N = o.items.length, size = o.mobile ? 128 : 256, LAY = 84, white = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1), X = { ready: 0, error: '', items: [], near: null }; white.needsUpdate = true;
     function arr(srgb) { var t = new T.DataArrayTexture(new Uint8Array(size * size * 4 * LAY), size, size, LAY); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = o.mobile ? 2 : 6; if (srgb) t.colorSpace = T.SRGBColorSpace; return t; }
     var A = arr(true), B = arr(false), used = {}, top = 0, par = new Float32Array(28 * 48 * N), parT = new T.DataTexture(par, 7, 48 * N, T.RGBAFormat, T.FloatType), leafMap = null, uM = []; for (var i = 0; i < N; i++) uM.push(new T.Matrix4().makeScale(0, 0, 0));
     var C = { tA: { value: A }, tN: { value: B }, tMac: { value: white }, tPar: { value: parT }, uM: { value: uM } };
     /* 하늘빛: 위는 푸른 하늘, 아래는 어두운 땅 */
     (function () { var s = new T.Scene(), g = new T.SphereGeometry(5, 24, 16), c = [], p = g.attributes.position; for (var i = 0; i < p.count; i++) { var y = p.getY(i) / 5, k = Math.max(0, y), q = new T.Color().setRGB(.16, .18, .22).lerp(new T.Color().setRGB(.62, .78, 1.1), Math.pow(k, .6)); if (y > .55 && p.getX(i) > 0) q.add(new T.Color(1.6, 1.4, 1.1)); c.push(q.r, q.g, q.b); } g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); s.add(new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide }))); var m = new T.PMREMGenerator(G.renderer); G.models.environment = m.fromScene(s, .04).texture; G.models.environmentIntensity = .85; m.dispose(); })();
 
-    function material(leaf, batch, U) {
-      var m = new T.MeshStandardMaterial({ map: leaf && leafMap || white, roughness: 1, metalness: 0, side: T.DoubleSide }); if (leaf) m.defines.AA_LEAF = 1; if (batch) m.defines.OE_BATCH = 1;
+    function material(leaf, batch, U, glass) {
+      var m = new T.MeshStandardMaterial({ map: leaf && leafMap || white, roughness: 1, metalness: 0, side: T.DoubleSide }); if (leaf) m.defines.AA_LEAF = 1; if (batch) m.defines.OE_BATCH = 1; if (glass) { m.defines.AA_GLASS = 1; m.transparent = true; m.depthWrite = false; m.forceSinglePass = true; }
       m.onBeforeCompile = function (h) { Object.assign(h.uniforms, C, U); h.vertexShader = V_HEAD + h.vertexShader.replace('#include <beginnormal_vertex>', '#include <beginnormal_vertex>\n' + V_NORM).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + V_POS);
         h.fragmentShader = h.fragmentShader.replace('#include <common>', '#include <common>\n' + F_HEAD).replace('#include <map_fragment>', F_MAP).replace('#include <alphatest_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=clamp(mix(aaNR.b*P6.w,.95,max(aaMoss,aaD)),.05,1.);').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=clamp(P0.a*aaNR.a*(1.-aaD),0.,1.);').replace('#include <normal_fragment_maps>', leaf ? '' : F_NRM).replace('#include <aomap_fragment>', F_LIT).replace('#include <emissivemap_fragment>', leaf ? '' : 'totalEmissiveRadiance+=aaT.rgb*aaT.rgb*P0.rgb*P4.w*P6.z;'); };
-      m.customProgramCacheKey = function () { return 'oe-' + (leaf ? 'leaf' : 'body') + (batch ? '-batch' : ''); }; return m;
+      m.customProgramCacheKey = function () { return 'oe-' + (glass ? 'glass' : leaf ? 'leaf' : 'body') + (batch ? '-batch' : ''); }; return m;
     }
 
     /* ───── 먼 덩어리 ───── 모형이 도착할 때마다 뒤에 이어 붙인다 */
@@ -75,7 +76,7 @@
       for (var i in r.mats) { var m = r.mats[i], at = (e.n * 48 + +i) * 28; par.set(m.p, at); par[at + 23] = used[pre + m.t] || 0; } parT.needsUpdate = true;
     }
 
-    /* ───── 열두 점 ───── */
+    /* ───── 열세 점 ───── */
     var left = o.items.length; o.items.forEach(function (q, n) { var e = { id: q.id, n: n, lat: q.lat, lon: q.lon, lit: q.id === 'moby-dick' || q.id === 'nautilus', at: G.xyz(q.lon, q.lat), k: 0, want: 0, m: new T.Matrix4(), obj: null, used: 0, tris: 0 }; X.items.push(e); X[q.id] = e; });
     X.start = function () {
       var c = G.cam.position; Lane('lit'); for (var i = 0; i < (o.mobile ? 2 : 3); i++) Lane('mon');
@@ -87,7 +88,7 @@
       if (e.busy || e.obj && e.lod <= l) return; e.busy = true; ask(e, [l], { vol: true, macro: false }, function (r) {
         rows(e, r); drop(X.near); drop(e); var v = r.vol, v3 = function (a) { return { value: new T.Vector3(a[0], a[1], a[2]) }; }, t = new T.Data3DTexture(v.spot.data, v.spot.w, v.spot.h, v.spot.d); t.format = T.RGFormat; t.type = T.UnsignedByteType; t.minFilter = T.LinearMipmapLinearFilter; t.magFilter = T.LinearFilter; t.generateMipmaps = true; t.unpackAlignment = 1; t.needsUpdate = true;
         var U = { tVol: { value: t }, uMin: v3(v.min), uInv: v3(v.inv), uCell: { value: v.cell }, uSunL: { value: new T.Vector3(.46, .68, .57).normalize() } }, P = new Float32Array(par.buffer.slice(e.n * 48 * 112, (e.n + 1) * 48 * 112)), pt = new T.DataTexture(P, 7, 48, T.RGBAFormat, T.FloatType); pt.needsUpdate = true; U.tPar = { value: pt };
-        var O = new T.Group(); O.matrixAutoUpdate = false; e.draws = 0; e.ntris = 0; var two = r.lods[l]; for (var k in two) { var g = two[k], q = new T.BufferGeometry(), ib = new T.InterleavedBuffer(g.n, 4); q.setAttribute('position', new T.BufferAttribute(g.p, 3)); q.setAttribute('normal', new T.InterleavedBufferAttribute(ib, 3, 0, true)); q.setAttribute('aMat', new T.InterleavedBufferAttribute(ib, 1, 3)); q.setAttribute('uv', new T.BufferAttribute(g.u, 2)); q.setAttribute('aTint', new T.BufferAttribute(g.c, 4, true)); q.setIndex(new T.BufferAttribute(g.i, 1)); var x = new T.Mesh(q, material(k === 'leaf', false, U)); x.frustumCulled = false; O.add(x); e.draws++; e.ntris += g.i.length / 3; }
+        var O = new T.Group(); O.matrixAutoUpdate = false; e.draws = 0; e.ntris = 0; var two = r.lods[l]; for (var k in two) { var g = two[k], q = new T.BufferGeometry(), ib = new T.InterleavedBuffer(g.n, 4); q.setAttribute('position', new T.BufferAttribute(g.p, 3)); q.setAttribute('normal', new T.InterleavedBufferAttribute(ib, 3, 0, true)); q.setAttribute('aMat', new T.InterleavedBufferAttribute(ib, 1, 3)); q.setAttribute('uv', new T.BufferAttribute(g.u, 2)); q.setAttribute('aTint', new T.BufferAttribute(g.c, 4, true)); q.setIndex(new T.BufferAttribute(g.i, 1)); var x = new T.Mesh(q, material(k === 'leaf', false, U, e.id === 'louvre' && k === 'two')); x.frustumCulled = false; if (k === 'two') x.renderOrder = 1; O.add(x); e.draws++; e.ntris += g.i.length / 3; }
         e.obj = O; e.lod = l; e.res = [t, pt]; X.near = e; O.visible = false; G.models.add(O);
       }, function () { e.busy = false; G.touch(); });
     }

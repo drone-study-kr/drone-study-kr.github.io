@@ -1,8 +1,8 @@
 {
  "batch": {
   "draws": 2,
-  "tris": 178225,
-  "models": 12
+  "tris": 182285,
+  "models": 13
  },
  "near": {
   "colosseum": {
@@ -52,6 +52,10 @@
   "greatwall": {
    "draws": 2,
    "tris": 21706
+  },
+  "louvre": {
+   "draws": 2,
+   "tris": 15817
   }
  }
 }
