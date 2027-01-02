@@ -20,7 +20,7 @@
      <script src="…/assets/shell/usn-window.js?v=1.0" defer></script>
      USN_WIN.add({ id, el, name:함수, before:닫기 단추, group:원래 [− ↺ +] 요소(없으면 새로 만든다), scale:함수, hide:함수, show:함수, changed:함수 })
      USN_WIN.stage({ sel:'명도를 줄 그림판의 CSS 선택자', less, home, more, state:함수 → { min, max, base } })
-     유물 팝업(assets/heritage/usn-heritage.js)은 여기서 저절로 붙인다
+     유물 · 인물 팝업(assets/heritage/usn-heritage.js)과 위인 연표(assets/people/usn-people.js)는 여기서 저절로 붙인다
    자리   --usn-stg-l · --usn-stg-b(무대 묶음의 왼쪽 · 아래), --usn-tab-l · --usn-tab-b(탭). 그 편의 CSS 에서 정한다 */
 (function(w,d){
 'use strict';
@@ -84,6 +84,7 @@ var css=el('style'); css.id='usn-window-css'; css.textContent=
 /* 낮은 화면: 비어 있는 머리줄은 접고 [_][×]만 오른쪽 위에 남긴다 */
 '@media(max-height:520px){#usnPop .usn-her.usn-win .usn-her-h{position:absolute;right:0;top:0;z-index:1;padding:4px;border:0}#usnPop .usn-her.usn-win .usn-her-n{padding-right:78px}}html.ux-land #usnPop .usn-her.usn-win .usn-her-h{position:absolute;right:0;top:0;z-index:1;padding:4px;border:0}html.ux-land #usnPop .usn-her.usn-win .usn-her-n{padding-right:78px}'+
 '@media(min-width:1000px) and (min-height:521px){html.usn-win-on #usnPop .usn-her.usn-her.usn-her{bottom:auto;width:min(calc(420px*max(1,var(--her-k,1))),calc(100% - 56px));max-height:min(78%,calc(620px*max(1,var(--her-k,1))))}}'+
+'html.usn-win-on .usn-pp-l{padding-bottom:calc(var(--usn-ws,40px) + 8px + env(safe-area-inset-bottom,0px))}html.usn-win-on .usn-pp-w{width:min(calc(720px*max(1,var(--usn-w-k,1))),100%)}.usn-pp-w .usn-pp-b>*{zoom:var(--usn-w-k,1)}'+
 '@media(prefers-reduced-motion:reduce){#usnWin,#usnWin *{transition:none!important;animation:none!important}}@media print{#usnWin,.usn-win-f{display:none!important}}';
 d.head.appendChild(css); root.classList.add('usn-win-on');
 var R=el('div'); R.id='usnWin'; var tabs=el('div','usn-tabs'); R.appendChild(tabs); root.appendChild(R);
@@ -104,7 +105,7 @@ var W={}, order=[];
 function add(o){
   if(!o||!o.id||!o.el) return null; var q=W[o.id];
   if(q&&q.el===o.el) return q; if(!q){ q=W[o.id]={id:o.id}; order.push(q); }
-  for(var k in o) q[k]=o[k];
+  for(var k in o) q[k]=o[k]; q.k=0;
   q.el.classList.add('usn-win'); q.el.setAttribute('data-usn-win',q.id);
   q.f=el('div','usn-win-f'); q.f.setAttribute('role','group');
   if(!q.group){ q.g=el('span','usn-win-g'); q.b=['less','home','more'].map(function(x,i){ var b=btn(x,function(){ size(q,i-1); }); q.g.appendChild(b); return b; }); } else { q.g=q.group; q.b=null; }
@@ -150,6 +151,10 @@ w.addEventListener('storage',function(e){ if(e.key!==KEY) return; try{ DB=JSON.p
       hide:function(){ var s={id:USN_HERITAGE.state().open,up:e.classList.contains('up')}; USN_HERITAGE.close(); return s; }, show:function(s){ USN_HERITAGE.open(s.id); var b=$('#usnPop .usn-her'); if(b) b.classList.toggle('up',s.up); look(); } }); }
   new MutationObserver(look).observe(P,{childList:true}); look();
 })(0);
+/* ═ 위인 연표(assets/people/usn-people.js) ═  역시 열 때마다 새로 만들어진다. 초상을 누르면 뜨는 사람 팝업은 위의 유물 팝업과 같은 창이다 */
+function ppl(){ var e=$('.usn-pp-l .usn-pp-w:not(.usn-win)'); if(!e||!w.USN_PEOPLE) return;
+  add({ id:'people', el:e, before:$('.usn-pp-x',e), name:function(){ return e.getAttribute('aria-label')||''; }, seen:function(){ var x=$('.usn-pp-w'); return !!x&&!!x.getClientRects().length; }, scroll:function(){ return $('.usn-pp-w .usn-pp-b'); }, hide:function(){ USN_PEOPLE.close(); }, show:function(){ USN_PEOPLE.list(); ppl(); } }); }
+new MutationObserver(ppl).observe(root,{childList:true});
 
 light();
 w.USN_WIN={ version:'1.0', key:KEY, add:add, stage:stage, light:lum,

@@ -126,7 +126,7 @@ function sTl(){ var h=el('h2'), s=frame('tl',h); s.h=h; s.ord=el('div','z-seg z-
 /* 처음 열거나 장면이 바뀌면 지금 장면으로 가고, 같은 장면에서 다시 그릴 때는 읽던 곳을 지킨다 */
 function fillTl(fresh){
   var s=ui.s.tl, was=s.b.scrollTop, c=w.ROME?ROME.cur():-1, q=w.ROME&&ROME.seq?ROME.seq():[]; s.l.textContent='';
-  q.forEach(function(i){ var S=ROME.scene(i,undefined,true)||ROME.scene(i), st=$('#steps .step[data-era="'+i+'"]'), y=st&&st.getAttribute('data-y')||S.stepYear||S.tagYear, b=btn('','',function(){ tap('#steps .step[data-era="'+i+'"]'); sheet(''); },0); b.innerHTML='<i></i><span></span>'; $('i',b).textContent=y; $('span',b).textContent=bare(String(S.title).split(' — ')[0],y+' '+S.tagYear); if(i===c) b.setAttribute('aria-current','true'); var l=el('li'); l.appendChild(b); s.l.appendChild(l); });
+  q.forEach(function(i){ var S=ROME.scene(i,undefined,true)||ROME.scene(i), st=$('#steps .step[data-era="'+i+'"]'), y=st&&st.getAttribute('data-y')||S.stepYear||S.tagYear, b=btn('','',function(){ tap('#steps .step[data-era="'+i+'"]'); sheet(''); },0); b.innerHTML='<i></i><span></span>'; $('i',b).textContent=y; $('span',b).textContent=bare(String(S.title).split(' — ')[0],y+' '+S.tagYear); if(w.USN_PEOPLE) USN_PEOPLE.dots(b,i); if(i===c) b.setAttribute('aria-current','true'); var l=el('li'); l.appendChild(b); s.l.appendChild(l); });
   /* 장면 순서(스토리순 · 연대순): 원래 단추를 대신 누른다 */
   s.ord.textContent=''; var o=$$('#mvOrder button'); s.ord.hidden=!o.length; o.forEach(function(x){ var b=btn('','',function(){ x.click(); fillTl(); }); b.setAttribute('role','radio'); b.setAttribute('aria-checked',x.getAttribute('aria-checked')); b.textContent=x.textContent; s.ord.appendChild(b); });
   text(s.sub,$('.usn-now .usn-k')?$('.usn-now .usn-k').textContent:'');

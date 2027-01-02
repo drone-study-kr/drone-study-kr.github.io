@@ -23,9 +23,10 @@ HIT, RATIO, MOVE = 40, 4.5, 1.5                                  # 누르는 자
 # 편: 준비됐는지, 창(아이디 → 여는 법 · 글을 재는 곳), 무대 묶음을 보이게 하는 법
 PAGES = {
     'roman-empire-map.html': dict(
-        ready="window.USN_WIN && USN_WIN.state().stage && USN_WIN.state().wins.length >= 2 && window.USN_HERITAGE && USN_HERITAGE.state().ready && !document.documentElement.classList.contains('us-boot') && document.querySelector('#zen .z-year').textContent",
-        wins={'zen-study': ("USN_ZEN.sheet('study')", '#zen-study .ctitle,#zen-study .lede,#zen-study .kicker'), 'zen-tl': ("USN_ZEN.sheet('tl')", '#zen-tl .z-list i,#zen-tl .z-list span'), 'her': ("USN_HERITAGE.open('colosseum')", '.usn-her-n,.usn-her-y,.usn-her-d,.usn-her-s')},
-        clear="USN_ZEN.sheet('');USN_HERITAGE.close();USN_ZEN.wake()", explore=True, wake='USN_ZEN.wake()',
+        ready="window.USN_WIN && USN_WIN.state().stage && USN_WIN.state().wins.length >= 2 && window.USN_HERITAGE && USN_HERITAGE.state().ready && window.USN_PEOPLE && USN_PEOPLE.count() && !document.documentElement.classList.contains('us-boot') && document.querySelector('#zen .z-year').textContent",
+        wins={'zen-study': ("USN_ZEN.sheet('study')", '#zen-study .ctitle,#zen-study .lede,#zen-study .kicker'), 'zen-tl': ("USN_ZEN.sheet('tl')", '#zen-tl .z-list i,#zen-tl .z-list span'), 'her': ("USN_HERITAGE.open('colosseum')", '.usn-her-n,.usn-her-y,.usn-her-d,.usn-her-s'),
+              'her|who': ("USN_PEOPLE.open('caesar')||USN_PEOPLE.open(Object.keys(USN_PEOPLE.data()).find(k=>/lbrutus|camillus|pyrrhus/.test(k)))", '.usn-her-n,.usn-her-y,.usn-her-d,.usn-her-s'), 'people': ("USN_PEOPLE.list()", '.usn-pp-h div,.usn-pp-h small,.usn-pp-y b,.usn-pp-y span,.usn-pp-r span')},
+        clear="USN_ZEN.sheet('');USN_HERITAGE.close();USN_PEOPLE.close();USN_ZEN.wake()", explore=True, wake='USN_ZEN.wake()',
         size="MV2.current() === 'explore' ? 1 / (EXPLORATION_GLOBE.v2.pose()[2] - 1) : parseFloat(document.querySelector('#zen .usn-zoom button:nth-child(2)').textContent)",
         play="document.querySelector('#gvPlay').click()", clock="(() => { const s = USAN_DGATE.state(), a = document.querySelector('#docentAudio'); return a && !a.paused ? ['a' + s.scene, a.currentTime, true] : ['g' + s.scene, s.pct, s.playing]; })()"),
     'one-earth/index.html': dict(
@@ -43,7 +44,7 @@ LOOK = "id=>{" + COMMON + r"""const e=document.querySelector('.usn-win[data-usn-
  const one=b=>b&&vis(b)?{b:box(b),hit:hit(b)||b.disabled}:null;return {W,H,box:box(e),size:(g||[]).map(one),lum:one(l),min:one(m),close:one(x),sign:s?box(s):null,foot:f?box(f):null,inner:f?f.scrollWidth-f.clientWidth:0,level:f?[...f.querySelectorAll('.usn-win-g button,[data-w=lum]')].filter(vis).map(b=>{const s=b.querySelector('svg');if(s)return (s.getBoundingClientRect().top+s.getBoundingClientRect().bottom)/2;const c=getComputedStyle(b,'::before'),r=b.getBoundingClientRect();return c.position==='absolute'?(r.top+r.bottom)/2:r.top+parseFloat(c.height)/2}):[],under:[...document.querySelectorAll('.lb')].filter(vis).filter(t=>{const a=box(t),z=box(e);return Math.min(a[2],z[2])-Math.max(a[0],z[0])>2&&Math.min(a[3],z[3])-Math.max(a[1],z[1])>2}).map(t=>t.textContent.slice(0,12)),k:+(e.style.getPropertyValue('--usn-w-k')||1)}}"""
 # 화면 위에 떠 있는 탭 · 무대 묶음이 다른 단추 · 글과 겹치는지. 지도 그림 안의 지명 · 핀은 그림이 비켜 서는 것이라 따로 본다
 LAP = "()=>{" + COMMON + r"""const mine=[...document.querySelectorAll('#usnWin .usn-tab,#usnWin .usn-stg')].filter(vis),out=[],cap=window.USN_CAP&&USN_CAP.rect&&USN_CAP.rect('cap');
- const other=[...document.querySelectorAll('button,a[href],input,.usn-wm,.usn-src,#zen .z-now,#zen .z-bar,.usn-scene-note,#speechBar.on,#ttl,#mode,#time,#hint,#note,.pane,.lb,#aT,#aM,.z-sheet,.usn-her')].filter(e=>!e.closest('#usnWin,#globeOverlay,.globe-overlay,.usn-hk')&&vis(e)&&(r=>r.width>4&&r.height>4)(e.getBoundingClientRect()));
+ const other=[...document.querySelectorAll('button,a[href],input,.usn-wm,.usn-src,#zen .z-now,#zen .z-bar,.usn-scene-note,#speechBar.on,#ttl,#mode,#time,#hint,#note,.pane,.lb,#aT,#aM,.z-sheet,.usn-her,.usn-pp-w')].filter(e=>!e.closest('#usnWin,#globeOverlay,.globe-overlay,.usn-hk')&&vis(e)&&(r=>r.width>4&&r.height>4)(e.getBoundingClientRect()));
  const cut=e=>{let a=box(e);for(let n=e.parentElement;n&&n!==document.body;n=n.parentElement){const c=getComputedStyle(n);if(/hidden|auto|scroll/.test(c.overflowX+c.overflowY)){const q=box(n);a=[Math.max(a[0],q[0]),Math.max(a[1],q[1]),Math.min(a[2],q[2]),Math.min(a[3],q[3])]}}return a};
  const on=(a,b)=>Math.min(a[2],b[2])-Math.max(a[0],b[0])>1&&Math.min(a[3],b[3])-Math.max(a[1],b[1])>1;
  mine.forEach((m,i)=>{const a=box(m);if(a[0]<-1||a[1]<-1||a[2]>W+1||a[3]>H+1)out.push(nm(m)+' 화면 밖');other.forEach(e=>{if(on(a,cut(e)))out.push(nm(m)+' × '+nm(e))});if(cap&&on(a,[cap.l,cap.t,cap.r,cap.b]))out.push(nm(m)+' × 자막');mine.slice(i+1).forEach(n=>{if(on(a,box(n)))out.push(nm(m)+' × '+nm(n))});
@@ -183,7 +184,8 @@ async def page_scan(pw, base, path, chrome='', shot='', log=None, langs=LANGS, v
                         await p.wait_for_timeout(1500)
                     await p.evaluate('()=>{window.__watch=1}')
                     t0 = await p.evaluate(P['clock'])
-                for i, (js, ink) in P['wins'].items():
+                for i0, (js, ink) in P['wins'].items():
+                    i = i0.split('|')[0]                              # 같은 창을 쓰는 다른 내용(her|who = 인물)
                     q = '.usn-win[data-usn-win="%s"] ' % i
                     await p.evaluate(js)
                     await rest()
@@ -288,7 +290,7 @@ async def page_scan(pw, base, path, chrome='', shot='', log=None, langs=LANGS, v
                     await p.wait_for_timeout(600)
                     t1, n = await p.evaluate(P['clock']), await p.evaluate('()=>window.__paused')
                     add(['조작하는 동안 pause() %d회' % n] if n else [], '')
-                    add(['조작하는 동안 재생이 멈추거나 되감김 %s → %s' % (t0, t1)] if not t1[2] or t1[0] == t0[0] and t1[1] <= t0[1] else [], '')
+                    add(['조작하는 동안 재생이 멈추거나 되감김 %s → %s' % (t0, t1)] if not t1[2] and not (t1[0][0] == 'g' and t1[1] >= 99.5) or t1[0] == t0[0] and t1[1] <= t0[1] else [], '')   # 그 장면이 끝까지 재생된 것(100%)은 멈춘 것이 아니다
                 if P.get('run') and l == langs[0]:                 # 연도 재생 중에 무대 단추를 모두 눌러도 이어진다
                     await p.evaluate(P['run'][0])
                     await p.wait_for_timeout(1200)
