@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 """북유럽 신화 '아홉 세계' 대륙의 지형을 만든다(가상의 땅. 실제 지리도, 다른 작품의 지도도 쓰지 않는다)
 
-  python3 scripts/build_myth_norse_world.py             assets/myth-norse/world/ 의 지형 자료를 쓴다(약 5분)
+  python3 scripts/build_myth_norse_world.py             assets/myth-norse/atlas/ 의 지형 자료를 쓴다(약 5분)
   필요한 것: numpy scipy pillow numba contourpy (만들 때만. 화면은 아무것도 더 부르지 않는다)
 
 순서: 대륙의 자리(WORLDS) → 산줄기(RIDGES)를 따라 땅을 밀어 올림 → 비가 깎은 골짜기(하천 침식) → 화산·고원·빙상
@@ -18,7 +18,7 @@ from numba import njit, prange
 import contourpy
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-OUT = os.path.join(ROOT, 'assets', 'myth-norse', 'world')
+OUT = os.path.join(ROOT, 'assets', 'myth-norse', 'atlas')
 BOX = (-34.0, -26.0, 34.0, 26.0)
 SX, SY = BOX[2] - BOX[0], BOX[3] - BOX[1]
 W0, H0 = 1536, 1175                    # 침식을 푸는 칸

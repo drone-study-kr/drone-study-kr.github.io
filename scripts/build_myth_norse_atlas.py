@@ -2,16 +2,16 @@
 # -*- coding: utf-8 -*-
 """북유럽 신화 대지도의 글·지명·장면별 이동 경로 원본
 
-  python3 scripts/build_myth_norse_atlas.py            assets/myth-norse/world/ 의 atlas.json · norse.json · engine.json 을 쓴다
+  python3 scripts/build_myth_norse_atlas.py            assets/myth-norse/atlas/ 의 atlas.json · norse.json · engine.json 을 쓴다
   python3 scripts/build_myth_norse_atlas.py --check    세 파일이 이 원본과 같은지만 본다
 
 세계와 장면의 제목·설명·출처는 assets/myth-norse/norse.json 에 있고 여기에는 대지도에만 있는 것을 둔다.
-경로는 지나는 점만 적으면 curve() 가 부드럽게 잇는다. [경도, 위도]는 가상의 지도 좌표다. 규격은 docs/MYTH_NORSE_SPEC.md 7장.
+경로는 지나는 점만 적으면 curve() 가 부드럽게 잇는다. [경도, 위도]는 가상의 지도 좌표다. 규격은 docs/MYTH_NORSE_SPEC.md 8장.
 """
 import json, os, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-OUT = os.path.join(ROOT, 'assets', 'myth-norse', 'world')
+OUT = os.path.join(ROOT, 'assets', 'myth-norse', 'atlas')
 DIFF = []
 
 
