@@ -1,19 +1,19 @@
 # 갤러리의 지도 시연 자료를 굽는다: python3 assets/commander-2d/tools/bake-demo.py <land-50m.json> <10편 JSON 폴더>
 # 해안선: Natural Earth 1:50m(퍼블릭 도메인, npm world-atlas). 길: feat/history-10-specs 의 경로를 그대로 쓴다
-import json, sys, os, math
-topo, spec = json.load(open(sys.argv[1])), sys.argv[2]; here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..', '..', '..')
-sx, sy = topo['transform']['scale']; tx, ty = topo['transform']['translate']; arcs = []
-for a in topo['arcs']:
-    x = y = 0; o = []
-    for p in a: x += p[0]; y += p[1]; o.append((x * sx + tx, y * sy + ty))
-    arcs.append(o)
-def ring(ix):
-    o = []
-    for i in ix: a = arcs[i] if i >= 0 else arcs[~i][::-1]; o += a[1:] if o else a
-    return o
-rings = []
-for g in topo['objects']['land']['geometries']:
-    for poly in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]): rings += [ring(r) for r in poly]
+import json, sys, os, math, re, subprocess
+spec = sys.argv[2]; here = os.path.dirname(os.path.abspath(__file__)); root = os.path.join(here, '..', '..', '..')
+def load(f):
+    topo = json.load(open(f)); sx, sy = topo['transform']['scale']; tx, ty = topo['transform']['translate']; arcs = []
+    for a in topo['arcs']:
+        x = y = 0; o = []
+        for p in a: x += p[0]; y += p[1]; o.append((x * sx + tx, y * sy + ty))
+        arcs.append(o)
+    def ring(ix):
+        o = []
+        for i in ix: a = arcs[i] if i >= 0 else arcs[~i][::-1]; o += a[1:] if o else a
+        return o
+    return [ring(r) for g in topo['objects']['land']['geometries'] for poly in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]) for r in poly]
+rings = load(sys.argv[1])
 def clip(P, b):
     for ax, lim, sgn in ((0, b[0], 1), (0, b[2], -1), (1, b[1], 1), (1, b[3], -1)):
         o = []
@@ -56,4 +56,36 @@ for D in DEMO:
     for u, k, n in D['stand']: seg.append([u, n - 1, 0, 100, 0, [*ll(k), *ll(k)], S['factions']['jos']['color']])
     out.append(dict(id=D['id'], box=b, land=land, scenes=[[s['years'][0], [s['title'][l] for l in ('ko', 'en', 'ja', 'zh-TW', 'zh-CN')]] for s in sc], seg=seg, pins=[[i, *[round(v, 3) for v in ll(q)]] for i, q in D['pins']]))
     print(D['id'], '해안선 점', sum(len(x) // 2 for x in land), '길', len(seg))
+# 세계: 모든 시대의 핀(유적 자료의 좌표)과 땅의 장수(그 사람이 나오는 첫 장면의 핀 좌표). 해안선은 1:50m 을 성기게
+js = subprocess.run(['node', '-e', "const fs=require('fs'),vm=require('vm'),c={};vm.createContext(c);for(const f of ['data.js'])vm.runInContext(fs.readFileSync(process.argv[1]+'/'+f,'utf8'),c);const D=c.C2D_DATA;console.log(JSON.stringify({c:D.commanders.map(x=>[x.id,x.n[0],x.n[1],x.works]),p:D.pins.filter(x=>x.ll).map(x=>[x.id,Object.values(x.ll)[0]])}))", os.path.join(here, '..')], capture_output=True, text=True, check=True).stdout; cat = json.loads(js); who = []
+OLD = {w: json.load(open(f'{root}/episodes/{w}/episode.json')) for w in os.listdir(f'{root}/episodes') if os.path.exists(f'{root}/episodes/{w}/episode.json')}
+def spot(ko, en, works):
+    for w in works:
+        if w in OLD:
+            for s in OLD[w]['scenes']:
+                for q in s.get('pins') or []:
+                    if ko in (q.get('people') or '') and q.get('ll'): return q['ll']
+        else:
+            S = json.load(open(f'{spec}/{w}.json'))
+            for s in S['scenes']:
+                if re.search(r'\b' + re.escape(en) + r'\b', s['title']['en'] + ' ' + s['text']['en']) and s['pins']: return S['places'][s['pins'][-1]['place']]['ll']
+for i, ko, en, works in cat['c']:
+    q = spot(ko, en, works)
+    if q: who.append([i, 0, 0, 100, 0, [round(v, 2) for v in q] * 2, '#b59455'])
+land = []
+for r in rings:
+    u = [r[0]]                                                            # 날짜변경선을 넘는 땅은 이어 편 뒤 양쪽에서 자른다
+    for x, y in r[1:]:
+        while x - u[-1][0] > 180: x -= 360
+        while x - u[-1][0] < -180: x += 360
+        u.append((x, y))
+    if max(y for _, y in u) < -60: continue
+    for sh in (-360, 0, 360):
+        c = clip([(x + sh, y) for x, y in u], [-180, -60, 180, 84]); t = thin(c, .1) if len(c) > 3 else []
+        if len(t) > 3 and area(c) > .25: land.append([round(v, 2) for q in t for v in q])
+out.append(dict(id='world', box=[-168, -54, 178, 74], land=land, scenes=[[None, ['모든 시대', 'All eras', 'すべての時代', '所有時代', '所有时代']]], seg=who, pins=[[i, round(l[0], 3), round(l[1], 3)] for i, l in cat['p']])); print('world 해안선 점', sum(len(x) // 2 for x in land), '장수', len(who), '핀', len(cat['p']))
+# 편 색도 그림과 같은 톤으로
+cols = sorted({g[6] for d in out for g in d['seg']}); T = dict(l.split(' → ') for l in subprocess.run(['node', os.path.join(here, 'tone.mjs'), *cols], capture_output=True, text=True, check=True).stdout.strip().split('\n'))
+for d in out[:-1]:
+    for g in d['seg']: g[6] = T[g[6]]
 open(os.path.join(here, '..', 'demo-map.js'), 'w').write('/* 우산노트 · commander-2d 갤러리의 지도 시연 자료. tools/bake-demo.py 가 만든다. 해안선: Natural Earth 1:50m(퍼블릭 도메인) */\nwindow.C2D_DEMO=' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';\n')
