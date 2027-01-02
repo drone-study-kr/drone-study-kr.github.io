@@ -10,12 +10,12 @@
 | `lat` | -90 ~ 90 | 위도(WGS 84, 도) |
 | `lon` | -180 ~ 180 | 경도(WGS 84, 도) |
 | `country` | ISO 3166-1 alpha-2 | **지금** 그 자리가 속한 나라. 바다는 `XZ`, 예루살렘은 `XJ` |
-| `category` | `heritage` `art` `literature` `battle` `science` `exploration` | 유적/건축, 그림/미술, 문학, 전투, 과학, 탐험 |
-| `year` | 정수, 0 없음 | 차례를 세우는 해. 기원전은 음수. 문학은 첫 발표 연도, 건축은 완공 연도. 화면에는 이 숫자가 아니라 원본의 때를 적은 글을 보인다 |
+| `category` | `heritage` `museum` `port` `art` `literature` `battle` `science` `exploration` | 유적/건축, 박물관, 항구, 그림/미술, 문학, 전투, 과학, 탐험 |
+| `year` | 정수, 0 없음 | 차례를 세우는 해. 기원전은 음수. 문학은 첫 발표 연도, 건축은 완공 연도, 박물관은 일반에 처음 공개한 해(설립이나 이전이 다른 해이면 설명에 적는다). 화면에는 이 숫자가 아니라 원본의 때를 적은 글을 보인다 |
 | `source` | `usn:<작품>#<장면>` 또는 `https://…` | 글과 연도를 확인할 수 있는 곳 |
 | `certainty` | `exact` `approx` `inferred` | 아래 표 |
 
-덧붙일 수 있는 칸: `also`(함께 보여 줄 나라 목록), `m`(3D 모형 이름), `h`(여는 작품 주소), `noyear`(때를 적지 않음), `new`(사람의 확인을 기다리는 새 글).
+덧붙일 수 있는 칸: `fiction`(1이면 이야기가 지어낸 곳이거나 이야기 속 사건의 자리를 어림해 놓은 곳. 문학이면서 `inferred`인 항목에만 쓴다), `also`(함께 보여 줄 나라 목록), `hold`(박물관만: 이미 있는 항목 가운데 그곳의 소장품), `site`(박물관만: 그 자리에 선 유적), `m`(3D 모형 이름), `h`(여는 작품 주소), `noyear`(때를 적지 않음), `new`(사람의 확인을 기다리는 새 글).
 
 ## `certainty` — 좌표를 얼마나 믿을 수 있는가
 
@@ -24,6 +24,17 @@
 | `exact` | 지금 남아 있거나 발굴로 확인된 그 자리. 오차 1km 안 | 속이 찬 핀 |
 | `approx` | 도시, 싸움터, 바다를 대표하는 자리 | 속이 찬 핀 |
 | `inferred` | 전승이나 연구로 놓은 자리. 다른 의견이 있다 | 속이 빈 고리 |
+| `inferred` + `fiction` | 이야기 속의 자리 | 속이 빈 마름모 |
+
+화면의 배지는 셋이다. 글을 따로 적지 않고 위의 두 칸에서 셈한다.
+
+| 배지 | 조건 | 지금 |
+|---|---|---|
+| 실재 | `exact`, `approx` | 477점 |
+| 추정 | `inferred` | 36점 |
+| 문학적 가상 | `inferred`이면서 `fiction` | 23점(`tools/build_items.py`의 `FICTION`. 설명 글에 그렇게 적혀 있는 것만 고른다) |
+
+소설에 나와도 실제로 있는 곳(런던, 샤토 디프)은 실재, 실제 사건의 자리를 두고 의견이 갈리는 곳(적벽, 장판파)은 추정이다.
 
 이야기 속에만 있어 좌표가 없는 곳(문학 지도의 `imagined`)은 지구본에 세우지 않는다.
 
@@ -35,8 +46,14 @@
 - **크림반도**: 유엔 총회 결의 68/262에 맞춰 우크라이나.
 - 국경에 선 산(몽블랑, 에베레스트)은 `also`로 두 나라에 함께 보인다.
 
+## 박물관 (`category: museum`)
+
+- 글과 좌표는 단일 허브 `assets/hub/hub.json`에만 적는다(`docs/UNIFIED_HUB.md`). `one-earth/data/museums.json`은 거기서 나온다. 핀은 신전 그림이 든 큰 원이고, 그 안의 `certainty`는 늘 `exact`이다.
+- 대표 소장품은 `tools/build_items.py`의 `museum_links`가 이미 있는 그림과 유물에서 저절로 찾는다: ① '곳'에 박물관 이름(`alias`)이 적힌 것 ② 출처가 그 박물관의 사이트(`host`)인 것 ③ 발굴지에 핀이 서서 자동으로 찾을 수 없는 것은 `keep`에 적은 것. 박물관 자리 250m 안의 유적은 `site`로 잇는다. 그림이나 유물을 새로 더하면 다음에 만들 때 함께 이어진다.
+- 아직 항목이 없는 소장품은 `hl`에 이름과 때만 5개국어로 적는다. `text-<언어>.json`의 다섯째 칸으로 나간다. 연대에 의견이 갈리면 세기로만 적는다.
+
 ## 항목을 더하는 법
 
-1. 글과 연도는 원본(작품, 단어장, `assets/monuments/data/`, `one-earth/data/art.json`)에 적고, `tools/build_items.py`에는 좌표와 칸만 적는다.
+1. 유적·문화재·박물관·항구·명화는 `assets/hub/hub.json`에 적고 `python3 scripts/hub.py sync`를 돌린다. 그 밖(전투·과학·탐험·문학)은 원본(작품, 단어장)에 적고, `tools/build_items.py`에는 좌표와 칸만 적는다.
 2. `python3 one-earth/tools/build_items.py` → `data/items.json`, `data/text-<언어>.json`
 3. `python3 one-earth/tools/check_items.py`

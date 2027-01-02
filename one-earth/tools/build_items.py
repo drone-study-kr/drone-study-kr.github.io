@@ -3,10 +3,12 @@
 
 새 사실을 여기서 적지 않는다. 글과 연도는 이미 공개된 원본에서 읽고, 이 파일에는 '무엇을 어느 칸에 넣는가'와 좌표만 적는다.
   유적/건축  assets/monuments/data/*.json(글은 assets/heritage/heritage.json) · 세계 10대 건축물 · 사라진 고대 도시 · 내 연표의 유적
-  그림/미술  one-earth/data/art.json(사람의 확인이 필요한 새 글) · 100대 발명의 동굴 벽화
+  그림/미술  one-earth/data/art.json(사람이 2027-01-02에 확인) · 100대 발명의 동굴 벽화
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
   과학       100대 발명 · 전기의 밤 · 훈민정음
+  박물관     one-earth/data/museums.json(사람의 확인이 필요한 새 글). 이미 있는 그림 · 유물은 museum_links 가 저절로 잇는다
+  항구       assets/hub/hub.json(지도의 핀과 단어집에 '항구'라고 적힌 곳)
   탐험       내 연표의 항해 · 인류 최초의 대양 횡단 · 인류 대이동 · 등반의 역사
 나오는 파일: one-earth/data/items.json(좌표 메타) · text-<언어>.json(제목, 때, 곳, 설명). 칸의 뜻은 one-earth/SCHEMA.md
 --check 는 만들지 않고 지금 파일이 원본과 같은지만 본다"""
@@ -44,8 +46,11 @@ def country(lon, lat, km=45):
     d = sorted((near(lon, lat, p[0]), c) for (c, p), b in zip(POLY, BOX) if b[0] - 2 <= lon <= b[2] + 2 and b[1] - 2 <= lat <= b[3] + 2)
     return d[0][1] if d and d[0][0] <= km else SEA
 
+# 허브(assets/hub/hub.json): 유적 · 문화재 · 박물관 · 명화 · 항구의 이름, 때, 자리, 설명은 거기 적힌 값을 쓴다. 고치는 곳은 허브 하나다(scripts/hub.py)
+sys.path.insert(0, os.path.join(ROOT, 'scripts')); import hub; HUB, PORTS = hub.one_earth()
 ITEMS, SEEN = [], {}
 def add(id, cat, lon, lat, year, src, cert, t, y, p, d, **k):
+    if id in HUB: h = HUB[id]; t, y, p, d, (lon, lat), year, src, cert = h['n'], h['when'], h['place'], h['d'], h['ll'], h['year'], h['src'], h['sure']
     lon = (lon + 180) % 360 - 180; assert id not in SEEN, id; SEEN[id] = 1; assert len(t) == len(y) == len(d) == 5 and len(p) == 5, id
     it = {'id': id, 'lat': round(lat, 4), 'lon': round(lon, 4), 'country': k.pop('country', None) or country(lon, lat), 'category': cat, 'year': int(math.floor(year)), 'source': src, 'certainty': cert}
     if it['country'] == JER: it['also'] = ['IL', 'PS']
@@ -116,12 +121,35 @@ MO = book('mountaineering-3d')
 for n, s, lon, lat, y in ((1, 'montblanc', 6.8652, 45.8326, 1786), (2, 'northeast', 86.925, 28.02, 1924), (3, 'everest', 86.925, 27.9881, 1953)): t, yy, d = MO[s]; add('climb-' + s, 'exploration', lon, lat, y, 'usn:mountaineering-3d#%s' % s, 'exact' if s != 'northeast' else 'approx', t, yy, NO, d, **{'montblanc': {'country': 'FR', 'also': ['IT']}, 'everest': {'country': 'NP', 'also': ['CN']}}.get(s, {}), h='specials/mountaineering-3d.html?scene=%d' % n)
 
 # ───── 그림 · 문학 ─────
-for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'], new=1)
-for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), country=b.get('country'))
+for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'])
+# 화면의 배지 '문학적 가상': 이야기가 지어낸 곳이거나, 이야기 속 사건의 자리를 바다나 들에 어림해 놓은 곳. 저마다 설명 글(d)에 그렇게 적혀 있는 것만 고른다.
+# 소설에 나와도 실제로 있는 곳(런던, 샤토 디프)은 '실재', 실제 사건의 자리를 두고 의견이 갈리는 곳(적벽, 장판파)은 '추정'으로 둔다
+FICTION = {'moby-dick', 'nautilus'} | {'lit-' + i for i in ('odyssey-aeaea odyssey-cyclops odyssey-lotus odyssey-ogygia odyssey-scheria odyssey-scylla odyssey-sirens odyssey-thrin monte-cristo-auteuil monte-cristo-cave monte-cristo-helder moby-dick-japan moby-dick-midatl moby-dick-offing moby-dick-verde twenty-thousand-leagues-coral eighty-days-medicine treasure-island-atlantic treasure-island-hall treasure-island-home treasure-island-inn').split()}
+assert not FICTION - {b['id'] for b in rd('one-earth/data/literary.json')['items'] if b['certainty'] == 'inferred'}
+for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), fiction=int(b['id'] in FICTION), country=b.get('country'))
+
+# ───── 세계 12대 박물관 ───── 대표 소장품은 이미 있는 항목을 먼저 잇고(hold), 없는 것만 museums.json 의 이름과 때를 보인다
+MUS = rd('one-earth/data/museums.json')['items']; EXTRA = {}
+def museum_links(m):
+    """hold = 소장품: ① 그림 · 유물의 '곳'에 박물관 이름(alias)이 적혀 있거나 ② 출처가 그 박물관의 사이트(host)이거나 ③ keep 에 적은 것. site = 박물관 자리 250m 안에 선 유적(건물)"""
+    hold, site = [], []
+    for it, t, y, p, d in ITEMS:
+        if it['category'] not in ('art', 'heritage'): continue
+        h = re.match(r'https://([^/]+)', it['source']); h = h and h.group(1); far = math.hypot(it['lat'] - m['lat'], (it['lon'] - m['lon']) * math.cos(math.radians(m['lat']))) * 111200
+        if any(a in p[0] for a in m['alias']) or h and (h == m['host'] or h.endswith('.' + m['host'])) or it['id'] in m.get('keep', []): hold.append(it)
+        elif it['category'] == 'heritage' and it['certainty'] == 'exact' and far < 250: site.append(it)
+    assert not set(m.get('keep', [])) - {i['id'] for i in hold}, m['id']; key = lambda i: (i['category'] != 'art', i['year'], i['id']); return [i['id'] for i in sorted(hold, key=key)], [i['id'] for i in sorted(site, key=key)]
+LINK = [museum_links(m) for m in MUS]; used = [i for h, _ in LINK for i in h]; assert len(used) == len(set(used)), '두 박물관에 걸린 소장품'
+for m, (hold, site) in zip(MUS, LINK):
+    assert hold or m['hl'], m['id']; assert all(len(a) == len(b) == 5 for a, b in m['hl']), m['id']
+    add('museum-' + m['id'], 'museum', m['lon'], m['lat'], m['year'], m['source'], 'exact', m['t'], m['y'], m['p'], m['d'], country=m['country'], m=m.get('m'), hold=hold, site=site, new=1); EXTRA['museum-' + m['id']] = m['hl']
+
+# ───── 항구 ───── 허브에만 있다. 글은 이미 공개된 지도의 핀과 단어집에서 옮긴 것이다
+for i, r, o in PORTS: add(i, 'port', 0, 0, 1, '', '', NO, NO, NO, NO, country=r['country'], h=o['h'], new=int(r.get('review') == 'wait'))
 
 ITEMS.sort(key=lambda q: (q[0]['year'], q[0]['id'])); out = {}
 out['items.json'] = '{"_":"one-earth/tools/build_items.py 가 만든다. 손으로 고치지 않는다","schema":"usannote.place/1","items":[\n' + ',\n'.join(json.dumps(q[0], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n]}\n'
-for n, l in enumerate(LANG): out['text-%s.json' % l] = '{\n' + ',\n'.join(json.dumps(q[0]['id']) + ':' + json.dumps([q[1][n], q[2][n], q[3][n], q[4][n]], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n}\n'
+for n, l in enumerate(LANG): out['text-%s.json' % l] = '{\n' + ',\n'.join(json.dumps(q[0]['id']) + ':' + json.dumps([q[1][n], q[2][n], q[3][n], q[4][n]] + ([[[a[n], b[n]] for a, b in EXTRA[q[0]['id']]]] if q[0]['id'] in EXTRA else []), ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n}\n'
 bad = 0
 for f, s in out.items():
     p = os.path.join(HERE, f)

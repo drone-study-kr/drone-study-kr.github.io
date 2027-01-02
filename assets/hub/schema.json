@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "usannote.hub/1",
+ "title": "우산노트 단일 자료 허브",
+ "type": "object",
+ "required": ["schema", "lang", "works", "items"],
+ "properties": {
+  "schema": {"const": "usannote.hub/1"},
+  "lang": {"const": ["ko", "en", "ja", "zh-TW", "zh-CN"]},
+  "works": {"type": "object", "additionalProperties": {"$ref": "#/$defs/work"}},
+  "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}
+ },
+ "$defs": {
+  "five": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "string"}},
+  "channels": ["mon", "her", "oe", "mus", "art", "fig"],
+  "need": {"museum": ["ll", "year", "country", "sure", "when", "place", "d", "objects"], "site": ["when", "d"], "relic": ["when", "d"], "port": ["ll", "year", "country", "sure", "when", "d", "from"], "art": ["ll", "year", "country", "sure", "when", "place", "d"], "person": ["role", "look", "img", "at"]},
+  "work": {"type": "object", "required": ["page", "connect"], "properties": {"page": {"type": "string"}, "film": {"type": "string"}, "connect": {"type": "boolean"}, "box": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number"}}, "from": {"type": "integer"}, "layers": {"type": "array", "items": {"enum": ["site", "relic", "port", "person", "museum", "art"]}}}},
+  "item": {
+   "type": "object",
+   "required": ["id", "kind", "n", "src", "out"],
+   "additionalProperties": false,
+   "properties": {
+    "id": {"type": "string", "pattern": "^(museum|site|relic|port|art|person):[a-z0-9][a-z0-9-]*$", "description": "고유 번호. 한 번 정하면 바꾸지 않는다"},
+    "kind": {"type": "string", "enum": ["museum", "site", "relic", "port", "art", "person"]},
+    "n": {"$ref": "#/$defs/five"},
+    "alias": {"type": "array", "minItems": 5, "maxItems": 5, "description": "본문에 나오는 다른 표기(언어마다 목록)"},
+    "role": {"$ref": "#/$defs/five"},
+    "when": {"$ref": "#/$defs/five"},
+    "place": {"$ref": "#/$defs/five"},
+    "d": {"$ref": "#/$defs/five"},
+    "ll": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}, "description": "[경도, 위도]"},
+    "year": {"type": "integer", "not": {"const": 0}},
+    "until": {"type": "integer", "description": "무너지거나 사라진 해. 설명 글에 적혀 있을 때만"},
+    "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+    "sure": {"type": "string", "enum": ["exact", "approx", "inferred"]},
+    "src": {"type": "string", "pattern": "^(usn:.+|https://.+)$"},
+    "from": {"type": "string", "description": "작품의 글에서 옮겨 온 기록의 원래 자리(hub.py drift)"},
+    "review": {"type": "string", "enum": ["wait"], "description": "사람의 확인을 기다리는 글"},
+    "img": {"type": "string", "pattern": "^assets/.+\\.webp$"},
+    "look": {"type": "string", "enum": ["ok", "im", "old", "own"], "description": "초상의 종류: ok 당대 초상 · im 상상화 · old 옛 초상을 다듬은 것 · own 도안"},
+    "objects": {"type": "array", "items": {"type": "object", "required": ["n", "when", "years"]}, "description": "박물관의 대표 소장품"},
+    "at": {"type": "array", "description": "초상화: [편, 장면 번호, 핀 번호]"},
+    "out": {"type": "object", "description": "내보내는 곳과, 그곳에서만 다른 값"}
+   }
+  }
+ }
+}

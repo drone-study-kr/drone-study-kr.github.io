@@ -99,6 +99,11 @@ def build():
         if y and len(set(y)) > 1:
             e['y'] = y
         out[m['id']] = e
+    import hub                                                   # 허브(assets/hub/hub.json)에서 고친 이름 · 때 · 설명을 얹는다. 지도에 선 것은 assets/monuments/data 가 이미 허브에서 나온다
+    for k, (n, y, t) in hub.heritage().items():
+        out[k].update(n=n, t=t)
+        if y and len(set(y)) > 1:
+            out[k]['y'] = y
     for k, e in out.items():
         assert len(e['n']) == len(e['t']) == 5 and all(e['n']) and all(e['t']), k
         if not any(e['a']):
