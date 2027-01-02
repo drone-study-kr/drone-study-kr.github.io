@@ -926,6 +926,7 @@ function hitB(a,b){return Math.max(0,Math.min(a[2],b[2])-Math.max(a[0],b[0]))*Ma
 ITEMS.forEach(function(x){if(x.kind==='camp')x.P=P3(x.at||x.q.b.pin);});
 ITEMS.forEach(function(x){if(x.kind!=='pin')return;var q=x.q,b=q.b,S=SETS[q.s.i],P=b.pin;if(!Array.isArray(P)){warn('beat without pin: '+x.text);return;}
   x.P=ll(P[0],P[1]);x.w=Math.max(wide(x.text,ST.pin),x.sub?wide(x.sub,ST.pinSub):0)+6;x.h=x.sub?110:60;if(b.label_at){x.dx=b.label_at[0];x.dy=b.label_at[1];x.fixed=1;}
+  /* 언어에 따라 이름이 길어져 정한 쪽에서 화면 밖으로 나가면 핀 반대쪽에 쓴다 */if(x.fixed&&Math.abs(x.dx)>25){var off_=function(d){return[.3,.5,.75,.95].reduce(function(m,k){var s=project(view(x.a+(x.b-x.a)*k),x.P),X=s[0]+d;return Math.max(m,d<0?24-(X-6-x.w):X+6+x.w-1896);},0);};if(off_(x.dx)>0&&off_(-x.dx)<=0)x.dx=-x.dx;}
   var T=[.12,.35,.6,.85].map(function(k){return x.a+(x.b-x.a)*k;}),F=T.map(function(t){var v=view(t),B=[];S.uno.forEach(function(o){var p=unitAt(o,t);if(!p)return;var s=project(v,p),h=Math.max(o.size*.5*540/TANY/s[3],4);if(o.icon===9)h=3;B.push([s[0]-h*.8,s[1]-h*1.65,s[0]+h*.8,s[1]+h*.2]);});
     S.roads.forEach(function(r){if(r.crack)return;for(var i=0;i<r.g.P.length;i+=6){var s=project(v,r.g.P[i]);B.push([s[0]-5,s[1]-5,s[0]+5,s[1]+5]);}});
     S.arrows.forEach(function(r){for(var i=0;i<=24;i++){var s=project(v,onRow(r.row,i/24));B.push([s[0]-16,s[1]-14,s[0]+16,s[1]+14]);}});
@@ -951,7 +952,7 @@ function ambBox(x,s){var o=ambAt(x),l=s[0]+o[0]-x.w*o[2];return[Math.min(l,s[0]-
 /* boxes of everything that is read at time t, in layout pixels */
 function boxesAt(t){var v=view(t),B=[];ITEMS.forEach(function(x){if(t<=x.a||t>=x.b)return;var s,w;
     if(x.kind==='amb'){s=project(v,x.P);if(s[2]>.02)B.push({k:'amb',t:x.text,b:ambBox(x,s)});return;}
-    if(x.kind==='pin'&&x.P){s=project(v,x.P);var X=s[0]+x.dx,Y=s[1]+x.dy;B.push({k:'pin',t:x.text,b:x.dx<0?[X-x.w-8,Y-50,X+8,Y-50+x.h]:[X-8,Y-50,X+x.w+8,Y-50+x.h]});B.push({k:'dot',t:x.text,b:[s[0]-14,s[1]-14,s[0]+14,s[1]+14]});for(var i=1;i<8;i++){var u=i/8;B.push({k:'line',t:x.text,b:[s[0]+(X-s[0])*u-5,s[1]+(Y-16-s[1])*u-5,s[0]+(X-s[0])*u+5,s[1]+(Y-16-s[1])*u+5]});}}
+    if(x.kind==='pin'&&x.P){s=project(v,x.P);var X=pinX(x,s[0]),Y=s[1]+x.dy;B.push({k:'pin',t:x.text,b:x.dx<0?[X-x.w-8,Y-50,X+8,Y-50+x.h]:[X-8,Y-50,X+x.w+8,Y-50+x.h]});B.push({k:'dot',t:x.text,b:[s[0]-14,s[1]-14,s[0]+14,s[1]+14]});for(var i=1;i<8;i++){var u=i/8;B.push({k:'line',t:x.text,b:[s[0]+(X-s[0])*u-5,s[1]+(Y-16-s[1])*u-5,s[0]+(X-s[0])*u+5,s[1]+(Y-16-s[1])*u+5]});}}
     else if(x.kind==='camp'){s=project(v,x.P);w=wide(x.text,ST.camp);B.push({k:'camp',t:x.text,b:[s[0]-w/2-8,s[1]-56,s[0]+w/2+8,s[1]+18]});}
     else if(x.kind==='reg'){s=project(v,ll(x.at[0],x.at[1]));w=wide(x.text,x.sz==='s'?ST.regS:ST.reg);B.push({k:'reg',t:x.text,b:[s[0]-w/2-8,s[1]-54,s[0]+w/2+8,s[1]+18]});}
     else if(x.kind==='cap'){w=wide(x.text,ST.cap);B.push({k:'cap',t:x.text,b:[W/2-w/2,H-162,W/2+w/2,H-90]});}});
@@ -979,6 +980,9 @@ function meetB(a,b){return a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]&&b[1]<a[3];}
 /* ============================================================
    6 · FRAME  (a pure function of t)
    ============================================================ */
+/* 핀 이름표: 글자가 화면 양옆으로 잘리지 않게 안쪽으로 당기고, 핀이 화면을 벗어나거나 자막 줄에 들어오면 옅어진다 */
+function pinX(x,sx){var X=sx+x.dx;return x.dx<0?Math.max(X,30+x.w):Math.min(X,W-30-x.w);}
+function pinA(sx,ly){return(1-ss(0,60,Math.max(-sx,sx-W)))*(1-ss(858,892,ly));}
 function sprite(x,y,r,c,a,kind){if(a<.004)return;use('spr');set('uQ',[x,y,r,r]);set('uC',[c[0],c[1],c[2],a]);set('uKind',kind);strip();}
 var NOW=0,SEAK=1.0;
 var GY=[0,1,0,0];
@@ -1063,7 +1067,7 @@ function render(t){
 
   /* D · reading layer: always the last thing drawn, so nothing can walk over it */
   on.forEach(function(x){var a=alphaOf(x,t),s,T;
-    if(x.kind==='pin'&&x.P){s=project(v,x.P);var A2=a*s[2],lx=s[0]+x.dx,ly=s[1]+x.dy,sg=x.dx<0?-1:1;
+    if(x.kind==='pin'&&x.P){s=project(v,x.P);var A2=a*s[2],lx=pinX(x,s[0]),ly=s[1]+x.dy,sg=x.dx<0?-1:1;A2*=pinA(s[0],ly+(x.sub?49:0));
       leader(s[0],s[1],lx-sg*2,ly-16,A2);sprite(s[0],s[1],13,[1,.88,.58],A2,1);put(tx(x.text,ST.pin),lx+sg*6,ly,x.dx<0?1:0,A2);if(x.sub)put(tx(x.sub,ST.pinSub),lx+sg*6,ly+49,x.dx<0?1:0,A2*.95);}
     else if(x.kind==='reg'){s=project(v,ll(x.at[0],x.at[1]));put(tx(x.text,x.sz==='s'?ST.regS:ST.reg),s[0],s[1],.5,a*s[2]*.9);}
     else if(x.kind==='hub'){s=project(v,x.P);put(tx(x.text,ST.hub),s[0]+(x.side==='l'?-20:x.side==='t'||x.side==='b'?0:20),s[1]+(x.side==='t'?-20:x.side==='b'?46:12),x.side==='l'?1:x.side==='t'||x.side==='b'?.5:0,a*s[2]);}

@@ -133,9 +133,9 @@
     "T09": "b79cc4be1f426ac7",
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c",
-    "W04": "33529489131997e6"
+    "W04": "5603b4b2cb9206da"
    },
-   "sha": "71f38ead4c40f79d06a08145402dc3deccd526c4026ea46369ca2b4200ad8393"
+   "sha": "698872acae6c82e911476b036971e66367dd9fc0a741ecddd2ab73a2bd348bc5"
   },
   "engine.consts": {
    "kind": "consts",
@@ -476,9 +476,9 @@
    "sha": "5981b43d7909e712f8a8351123d5e45f065d71a2c7fc792eac3b87f0b3b832a0"
   }
  },
- "blocks_sha": "51947b590c0b14993a1b58006fe0718f4a0374081833c1d3477c3bf75c14d70b",
+ "blocks_sha": "0399341849e87f980151395ca88041b1a8954b3c3754f05566380316830705c8",
  "files": {
-  "CLAUDE.md": "3f98689c190cbb5f174de64aa3a14d36be26838d22bd48ab462547e72951cf9a",
+  "CLAUDE.md": "048b318e13688f22d88b4d9bde7e6e9690332a11b5475b267d6e845671946514",
   "scripts/usan_qa.py": "d31bfedc99bc966db97decedb605340d6ec1f5db1fd298854f9a34f2cbb96efa"
  },
  "history": [
@@ -1014,8 +1014,23 @@
    "new": "51947b590c0b14993a1b58006fe0718f4a0374081833c1d3477c3bf75c14d70b",
    "prev": "df111c5da8caf9ec3c0520b1e0cf31726d5ae9f091a25e41270af0b53c12f6c4",
    "reason": "W04 추가: 3D 문화재 360° 밀폐, 뚫린 뒷면 0건. 2027-01-02 사람의 요청"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 22:23:31 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "W04",
+     "kind": "changed",
+     "text": "규칙 W04 문구·정규식 변경"
+    }
+   ],
+   "new": "0399341849e87f980151395ca88041b1a8954b3c3754f05566380316830705c8",
+   "prev": "51947b590c0b14993a1b58006fe0718f4a0374081833c1d3477c3bf75c14d70b",
+   "reason": "W04 추가: 3D 문화재 360° 밀폐, 뚫린 뒷면 0건. 2027-01-02 사람의 요청"
   }
  ],
- "updated_at": "2027-01-02 20:19:30 KST",
+ "updated_at": "2027-01-02 22:23:31 KST",
  "version": 1
 }

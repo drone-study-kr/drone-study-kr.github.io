@@ -1,4 +1,4 @@
-/* 한국사 지도 · 시대별 부대와 배 v1.1 (2026-12-31)
+/* 한국사 지도 · 시대별 부대와 배 v1.5 (2026-12-31)
    fx-field-battle.js · fx-naval.js 의 표준(2D) 그리기만 이 쪽에서 바꾼다. 행군·충돌·패주 일정(진행률)과 화살·포격은 원래 모듈 그대로다.
    · 병사 수만큼 점을 찍던 것을 부대 몇 명의 옆모습으로 바꾼다. 개마무사·삼국 중장보병·별무반·조선군·의병·독립군·상대 군대
    · 배는 3D 명작관 12대 해전의 판옥선·거북선·안택선 모형을 찍은 그림(ships.webp)을 쓴다
@@ -16,6 +16,11 @@ function who(col) {
   if (!WHO) { WHO = {}; var cs = getComputedStyle(DOC); ['hubaekje', 'goguryeo', 'baekje', 'silla', 'tang', 'han', 'japan', 'joseon', 'goryeo', 'khitan', 'jurchen', 'mongol', 'qing', 'army', 'dprk', 'rok', 'west', 'gojoseon', 'balhae'].forEach(function (k) { WHO[cs.getPropertyValue('--' + k).trim()] = k; }); }
   return WHO[col] || 'silla';
 }
+/* 배의 움직임 고르기(assets/usan-world/steady.js). 병사의 자리는 USAN_TROOPS 가 정한다(M07). 옮길 자리를 매 장 새로 찾으면 순간 이동이 되므로, 찾은 자리로는 미끄러져 가고 멀면 옅어졌다 그 자리에서 떠오른다 */
+var ST = root.USAN_STEADY && !(root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) ? root.USAN_STEADY : null, SEAT = {}; function now() { return performance.now() / 1000; }
+function glide(id, t, x, y, px, v) { return ST ? ST.seat(SEAT, id, t, x, y, px, v) : { x: x, y: y, a: 1 }; }
+/* 점 (x,y)가 안 되는 자리면 되는 자리 (X,Y) 쪽으로 경계까지만 당긴다 */
+function pull(ok, x, y, X, Y) { if (ok(x, y)) return [x, y]; var a = 0, b = 1, m, i; for (i = 0; i < 7; i++) { m = (a + b) / 2; if (ok(mix(x, X, m), mix(y, Y, m))) b = m; else a = m; } return [mix(x, X, b), mix(y, Y, b)]; }
 function scene() { try { return root.ROME.cur(); } catch (e) { return 0; } }
 /* 부대 한 줄에 섞이는 차림 */
 function looks(o) {
@@ -192,17 +197,22 @@ function axis(f, C, E) {
 }
 function foeAxis(o, A, E) { return axis(o === o._bt.c ? A : o, o._bt.c, E); }
 function besides(o, E, R) { if (R.sx != null) return R.sx; bouts(o); var x = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (!foe || foeAxis(o, A, E) !== 'x') return; var sd = o._sd || -A._sd, near = 1 - ss(.75, 1.6, Math.abs(R.G[1] - Q.G[1]) / (high(R, Q) + .1 * R.H)), half = T.L.length === 1 ? .5 : o === T.c ? 0 : 1; x += Math.max(0, wide(R, Q) - (R.G[0] - Q.G[0]) * sd) * half * near * sd * w; }); return R.sx = x; }
+/* 교대하는 두 부대는 서로 밀지 않는다. 앞 부대가 1.5% 안에 먼저 옅어지고, 다음 부대는 그 뒤에 나타난다. 돌려주는 값은 진하기 0~1 */
+function relay(A, B) { return A.untilPct != null && B.startPct > 0 && B.startPct >= A.untilPct - .5 && B.startPct < A.untilPct + 3; }
+function turnA(o, pct) { var v = 1; if (o.all) o.all.forEach(function (A) { if (A === o || !A.path || (A.type !== 'army' && A.type !== 'charge')) return; if (relay(o, A)) v = Math.min(v, 1 - ss(o.untilPct, o.untilPct + 1.5, pct)); if (relay(A, o)) v = Math.min(v, ss(A.untilPct + 1.5, A.untilPct + 3, pct)); }); return v; }
 /* 앞뒤로 나누어 서기: 화면에 있는 부대를 한꺼번에 놓고 겹치는 만큼 서로 밀어 여덟 번 고른다. 그 장의 자리만으로 셈하므로 되감아도 같다 */
 function stack(o, E) {
   var K = o.all._ys; if (K && K.t === E.T && K.p === E.pct && K.w === E.W) return K; K = o.all._ys = { t: E.T, p: E.pct, w: E.W, y: {} }; var L = [], P = [], i, j, n;
-  o.all.forEach(function (A) { if (!A.path || (A.type !== 'army' && A.type !== 'charge')) return; var on = (A.startPct > 0 ? ss(A.startPct, A.startPct + 3, E.pct) : 1) * (A.untilPct == null ? 1 : 1 - ss(A.untilPct, A.untilPct + 3, E.pct)); /* 막 나타난 부대도 처음부터 제자리에 선다. 남을 미는 힘(on)만 서서히 커진다 */ if (E.pct < A.startPct || (A.untilPct != null && E.pct > A.untilPct + 3)) return; var Q = rank(A, E); if (!Q.half || !Q.B.length || Q.kf > .5) return; L.push({ o: A, R: Q, x: Q.G[0] + besides(A, E, Q), y: Q.G[1], on: on, kw: 1 - ss(.15, .5, Q.kf) }); });
-  for (i = 0; i < L.length; i++) for (j = i + 1; j < L.length; j++) { var a = L[i], b = L[j], T = a.o._bt, foe = T && T === b.o._bt && (T.c === a.o || T.c === b.o); if (foe && foeAxis(a.o, b.o, E) === 'x') continue; var w = 1 - ss(1.1, 1.4, Math.abs(a.x - b.x) / (a.R.half + b.R.half)); if (w <= 0) continue; var m = foe && T.L.length > 1 ? (a.o === T.c ? .25 : .75) : .5; P.push([a, b, north(a.o, b.o), high(a.R, b.R), w * a.kw * b.kw, m]); /* 달아나는 부대는 서서히 놓아준다 */ }
-  for (n = 0; n < 8; n++) P.forEach(function (q) { var d = Math.max(0, q[3] - (q[0].y - q[1].y) * q[2]) * q[4]; q[0].y += d * q[5] * q[2] * q[1].on; q[1].y -= d * (1 - q[5]) * q[2] * q[0].on; });
+  o.all.forEach(function (A) { if (!A.path || (A.type !== 'army' && A.type !== 'charge')) return; /* 막 나타난 부대도 처음부터 제자리에 선다. 남을 미는 힘(on)만 서서히 커진다 */ if (E.pct < A.startPct || (A.untilPct != null && E.pct > A.untilPct + 6)) return; var Q = rank(A, E); if (!Q.half || !Q.B.length || Q.kf > .5) return; L.push({ o: A, R: Q, x: Q.G[0] + besides(A, E, Q), y: Q.G[1], y0: Q.G[1], out: A.untilPct != null && E.pct > A.untilPct, kw: 1 - ss(.15, .5, Q.kf) }); });
+  for (i = 0; i < L.length; i++) for (j = i + 1; j < L.length; j++) { var a = L[i], b = L[j], T = a.o._bt, foe = T && T === b.o._bt && (T.c === a.o || T.c === b.o); if ((foe && foeAxis(a.o, b.o, E) === 'x') || relay(a.o, b.o) || relay(b.o, a.o)) continue; var w = 1 - ss(1.1, 1.4, Math.abs(a.x - b.x) / (a.R.half + b.R.half)); if (w <= 0) continue; var m = foe && T.L.length > 1 ? (a.o === T.c ? .25 : .75) : .5; P.push([a, b, north(a.o, b.o), high(a.R, b.R), w * a.kw * b.kw, m]); /* 달아나는 부대는 서서히 놓아준다 */ }
+  function onAt(A, p) { return (A.startPct > 0 ? ss(A.startPct, A.startPct + 3, p) : 1) * (A.untilPct == null ? 1 : 1 - ss(A.untilPct, A.untilPct + 6, p)); }
+  function solve(p) { L.forEach(function (q) { q.y = q.y0; q.w = onAt(q.o, p); }); for (n = 0; n < 8; n++) P.forEach(function (q) { var d = Math.max(0, q[3] - (q[0].y - q[1].y) * q[2]) * q[4]; q[0].y += d * q[5] * q[2] * q[1].w; q[1].y -= d * (1 - q[5]) * q[2] * q[0].w; }); }
+  /* 물러나는 부대는 떠날 때 비켜서 있던 만큼 그대로 비켜선 채 옅어진다 */ L.forEach(function (q) { if (q.out) { solve(q.o.untilPct); q.yh = q.y; } }); solve(E.pct); L.forEach(function (q) { if (q.out) q.y = q.yh; });
   L.forEach(function (q) { K.y[q.o.i] = q.y - q.R.G[1]; }); return K;
 }
 function apart(o, E, R) { bouts(o); return [besides(o, E, R), o.all ? stack(o, E).y[o.i] || 0 : 0]; }
 function army(c, o, E) {
-  var R = rank(o, E), B = R.B, H = R.H, G = R.G, f = R.f, cav = R.cav, run = R.run, kf = R.kf, dir = R.dir, per = R.per, gx2 = R.gx, L = o._lk || (o._lk = looks(o)), sunk = R.sunk, i; if (!B.length || sunk <= .02) return;
+  var R = rank(o, E), B = R.B, H = R.H, G = R.G, f = R.f, cav = R.cav, run = R.run, kf = R.kf, dir = R.dir, per = R.per, gx2 = R.gx, L = o._lk || (o._lk = looks(o)), sunk = R.sunk * turnA(o, E.pct), i; if (!B.length || sunk <= .02) return;
   if (G[0] < -160 || G[1] < -160 || G[0] > E.W + 160 || G[1] > E.H + 160) return;
   var mvx = apart(o, E, R), sx = mvx[0], clash = R.fight > .01; if (sx || mvx[1] || clash) { if (!run && o._sd && o._bt && Math.abs(sx) + Math.abs(mvx[1]) > H * .1) dir = -o._sd; B = B.map(function (b) { var q = {}; for (var k in b) q[k] = b[k]; q.x += sx; q.y += mvx[1]; return q; }); G = [G[0] + sx, G[1] + mvx[1]]; } else B = B.slice();
   sunk *= ashore(o, E, B, H); if (sunk <= .02) return;
@@ -247,21 +257,22 @@ function shipOf(o, i) { var w = who(o.color); if (o.ship === 'turtle') return 't
 /* 편대의 자리: 겹치지 않게 간격을 벌리고, 하나씩 바다로 옮긴 뒤 화면 좌표로 돌려준다 */
 function lay(o, E) {
   if (o._t === E.T && o._p === E.pct && o._w === E.W && o._Q) return o._Q; var st = E.st, N = [], i, P0 = E.at(0, 0), a = st.ll(0, 0), b = st.xz(a[0], a[1] + .1), P1 = E.at(b[0], b[1]), ppd = Math.max(1, Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 10);
-  var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
+  var tn = now(), w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
   for (i = 0; i < o.count; i++) { var q = F.navalPos(o, i, E.pct); N.push({ i: i, q: q }); mx += q.x / o.count; mz += q.z / o.count; }
-  N.forEach(function (n) { var x = mx + (n.q.x - mx) * gs, z = mz + (n.q.z - mz) * gs, l = st.ll(x, z), r = w * .72 / ppd, t = toSea(l[0], l[1], r), f = o._off[n.i], dx = t[0] - l[0], dy = t[1] - l[1]; if (f) { /* 밀려나는 양은 부드럽게 바꾸되, 그 사이에도 땅에는 오르지 않는다 */ var ax = mix(f[0], dx, .16), ay = mix(f[1], dy, .16); if (depth(l[0] + ax, l[1] + ay) >= r * .8) { dx = ax; dy = ay; } } o._off[n.i] = [dx, dy]; n.ll = [l[0] + dx, l[1] + dy]; var v = st.xz(n.ll[0], n.ll[1]), P = E.at(v[0], v[1]), A = E.at(v[0] + n.q.tx * 2, v[1] + n.q.tz * 2); n.x = P[0]; n.y = P[1]; n.d = A[0] - P[0] >= 0 ? 1 : -1; });
+  N.forEach(function (n) { var x = mx + (n.q.x - mx) * gs, z = mz + (n.q.z - mz) * gs, l = st.ll(x, z), r = w * .72 / ppd, t = toSea(l[0], l[1], r), dx = t[0] - l[0], dy = t[1] - l[1], ky = 's' + scene() + '/' + o.i + '/' + n.i; if (jump) delete SEAT[ky];
+    /* 밀려나는 양은 부드럽게 바꾸되, 그 사이에도 땅에는 오르지 않는다. 먼 자리로 바뀌면 옅어졌다 그 자리에서 떠오른다 */ var sq = glide(ky, tn, dx * SB.k, dy, 1 / ppd, 60), wq = pull(function (x, y) { return depth(l[0] + x, l[1] + y) >= r * .8; }, sq.x / SB.k, sq.y, dx, dy), gq = [(wq[0] - sq.x / SB.k) * SB.k * ppd, (wq[1] - sq.y) * ppd], vq = o._off[n.i]; if (!vq || tn < vq.t || tn - vq.t > .4) vq = { a: 1 }; else { vq.a = Math.min(1, vq.a + Math.min(.05, tn - vq.t) / .25); if (Math.hypot(gq[0] - vq.g[0], gq[1] - vq.g[1]) > 2.5) vq.a = 0; } vq.t = tn; vq.g = gq; o._off[n.i] = vq; n.al = ST ? sq.a * vq.a : 1; dx = wq[0]; dy = wq[1]; n.ll = [l[0] + dx, l[1] + dy]; var v = st.xz(n.ll[0], n.ll[1]), P = E.at(v[0], v[1]), A = E.at(v[0] + n.q.tx * 2, v[1] + n.q.tz * 2); n.x = P[0]; n.y = P[1]; var hd = A[0] - P[0], od = o._d || (o._d = {}), h0 = jump ? 0 : od[n.i]; n.d = od[n.i] = h0 && Math.abs(hd) < Math.hypot(hd, A[1] - P[1]) * .25 ? h0 : hd >= 0 ? 1 : -1; });
   if (root.__SEALOG) N.forEach(function (n) { root.__SEALOG.push({ k: 'fleet' + o.i + '/' + n.i, d: +depth(n.ll[0], n.ll[1]).toFixed(3) }); });
   N.w = w; o._Q = N; o._t = E.T; o._p = E.pct; o._w = E.W; return N;
 }
 function fleet(c, o, E, I) {
   var Q = lay(o, E), w = Q.w; FL[o.id || 'f' + o.i] = { p: E.pct, w: w, q: Q, o: o }; var base = c.globalAlpha * (o.a == null ? 1 : o.a);
   Q.slice().sort(function (a, b) { return a.y - b.y; }).forEach(function (b) {
-    if (b.x < -80 || b.y < -80 || b.x > E.W + 80 || b.y > E.H + 80 || b.q.sink >= 1) return; var k = shipOf(o, b.i), z = WIDE[k] || 1, ww = w * 1.55 * z, h = ww * CELL[1] / CELL[0], q = b.q, bob = Math.sin(E.T * 1.8 + b.i * 1.3) * w * .02; c.globalAlpha = base * (1 - ss(.6, 1, q.sink));
+    if (b.x < -80 || b.y < -80 || b.x > E.W + 80 || b.y > E.H + 80 || b.q.sink >= 1) return; var k = shipOf(o, b.i), z = WIDE[k] || 1, ww = w * 1.55 * z, h = ww * CELL[1] / CELL[0], q = b.q, bob = Math.sin(E.T * 1.8 + b.i * 1.3) * w * .02; var al = base * (b.al == null ? 1 : b.al); c.globalAlpha = al * (1 - ss(.6, 1, q.sink));
     if (q.v > .05) { c.strokeStyle = 'rgba(224,244,250,.5)'; c.lineWidth = 1.2; [0, 1].forEach(function (k) { c.beginPath(); c.moveTo(b.x + b.d * w * .3, b.y + 1 + k * 2); c.quadraticCurveTo(b.x - b.d * w * .3, b.y + 3 + k * 3, b.x - b.d * w * (1 + k * .15), b.y + 2 + k * 4); c.stroke(); }); }
     c.fillStyle = 'rgba(214,238,246,.3)'; c.beginPath(); c.ellipse(b.x, b.y + 1, w * .5, w * .09, 0, 0, 7); c.fill();
     c.save(); c.translate(b.x, b.y + bob); if (q.sink > 0) { c.beginPath(); c.rect(-ww, -h, ww * 2, h + w * .06); c.clip(); c.translate(0, q.sink * h * .5); c.rotate(b.d * q.sink * .5); }
     c.drawImage(I, KIND[k] * CELL[0], (b.d > 0 ? 0 : 1) * CELL[1], CELL[0], CELL[1], -ww * .5, -h * 118 / 160, ww, h); c.restore();
-    if (q.burn > .02) for (var j = 0; j < 6; j++) { var y = (E.T * .5 + j / 6) % 1; c.globalAlpha = base * q.burn * (1 - y) * .7; c.fillStyle = j % 2 ? '#5b5552' : '#ff8a3a'; c.beginPath(); c.arc(b.x + (hash(j, 3) - .5) * w * .4 + y * w * .3, b.y - w * .2 - y * w * .7, w * (.07 + .16 * y), 0, 7); c.fill(); }
+    if (q.burn > .02) for (var j = 0; j < 6; j++) { var y = (E.T * .5 + j / 6) % 1; c.globalAlpha = al * q.burn * (1 - y) * .7; c.fillStyle = j % 2 ? '#5b5552' : '#ff8a3a'; c.beginPath(); c.arc(b.x + (hash(j, 3) - .5) * w * .4 + y * w * .3, b.y - w * .2 - y * w * .7, w * (.07 + .16 * y), 0, 7); c.fill(); }
   });
 }
 /* 포격: 옮겨진 배의 자리에서 쏘고 옮겨진 배의 둘레에 떨어진다 */

@@ -75,7 +75,8 @@
 | `assets/cine/war-units.js` | 2차 대전 지도의 병기 | 공용 모듈 | 완료 |
 | `assets/cine/war-cine.js`, `epic-mongol.js`, `assets/alexander-fx/alexander-cine.js` | 3D 무대의 기병, 전차(고대), 공성기 | 길 함수와 공용 모션 | 떨림 없음. 접지와 잔상만 |
 | `assets/mongol-fx/`, `assets/alexander-fx/` | 기병, 밀집 보병 | 시각으로 셈하는 길 | 대열 머리와 행군 보간 완료. 잔상 프리셋은 남음 |
-| `assets/korea-fx/` | 거북선, 수군 | 시각으로 셈하는 길 | 아직 재지 않음 |
+| `assets/korea-fx/korea-units.js`의 배 | 한국사 지도의 수군 | 해안을 피해 비킨 자리는 `steady.seat`, 땅 위는 바다 경계까지만 당김 | 완료 |
+| `assets/korea-fx/korea-cine.js` | 한산도 학익진의 거북선, 판옥선 | 시각으로 셈하는 길 | 떨림 없음(1.5px). 그대로 둠 |
 | `assets/fx-modules/fx-field-battle.js`, `assets/korea-fx/korea-units.js`의 부대 | 야전 | `troops.js`의 간격 · 전선 · 밀고 밀리기 | 완료(8절) |
 | `assets/fx-modules/fx-naval.js`, `fx-modern-war.js` | 해전, 현대전 | `sin` 흔들림과 `atan2` | 가능. 흔들림을 0.25Hz 아래로 |
 | `assets/usan-world/packs/ocean/` | 범선, 함대 | `dt` 누적(상한 있음) | 물보라 프리셋만 |
@@ -107,6 +108,19 @@
 | 몽골 제국 | 기병(1.5px 넘게 튄 횟수) | 1,066 → 235 |
 
 비켜 앉는 병사가 미끄러지는 길이 물 위를 지나면 해안선까지만 목표 쪽으로 당겨 세운다(M02). `steady.seat`를 땅 위의 부대에 쓸 때는 이 확인을 함께 넣는다. 길이 다 그려져 도착한 배가 순환 항해로 넘어갈 때는 먼 자리에서 0.8초에 걸쳐 떠오른다.
+
+### 한국사 지도(25장면 전체, 1280×760, 30fps, 화면 픽셀)
+
+한 장 사이에 갑자기 튄 거리다. 카메라가 움직인 몫과 고르게 걷는 몫은 뺀다.
+
+| 무엇 | 전(`USAN_TROOPS` 를 넣은 판) | 후 |
+|---|---|---|
+| 보병 | 15.8 | 4.8 |
+| 기병 | 5.4 | 3.6 |
+| 수군 | 80.0 | 3.3 |
+| 이름표 | 196.0 | 3.7 |
+
+병사의 자리는 8절의 `USAN_TROOPS`가 정한다. 물러나는 부대와 나타나는 부대가 같은 자리에서 교대할 때는 서로 밀지 않고, 앞 부대가 먼저 옅어진 뒤 다음 부대가 나타난다(`korea-units.js`의 `relay` · `turnA`). 이름표는 매 장 빈자리를 새로 골라 바로 옮겨 갔다. 이제 앉은 자리를 기억하고, 36px 안은 미끄러지고, 더 멀면 옅어졌다 새 자리에서 떠오른다(`assets/core-v3.js`의 한국사 지도용 `mvUpdateOverlay`). 잴 때 장면 시작 3%는 뺐다.
 
 ## 7. 노르망디 상륙의 앞쪽 병사
 
