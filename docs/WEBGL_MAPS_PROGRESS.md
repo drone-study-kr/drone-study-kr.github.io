@@ -20,7 +20,7 @@
 | 8 | 제2차 세계대전 | 완료 | 7b9c8da | 10 · 28(27) | 509,372 / 964,704 | 30 / 84 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/ww2-mobile.webp) · [PC](webgl-maps/ww2-pc.webp) |
 | 9 | 4대 문명 | 완료 | 36d03b4 | 8 · 4(4) | 385,288 / 821,324 | 24 / 71 MB | 20.0px · 0.00px | 3 | [모바일](webgl-maps/world-civ-mobile.webp) · [PC](webgl-maps/world-civ-pc.webp) |
 | 10 | 성경 | 완료 | 7fe30ac | 8 · 13(13) | 397,234 / 883,340 | 27 / 86 MB | 20.0px · 0.00px | 2 | [모바일](webgl-maps/bible-mobile.webp) · [PC](webgl-maps/bible-pc.webp) |
-| 11 | 돈의 권력 | 완료 | 이 커밋 | 8 · 18(7) | 450,622 / 910,286 | 28 / 87 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/money-power-mobile.webp) · [PC](webgl-maps/money-power-pc.webp) |
+| 11 | 돈의 권력 | 완료 | 4db3725 | 8 · 18(7) | 450,622 / 910,286 | 28 / 87 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/money-power-mobile.webp) · [PC](webgl-maps/money-power-pc.webp) |
 
 모든 편: 정적 오류 0 · 4xx 0 · 땅 위의 배 0 · 바다 위의 병사 0 · 이름표 겹침 0 · 5개국어 빈칸 0. 모든 장면을 초당 30장으로 처음부터 끝까지 걸어 보며 쟀다. 그래픽 메모리는 텍스처와 꼭짓점의 크기를 셈한 값이고, 그림판과 브라우저 몫은 빠져 있다.
 
