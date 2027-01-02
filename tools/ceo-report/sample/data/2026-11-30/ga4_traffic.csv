@@ -1,0 +1,138 @@
+﻿# ----------------------------------------
+# 샘플 데이터 (지어낸 숫자)
+# 20261130-20261206
+# ----------------------------------------
+
+국가,언어 코드,세션 소스,세션 캠페인,세션수
+,,,,995
+South Korea,ko-kr,google,(organic),150
+South Korea,ko-kr,(direct),(not set),103
+South Korea,ko-kr,youtube,roman-empire-map,54
+United States,en-us,google,(organic),36
+South Korea,ko-kr,youtube,ww2-map,34
+Japan,ja-jp,google,(organic),32
+Taiwan,zh-tw,google,(organic),29
+South Korea,ko-kr,youtube,exploration-map,28
+United States,en-us,(direct),(not set),26
+South Korea,ko-kr,youtube,world-civ-map,24
+South Korea,ko-kr,threads,social,23
+South Korea,ko-kr,youtube,history-map,20
+South Korea,ko-kr,youtube,stardust-3d,19
+Japan,ja-jp,(direct),(not set),19
+Taiwan,zh-tw,(direct),(not set),19
+South Korea,ko-kr,youtube.com,(referral),16
+United States,en-us,youtube,roman-empire-map,15
+South Korea,ko-kr,youtube,crusades-map,14
+United Kingdom,en-gb,google,(organic),13
+Taiwan,zh-tw,youtube,roman-empire-map,12
+Japan,ja-jp,youtube,roman-empire-map,11
+India,en-in,google,(organic),10
+United States,en-us,youtube,ww2-map,9
+South Korea,ko-kr,youtube,money-power-map,9
+United States,ko-kr,google,(organic),9
+Hong Kong,zh-hk,google,(organic),8
+United States,en-us,youtube,exploration-map,7
+Japan,ja-jp,youtube,ww2-map,7
+United States,en-us,threads,social,7
+Taiwan,zh-tw,youtube,ww2-map,6
+United States,en-us,youtube,stardust-3d,6
+United States,en-us,youtube,world-civ-map,6
+Singapore,zh-cn,google,(organic),6
+United Kingdom,en-gb,(direct),(not set),6
+India,en-in,(direct),(not set),6
+United Kingdom,en-gb,youtube,roman-empire-map,5
+Japan,ja-jp,youtube,exploration-map,5
+Taiwan,zh-tw,youtube,exploration-map,5
+Taiwan,zh-tw,youtube,world-civ-map,5
+United States,en-us,youtube,history-map,5
+Hong Kong,zh-hk,(direct),(not set),5
+United States,ko-kr,(direct),(not set),5
+Japan,ja-jp,threads,social,5
+India,en-in,youtube,roman-empire-map,4
+Japan,ja-jp,youtube,stardust-3d,4
+Taiwan,zh-tw,youtube,stardust-3d,4
+Japan,ja-jp,youtube,world-civ-map,4
+Japan,ja-jp,youtube,history-map,4
+Taiwan,zh-tw,youtube,history-map,4
+United States,en-us,youtube.com,(referral),4
+Australia,en-au,google,(organic),4
+Taiwan,zh-tw,threads,social,4
+Hong Kong,zh-hk,youtube,roman-empire-map,3
+United States,ko-kr,youtube,roman-empire-map,3
+United Kingdom,en-gb,youtube,ww2-map,3
+India,en-in,youtube,ww2-map,3
+United States,en-us,youtube,crusades-map,3
+Japan,ja-jp,youtube.com,(referral),3
+Taiwan,zh-tw,youtube.com,(referral),3
+Spain,es-es,google,(organic),3
+Vietnam,vi-vn,google,(organic),3
+Singapore,zh-cn,(direct),(not set),3
+Australia,en-au,(direct),(not set),3
+Spain,es-es,(direct),(not set),3
+Singapore,zh-cn,youtube,roman-empire-map,2
+Australia,en-au,youtube,roman-empire-map,2
+United Kingdom,en-gb,youtube,exploration-map,2
+Hong Kong,zh-hk,youtube,ww2-map,2
+United States,ko-kr,youtube,ww2-map,2
+United Kingdom,en-gb,youtube,world-civ-map,2
+India,en-in,youtube,world-civ-map,2
+Japan,ja-jp,youtube,crusades-map,2
+Taiwan,zh-tw,youtube,crusades-map,2
+United States,en-us,youtube,money-power-map,2
+Japan,ja-jp,youtube,money-power-map,2
+Taiwan,zh-tw,youtube,money-power-map,2
+China,zh-cn,google,(organic),2
+China,zh-cn,(direct),(not set),2
+Vietnam,vi-vn,(direct),(not set),2
+United Kingdom,en-gb,threads,social,2
+Hong Kong,zh-hk,threads,social,2
+China,zh-cn,youtube,roman-empire-map,1
+Spain,es-es,youtube,roman-empire-map,1
+Vietnam,vi-vn,youtube,roman-empire-map,1
+India,en-in,youtube,exploration-map,1
+Hong Kong,zh-hk,youtube,exploration-map,1
+Singapore,zh-cn,youtube,exploration-map,1
+United States,ko-kr,youtube,exploration-map,1
+Australia,en-au,youtube,exploration-map,1
+Spain,es-es,youtube,exploration-map,1
+Singapore,zh-cn,youtube,ww2-map,1
+China,zh-cn,youtube,ww2-map,1
+Australia,en-au,youtube,ww2-map,1
+Spain,es-es,youtube,ww2-map,1
+Vietnam,vi-vn,youtube,ww2-map,1
+United Kingdom,en-gb,youtube,stardust-3d,1
+India,en-in,youtube,stardust-3d,1
+Hong Kong,zh-hk,youtube,stardust-3d,1
+Singapore,zh-cn,youtube,stardust-3d,1
+United States,ko-kr,youtube,stardust-3d,1
+Australia,en-au,youtube,stardust-3d,1
+Hong Kong,zh-hk,youtube,world-civ-map,1
+Singapore,zh-cn,youtube,world-civ-map,1
+United States,ko-kr,youtube,world-civ-map,1
+Australia,en-au,youtube,world-civ-map,1
+Spain,es-es,youtube,world-civ-map,1
+United Kingdom,en-gb,youtube,crusades-map,1
+India,en-in,youtube,crusades-map,1
+Hong Kong,zh-hk,youtube,crusades-map,1
+United States,ko-kr,youtube,crusades-map,1
+United Kingdom,en-gb,youtube,history-map,1
+India,en-in,youtube,history-map,1
+Hong Kong,zh-hk,youtube,history-map,1
+Singapore,zh-cn,youtube,history-map,1
+United States,ko-kr,youtube,history-map,1
+Australia,en-au,youtube,history-map,1
+Spain,es-es,youtube,history-map,1
+United Kingdom,en-gb,youtube,money-power-map,1
+India,en-in,youtube,money-power-map,1
+Hong Kong,zh-hk,youtube,money-power-map,1
+United Kingdom,en-gb,youtube.com,(referral),1
+India,en-in,youtube.com,(referral),1
+Hong Kong,zh-hk,youtube.com,(referral),1
+Singapore,zh-cn,youtube.com,(referral),1
+United States,ko-kr,youtube.com,(referral),1
+Australia,en-au,youtube.com,(referral),1
+India,en-in,threads,social,1
+Singapore,zh-cn,threads,social,1
+United States,ko-kr,threads,social,1
+Australia,en-au,threads,social,1
+Spain,es-es,threads,social,1

@@ -1,4 +1,4 @@
-/* 우산노트 · 3D 영상 지도: 배는 바다 위에만, 병사는 땅 위에만 (v1.1)
+/* 우산노트 · 3D 영상 지도: 배는 바다 위에만, 병사는 땅 위에만 (v1.2)
    영상이 실제로 그리는 해안선(landPolys)으로 해안까지의 거리를 재고, 배 한 척마다 지나갈 길을 다시 만들어 육지를 비켜 가게 한다.
    쓰는 법  엔진의 put_() 이 받은 목록에서 배만 골라  USN_FILMSEA.fix(목록, {polys, rows, pn})  — 새 길을 rows 에 더하고 o.row·o.lat·o.size 를 고친다.
    바다가 배보다 좁으면 배를 줄인다(가장 작게 0.55배). 육지를 지나는 것이 사실인 장면은 배우 줄에 "overland":1 을 적는다.
@@ -7,18 +7,25 @@ window.USN_FILMSEA=(function(){
 'use strict';
 var RAD=Math.PI/180, MEMO={}, N=512;
 function cl(x,a,b){ return x<a?a:x>b?b:x; }
-function edt(f,n){ var d=new Float32Array(n), v=new Int32Array(n), z=new Float32Array(n+1), k=0, q, s; z[0]=-1e20; z[1]=1e20; for(q=1;q<n;q++){ s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); while(s<=z[k]){ k--; s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); } k++; v[k]=q; z[k]=s; z[k+1]=1e20; } k=0; for(q=0;q<n;q++){ while(z[k+1]<q) k++; d[q]=(q-v[k])*(q-v[k])+f[v[k]]; } return d; }
-function dist(a,W,H,on){ var g=new Float32Array(W*H), c=new Float32Array(H), i, x, y, r; for(i=0;i<W*H;i++) g[i]=a[i]===on?0:1e9; for(x=0;x<W;x++){ for(y=0;y<H;y++) c[y]=g[y*W+x]; r=edt(c,H); for(y=0;y<H;y++) g[y*W+x]=r[y]; } for(y=0;y<H;y++) g.set(edt(g.slice(y*W,y*W+W),W),y*W); return g; }
+/* 해안 거리 지도(v1.2): 예전에는 부를 때마다 512칸 그림 전체의 거리를 두 번 셈해, 시작할 때 화면이 오래 멎었다.
+   ① 세로 거리는 두 번 훑어 구하고 ② 가로 거리는 실제로 물은 줄만 셈한다. 나오는 값은 예전과 비트까지 같다(perf/tools/sea_same.py) */
+var CV=null, EV=new Int32Array(8192), EZ=new Float32Array(8193), EF=new Float32Array(8192), FAR=32000;
+function edt(n){ var f=EF, d=new Float32Array(n), v=EV, z=EZ, k=0, q, s; v[0]=0; z[0]=-1e20; z[1]=1e20; for(q=1;q<n;q++){ s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); while(s<=z[k]){ k--; s=((f[q]+q*q)-(f[v[k]]+v[k]*v[k]))/(2*q-2*v[k]); } k++; v[k]=q; z[k]=s; z[k+1]=1e20; } k=0; for(q=0;q<n;q++){ while(z[k+1]<q) k++; d[q]=(q-v[k])*(q-v[k])+f[v[k]]; } return d; }
+/* 칸마다 같은 세로줄에서 가장 가까운 반대편(땅이면 바다, 바다면 땅)까지의 칸 수. 땅은 +, 바다는 −. 반대편이 없으면 FAR */
+function cols(a,W,H){ var g=new Int16Array(W*H), L=[new Int32Array(W),new Int32Array(W)], x, y, o, t; L[0].fill(-1e6); L[1].fill(-1e6); for(y=0,o=0;y<H;y++) for(x=0;x<W;x++,o++){ L[a[o]][x]=y; t=y-L[1-a[o]][x]; g[o]=t<FAR?t:FAR; } L[0].fill(1e6); L[1].fill(1e6); for(y=H-1;y>=0;y--){ o=y*W; for(x=0;x<W;x++,o++){ L[a[o]][x]=y; t=L[1-a[o]][x]-y; if(t<g[o]) g[o]=t; if(!a[o]) g[o]=-g[o]; } } return g; }
 /* 해안까지의 거리(도). 바다 +, 육지 − */
 function field(polys,x0,y0,x1,y1){
   var q=Math.pow(2,Math.ceil(Math.log2(Math.max(x1-x0,y1-y0,.02)/4))); x0=Math.floor(x0/q)*q; y0=Math.max(-88,Math.floor(y0/q)*q); x1=Math.ceil(x1/q)*q; y1=Math.min(88,Math.ceil(y1/q)*q);
   var key=[x0,y0,x1,y1].join(); if(MEMO[key]) return MEMO[key];
-  var k=Math.max(.2,Math.cos((y0+y1)/2*RAD)), s=Math.max((x1-x0)*k,y1-y0)/N, W=Math.max(8,Math.ceil((x1-x0)*k/s)), H=Math.max(8,Math.ceil((y1-y0)/s)), cv=document.createElement('canvas'), c, i; cv.width=W; cv.height=H; c=cv.getContext('2d',{willReadFrequently:true}); c.fillStyle='#fff';
+  var k=Math.max(.2,Math.cos((y0+y1)/2*RAD)), s=Math.max((x1-x0)*k,y1-y0)/N, W=Math.max(8,Math.ceil((x1-x0)*k/s)), H=Math.max(8,Math.ceil((y1-y0)/s)), cv=CV||(CV=document.createElement('canvas')), c, i; cv.width=W; cv.height=H; c=cv.getContext('2d',{willReadFrequently:true}); c.fillStyle='#fff';
   function ring(r,o){ for(var j=0;j<r.length;j+=2){ var X=(r[j]+o-x0)*k/s, Y=(y1-r[j+1])/s; j?c.lineTo(X,Y):c.moveTo(X,Y); } c.closePath(); }
   polys.forEach(function(P){ [-360,0,360].forEach(function(o){ var b=P.b; if(b[2]+o<x0||b[0]+o>x1||b[3]<y0||b[1]>y1) return; c.beginPath(); [P.r].concat(P.h||[]).forEach(function(r){ ring(r,o); }); c.fill('evenodd'); }); });
   var I=c.getImageData(0,0,W,H).data, a=new Uint8Array(W*H), n=0; for(i=0;i<W*H;i++){ a[i]=I[i*4+3]>110?1:0; n+=a[i]; }
-  var D=new Float32Array(W*H), A, B; if(n){ A=dist(a,W,H,1); B=n<W*H?dist(a,W,H,0):null; } for(i=0;i<W*H;i++) D[i]=!n?99:a[i]?(B?-Math.sqrt(B[i])*s:-99):Math.sqrt(A[i])*s;
-  return MEMO[key]={k:k,s:s,d:function(lon,lat){ var x=cl((lon-x0)*k/s-.5,0,W-1.001), y=cl((y1-lat)/s-.5,0,H-1.001), i=Math.floor(x), j=Math.floor(y), u=x-i, v=y-j, o=j*W+i; return (D[o]*(1-u)+D[o+1]*u)*(1-v)+(D[Math.min(o+W,W*H-2)]*(1-u)+D[Math.min(o+W+1,W*H-1)]*u)*v; }};
+  var G=n&&n<W*H?cols(a,W,H):null, R=[];
+  function part(o,sg){ for(var x=0;x<W;x++){ var t=G[o+x]*sg; EF[x]=t>0?t===FAR?1e9:t*t:0; } return edt(W); }
+  /* 거리 지도의 한 줄. 처음 물을 때 한 번만 셈한다 */
+  function line(j){ var D=R[j], o=j*W, x, p, u; if(D) return D; D=R[j]=new Float32Array(W); if(!G){ D.fill(n?-99:99); return D; } p=part(o,-1); u=part(o,1); for(x=0;x<W;x++) D[x]=G[o+x]>0?-Math.sqrt(u[x])*s:Math.sqrt(p[x])*s; return D; }
+  return MEMO[key]={k:k,s:s,d:function(lon,lat){ var x=cl((lon-x0)*k/s-.5,0,W-1.001), y=cl((y1-lat)/s-.5,0,H-1.001), i=Math.floor(x), j=Math.floor(y), u=x-i, v=y-j, P=line(j), Q=line(Math.min(j+1,H-1)); return (P[i]*(1-u)+P[i+1]*u)*(1-v)+(Q[i]*(1-u)+Q[i+1]*u)*v; }};
 }
 /* 가장 가까운, 해안에서 r 만큼 떨어진 자리. 없으면 둘레에서 가장 트인 자리 */
 function to(F,lon,lat,r){ var d0=F.d(lon,lat); if(d0>=r) return [0,0]; var best=[0,0], bd=d0, R, n; for(R=r*.2;R<r*6;R*=1.18){ var hit=null; for(n=0;n<32;n++){ var a=n*Math.PI/16, x=Math.cos(a)*R/F.k, y=Math.sin(a)*R, d=F.d(lon+x,lat+y); if(d>bd){ bd=d; best=[x,y]; } if(d>=r&&(!hit||d>hit[2])) hit=[x,y,d]; } if(hit) return hit; if(R>r*2.6&&bd>r*.55) break; } return best; }

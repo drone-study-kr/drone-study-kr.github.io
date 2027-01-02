@@ -1,0 +1,264 @@
+{
+ "version": 1,
+ "work": "demo",
+ "mode": "scene",
+ "units": [
+  {
+   "id": "s1",
+   "kind": "soldier",
+   "pos": [
+    0,
+    0.9,
+    0
+   ],
+   "bbox": {
+    "min": [
+     -0.3,
+     0,
+     -0.3
+    ],
+    "max": [
+     0.3,
+     1.8,
+     0.3
+    ]
+   },
+   "ground_y": 0.0,
+   "material": "ok",
+   "shadow_present": true,
+   "shadow_azimuth_deg": 225,
+   "sun_azimuth_deg": 45,
+   "anim_phase_deg": 10,
+   "anim_speed": 1.0,
+   "stride_speed": 2.0,
+   "velocity": [
+    1.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "id": "s2",
+   "kind": "soldier",
+   "pos": [
+    2,
+    0.9,
+    0
+   ],
+   "bbox": {
+    "min": [
+     1.7,
+     0,
+     -0.3
+    ],
+    "max": [
+     2.3,
+     1.8,
+     0.3
+    ]
+   },
+   "ground_y": 0.0,
+   "material": "ok",
+   "shadow_present": true,
+   "shadow_azimuth_deg": 225,
+   "sun_azimuth_deg": 45,
+   "anim_phase_deg": 130,
+   "anim_speed": 1.0,
+   "stride_speed": 2.0,
+   "velocity": [
+    1.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "id": "s3",
+   "kind": "soldier",
+   "pos": [
+    4,
+    0.9,
+    0
+   ],
+   "bbox": {
+    "min": [
+     3.7,
+     0,
+     -0.3
+    ],
+    "max": [
+     4.3,
+     1.8,
+     0.3
+    ]
+   },
+   "ground_y": 0.0,
+   "material": "ok",
+   "shadow_present": true,
+   "shadow_azimuth_deg": 225,
+   "sun_azimuth_deg": 45,
+   "anim_phase_deg": 250,
+   "anim_speed": 1.0,
+   "stride_speed": 2.0,
+   "velocity": [
+    1.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "id": "s4",
+   "kind": "soldier",
+   "pos": [
+    6,
+    0.9,
+    0
+   ],
+   "bbox": {
+    "min": [
+     5.7,
+     0,
+     -0.3
+    ],
+    "max": [
+     6.3,
+     1.8,
+     0.3
+    ]
+   },
+   "ground_y": 0.0,
+   "material": "ok",
+   "shadow_present": true,
+   "shadow_azimuth_deg": 225,
+   "sun_azimuth_deg": 45,
+   "anim_phase_deg": 300,
+   "anim_speed": 1.0,
+   "stride_speed": 2.0,
+   "velocity": [
+    1.0,
+    0,
+    1.0
+   ]
+  },
+  {
+   "id": "tank1",
+   "kind": "tank",
+   "pos": [
+    10,
+    1.5,
+    0
+   ],
+   "bbox": {
+    "min": [
+     8.5,
+     0,
+     -1.5
+    ],
+    "max": [
+     11.5,
+     3,
+     1.5
+    ]
+   },
+   "ground_y": 0.0,
+   "heading_deg": 0,
+   "velocity": [
+    4.0,
+    0,
+    0
+   ],
+   "material": "ok",
+   "solid": true,
+   "shadow_present": true,
+   "shadow_azimuth_deg": 225,
+   "sun_azimuth_deg": 45
+  },
+  {
+   "id": "ship1",
+   "kind": "ship",
+   "pos": [
+    0,
+    0.5,
+    20
+   ],
+   "bbox": {
+    "min": [
+     -5,
+     0,
+     18
+    ],
+    "max": [
+     5,
+     2,
+     22
+    ]
+   },
+   "sea_level": 1.0,
+   "heading_deg": 90,
+   "velocity": [
+    0,
+    0,
+    3.0
+   ],
+   "wake_deg": 270,
+   "material": "ok"
+  }
+ ],
+ "camera": {
+  "pos": [
+   0,
+   8,
+   30
+  ],
+  "inside_solid": false
+ },
+ "particles": [
+  {
+   "id": "p1",
+   "age_s": 1.0,
+   "max_age_s": 5.0,
+   "count": 50,
+   "prev_count": 40
+  }
+ ],
+ "zfight": [
+  {
+   "where": "border",
+   "flips": 0
+  }
+ ],
+ "lod_events": [
+  {
+   "unit": "tank1",
+   "from": 2,
+   "to": 1,
+   "screen_change_ratio": 1.4
+  }
+ ],
+ "paths": [
+  {
+   "id": "route",
+   "points": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     3,
+     0,
+     0
+    ]
+   ]
+  }
+ ]
+}

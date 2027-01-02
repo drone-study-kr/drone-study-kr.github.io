@@ -1,0 +1,7 @@
+# 공개 저장소이므로 실제 잔액, 비용 기록, 결과는 올리지 않는다
+out/
+credits_log.csv
+*.local.json
+.env
+.env.*
+__pycache__/
