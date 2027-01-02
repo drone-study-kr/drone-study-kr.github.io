@@ -97,9 +97,9 @@
 | 북서항로 | 0.36px | 19.8px | 21.3MB | 1.5MB | 401,162 / 874,502 | [휴대폰](gjoa-mobile.webp) · [PC](gjoa-pc.webp) |
 | 프랭클린 | 0.00px | 20.0px | 22.7MB | 1.5MB | 414,370 / 908,674 | [휴대폰](franklin-mobile.webp) · [PC](franklin-pc.webp) |
 | 프람호 | 0.35px | 19.9px | 19.3MB | 1.5MB | 379,484 / 819,940 | [휴대폰](fram-mobile.webp) · [PC](fram-pc.webp) |
-| 피어리 | 0.35px | 19.9px | 21MB | 1.5MB | 401,494 / 875,332 | [휴대폰](peary-mobile.webp) · [PC](peary-pc.webp) |
+| 피어리 | 0.00px | 19.9px | 21MB | 1.5MB | 401,494 / 875,332 | [휴대폰](peary-mobile.webp) · [PC](peary-pc.webp) |
 | 남극점 경주 | 0.00px | 19.8px | 20.7MB | 1.5MB | 270,222 / 598,062 | [휴대폰](race-mobile.webp) · [PC](race-pc.webp) |
-| 인듀어런스호 | 0.35px | 19.9px | 23.1MB | 1.5MB | 371,044 / 851,088 | [휴대폰](endurance-mobile.webp) · [PC](endurance-pc.webp) |
+| 인듀어런스호 | 0.35px | 20.0px | 23.1MB | 1.5MB | 371,044 / 851,088 | [휴대폰](endurance-mobile.webp) · [PC](endurance-pc.webp) |
 | 한국 기지 | 0.00px | 19.8px | 20.7MB | 1.4MB | 267,080 / 591,480 | [휴대폰](korea-mobile.webp) · [PC](korea-pc.webp) |
 
 모든 편에서 땅 위의 배 0, 이름표 겹침 0, 5개국어 빈칸 0, 오류 0. 세 화면 × 5개국어 검사와 공용 코어의 끊김 복구 · 누수 검사도 통과했다.
