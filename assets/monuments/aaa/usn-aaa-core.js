@@ -71,6 +71,8 @@ C.face = function (pts, w, ao) {
   for (i = 0; i < n; i++) { var p = P[i]; if (ao) this.a = A * ao[this.det < 0 ? n - 1 - i : i]; var k = this._e(p, nx, ny, nz, p[0] * tx + p[2] * tz + this.uo, p[0] * bx + p[1] * by + p[2] * bz + this.vo, w); if (i > 1) { b.i[b.ni++] = k - i; b.i[b.ni++] = k - 1; b.i[b.ni++] = k; } }
   this.a = A; return this;
 };
+/* 막음 면: 차례와 상관없이 (x, y, z) 쪽을 보게 붙인다(벽 끝, 지붕 끝, 단의 옆구리) */
+C.plug = function (pts, x, y, z, w) { var nx = 0, ny = 0, nz = 0, n = pts.length; for (var i = 0; i < n; i++) { var a = pts[i], c = pts[(i + 1) % n]; nx += (a[1] - c[1]) * (a[2] + c[2]); ny += (a[2] - c[2]) * (a[0] + c[0]); nz += (a[0] - c[0]) * (a[1] + c[1]); } return this.face(nx * x + ny * y + nz * z < 0 ? pts.slice().reverse() : pts, w); };
 C.quad = function (a, b, c, d, w, ao) { return this.face([a, b, c, d], w, ao); };
 /* 상자. bv = 모서리 베벨(m, 근경만). skip 에 적은 면은 그리지 않는다: 'y'=아래 'Y'=위 'x' 'X' 'z' 'Z' */
 C.box = function (x0, y0, z0, x1, y1, z1, bv, skip) {
@@ -97,6 +99,8 @@ C.grid = function (nu, nv, f, o) {
   var N = []; for (j = 0; j <= nv; j++) for (i = 0; i <= nu; i++) {
     var a = P[j * W + (i > 0 ? i - 1 : o.cu ? nu - 1 : 0)], b = P[j * W + (i < nu ? i + 1 : o.cu ? 1 : nu)], c = P[(j > 0 ? j - 1 : 0) * W + i], d = P[(j < nv ? j + 1 : nv) * W + i];
     var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = d[0] - c[0], vy = d[1] - c[1], vz = d[2] - c[2], x = uy * vz - uz * vy, y = uz * vx - ux * vz, z = ux * vy - uy * vx, l = hypot(x, y, z) || 1; if (o.flip) l = -l; N.push([x / l, y / l, z / l]); }
+  /* 한 점으로 모인 줄(부채꼴의 가운데)은 법선을 셈할 수 없다. 이웃 줄의 것을 빌려 검은 얼룩을 막는다 */
+  for (i = 0; i < N.length; i++) if (!N[i][0] && !N[i][1] && !N[i][2]) { var nb = [N[i + W], N[i - W], N[i + 1], N[i - 1]].filter(function (q) { return q && (q[0] || q[1] || q[2]); })[0]; if (nb) N[i] = nb; }
   return this.mesh(P, N, function (emit) { for (j = 0; j < nv; j++) for (i = 0; i < nu; i++) { var A = j * W + i, B = A + 1, D = A + W, E = D + 1; if (o.skip && o.skip(i, j)) continue; if (o.flip) { emit(A, D, B); emit(B, D, E); } else { emit(A, B, D); emit(B, E, D); } } }, o, W);
 };
 /* 색인 메시 내보내기 */
@@ -174,7 +178,7 @@ C.cap = function (poly, y, off, up) {
 C.extrude = function (pts, z0, z1, bv, holes) {
   var s = this, T = this.THREE, V = function (a) { return a.map(function (p) { return new T.Vector2(p[0], p[1]); }); }, ar = T.ShapeUtils.area(V(pts)); if (ar < 0) pts = pts.slice().reverse(); holes = (holes || []).map(function (h) { return T.ShapeUtils.area(V(h)) > 0 ? h.slice().reverse() : h; });
   var all = pts.concat.apply(pts, holes), f = T.ShapeUtils.triangulateShape(V(pts), holes.map(V)), e = this.hi && bv ? bv : 0;
-  f.forEach(function (t) { s.face([0, 1, 2].map(function (k) { return [all[t[k]][0], all[t[k]][1], z1]; })); if (s.lod < 2) s.face([2, 1, 0].map(function (k) { return [all[t[k]][0], all[t[k]][1], z0]; })); });
+  f.forEach(function (t) { s.face([0, 1, 2].map(function (k) { return [all[t[k]][0], all[t[k]][1], z1]; })); s.face([2, 1, 0].map(function (k) { return [all[t[k]][0], all[t[k]][1], z0]; })); });
   [pts].concat(holes).forEach(function (r) { for (var i = 0; i < r.length; i++) { var a = r[i], b = r[(i + 1) % r.length]; s.quad([a[0], a[1], z0], [b[0], b[1], z0], [b[0], b[1], z1 - e], [a[0], a[1], z1 - e]); if (e) s.quad([a[0], a[1], z1 - e], [b[0], b[1], z1 - e], [b[0], b[1], z1], [a[0], a[1], z1], 1.1); } }); return s;
 };
 /* 아치 곡선: 'round' 반원, 'point' 첨두, 'flat' 얕은 호, 'trap' 사다리꼴. 왼쪽 기점 → 오른쪽 기점 */
@@ -203,22 +207,23 @@ C.archMould = function (a, sp, kind, pr, o) {
 };
 /* 길을 따라 단면을 훑기(용마루, 난간 두겁, 장식 띠). sec = 닫힌 단면 [[옆, 위], …] 반시계 */
 C.sweep = function (sec, path, o) {
-  o = o || {}; var n = path.length, F = [], i, j, m = sec.length, s = this; for (i = 0; i < n; i++) { var a = path[max(0, i - 1)], b = path[min(n - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = hypot(d[0], d[1], d[2]) || 1, sx = -d[2], sz = d[0], k = hypot(sx, sz); if (k < 1e-5) { sx = 1; sz = 0; k = 1; } sx /= k; sz /= k; d = [d[0] / l, d[1] / l, d[2] / l]; /* 위 = 옆 × 앞 */ var up = [0 * d[2] - sz * d[1], sz * d[0] - sx * d[2], sx * d[1] - 0 * d[0]]; if (up[1] < 0) up = [-up[0], -up[1], -up[2]]; var e = o.scale ? o.scale(i / (n - 1)) : 1; F.push(sec.map(function (q) { return [path[i][0] + sx * q[0] * e + up[0] * q[1] * e, path[i][1] + up[1] * q[1] * e, path[i][2] + sz * q[0] * e + up[2] * q[1] * e]; })); }
+  o = o || {}; /* 단면이 어느 차례로 적혀 있어도 바깥 면이 밖을 보게 맞춘다 */ var ar = 0; sec.forEach(function (p, i) { var q = sec[(i + 1) % sec.length]; ar += p[0] * q[1] - q[0] * p[1]; }); if (ar > 0) sec = sec.slice().reverse(); var n = path.length, F = [], i, j, m = sec.length, s = this; for (i = 0; i < n; i++) { var a = path[max(0, i - 1)], b = path[min(n - 1, i + 1)], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = hypot(d[0], d[1], d[2]) || 1, sx = -d[2], sz = d[0], k = hypot(sx, sz); if (k < 1e-5) { sx = 1; sz = 0; k = 1; } sx /= k; sz /= k; d = [d[0] / l, d[1] / l, d[2] / l]; /* 위 = 옆 × 앞 */ var up = [0 * d[2] - sz * d[1], sz * d[0] - sx * d[2], sx * d[1] - 0 * d[0]]; if (up[1] < 0) up = [-up[0], -up[1], -up[2]]; var e = o.scale ? o.scale(i / (n - 1)) : 1; F.push(sec.map(function (q) { return [path[i][0] + sx * q[0] * e + up[0] * q[1] * e, path[i][1] + up[1] * q[1] * e, path[i][2] + sz * q[0] * e + up[2] * q[1] * e]; })); }
   for (i = 0; i < n - 1; i++) for (j = 0; j < m; j++) { var J = (j + 1) % m; if (o.open && J === 0) continue; s.quad(F[i][j], F[i][J], F[i + 1][J], F[i + 1][j]); }
   if (!o.nocap) { s.face(F[n - 1].slice()); s.face(F[0].slice().reverse()); } return s;
 };
 C.bar = function (a, b, w, h) { return this.sweep([[w / 2, -h / 2], [-w / 2, -h / 2], [-w / 2, h / 2], [w / 2, h / 2]].reverse(), [a, b]); };
 /* 계단: 폭 w, 앞으로 내려온다 (y=h, z=0) → (y=0, z=run) */
-C.stairs = function (w, h, run, n, bv) { n = this.q(n, max(3, n >> 1), 0); if (!n) return this.face([[-w / 2, 0, run], [w / 2, 0, run], [w / 2, h, 0], [-w / 2, h, 0]]); for (var i = 0; i < n; i++) { var y1 = h * (1 - i / n), y0 = y1 - h / n, z1 = run * (i + 1) / n, z0 = run * i / n, e = this.hi ? min(bv || .03, h / n * .3) : 0; this.jit(.05); this.quad([-w / 2, y0, z1], [w / 2, y0, z1], [w / 2, y1 - e, z1], [-w / 2, y1 - e, z1], 1, [.72, .72, 1, 1]); if (e) this.quad([-w / 2, y1 - e, z1], [w / 2, y1 - e, z1], [w / 2, y1, z1 - e], [-w / 2, y1, z1 - e], 1.18); this.quad([-w / 2, y1, z1 - e], [w / 2, y1, z1 - e], [w / 2, y1, z0], [-w / 2, y1, z0], 1, [1, 1, .74, .74]); this.face([[w / 2, 0, z1], [w / 2, 0, z0], [w / 2, y1, z0], [w / 2, y1, z1]]); this.face([[-w / 2, 0, z0], [-w / 2, 0, z1], [-w / 2, y1, z1], [-w / 2, y1, z0]]); } return this.still(); };
-/* SDF 조각(스핑크스, 석수, 바위) → 표면 그물 */
+C.stairs = function (w, h, run, n, bv) { n = this.q(n, max(3, n >> 1), 0); this.plug([[-w / 2, 0, 0], [w / 2, 0, 0], [w / 2, h, 0], [-w / 2, h, 0]], 0, 0, -1); if (!n) { this.plug([[w / 2, 0, 0], [w / 2, 0, run], [w / 2, h, 0]], 1, 0, 0); this.plug([[-w / 2, 0, 0], [-w / 2, 0, run], [-w / 2, h, 0]], -1, 0, 0); return this.face([[-w / 2, 0, run], [w / 2, 0, run], [w / 2, h, 0], [-w / 2, h, 0]]); } for (var i = 0; i < n; i++) { var y1 = h * (1 - i / n), y0 = y1 - h / n, z1 = run * (i + 1) / n, z0 = run * i / n, e = this.hi ? min(bv || .03, h / n * .3) : 0; this.jit(.05); this.quad([-w / 2, y0, z1], [w / 2, y0, z1], [w / 2, y1 - e, z1], [-w / 2, y1 - e, z1], 1, [.72, .72, 1, 1]); if (e) this.quad([-w / 2, y1 - e, z1], [w / 2, y1 - e, z1], [w / 2, y1, z1 - e], [-w / 2, y1, z1 - e], 1.18); this.quad([-w / 2, y1, z1 - e], [w / 2, y1, z1 - e], [w / 2, y1, z0], [-w / 2, y1, z0], 1, [1, 1, .74, .74]); this.face([[w / 2, 0, z1], [w / 2, 0, z0], [w / 2, y1, z0], [w / 2, y1, z1]]); this.face([[-w / 2, 0, z0], [-w / 2, 0, z1], [-w / 2, y1, z1], [-w / 2, y1, z0]]); } return this.still(); };
+/* SDF 조각(스핑크스, 석수, 바위) → 표면 그물. 둘레에 빈 칸을 한 겹 더 두어, 모양이 상자 끝에 닿아도 면이 언제나 닫힌다 */
 C.sdf = function (f, lo, hi, res, o) {
-  o = o || {}; var d = max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / res, nx = Math.ceil((hi[0] - lo[0]) / d) + 1, ny = Math.ceil((hi[1] - lo[1]) / d) + 1, nz = Math.ceil((hi[2] - lo[2]) / d) + 1, V = new Float32Array(nx * ny * nz), i, j, k, q = 0;
+  o = o || {}; var d = max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) / res, nx = Math.ceil((hi[0] - lo[0]) / d) + 1, ny = Math.ceil((hi[1] - lo[1]) / d) + 1, nz = Math.ceil((hi[2] - lo[2]) / d) + 1; lo = [lo[0] - d, lo[1] - d, lo[2] - d]; nx += 2; ny += 2; nz += 2; var V = new Float32Array(nx * ny * nz), i, j, k, q = 0;
   /* 4칸 덩어리의 가운데가 겉면에서 멀면 통째로 채운다 */ var far = d * 3.46 * (o.safe || 1.5), bi, bj, bk, ie, je, ke; for (bk = 0; bk < nz; bk += 4) for (bj = 0; bj < ny; bj += 4) for (bi = 0; bi < nx; bi += 4) { var c0 = f(lo[0] + (bi + 1.5) * d, lo[1] + (bj + 1.5) * d, lo[2] + (bk + 1.5) * d), sk = abs(c0) > far; ie = min(nx, bi + 4); je = min(ny, bj + 4); ke = min(nz, bk + 4); for (k = bk; k < ke; k++) for (j = bj; j < je; j++) for (i = bi; i < ie; i++) V[i + j * nx + k * nx * ny] = sk ? c0 : f(lo[0] + i * d, lo[1] + j * d, lo[2] + k * d); }
+  for (k = 0; k < nz; k++) for (j = 0; j < ny; j++) for (i = 0; i < nx; i++) if (!i || !j || !k || i === nx - 1 || j === ny - 1 || k === nz - 1) { q = i + j * nx + k * nx * ny; if (!(V[q] > 0)) V[q] = d * .5; } q = 0;
   var id = new Int32Array(nx * ny * nz).fill(-1), P = [], N = [], sy = nx, sz = nx * ny, ed = [[0, 1], [0, sy], [0, sz], [1, 1 + sy], [1, 1 + sz], [sy, sy + 1], [sy, sy + sz], [sz, sz + 1], [sz, sz + sy], [1 + sy, 1 + sy + sz], [1 + sz, 1 + sy + sz], [sy + sz, 1 + sy + sz]], e = d * .5;
   for (k = 0; k < nz - 1; k++) for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) { var b = i + j * sy + k * sz, c = 0, x = 0, y = 0, z = 0; for (q = 0; q < 12; q++) { var A = b + ed[q][0], B = b + ed[q][1], va = V[A], vb = V[B]; if (va < 0 === vb < 0) continue; var t = va / (va - vb); c++; x += lerp(A % sy, B % sy, t); y += lerp(floor(A / sy) % ny, floor(B / sy) % ny, t); z += lerp(floor(A / sz), floor(B / sz), t); }
     if (!c) continue; x = lo[0] + x / c * d; y = lo[1] + y / c * d; z = lo[2] + z / c * d; id[b] = P.length; P.push([x, y, z]); var gx = f(x + e, y, z) - f(x - e, y, z), gy = f(x, y + e, z) - f(x, y - e, z), gz = f(x, y, z + e) - f(x, y, z - e), l = hypot(gx, gy, gz) || 1; N.push([gx / l, gy / l, gz / l]); }
   return this.mesh(P, N, function (emit) { function Q(a, b, c, d, fl) { if (a < 0 || b < 0 || c < 0 || d < 0) return; if (fl) { emit(a, b, c); emit(a, c, d); } else { emit(a, c, b); emit(a, d, c); } }
-    for (k = 1; k < nz - 1; k++) for (j = 1; j < ny - 1; j++) for (i = 1; i < nx - 1; i++) { var b = i + j * sy + k * sz, s = V[b] < 0; if (s !== V[b + 1] < 0) Q(id[b], id[b - sy], id[b - sy - sz], id[b - sz], s); if (s !== V[b + sy] < 0) Q(id[b], id[b - sz], id[b - sz - 1], id[b - 1], s); if (s !== V[b + sz] < 0) Q(id[b], id[b - 1], id[b - 1 - sy], id[b - sy], s); } }, { uv: 'dom', tint: o.tint });
+    for (k = 0; k < nz - 1; k++) for (j = 0; j < ny - 1; j++) for (i = 0; i < nx - 1; i++) { var b = i + j * sy + k * sz, s = V[b] < 0; if (s !== V[b + 1] < 0) Q(id[b], id[b - sy], id[b - sy - sz], id[b - sz], s); if (s !== V[b + sy] < 0) Q(id[b], id[b - sz], id[b - sz - 1], id[b - 1], s); if (s !== V[b + sz] < 0) Q(id[b], id[b - 1], id[b - 1 - sy], id[b - sy], s); } }, { uv: 'dom', tint: o.tint });
 };
 var S = AAA.sdf = { smin: function (a, b, k) { var h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; }, smax: function (a, b, k) { return -S.smin(-a, -b, k); },
   ell: function (x, y, z, a, b, c) { var k0 = hypot(x / a, y / b, z / c), k1 = hypot(x / a / a, y / b / b, z / c / c); return k1 < 1e-9 ? -min(a, b, c) : k0 * (k0 - 1) / k1; },
@@ -248,7 +253,7 @@ C.brazier = function (x, y, z, h, r, i) { var nm = this.name, t = this.t; this.m
    한 면을 (가로 x, 경사 t 0=위 1=처마)로 놓고 기왓골을 따라 면과 수키와를 낸다. 네 면을 돌려 세운다. */
 C.slope = function (o) {
   /* o: xm(t) 반너비, zt(t) 앞으로 나온 거리, yt(t) 높이, X 처마 반너비, t0 시작, lift, lp, sp 기왓골 간격, nT, bow */
-  var s = this, X = o.X, cols = max(4, Math.round(2 * X / (o.sp * this.q(1, 2, 6)))), nT = this.q(o.nT || 8, 4, 2), t0 = o.t0 || 0, ro = o.sp * this.q(.27, 0, 0), mu = this.q(1, 2, 6), bow = o.bow || 0;
+  var s = this, X = o.X, cols = max(4, Math.round(2 * X / (o.sp * this.q(1, 2, 4)))), nT = this.q(o.nT || 8, 4, 2), t0 = o.t0 || 0; if (this.lod === 2) cols += cols % 2; var ro = o.sp * this.q(.27, 0, 0), mu = this.q(1, 2, 4), bow = o.bow || 0;
   function tmin(x) { x = abs(x); if (x <= o.xm(t0)) return t0; var a = t0, b = 1; for (var i = 0; i < 18; i++) { var m = (a + b) / 2; if (o.xm(m) < x) a = m; else b = m; } return b; }
   function P(x, t, up) { var q = pow(abs(x) / X, o.lp) * t * t; return [x, o.yt(t) + o.lift * q + (up || 0), o.zt(t) - bow * (1 - min(1, x * x / X / X)) * t * t]; }
   function pow(a, b) { return Math.pow(a, b); }
@@ -259,9 +264,10 @@ C.slope = function (o) {
       if (s.hi) { var e = P(xc, 1), z = e[2] + ro * .25, c = [], j; for (j = 0; j <= 6; j++) c.push([e[0] + cos(PI * j / 3) * ro * 1.06, e[1] + ro * .25 + sin(PI * j / 3) * ro * 1.06, z]); s.face(c.slice(0, 6), 1.15); } s.a = A; })(xc, ac); } } }
   this.k = 1;
   /* 처마 밑면과 서까래 */
-  if (o.soffit) { var nm = this.name, T0 = this.t, n2 = this.q(20, 10, 4), ts = o.ts || .55, dy = o.dy || .35; this.mat(o.soffit[0]).t = o.soffit[1]; this.a = .8;
-    this.grid(n2, 2, function (u, v) { var t = lerp(ts, 1, v), x = (u * 2 - 1) * o.xm(t), p = P(x, t, -dy * lerp(1.5, 1, v)); return p; }, { uv: 'len' });
+  if (o.soffit) { var nm = this.name, T0 = this.t, n2 = this.q(20, 14, max(4, cols)), ts = o.ts || .55, dy = o.dy || .35; this.mat(o.soffit[0]).t = o.soffit[1]; this.a = .8;
+    this.grid(n2, o.ends ? nT : 2, function (u, v) { var t = lerp(ts, 1, v), x = (u * 2 - 1) * o.xm(t), p = P(x, t, -dy * lerp(1.5, 1, v)); return p; }, { uv: 'len' });
     this.grid(n2, 1, function (u, v) { var x = (u * 2 - 1) * X, p = P(x, 1, v ? -.02 : -dy); return p; }, { uv: 'len' }); this.a = 1;
+    if (o.ends) for (i = 0; i < nT; i++) [-X, X].forEach(function (x) { var a = lerp(ts, 1, i / nT), b = lerp(ts, 1, (i + 1) / nT), lo = function (t) { return -dy * lerp(1.5, 1, (t - ts) / (1 - ts)); }; s.plug([P(x, a), P(x, b), P(x, b, lo(b)), P(x, a, lo(a))], x, 0, 0); });
     if (o.raft && this.lod < 2) { this.t = o.raft; var st = max(o.sp * this.q(1.15, 2.6, 9), .3), nr = floor(2 * X / st), rw = st * .2; for (i = 0; i <= nr; i++) { var xr = -X + (i + .5) * 2 * X / (nr + 1), tr = max(ts, tmin(xr)); if (tr > .97) continue; var A = P(xr, tr, -dy * 1.5 - rw * .7), E = P(xr, 1, -dy - rw * .5); E[2] += rw * .6; this.bar(A, E, rw * 2, rw * 2); if (this.hi && o.tip) { var tt = this.t; this.t = o.tip; this.quad([E[0] - rw, E[1] - rw, E[2] + .01], [E[0] + rw, E[1] - rw, E[2] + .01], [E[0] + rw, E[1] + rw, E[2] + .01], [E[0] - rw, E[1] + rw, E[2] + .01]); this.t = tt; } } }
     this.mat(nm).t = T0; }
   return P;
@@ -279,7 +285,7 @@ C.roof = function (o) {
   return o;
 };
 /* 마루(용마루·내림마루·추녀마루): 단면을 쌓은 기와 모양으로 */
-C.ridge = function (path, w, h, o) { o = o || {}; var z = this.hi ? [[w * .62, 0], [w * .62, h * .18], [w * .46, h * .22], [w * .46, h * .72], [w * .6, h * .76], [w * .55, h * .86], [w * .28, h], [-w * .28, h], [-w * .55, h * .86], [-w * .6, h * .76], [-w * .46, h * .72], [-w * .46, h * .22], [-w * .62, h * .18], [-w * .62, 0]] : [[w * .5, 0], [w * .5, h * .8], [0, h], [-w * .5, h * .8], [-w * .5, 0]]; return this.sweep(z, path, o); };
+C.ridge = function (path, w, h, o) { o = o || {}; var b0 = -h * .3; /* 지붕면과 벌어진 틈이 보이지 않게 아래로 조금 묻는다 */ var z = this.hi ? [[w * .62, b0], [w * .62, h * .18], [w * .46, h * .22], [w * .46, h * .72], [w * .6, h * .76], [w * .55, h * .86], [w * .28, h], [-w * .28, h], [-w * .55, h * .86], [-w * .6, h * .76], [-w * .46, h * .72], [-w * .46, h * .22], [-w * .62, h * .18], [-w * .62, b0]] : [[w * .5, b0], [w * .5, h * .8], [0, h], [-w * .5, h * .8], [-w * .5, b0]]; return this.sweep(z, path, o); };
 
 /* ── 전시대 ── 땅 함수 f(x,z) → 높이. 가장자리는 잘린 지층과 검은 받침 */
 C.plate = function (W, D, f, o) {
@@ -378,7 +384,7 @@ X.macro = function () { if (this.c.macro) return this.c.macro; var N = this.N, a
 
 /* 재질 표. tile = 무늬 한 장이 덮는 실제 거리(m). 유적마다 덮어쓴다 */
 var MATS = {
-  stone: { tex: 'limestone', tile: 6 }, ground: { tex: 'sand', tile: 12, streak: 0 }, cut: { tex: 'cut', tile: 15, streak: 0, v: .2 }, plinth: { tex: 'wood', tile: 20, streak: 0, dirt: 0, v: .05, n: .6 }, brass: { tex: 'metal', tile: 8, metal: .9, color: [.85, .6, .28], streak: 0, dirt: 0, v: .05 },
+  stone: { tex: 'limestone', tile: 6 }, ground: { tex: 'sand', tile: 12, streak: 0 }, /* 받침의 옆면은 늘 가장 바깥이라 그늘(ao)이 없다. 격자 밖을 읽어 새까맣게 되던 것을 막는다 */ cut: { tex: 'cut', tile: 15, streak: 0, v: .2, ao: 0 }, plinth: { tex: 'wood', tile: 20, streak: 0, dirt: 0, v: .05, n: .6, ao: 0 }, brass: { tex: 'metal', tile: 8, metal: .9, color: [.85, .6, .28], streak: 0, dirt: 0, v: .05, ao: 0 },
   bronze: { tex: 'metal', tile: 2, metal: .7, color: [.3, .24, .17], streak: 0, v: .1 }, gold: { tex: 'metal', tile: 2, metal: .9, color: [1, .72, .28], streak: 0, dirt: .3 }, bark: { tex: 'wood', tile: 2, streak: 0, color: [2.2, 2, 1.8] }, dark: { tex: 'paint', tile: 4, color: [.05, .042, .036], streak: 0 }, paint: { tex: 'paint', tile: 3, v: .18, streak: .25 },
   giwa: { tex: 'giwa', tile: 1, mac: 9, streak: .15 }, glaze: { tex: 'glaze', tile: 1, mac: 9, streak: .1, env: 1.25 }, lattice: { tex: 'lattice', tile: 1, streak: 0, v: .05, glow: .5 }, dancheong: { tex: 'dancheong', tile: 1, streak: 0, v: .08 }, hexi: { tex: 'hexi', tile: 1, streak: 0, v: .08 },
   water: { tex: 'water', tile: 14, streak: 0, dirt: 0, v: 0, env: 1.6 }, leaf: { leaf: 1 }

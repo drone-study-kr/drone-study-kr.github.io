@@ -5,7 +5,7 @@ import * as T from '../vendor/three-r188/three.js';
 import { V, M4, mix, sm, clamp, curve, rng, TAU, fbm3 } from '../lib/geo.js';
 import { bake, fields } from '../lib/textures.js';
 import { enhance, U, wave, float } from '../lib/world.js';
-import { hull, mast, square, furled, tri, shrouds, man } from '../lib/ship.js';
+import { hull, mast, square, furled, tri, shrouds, man } from '../lib/ship.js?v=2';
 import { particles, Flag, Inst } from '../lib/fx.js';
 
 /* ───────── 고래 ───────── 몸 길이 24 m. 등뼈를 따라 휘는 변형은 셰이더와 CPU 가 같은 식을 쓴다 */
@@ -54,7 +54,7 @@ function whale(k) {
   k.grid('whale', A, B, (u, v) => surf(u < .12 ? u * u / .24 * 1 + u * .5 : mix(.12, 1, (u - .12) / .88), v), { wrapV: true, flip: false, uv: (u, v, x, y, z) => { const s = (X0 - x) / LEN; return s < .04 ? [s + .09 * (1 - Math.sqrt(Math.max(0, 1 - Math.pow(1 - s / .04, 2)))) , .5 + (v - .5) * (.35 + .65 * Math.sqrt(s / .04))] : [s, v]; }, col: (u, v, x, y, z) => { const s = (X0 - x) / LEN, m = sm(.27, .22, s) * sm(-.95, -1.18, y); return [1, mix(1, .68, m), mix(1, .64, m)]; } });
   /* 낫처럼 굽은 아래턱과 이빨 */
   const jw = (t, a) => { const x = mix(4.4, 10.15, t), dy = -1.42 - Math.pow(t, 1.2) * 1.35 + .5 * Math.pow(t, 4), dz = .5 * Math.pow(t, 2.2), w = mix(.95, .2, Math.pow(t, .55)) * Math.sqrt(1 - Math.pow(t, 9)), h = mix(.5, .22, t) * Math.sqrt(1 - Math.pow(t, 9)), c = Math.cos(a), s = Math.sin(a); return [x, dy + s * h * (s > 0 ? .55 : 1), dz + c * w]; };
-  k.grid('whale', k.seg(34, 10), k.seg(18, 8), (u, v) => jw(u, v * TAU), { wrapV: true, flip: true, uv: (u, v) => [.02 + u * .2, .1 + v * .2], col: (u, v) => { const m = Math.pow(clamp(Math.sin(v * TAU)), .7) * .9; return [1, mix(1, .66, m), mix(1, .63, m)]; } });
+  k.grid('whale', k.seg(34, 10), k.seg(18, 8), (u, v) => jw(u, v * TAU), { wrapV: true, flip: false, uv: (u, v) => [.02 + u * .2, .1 + v * .2], col: (u, v) => { const m = Math.pow(clamp(Math.sin(v * TAU)), .7) * .9; return [1, mix(1, .66, m), mix(1, .63, m)]; } });
   if (k.mid) for (let i = 0; i < 17; i++) for (const z of [-1, 1]) { const t = .32 + i * .0385, p = jw(t, Math.PI / 2), w = jw(t, 0)[2] - p[2]; k.at([p[0], p[1] - .03, p[2] + z * w * .68], [z * .22, 0, -.28], 1, () => k.lathe('wIvory', [[.075, 0], [.07, .12], [.035, .27], [0, .32]], 7, { crease: 70 })); }
   /* 눈과 눈두덩 */
   for (const z of [1, -1]) { const p = surf(.292, z > 0 ? .5 + .29 : .5 - .29); const q = surf(.292, z > 0 ? .79 : .21, -.06); k.at(q, [0, 0, 0], [1.25, .85, .6], () => k.sphere('wEye', .17, 14)); k.at([p[0], p[1], p[2]], [0, 0, 0], [1.3, .95, .55], () => k.torus('whale', .22, .075, 18, 8)); }
@@ -64,7 +64,7 @@ function whale(k) {
   k.both(z => k.grid('whale', k.seg(16, 6), k.seg(18, 8), (u, v) => { const a = v * TAU, ch = mix(.62, .78, Math.sin(u * 2)) * Math.sqrt(1 - Math.pow(u, 5) * .98), x = 2.1 - u * 1.25, L = u * 2.7; return [x + Math.cos(a) * ch, -1.15 - L * .62 + Math.sin(a) * .16 * (1 - u * .6), 1.55 + L * .8]; }, { wrapV: true, flip: true, uv: (u, v) => [.45 + u * .12, v * .3 + .3] }));
   /* 꼬리. 우현(+z) 쪽에 구멍 셋 */
   const fl = (u, v) => { const t = u * 2 - 1, q = Math.abs(t), sp = t * 3.7, le = -12.4 - 2.15 * Math.pow(q, 1.35), te = -14.1 - 1.25 * q * (1 - q * .1) + .62 * Math.exp(-q * q * 130) + .3 * Math.sin(q * 3.1), ch = Math.max(.04, le - te) * (q > .93 ? Math.sqrt(Math.max(0, 1 - Math.pow((q - .93) / .07, 2))) : 1), a = v * TAU, cx = Math.cos(a), th = mix(.30, .05, Math.pow(q, .7)); return [(le + te) / 2 - (q > .93 ? .0 : 0) + cx * ch / 2, Math.sin(a) * th * (.6 + .4 * cx) + q * q * .35 - q * .12 + .02 * Math.sin(q * 30), sp]; };
-  k.grid('whale', k.seg(56, 18), k.seg(20, 8), fl, { wrapV: true, flip: false, uv: (u, v, x, y, z) => [.07 + u * .2, .3 + (x + 16) * .05 + (y > 0 ? .12 : 0)] });
+  k.grid('whale', k.seg(56, 18), k.seg(20, 8), fl, { wrapV: true, flip: true, uv: (u, v, x, y, z) => [.07 + u * .2, .3 + (x + 16) * .05 + (y > 0 ? .12 : 0)] });
   for (const [cx, z, r] of [[.1, 1.25, .15], [-.15, 1.85, .125], [-.25, 2.4, .11]]) { const u = (z / 3.7 + 1) / 2, a = Math.acos(cx) / TAU; for (const q of [a, 1 - a]) { const p = fl(u, q), e = fl(u, q + .01), f = fl(u + .01, q), n = V(e[0] - p[0], e[1] - p[1], e[2] - p[2]).cross(V(f[0] - p[0], f[1] - p[1], f[2] - p[2])).normalize(); if ((q === a) !== n.y > 0) n.negate(); k.push(k.span(p, [p[0] + n.x, p[1] + n.y, p[2] + n.z])[0]); k.at([0, 0, 0], [Math.PI / 2, 0, 0], 1, () => k.torus('whale', r, .026, 16, 6)); k.tinted([.05, .035, .035], () => k.lathe('whale', [[r, .004], [0, .012]], 14)); k.pop(); } }
   /* 뒤틀린 작살과 끌려 가는 줄 */
   const r = rng(9); PINS.forEach((q, i) => { const p = surf(q[0], q[1]), L = 1.5 + r() * 1.2, pts = [], d = V(q[2], .95, q[3]).normalize(), bend = (r() - .5) * .9, n = 14, cork = i % 3 === 0; for (let j = 0; j <= n; j++) { const t = j / n; pts.push([p[0] + d.x * L * t + bend * t * t * .7 + (cork ? Math.cos(t * 16) * .09 * t : 0), p[1] - .12 + d.y * L * t - Math.abs(bend) * t * t * .35, p[2] + d.z * L * t + (cork ? Math.sin(t * 16) * .09 * t : 0) + bend * t * t * .3]); } k.tube('wIron', pts, .034, 6); const e = pts[n]; if (i % 2) k.tube('wWood', [e, [e[0] + d.x * .9 + bend * .6, e[1] + d.y * .55, e[2] + d.z * .9]], .055, 6); k.at(pts[n], [0, 0, 0], 1, () => k.sphere('wIron', .07, 7));

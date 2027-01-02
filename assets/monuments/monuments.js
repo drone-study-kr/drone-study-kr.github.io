@@ -1,5 +1,5 @@
-/* USANNOTE · monuments v1.5.4 (2027-01-01)
-   지도 11편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.4" defer></script> 한 줄.
+/* USANNOTE · monuments v1.5.5 (2027-01-02)
+   지도 11편과 실크로드 3D 에 세우는 유적·유물. 쓰는 법: <script src="assets/monuments/monuments.js?v=1.5.5" defer></script> 한 줄.
    · 그 자리가 화면에 들어오면 1.4초 만에 다 짓는다(BUILD): 25% 기초 · 65% 골조와 비계 · 95% 지붕·돔 · 100% 완공 광택. 같은 곳의 핀이 있으면 그 핀이 공개된 뒤에 짓는다
    · 재생 막대를 그 전으로 되감으면 같은 빠르기로 역순 분해된다. 일시정지 중에도 짓던 것은 마저 짓는다
    · 유적은 언제나 실제 위치에 선다. 빈자리를 찾아 다른 곳(바다·이웃 나라)에 짓지 않는다. 화면 밖에 있으면 그 자리가 보일 때까지 그리지 않는다
@@ -12,7 +12,7 @@
 (function () {
 'use strict';
 if (window.USAN_MON || /[?&](clean=1|preview=60)(&|$)/.test(location.search)) return;
-var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.4';
+var D = document, R = D.documentElement, ME = D.currentScript, BASE = new URL('.', ME.src).href, V = '1.5.5';
 var page = (ME.getAttribute('data-page') || location.pathname.split('/').pop() || '').replace(/\.html$/, ''), SILK = page === 'silkroad-trade-3d';
 var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], GAP = 8, BUILD = 1.4, reduce = false;
 try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
@@ -141,7 +141,7 @@ function behind(m, hard, names, at, moving) {
 /* ── 파일 내려받기 ── */
 var need = null, GL = null, items = null, L = null;
 function js(u) { return new Promise(function (ok, no) { var s = D.createElement('script'); s.src = u; s.onload = ok; s.onerror = function () { s.remove(); no(new Error(u)); }; D.head.appendChild(s); }); }
-function assets() { return need || (need = Promise.resolve(window.USANNOTE_LANDMARKS && USANNOTE_LANDMARKS.Kit ? 0 : js(new URL('../fx-modules/landmarks-3d.js?v=1.1.0', BASE).href)).then(function () { return js(BASE + 'monuments-models.js?v=' + V); }).then(function () { return js(BASE + 'monuments-gl.js?v=' + V); }).then(function () { L = USANNOTE_LANDMARKS; GL = USANNOTE_MONUMENT_GL.create(); if (!GL) dead = true; }).catch(function (e) { need = null; if (++tries > 2) dead = true; throw e; })); }
+function assets() { return need || (need = Promise.resolve(window.USANNOTE_LANDMARKS && USANNOTE_LANDMARKS.Kit ? 0 : js(new URL('../fx-modules/landmarks-3d.js?v=1.2.0', BASE).href)).then(function () { return js(BASE + 'monuments-models.js?v=' + V); }).then(function () { return js(BASE + 'monuments-gl.js?v=' + V); }).then(function () { L = USANNOTE_LANDMARKS; GL = USANNOTE_MONUMENT_GL.create(); if (!GL) dead = true; }).catch(function (e) { need = null; if (++tries > 2) dead = true; throw e; })); }
 var dead = false, tries = 0, live = [], cur = null, tip = null, tipFor = null, tipT = 0, last = 0, drawn = 0, hold = null, cam = null, vel = [0, 0], still = 0, cap = null;
 function low() { var q = ''; try { q = EXPLORATION_GLOBE.v2.quality(); } catch (e) {} return q === 'eco' || (window.USHELL && USHELL.eco) || (navigator.connection && navigator.connection.saveData) || Math.min(innerWidth, innerHeight) < 600 ? 1 : 0; }
 function when(it) { return it.d ? it.d[li()] : L.formatYear(it.y, ['ko', 'en', 'ja', 'zh-tw', 'zh-cn'][li()], !!it.c); }

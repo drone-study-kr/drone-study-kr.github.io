@@ -6,7 +6,7 @@
    · 세우는 법 좌표 위에만 세운다. 멀리서는 정수리만 보이지 않게 보는 쪽으로 몸을 기울이고, 다가가면 땅에 똑바로 선다. 겹치면 차례가 뒤인 모형이 물러나고 그 자리에는 핀이 남는다 */
 (function () {
   'use strict';
-  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = '../museum-lobby/exhibit-worker.js?v=1', BUILD = '../museum-lobby/exhibit-build.js?v=1', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
+  var w = window, T = w.THREE, d = document, PI = Math.PI, HERE = d.currentScript.src, WORK = '../museum-lobby/exhibit-worker.js?v=2', BUILD = '../museum-lobby/exhibit-build.js?v=2', FORCE = (/[?&]lod=([01])\b/.exec(location.search) || [])[1];
   var V_HEAD = '#ifdef OE_BATCH\nuniform mat4 uM[12];attribute vec4 aX;flat varying float vRow;varying vec2 vBake;flat varying vec3 vSun;mat3 oeR;\n#else\nuniform vec3 uSunL;flat varying vec3 vSun;\n#endif\nattribute vec4 aTint;attribute float aMat;varying vec4 vTint;varying vec3 vL;varying vec3 vNL;flat varying float vMat;\n';
   var V_NORM = '#ifdef OE_BATCH\noeR=mat3(uM[int(aX.x+.5)]);float oeS=length(oeR[0]);objectNormal=oeR*objectNormal/max(oeS,1e-9);vRow=aX.x*48.;vBake=aX.yz/255.;vSun=normalize((viewMatrix*vec4(oeR*vec3(.46,.68,.57),0.)).xyz);\n#else\nvSun=normalize(normalMatrix*uSunL);vL=position;\n#endif\n';
   var V_POS = 'vL=position;vNL=normal;vTint=aTint;vMat=aMat;\n#ifdef OE_BATCH\ntransformed=(uM[int(aX.x+.5)]*vec4(position,1.)).xyz;vMat+=vRow;\n#endif\n';
@@ -27,7 +27,7 @@
   var F_NRM = '{vec3 q0=dFdx(vViewPosition),q1=dFdy(vViewPosition);vec2 s0=dFdx(vMapUv),s1=dFdy(vMapUv);vec3 a=cross(q1,normal),b=cross(normal,q0);vec3 Tt=a*s0.x+b*s1.x,B=a*s0.y+b*s1.y;float dt=max(dot(Tt,Tt),dot(B,B));float sc=dt==0.?0.:inversesqrt(dt);vec2 xy=(aaNR.xy*2.-1.)*P5.x*(1.-aaMoss*.4);vec3 m=vec3(xy,sqrt(max(.05,1.-dot(xy,xy))));normal=normalize(-Tt*sc*m.x-B*sc*m.y+normal*m.z);}';
   /* 빛: 오른쪽 위의 해 하나(그림자는 격자에서), 하늘, 땅에서 되비친 빛 */
   var F_LIT = ['reflectedLight.indirectDiffuse*=aaAO*(.35+.65*aaAO);reflectedLight.indirectSpecular*=clamp(pow(max(dot(normal,geometryViewDir),0.)+aaAO,exp2(-16.*material.roughness-1.))-1.+aaAO,0.,1.)*P5.z;',
-    '{float vis=aaSun(vL,aaN)*mix(.7,1.,aaTA);directLight.visible=true;directLight.direction=vSun;directLight.color=vec3(1.,.93,.81)*4.3*vis;RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);reflectedLight.directDiffuse+=vec3(1.,.93,.81)*4.3*vis*P6.y*max(0.,-dot(normal,vSun))*diffuseColor.rgb*.32;',
+    '{float vis=mix(1.,aaSun(vL,aaN),step(.01,P5.y))*mix(.7,1.,aaTA);directLight.visible=true;directLight.direction=vSun;directLight.color=vec3(1.,.93,.81)*4.3*vis;RE_Direct(directLight,geometryPosition,geometryNormal,geometryViewDir,geometryClearcoatNormal,material,reflectedLight);reflectedLight.directDiffuse+=vec3(1.,.93,.81)*4.3*vis*P6.y*max(0.,-dot(normal,vSun))*diffuseColor.rgb*.32;',
     'float up=.5-.5*aaN.y;reflectedLight.indirectDiffuse+=vec3(.13,.15,.20)*diffuseColor.rgb*(.25+.75*up)*aaAO;}'].join('\n');
 
   w.OE_MODELS = function (o) {

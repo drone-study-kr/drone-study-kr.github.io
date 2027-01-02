@@ -1,4 +1,4 @@
-/* USANNOTE · monuments-gl v1.0.0 (2026-12-31)
+/* USANNOTE · monuments-gl v1.0.1 (2027-01-02)
    유적·유물 모형을 그리는 작은 WebGL2 렌더러. three.js 를 쓰지 않는다(추가 전송 0).
    건설 4단계는 진행률 p(0~1) 하나로만 정해진다. 같은 p 는 언제나 같은 모습이라, 슬라이더를 되감으면 그대로 역순으로 분해된다.
      0.00~0.25 기초 터 + 먼지   0.25~0.65 골조·성벽 상승 + 목재 비계   0.65~0.95 돔·지붕·머리 조립 + 비계 페이드아웃   1.00 완공 금빛 광택
@@ -47,7 +47,7 @@ function shape(id, lod) {
   extra(2, function (e, C) { e.lathe([[RR, 0], [RR, .012], [RR - .014, .020], [RR - .014, .028], [RR - .026, PL - .003], [0, PL - .003]], 0, 0, 0, C.bronze, lod ? 26 : 40, { cols: [C.bronze, C.gold, C.deep, C.gold, LM.mix(C.bronze, C.dark, .35)] }); });
   extra(3, function (e, C) { var soil = [.42, .31, .20], g = Math.min(FR * 1.0, RR - .05); e.lathe([[g, 0], [g - .012, .006], [0, .006]], 0, PL - .004, 0, soil, lod ? 18 : 28);
     var fx = Math.max(ex, .08), fz = Math.max(ez, .08), m = lod ? 5 : 8, j; for (j = 0; j < m; j++) { var u = -1 + (2 * j + 1) / m, w = 2 / m * .86; [1, -1].forEach(function (s) { e.box(fx * w, .020, .026, u * fx, PL, s * fz, j % 2 ? C.shade : C.ivory); e.box(.026, .020, fz * w, s * fx, PL, u * fz, j % 2 ? C.ivory : C.shade); }); }
-    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) { e.beam([c[0] * (fx + .03), PL, c[1] * (fz + .03)], [c[0] * (fx + .03), PL + .085, c[1] * (fz + .03)], .013, [.62, .43, .25]); }); });
+    [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (c) { e.beam([c[0] * (fx + .03), PL + .001, c[1] * (fz + .03)], [c[0] * (fx + .03), PL + .085, c[1] * (fz + .03)], .013, [.62, .43, .25]); }); });
   var solid = V.length / 14; body(true); var roof = V.length / 14 - solid;
   extra(4, function (e) { var wd = [.58, .39, .21], w2 = [.70, .50, .29], fx = Math.min(ex + .035, RR - .03), fz = Math.min(ez + .035, RR - .03), k2 = Math.hypot(fx, fz); if (k2 > RR - .015) { fx *= (RR - .015) / k2; fz *= (RR - .015) / k2; } var T = Math.max(hi + .03, PL + .14), lv = Math.max(2, Math.min(lod ? 4 : 6, Math.round((T - PL) / .11))), nx = Math.max(2, Math.round(fx * 2 / (lod ? .24 : .17))), nz = Math.max(2, Math.round(fz * 2 / (lod ? .24 : .17))), j, l, th = .0125;
     function pole(x, z) { for (l = 0; l < lv; l++) e.beam([x, PL + (T - PL) * l / lv, z], [x, PL + (T - PL) * (l + 1) / lv, z], th, wd); }

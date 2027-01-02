@@ -1,4 +1,4 @@
-/* USANNOTE · landmarks-3d v1.1.0
+/* USANNOTE · landmarks-3d v1.2.0
    Twenty low-poly landmark miniatures, built from code only (no model, texture or font files).
    Shared by every episode: no episode data in here.
 
@@ -64,7 +64,14 @@ K.quad = function (a, b, c, d, col) { return this.tri(a, b, c, col).tri(a, c, d,
 K.quadN = function (a, b, c, d, r, col) {
   var ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], wx = c[0] - a[0], wy = c[1] - a[1], wz = c[2] - a[2];
   var s = (uy * wz - uz * wy) * r[0] + (uz * wx - ux * wz) * r[1] + (ux * wy - uy * wx) * r[2];
-  return s >= 0 ? this.quad(a, b, c, d, col) : this.quad(d, c, b, a, col);
+  return s >= 0 ? this.quad(a, b, c, d, col) : this.quad(a, d, c, b, col); /* same diagonal either way: the two sides of a curved sheet match */
+};
+/* thin sheet with real thickness (sail, wing, plate): the lit side looks along o, the back sits o behind it, and the four rims are closed */
+K.sheet = function (a, b, c, d, o, col, back) {
+  var f = [a, b, c, d], g = f.map(function (p) { return [p[0] - o[0], p[1] - o[1], p[2] - o[2]]; }), m = [0, 1, 2].map(function (i) { return (a[i] + b[i] + c[i] + d[i]) / 4; });
+  this.quadN(a, b, c, d, o, col).quadN(g[0], g[1], g[2], g[3], [-o[0], -o[1], -o[2]], back || col);
+  for (var i = 0; i < 4; i++) { var j = (i + 1) % 4; this.quadN(f[i], f[j], g[j], g[i], [(f[i][0] + f[j][0]) / 2 - m[0], (f[i][1] + f[j][1]) / 2 - m[1], (f[i][2] + f[j][2]) / 2 - m[2]], back || col); }
+  return this;
 };
 /* rectangular frustum standing on y */
 K.frus = function (w0, d0, w1, d1, h, x, y, z, c, cap) {
@@ -79,6 +86,8 @@ K.lathe = function (prof, x, y, z, c, seg, o) {
   o = o || {}; var a0 = o.a0 == null ? (o.rot || 0) : o.a0, a1 = o.a1 == null ? a0 + TAU : o.a1, self = this;
   function P(j, i) { var a = a0 + (a1 - a0) * i / seg, r = prof[j][0] * (o.star && i % 2 ? 1 - o.star : 1); return [x + r * Math.sin(a), y + prof[j][1], z + r * Math.cos(a)]; }
   for (var j = 0; j < prof.length - 1; j++) for (var i = 0; i < seg; i++) self.quad(P(j, i), P(j, i + 1), P(j + 1, i + 1), P(j + 1, i), (o.cols && o.cols[j]) || c);
+  /* an outline that stops at a width gets a lid, so nobody looks into a hollow shell. o.open keeps it open */
+  var q = prof.length - 1, lid = (o.cols && o.cols[q - 1]) || c; if (!o.open && prof[q][0] > 1e-4) for (i = 0; i < seg; i++) self.tri(P(q, i), P(q, i + 1), [x, y + prof[q][1], z], lid);
   return this;
 };
 K.cyl = function (r0, r1, h, x, y, z, c, seg, o) { return this.lathe([[r0, 0], [r1, h], [0, h]], x, y, z, c, seg || 8, o); };
@@ -96,6 +105,8 @@ K.beam = function (a, b, t, c, t2) {
   function R(p, w) { return [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(function (q) { return [p[0] + (s[0] * q[0] + v[0] * q[1]) * w / 2, p[1] + (s[1] * q[0] + v[1] * q[1]) * w / 2, p[2] + (s[2] * q[0] + v[2] * q[1]) * w / 2]; }); }
   var A = R(a, t), B = R(b, t2);
   for (var i = 0; i < 4; i++) { var j = (i + 1) % 4; this.quadN(A[i], A[j], B[j], B[i], [(A[i][0] + A[j][0]) / 2 - a[0], (A[i][1] + A[j][1]) / 2 - a[1], (A[i][2] + A[j][2]) / 2 - a[2]], c); }
+  /* both cut ends are closed */
+  this.quadN(A[0], A[1], A[2], A[3], [-d[0], -d[1], -d[2]], c).quadN(B[0], B[1], B[2], B[3], d, c);
   return this;
 };
 /* gable: ridge runs along z */
@@ -121,8 +132,11 @@ K.bay = function (A, B, y, h, o, c) {
   if (dep) {
     var j = mixc(c, C.dark, .35);
     self.quadN(P(s0, 0), P(s0, 0, dep), P(s0, hs, dep), P(s0, hs), [ux, 0, uz], j).quadN(P(s1, 0), P(s1, 0, dep), P(s1, hs, dep), P(s1, hs), [-ux, 0, -uz], j);
+    if (y > .05) self.quadN(P(s0, 0), P(s1, 0), P(s1, 0, dep), P(s0, 0, dep), [0, 1, 0], j); /* sill of an upper opening */
     for (i = 0; i < n; i++) self.quadN(P(arc[i][0], arc[i][1]), P(arc[i + 1][0], arc[i + 1][1]), P(arc[i + 1][0], arc[i + 1][1], dep), P(arc[i][0], arc[i][1], dep), [0, -1, 0], j);
   }
+  /* cheek: how far the panel stands proud of the wall behind. Closes its two sides and its top */
+  if (o.cheek) { var q0 = o.cheek; self.quadN(P(0, 0), P(0, 0, q0), P(0, h, q0), P(0, h), [-ux, 0, -uz], c).quadN(P(L, 0), P(L, 0, q0), P(L, h, q0), P(L, h), [ux, 0, uz], c).quadN(P(0, h), P(L, h), P(L, h, q0), P(0, h, q0), [0, 1, 0], c); }
   if (o.back !== null) self.quad(P(s0, 0, dep), P(s1, 0, dep), P(s1, ha, dep), P(s0, ha, dep), o.back || C.dark);
   return this;
 };
@@ -142,6 +156,7 @@ K.eaves = function (w, d, wt, dt, h, x, y, z, o) {
       var e = [x + (a[0] - x) * .66, y - th * .2, z + (a[2] - z) * .66], f = [x + (b[0] - x) * .66, y - th * .2, z + (b[2] - z) * .66];
       self.quadN(a2, b2, f, e, [0, -1, 0], o.under || C.bronze);
     }
+    if (!s && wt > 1e-4 && dt > 1e-4) self.quad([x - wt / 2, y + h, z + dt / 2], [x + wt / 2, y + h, z + dt / 2], [x + wt / 2, y + h, z - dt / 2], [x - wt / 2, y + h, z - dt / 2], c); /* lid */
     if (o.hip !== false) for (r = 0; r < R; r++) { var u = P(r / R, s, S), v = P((r + 1) / R, s, S); self.beam([u[0], u[1] + th * .5, u[2]], [v[0], v[1] + th * .5, v[2]], th * 1.5, o.ridge || C.ivory); }
   }
   return this;
@@ -150,7 +165,7 @@ K.eaves = function (w, d, wt, dt, h, x, y, z, o) {
 K.gableTop = function (w, d, h, x, y, z, c) {
   var n = 3, i, e = w * .53, self = this;
   function P(k, sx, sz) { return [x + sx * e, y + h * Math.pow(k, 1.25), z + sz * d / 2 * (1 - k)]; }
-  for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n; self.quad(P(a, -1, 1), P(a, 1, 1), P(b, 1, 1), P(b, -1, 1), c).quad(P(a, 1, -1), P(a, -1, -1), P(b, -1, -1), P(b, 1, -1), c); }
+  for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n; self.quad(P(a, -1, 1), P(a, 1, 1), P(b, 1, 1), P(b, -1, 1), c).quad(P(a, 1, -1), P(a, -1, -1), P(b, -1, -1), P(b, 1, -1), c); [1, -1].forEach(function (s) { [1, -1].forEach(function (t) { var u = function (k, e2) { var p = P(k, s, t); if (e2) p[0] = x + s * w / 2; p[1] -= .002; return p; }; self.quadN(u(a), u(b), u(b, 1), u(a, 1), [0, -1, 0], C.bronze); }); }); } /* underside of the overhang */
   [1, -1].forEach(function (s) { for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, q = function (k, sz) { var p = P(k, s, sz); p[0] = x + s * w / 2; return p; }; self.quadN(q(a, 1), q(a, -1), q(b, -1), q(b, 1), [s, 0, 0], C.shade); } });
   return this;
 };
@@ -217,12 +232,14 @@ B['great-wall'] = function (k) {
   var n = 30, x0 = -.53, x1 = .53, w = .050, i, pts = [];
   for (i = 0; i <= n; i++) { var x = lerp(x0, x1, i / n), z = zc(x), y = H(x, z) + .088, dx = .01, dz = zc(x + dx) - zc(x), l = Math.sqrt(dx * dx + dz * dz); pts.push({ x: x, z: z, y: y, n: [-dz / l, dx / l] }); }
   function P(q, s, dy) { return [q.x + q.n[0] * s, q.y + dy, q.z + q.n[1] * s]; }
+  function F(q, s) { var p = P(q, s, -.17); p[1] = Math.max(p[1], 0); return p; } /* foot of the wall: never below the ground */
   for (i = 0; i < n; i++) {
     var a = pts[i], b = pts[i + 1];
-    k.quadN(P(a, w, -.17), P(b, w, -.17), P(b, w, 0), P(a, w, 0), [a.n[0], 0, a.n[1]], C.ivory).quadN(P(a, -w, -.17), P(b, -w, -.17), P(b, -w, 0), P(a, -w, 0), [-a.n[0], 0, -a.n[1]], C.ivory);
+    k.quadN(F(a, w), F(b, w), P(b, w, 0), P(a, w, 0), [a.n[0], 0, a.n[1]], C.ivory).quadN(F(a, -w), F(b, -w), P(b, -w, 0), P(a, -w, 0), [-a.n[0], 0, -a.n[1]], C.ivory);
     k.quadN(P(a, w, 0), P(b, w, 0), P(b, -w, 0), P(a, -w, 0), [0, 1, 0], C.shade);
     [w, -w].forEach(function (s) { var m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, z: (a.z + b.z) / 2 }; k.at(m.x + a.n[0] * s, m.y - .004, m.z + a.n[1] * s, Math.atan2(a.n[0], a.n[1]), 1, function () { k.box(.020, .028, .011, 0, 0, 0, C.pale); }); });
   }
+  [[pts[0], -1], [pts[n], 1]].forEach(function (e) { k.quadN(F(e[0], w), F(e[0], -w), P(e[0], -w, 0), P(e[0], w, 0), [e[1], 0, 0], C.ivory); }); /* cut ends of the wall */
   [3, 14, 25].forEach(function (i, j) {
     var q = pts[i]; k.at(q.x, q.y - .11, q.z, Math.atan2(q.n[0], q.n[1]), j === 1 ? 1.25 : 1.12, function () {
       k.frus(.150, .140, .134, .124, .185, 0, 0, 0, C.ivory); k.box(.148, .012, .138, 0, .185, 0, C.gold);
@@ -289,12 +306,13 @@ B['colosseum'] = function (k) {
   function tall(i) { return i >= 12 && i < 35; }          /* the surviving outer ring */
   for (i = 0; i < n; i++) {
     var f = tall(i) ? 1 : .86, top = tall(i) ? 3 : 2, g = f - .115;
-    for (s = 0; s < top; s++) { k.bay(E(i, f), E(i + 1, f), .018 + s * fh, fh - .016, { w: .56, top: .84, dep: .022, n: 3 }, s % 2 ? C.ivory : C.pale); k.bay(E(i, f + .012), E(i + 1, f + .012), .018 + s * fh + fh - .016, .016, { w: .01, top: .01, flat: 1, n: 1, back: null }, C.gold); }
+    for (s = 0; s < top; s++) { k.bay(E(i, f), E(i + 1, f), .018 + s * fh, fh - .016, { w: .56, top: .84, dep: .022, n: 3 }, s % 2 ? C.ivory : C.pale); k.bay(E(i, f + .012), E(i + 1, f + .012), .018 + s * fh + fh - .016, .016, { w: .01, top: .01, flat: 1, n: 1, back: null }, C.gold); [0, 1].forEach(function (u) { var yy = .018 + s * fh + fh - .016 + u * .016, a = E(i, f), b = E(i + 1, f), c = E(i + 1, f + .012), d = E(i, f + .012); k.quadN([a[0], yy, a[1]], [b[0], yy, b[1]], [c[0], yy, c[1]], [d[0], yy, d[1]], [0, u ? 1 : -1, 0], C.gold); }); }
     var y = .018 + top * fh, A = E(i, f), D = E(i + 1, f), G = E(i, g), F = E(i + 1, g);
     if (tall(i)) { k.quad([A[0], y, A[1]], [D[0], y, D[1]], [D[0], y + .10, D[1]], [A[0], y + .10, A[1]], C.ivory); if (i % 2) { var m = [(A[0] + D[0]) / 2, (A[1] + D[1]) / 2]; k.at(m[0], y + .036, m[1], Math.atan2(m[0] / rx / rx, m[1] / rz / rz), 1, function () { k.box(.022, .028, .006, 0, 0, .002, C.dark); }); } y += .10; }
     k.quadN([A[0], y, A[1]], [D[0], y, D[1]], [F[0], y, F[1]], [G[0], y, G[1]], [0, 1, 0], C.gold);
     k.quadN([G[0], .2, G[1]], [F[0], .2, F[1]], [F[0], y, F[1]], [G[0], y, G[1]], [-G[0], 0, -G[1]], C.shade);
-    if (tall(i) !== tall((i + n - 1) % n)) { var hi = .018 + 3 * fh + .10, In = E(i, .74), d = tall(i) ? -1 : 1, tx = Math.cos(i / n * TAU), tz = -Math.sin(i / n * TAU); A = E(i, 1); k.quadN([A[0], .018, A[1]], [In[0], .018, In[1]], [In[0], hi - .16, In[1]], [A[0], hi, A[1]], [tx * d, 0, tz * d], C.shade); }
+    if (g > .8) { var s0 = E(i, .80), s1 = E(i + 1, .80); k.quadN([G[0], .2, G[1]], [F[0], .2, F[1]], [s1[0], .235, s1[1]], [s0[0], .235, s0[1]], [0, 1, 0], C.shade); } /* walkway between the seats and the outer ring */
+    if (tall(i) !== tall((i + n - 1) % n)) { var hi = .018 + 3 * fh + .10, In = E(i, .74), d = tall(i) ? -1 : 1, tx = Math.cos(i / n * TAU), tz = -Math.sin(i / n * TAU); A = E(i, 1); k.quadN([A[0], .018, A[1]], [In[0], .018, In[1]], [In[0], hi - .16, In[1]], [A[0], hi, A[1]], [tx * d, 0, tz * d], C.shade); var bk = function (p, y) { return [p[0] - tx * d * .03, y, p[1] - tz * d * .03]; }; k.quadN(bk(A, .018), bk(In, .018), bk(In, hi - .16), bk(A, hi), [-tx * d, 0, -tz * d], C.shade).quadN([In[0], hi - .16, In[1]], [A[0], hi, A[1]], bk(A, hi), bk(In, hi - .16), [0, 1, 0], C.gold).quadN([In[0], .018, In[1]], [In[0], hi - .16, In[1]], bk(In, hi - .16), bk(In, .018), [-In[0], 0, -In[1]], C.shade).quadN([A[0], .018, A[1]], [A[0], hi, A[1]], bk(A, hi), bk(A, .018), [A[0], 0, A[1]], C.ivory); var Gi = E(i, .885), Ao = E(i, 1.012); k.quadN([A[0], .018, A[1]], [Gi[0], .018, Gi[1]], [Gi[0], hi, Gi[1]], [A[0], hi, A[1]], [tx * d, 0, tz * d], C.shade); for (s = 0; s < 3; s++) { var b0 = .018 + s * fh + fh - .016; k.quadN([A[0], b0, A[1]], [Ao[0], b0, Ao[1]], [Ao[0], b0 + .016, Ao[1]], [A[0], b0 + .016, A[1]], [tx * d, 0, tz * d], C.gold); } }
   }
   /* seating and arena */
   k.at(0, 0, 0, 0, [rx, 1, rz], function () { var p = [], cs = []; for (var j = 0; j < 7; j++) { var r = .80 - j * .055, y = .235 - j * .030; p.push([r, y], [r - .055, y]); cs.push(j % 2 ? C.ivory : C.pale, C.shade); } p.push([.415, .02], [0, .02]); cs.push(C.shade, C.deep); k.lathe(p, 0, 0, 0, C.ivory, 28, { cols: cs }); });
@@ -442,7 +460,7 @@ B['taj-mahal'] = function (k) {
   var a = .27, c = .165, h = .29; /* square with cut corners */
   for (i = 0; i < 4; i++) k.at(0, y, 0, i * PI / 2, 1, function () {
     k.bay([-.105, a + .006], [.105, a + .006], 0, h + .045, { w: .66, top: .80, pointed: 1, dep: .05, n: 8, back: C.shade }, C.pale); k.box(.05, .11, .004, 0, 0, a - .042, C.dark);
-    k.quadN([.105, 0, a + .006], [.105, 0, a - .03], [.105, h + .045, a - .03], [.105, h + .045, a + .006], [1, 0, 0], C.pale).quadN([-.105, 0, a + .006], [-.105, 0, a - .03], [-.105, h + .045, a - .03], [-.105, h + .045, a + .006], [-1, 0, 0], C.pale);
+    k.quadN([.105, 0, a + .006], [.105, 0, a - .06], [.105, h + .045, a - .06], [.105, h + .045, a + .006], [1, 0, 0], C.pale).quadN([-.105, 0, a + .006], [-.105, 0, a - .06], [-.105, h + .045, a - .06], [-.105, h + .045, a + .006], [-1, 0, 0], C.pale);
     k.quadN([-.105, h + .045, a + .006], [.105, h + .045, a + .006], [.105, h + .045, a - .06], [-.105, h + .045, a - .06], [0, 1, 0], C.gold).quadN([-.105, h - .02, a - .06], [.105, h - .02, a - .06], [.105, h + .045, a - .06], [-.105, h + .045, a - .06], [0, 0, -1], C.shade);
     [[-c, -.105], [.105, c]].forEach(function (s) { for (var f = 0; f < 2; f++) k.bay([s[0], a], [s[1], a], f * h / 2, h / 2, { w: .60, top: .78, pointed: 1, dep: .018, n: 4, back: C.bronze }, C.ivory); });
     for (var f = 0; f < 2; f++) k.bay([c, a], [a, c], f * h / 2, h / 2, { w: .42, top: .78, pointed: 1, dep: .02, n: 4, back: C.bronze }, C.ivory);
@@ -499,7 +517,7 @@ B['panama-canal'] = function (k) {
   k.box(1.0, .02, L, 0, 0, 0, C.deep);
   for (i = 0; i < 3; i++) { var a = z1 - i * L / 3, d = L / 3, zc = a - d / 2, h = st[i] + .055; [-1, 1].forEach(function (s) { k.box(.135, h + .02, d, s * .335, .0, zc, C.shade, C.ivory); k.frus(.13, d, .02, d, h * .9, s * .44, .02, zc, mixc(C.deep, C.bronze, .3)); k.box(.018, .006, d, s * .285, h + .02, zc, C.gold); k.box(.18, .012, d, s * .165, st[i], zc, C.water); for (var q = 0; q < 2; q++) k.box(.10, .0025, .008, s * .165 + (q ? .02 : -.03), st[i] + .012, zc + (q ? .07 : -.08), C.gold); }); k.box(.115, h + .02, d, 0, .0, zc, C.shade, C.ivory); k.box(.012, .006, d, -.045, h + .02, zc, C.gold).box(.012, .006, d, .045, h + .02, zc, C.gold); }
   /* mitre gates */
-  for (i = 0; i < 4; i++) { var z = z1 - Math.min(i, 2.93) * L / 3 - .035, j = Math.min(i, 2), hh = st[j] + .068; [-1, 1].forEach(function (s) { if (s < 0 && i === 1) return; var x = s * .165; k.beam([x - .112, hh * .5, z], [x, hh * .5, z - .042], .002, C.gold); [[-1], [1]].forEach(function (e) { var p = [x + e[0] * .110, z], m = [x, z - .040]; k.quadN([p[0], .02, p[1]], [m[0], .02, m[1]], [m[0], hh, m[1]], [p[0], hh, p[1]], [0, 0, 1], C.gold).quadN([p[0], .02, p[1] - .016], [m[0], .02, m[1] - .016], [m[0], hh, m[1] - .016], [p[0], hh, p[1] - .016], [0, 0, -1], C.deep).quadN([p[0], hh, p[1]], [m[0], hh, m[1]], [m[0], hh, m[1] - .016], [p[0], hh, p[1] - .016], [0, 1, 0], C.pale); for (var r = 1; r < 4; r++) k.beam([p[0], hh * r / 4, p[1] + .003], [m[0], hh * r / 4, m[1] + .003], .007, C.pale); }); }); }
+  for (i = 0; i < 4; i++) { var z = z1 - Math.min(i, 2.93) * L / 3 - .035, j = Math.min(i, 2), hh = st[j] + .068; [-1, 1].forEach(function (s) { if (s < 0 && i === 1) return; var x = s * .165; k.beam([x - .112, hh * .5, z], [x, hh * .5, z - .042], .002, C.gold); [[-1], [1]].forEach(function (e) { var p = [x + e[0] * .110, z], m = [x, z - .040]; k.quadN([p[0], .02, p[1]], [m[0], .02, m[1]], [m[0], hh, m[1]], [p[0], hh, p[1]], [0, 0, 1], C.gold).quadN([p[0], .02, p[1] - .016], [m[0], .02, m[1] - .016], [m[0], hh, m[1] - .016], [p[0], hh, p[1] - .016], [0, 0, -1], C.deep).quadN([p[0], hh, p[1]], [m[0], hh, m[1]], [m[0], hh, m[1] - .016], [p[0], hh, p[1] - .016], [0, 1, 0], C.pale).quadN([p[0], .02, p[1]], [p[0], .02, p[1] - .016], [p[0], hh, p[1] - .016], [p[0], hh, p[1]], [e[0], 0, 0], C.deep); for (var r = 1; r < 4; r++) k.beam([p[0], hh * r / 4, p[1] + .003], [m[0], hh * r / 4, m[1] + .003], .007, C.pale); }); }); }
   /* ship */
   k.at(-.165, st[1] + .012, .02, PI, 1.05, function () {
     var h = .098, w = .070, l = .42, P = [[-w, -l / 2], [w, -l / 2], [w * 1.05, l / 2 - .10], [0, l / 2], [-w * 1.05, l / 2 - .10]], q = P.map(function (p, i) { return [p[0] * .82, p[1] * (i === 3 ? .92 : .98)]; });
@@ -521,12 +539,16 @@ B['sydney-opera-house'] = function (k) {
       [1, -1].forEach(function (s) {
         var F = [s * w / 2, 0, l * .10];
         function P(a, b) { var c = 1 - a - b, p = [0, 1, 2].map(function (i) { return A[i] * a + R[i] * b + F[i] * c; }), e = c * (a + b) * 4, f = a * b * 4; return [p[0] + s * w * .15 * e, p[1] + h * (.13 * e * (a > b ? 1 : .6) + .20 * f), p[2] - l * .02 * e]; }
-        function put(p, q, t, cc) { var out = [s, .55, -.1], u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [t[0] - p[0], t[1] - p[1], t[2] - p[2]], d = (u[1] * v[2] - u[2] * v[1]) * out[0] + (u[2] * v[0] - u[0] * v[2]) * out[1] + (u[0] * v[1] - u[1] * v[0]) * out[2]; if (d < 0) { var m = q; q = t; t = m; } k.tri(p, q, t, cc); var i = .985; k.tri([p[0] * .96, p[1] * i - .003, p[2]], [t[0] * .96, t[1] * i - .003, t[2]], [q[0] * .96, q[1] * i - .003, q[2]], C.shade); }
-        for (var i = 0; i < n; i++) for (var j = 0; j < n - i; j++) { var a = i / n, b = j / n, d = 1 / n, cc = (i + j) % 2 ? C.pale : C.ivory; put(P(a, b), P(a + d, b), P(a, b + d), cc); if (i + j < n - 1) put(P(a + d, b), P(a + d, b + d), P(a, b + d), cc); }
+        /* inner skin: set back along the surface normal, so it never breaks through the outer one */
+        function inn(a, b) { var p = P(a, b), g = .01, u = P(a + g, b), v = P(a, b + g), x = [u[0] - p[0], u[1] - p[1], u[2] - p[2]], y = [v[0] - p[0], v[1] - p[1], v[2] - p[2]], m = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]], l = Math.sqrt(m[0] * m[0] + m[1] * m[1] + m[2] * m[2]) || 1, d = m[0] * s + m[1] * .55 - m[2] * .1 < 0 ? .009 / l : -.009 / l; return [p[0] + m[0] * d, p[1] + m[1] * d, p[2] + m[2] * d]; }
+        function put(p, q, t, cc, pi, qi, ti) { var out = [s, .55, -.1], u = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], v = [t[0] - p[0], t[1] - p[1], t[2] - p[2]], d = (u[1] * v[2] - u[2] * v[1]) * out[0] + (u[2] * v[0] - u[0] * v[2]) * out[1] + (u[0] * v[1] - u[1] * v[0]) * out[2]; if (d < 0) { var m = q; q = t; t = m; m = qi; qi = ti; ti = m; } k.tri(p, q, t, cc).tri(pi, ti, qi, C.shade); }
+        for (var i = 0; i < n; i++) for (var j = 0; j < n - i; j++) { var a = i / n, b = j / n, d = 1 / n, cc = (i + j) % 2 ? C.pale : C.ivory; put(P(a, b), P(a + d, b), P(a, b + d), cc, inn(a, b), inn(a + d, b), inn(a, b + d)); if (i + j < n - 1) put(P(a + d, b), P(a + d, b + d), P(a, b + d), cc, inn(a + d, b), inn(a + d, b + d), inn(a, b + d)); }
         /* gold lip along the opening */
         for (i = 0; i < n; i++) k.beam(P(i / n, 0), P((i + 1) / n, 0), .011, C.gold); for (i = 0; i < n; i++) k.beam(P(i / n, 1 - i / n), P((i + 1) / n, 1 - (i + 1) / n), .008, C.gold);
+        /* rims: close the gap between the outer and inner skins */
+        for (i = 0; i < n; i++) { var i0 = i / n, i1 = (i + 1) / n; k.quadN(P(i0, 0), P(i1, 0), inn(i1, 0), inn(i0, 0), [0, 0, 1], C.gold).quadN(P(0, i0), P(0, i1), inn(0, i1), inn(0, i0), [0, -1, 0], C.shade); }
         /* glass wall, set back */
-        for (i = 0; i < n; i++) { var p = P(i / n, 0), q = P((i + 1) / n, 0), g = .055; k.quadN([p[0] * .95, p[1] * .97, p[2] - g], [q[0] * .95, q[1] * .97, q[2] - g], [0, q[1] * .97, q[2] - g * .6], [0, p[1] * .97, p[2] - g * .6], [0, 0, 1], i % 2 ? mixc(C.deep, C.bronze, .35) : mixc(C.deep, C.bronze, .6)); }
+        for (i = 0; i < n; i++) { var p = inn(i / n * .9, .09), q = inn((i + 1) / n * .9, .09); if (!i) p[1] = 0; if (i === n - 1) q[0] = 0; k.quadN([0, p[1], p[2]], p, q, [0, q[1], q[2]], [0, 0, 1], i % 2 ? mixc(C.deep, C.bronze, .35) : mixc(C.deep, C.bronze, .6)).quadN([0, p[1], p[2] - .004], [p[0], p[1], p[2] - .004], [q[0], q[1], q[2] - .004], [0, q[1], q[2] - .004], [0, 0, -1], mixc(C.deep, C.bronze, .6)); }
       });
     });
   }

@@ -13,6 +13,7 @@
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
   해안선  이중 해안선(M06): 영토 테두리가 해안선에서 벗어난 길이와 선 높이
   병사    끼임·떨림·튐(M07): 지도가 적는 병사의 화면 자리를 1초에 30장씩 잰다(scripts/troop_qa.py)
+  밀폐    3D 문화재의 뚫린 뒷면·빈 속 0(W04): 등록된 모형을 모두 5각도와 둘레 36각도에서 잰다(scripts/solid_qa.py)
   연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
@@ -35,7 +36,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면
+import play_qa as PLAY, route_qa as ROUTE, solid_qa as SOLID, troop_qa as TROOP, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · W04 문화재 밀폐 · M07 병사 대열 · S38 여러 화면
 import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
@@ -158,6 +159,7 @@ SPEC = {
     'A05': ('대항해시대 3D의 자막과 사건이 녹음이 말하는 시각에 뜸(0.5초 미만), 시각표와 녹음의 md5 일치', r'^A05'),
     'A06': ('첫 로드 → ▶ 1탭에 바로 소리(자동재생 제한을 켠 브라우저), 스피커 그림 = 실제 소리, 장면을 넘겨도 무음 재생 없음', r'^A06'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
+    'W04': ('3D 문화재 모형은 360° 밀폐: 앞·뒤(180°)·좌·우·위 5각도와 둘레 36각도에서 뚫린 뒷면·빈 속·새까만 면 0, 페트라 절벽은 열린 모서리 0·두께 30m 이상(scripts/solid_qa.py)', r'^W04'),
     # 엔진 QA: 검사 코드와 기준값은 scripts/usan_engine_qa.py 에 있다(--tier). G 는 작품이 내보낸 3D 훅 자료가 있을 때만 판정한다
     'F01': ('FPS: PC 60·모바일 30의 95% 이상(scripts/usan_engine_qa.py)', r'^F01'),
     'F02': ('100ms 이상 멈칫: 30초에 경고 2·차단 6(scripts/usan_engine_qa.py)', r'^F02'),
@@ -2399,6 +2401,37 @@ async def troop_spec(pw, args, R, base, pg):
     bad, yel, n, men = await TROOP.page_scan(pw, base, pg['path'], args.chrome, quick=args.spec)
     if bad or yel or n:
         R.add('규격', RED if bad else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']), 'M07 병사가 끼거나 떨거나 튐 %d곳' % len(bad) if bad else 'M07 병사의 자리를 읽지 못함 %d건' % len(yel) if yel else 'M07 병사 대열: %d곳에서 병사 %s명, 끼임·떨림·튐 0' % (n, format(men, ',')), '자리와 간격은 assets/usan-world/troops.js 가 정합니다. 처방은 docs/USAN_STEADY.md 8절.', bad or yel)
+
+
+async def solid_selftest(args):
+    """일부러 뒷면을 뺀 상자와 종이 한 장을 W04 가 잡고, 막힌 상자는 지나치는지"""
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        bad = await SOLID.selftest_async(pw, args.chrome)
+    R = Report()
+    solid_rows(R, {'나쁜 모형': dict(five=[0, 900, 0, 0, 0], ring=900, at=(180, 12)), '좋은 모형': dict(five=[0] * 5, ring=0)})
+    if [(r['sev'], spec_id(r), len(r['items'])) for r in R.rows] != [(RED, 'W04', 1)]:
+        bad.append('결과 줄')
+    return bad
+
+
+async def solid_spec(args, R, root):
+    """W04. 등록된 3D 문화재 모형을 모두 지어 5각도와 둘레 36각도에서 뚫린 뒷면을 센다. 재지 못한 모형이 있어도 통과가 아니다"""
+    from playwright.async_api import async_playwright
+    try:
+        async with async_playwright() as pw:
+            got = await SOLID.scan(pw, root, args.chrome)
+    except Exception as e:
+        return R.add('규격', RED, '사이트 전체', 'W04 3D 문화재의 밀폐를 확인하지 못함', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+    solid_rows(R, got)
+
+
+def solid_rows(R, got):
+    red = ['%s: %s' % (n, r.get('error') and '재지 못함 ' + r['error'] or ' / '.join(SOLID.faults(r)[0])) for n, r in got.items() if r.get('error') or SOLID.faults(r)[0]]
+    yel = ['%s: %s' % (n, ' / '.join(SOLID.faults(r)[1])) for n, r in got.items() if SOLID.faults(r)[1]]
+    if got:
+        R.add('규격', RED if red else YEL if yel else GRN, '사이트 전체', 'W04 뚫린 뒷면이 있는 3D 문화재 %d개' % len(red) if red else 'W04 3D 문화재 %d개: 360° 밀폐, 뚫린 뒷면 0건' % len(got),
+              '벽 끝, 지붕 아래, 절벽 뒤처럼 드러난 속은 두께가 있는 면으로 막습니다. 양면 재질로 바꾸어 감추지 않습니다. 그림은 python3 scripts/solid_qa.py --only <이름> --shots <폴더>', red + yel)
 
 
 def troop_static(R, root, pages):
@@ -5479,6 +5512,7 @@ def run(args):
             asyncio.run(sound_spec(args, R, base, root))
             asyncio.run(fpv_spec(args, R, base, root))
             asyncio.run(leak_spec(args, R, base, root))
+            asyncio.run(solid_spec(args, R, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
                        img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
@@ -5524,6 +5558,7 @@ def run(args):
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
+        asyncio.run(solid_spec(args, R, root))
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -5572,6 +5607,7 @@ def run(args):
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
+        asyncio.run(solid_spec(args, R, root))
     route_static(R, root, pages)
     troop_static(R, root, pages)
     print('③ 자막', flush=True)
@@ -5803,6 +5839,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
     miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W04 ' + x for x in asyncio.run(solid_selftest(args))]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

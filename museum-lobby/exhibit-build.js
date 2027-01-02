@@ -4,15 +4,15 @@
      · 격자(3D 텍스처) R = 꽉 찬 정도(접지 AO), G = 스포트라이트가 닿는 정도(부드러운 그림자)
    job({ id, lods: [2, 1], vol: true, res: .8 }) → { id, lods, mats, tex, vol, lights, R, bottom, height } */
 import * as T from '../assets/literary-assets/vendor/three-r188/three.js';
-import '../assets/monuments/aaa/usn-aaa-core.js';
-import '../assets/monuments/aaa/usn-aaa-parts.js';
-import '../assets/monuments/aaa/usn-aaa-sites-west.js';
-import '../assets/monuments/aaa/usn-aaa-sites-east.js';
-import '../assets/monuments/aaa/usn-aaa-sites-world.js';
+import '../assets/monuments/aaa/usn-aaa-core.js?v=2';
+import '../assets/monuments/aaa/usn-aaa-parts.js?v=2';
+import '../assets/monuments/aaa/usn-aaa-sites-west.js?v=2';
+import '../assets/monuments/aaa/usn-aaa-sites-east.js?v=2';
+import '../assets/monuments/aaa/usn-aaa-sites-world.js?v=2';
 import { Kit, V, sm, mix, rng, fbm3, clamp, TAU } from '../assets/literary-assets/lib/geo.js';
 import { materials } from '../assets/literary-assets/lib/materials.js';
-import moby from '../assets/literary-assets/models/moby-dick.js';
-import nautilus from '../assets/literary-assets/models/nautilus.js';
+import moby from '../assets/literary-assets/models/moby-dick.js?v=2';
+import nautilus from '../assets/literary-assets/models/nautilus.js?v=2';
 
 let S = 256; /* 그림 한 층의 크기. 무늬는 늘 256² 로 그린 뒤 줄인다(유적 무늬의 잔 잡음은 128² 에서 셈이 깨진다) */
 const BAKE = 256;
@@ -86,7 +86,7 @@ function subScene(l) {
   const k = new Kit(Q[l], mats); k.g = g; as.nautilus.build(k); pour(g, k, place(M4([-3.5, Y, 1.5]))); parts(k, 'prop', [M4([-3.5 - 35.9, Y, 1.5], [0, 0, 0])]);
   const s = new Kit(Q[l], mats); s.g = g; as.squid.build(s); pour(g, s, place(M4([-13, 22.5, -11], [.1, .12, -.1], .95)));
   const e = new Kit(Q[l], mats), r = rng(31);
-  for (const x of [-20, 13]) { const y0 = bed(x, 1.5); e.at([x, y0 - .3, 1.5], [0, 0, 0], 1, () => e.lathe('brass', [[2.2, 0], [2.2, .5], [1.3, .9], [.5, 1.4], [.42, Y - y0 - 5.2], [.9, Y - y0 - 4.6], [0, Y - y0 - 4.4]], 20)); e.at([x, Y, 1.5], [0, Math.PI / 2, 0], 1, () => e.torus('brass', 4.06, .24, 30, 7, { a0: Math.PI * 1.18, a1: Math.PI * 1.82 })); }
+  for (const x of [-20, 13]) { const y0 = bed(x, 1.5); e.at([x, y0 - .3, 1.5], [0, 0, 0], 1, () => e.lathe('brass', [[2.2, 0], [2.2, .5], [1.3, .9], [.5, 1.4], [.42, Y - y0 - 5.2], [.9, Y - y0 - 4.6], [0, Y - y0 - 4.4]], 20)); e.at([x, Y, 1.5], [0, Math.PI / 2, 0], 1, () => e.torus('brass', 4.06, .24, 30, 7, { a0: Math.PI * 1.18, a1: Math.PI * 1.82 })); for (const a of [1.18, 1.82]) e.at([x, Y + Math.sin(Math.PI * a) * 4.06, 1.5 - Math.cos(Math.PI * a) * 4.06], [0, 0, 0], 1, () => e.sphere('brass', .25, 8)); }
   { const y0 = bed(-16, -11); e.at([-16, y0 - .3, -11], [0, 0, 0], 1, () => e.lathe('brass', [[1.4, 0], [1.4, .4], [.34, .9], [.26, 21.5 - y0], [0, 21.6 - y0]], 14)); }
   for (let i = 0; i < [16, 10, 6][l]; i++) { const x = (r() * 2 - 1) * 42, z = i % 3 ? -9 - r() * 10 : 9 + r() * 9, s0 = 1 + r() * 2.2, h = s0 * (.8 + r() * 1.5), sd = r() * 99; e.grid('seabed', e.seg(20, 7), e.seg(14, 5), (u, v) => { const t = u * TAU, p = v * Math.PI * .56, c = [Math.sin(t) * Math.sin(p + .02), Math.cos(p), Math.cos(t) * Math.sin(p + .02)], f = 1 + fbm3(c[0] * 1.8 + sd, c[1] * 1.8, c[2] * 1.8, 4) * 1.1; return [x + c[0] * s0 * f, bed(x, z) - s0 * .4 + c[1] * h * f, z + c[2] * s0 * f]; }, { wrapU: true, flip: true }); }
   for (let i = 0; i < [44, 26, 12][l]; i++) { const x = (r() * 2 - 1) * 43, z = (r() * 2 - 1) * 19, y = bed(x, z) - .2, c = [[1.5, .5, .42], [1.7, 1, .5], [1.1, .6, 1.2], [.7, 1.3, .95]][i % 4]; e.tinted(c, () => { if (i % 3) { const br = (p, d, L, w, n) => { const q = [p[0] + d[0] * L, p[1] + d[1] * L, p[2] + d[2] * L]; e.bar('coral', p, q, w, w * .65, 5, { open: true }); if (n) for (let m = 0; m < 2 + (r() > .5); m++) { const a = r() * TAU; br(q, [d[0] * .6 + Math.cos(a) * .55, d[1] * .75 + .2, d[2] * .6 + Math.sin(a) * .55], L * .74, w * .65, n - 1); } else e.at(q, [0, 0, 0], 1, () => e.sphere('coral', w * .9, 5)); }; br([x, y, z], [0, 1, 0], .9 + r() * .8, .2 + r() * .1, [3, 2, 1][l]); } else { const h = 3 + r() * 3.5, p = j => [x + Math.sin(j * 4 + i) * .5 * j, y + h * j, z + Math.cos(j * 3 + i) * .4 * j]; e.grid('kelp', 1, [10, 6, 3][l], (u, v) => { const q = p(v), w = .3 * Math.sin(Math.PI * clamp(v * .9 + .08)); return [q[0] + (u - .5) * 2 * w * Math.cos(i + v * 2), q[1], q[2] + (u - .5) * 2 * w * Math.sin(i + v * 2)]; }); } }); }
