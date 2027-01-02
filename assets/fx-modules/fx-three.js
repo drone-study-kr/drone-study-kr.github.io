@@ -4050,7 +4050,7 @@ vWp=(modelMatrix*wq).xyz;}`),M.fragmentShader=`varying vec3 vWp;uniform sampler2
 {vec2 w=vec2(vWp.x*.83+vWp.z*.71,vWp.y);vec4 b=texture2D(uNoise,w*vec2(.16,.21)),c=texture2D(uNoise,w*vec2(.95,1.1));diffuseColor.rgb*=1.+${b}*((b.g-.5)*.40+(c.g-.5)*.30);}`)},z.customProgramCacheKey=()=>"mt"+b+(U.key||""),z}let I={vc:x(),metal:x({rough:.42,metal:.55,weather:.8,key:"m"}),cloth:x({double:!0,rough:.92,key:"c"}),stone:x({rough:.9,weather:1.5,key:"s"})},T=new Si({depthPacking:yo,side:qe});T.onBeforeCompile=U=>{_(U),U.vertexShader=`attribute vec3 aPart;uniform float uT;
 `+U.vertexShader.replace("#include <begin_vertex>",`#include <begin_vertex>
 `+bm.replace("+=normal*","+=vec3(.2,0.,1.)*"))};let C=`attribute vec4 iP,iM;attribute vec3 iCol,aPart;uniform float uT;mat2 R2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-`,P=U=>`{float mvv=iM.x,ph=uT*(4.5+3.*min(mvv,2.))+iM.w*6.28*(mvv>.05?.22:1.);float sw=sin(ph)*min(mvv,1.6);vec3 q=transformed;
+`,/* 걸음의 박자는 빠르기와 함께 바꾸지 않는다: 시각에 빠르기를 곱하면 빠르기가 조금만 바뀌어도 다리가 마구 돈다 */P=U=>`{float mvv=iM.x,ph=uT*(${U}>.5?8.4:6.2)+iM.w*6.28*.22;float sw=sin(ph)*min(mvv,1.6);vec3 q=transformed;
     if(aPart.x>.5&&aPart.x<2.5){float s=aPart.x<1.5?1.:-1.;q.yz=vec2(${U},0.)+R2(s*sw*.62)*(q.yz-vec2(${U},0.));}
     else if(aPart.x>3.5&&aPart.x<4.5){float u=aPart.z;q.z+=sin(u*5.2-uT*6.5+iM.w*9.)*u*.17;q.y+=sin(u*3.+uT*4.)*u*.05-u*u*.05;}
     else{q.y+=abs(cos(ph))*.045*min(mvv,2.)+sin(uT*2.1+iM.w*40.)*.008;q.z+=q.y*.07*min(mvv,1.);}

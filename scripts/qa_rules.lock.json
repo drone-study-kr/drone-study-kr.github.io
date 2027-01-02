@@ -77,6 +77,7 @@
     "M04": "7e2cc6c132e0aba4",
     "M05": "0d982774f0b3762d",
     "M06": "5228e2c4c9ccc0dd",
+    "M07": "0ca7d4d1dfc4b9c2",
     "P01": "0fb5dc714a556069",
     "P02": "0ccbd4b106315125",
     "P03": "cf62d61df67274ce",
@@ -133,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "24c0daa57fe00257fed3fe7dd17c3af072fd891760d90be6f9cf06309cacd04b"
+   "sha": "3f9e3cb9aa822fe120903cc05c89868eae5889b4dc60657b1197a83ceac18d9b"
   },
   "engine.consts": {
    "kind": "consts",
@@ -413,6 +414,7 @@
     "M04": "bc32cd03a997c2ab",
     "M05": "912beb565f444ae2",
     "M06": "308e4616e7679289",
+    "M07": "237bebf108b6c9d1",
     "P01": "f0863bb45ed58f59",
     "P02": "c4783a182c232f40",
     "P03": "b3df76cd02f36cab",
@@ -469,13 +471,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
+   "sha": "76100b0b5d90944d4aa08bd1cab4935697a9122a7175c6ad0a32bb2e1a0e76ce"
   }
  },
- "blocks_sha": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+ "blocks_sha": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
  "files": {
-  "CLAUDE.md": "1351a7c1cfd16c73ae81b83a260cc924c4ef05a5421fc871f719741d79c3dc85",
-  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
+  "CLAUDE.md": "b6410c0a83aae5f32875cb10829acb684f7c663f5bf5ebc5c922f55a320653a6",
+  "scripts/usan_qa.py": "f9baee138588801cd31751f75ab1076b16421a32faa4f267f34cd301b8c1878f"
  },
  "history": [
   {
@@ -947,8 +949,29 @@
    "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
    "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 15:09:55 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "M07",
+     "kind": "added",
+     "text": "규칙 M07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "M07",
+     "kind": "added",
+     "text": "규칙 M07 추가"
+    }
+   ],
+   "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
   }
  ],
- "updated_at": "2027-01-02 11:42:42 KST",
+ "updated_at": "2027-01-02 15:09:55 KST",
  "version": 1
 }

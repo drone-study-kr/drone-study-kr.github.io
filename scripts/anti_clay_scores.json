@@ -1,8 +1,8 @@
 {
  "alexander-map.html": {
   "verdict": "PASS",
-  "score": 94,
-  "hash": "7d5066ef5e15c6b4",
+  "score": 95,
+  "hash": "f88413cf5269de6d",
   "date": "2027-01-02",
   "scenes": [
    95,
@@ -11,7 +11,7 @@
    96,
    93,
    94,
-   90
+   93
   ],
   "why": []
  },
@@ -33,17 +33,17 @@
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "dcfccbc4f711a9cd",
+  "score": 92,
+  "hash": "b3351181b2a83f75",
   "date": "2027-01-02",
   "scenes": [
    95,
-   95,
+   96,
    95,
    96,
-   89,
+   90,
    94,
-   85
+   89
   ],
   "why": []
  },
@@ -66,7 +66,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "b4bb8a3363292a45",
+  "hash": "2984f0ecb72401b5",
   "date": "2027-01-02",
   "scenes": [
    96,
@@ -74,7 +74,7 @@
    96,
    96,
    96,
-   96,
+   95,
    95
   ],
   "why": []
@@ -111,12 +111,12 @@
  "mongol-empire-map.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "02034aceaaefe9f8",
+  "hash": "43ef8f7ffd3813ab",
   "date": "2027-01-02",
   "scenes": [
-   92,
-   87,
-   90,
+   93,
+   86,
+   93,
    94,
    93,
    94,
@@ -176,14 +176,14 @@
  },
  "museum/earth-time-machine-3d.html": {
   "verdict": "PASS",
-  "score": 90,
-  "hash": "086e1ad9ffc777a8",
+  "score": 92,
+  "hash": "8408637060b58261",
   "date": "2027-01-02",
   "scenes": [
    97,
-   84,
+   89,
    97,
-   88,
+   93,
    92,
    92,
    94
@@ -273,7 +273,7 @@
  "museum/naval-battles-12-3d.html": {
   "verdict": "PASS",
   "score": 94,
-  "hash": "e6daa380f82a9ae5",
+  "hash": "f090f8c0f451d6ab",
   "date": "2027-01-02",
   "scenes": [
    99,
@@ -316,11 +316,11 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "766d42f25e5f584b",
+  "hash": "405b3b0e58381a2d",
   "date": "2027-01-02",
   "scenes": [
    92,
-   93,
+   92,
    94,
    95,
    94,
@@ -331,16 +331,16 @@
  },
  "specials/20000-leagues-3d.html": {
   "verdict": "PASS",
-  "score": 83,
-  "hash": "872124d4a02fb88f",
-  "date": "2027-01-01",
+  "score": 82,
+  "hash": "4cb68a520ebb2c0b",
+  "date": "2027-01-02",
   "scenes": [
-   82,
-   82,
-   82,
-   84,
    83,
-   85,
+   82,
+   82,
+   82,
+   81,
+   82,
    82
   ],
   "why": []
@@ -348,8 +348,8 @@
  "specials/chibi-battle-3d.html": {
   "verdict": "PASS",
   "score": 80,
-  "hash": "ce7f3954fd7af153",
-  "date": "2027-01-01",
+  "hash": "2ca871a115719469",
+  "date": "2027-01-02",
   "scenes": [
    84,
    77,
@@ -364,8 +364,8 @@
  "specials/divine-comedy-3d.html": {
   "verdict": "PASS",
   "score": 94,
-  "hash": "009c2b8f31d429b9",
-  "date": "2027-01-01",
+  "hash": "34a6afc61787e1da",
+  "date": "2027-01-02",
   "scenes": [
    94,
    91,
@@ -378,10 +378,11 @@
  },
  "specials/journey-to-the-west-3d.html": {
   "verdict": "PASS",
-  "score": 92,
-  "hash": "5f59bfec682ea895",
-  "date": "2027-01-01",
+  "score": 93,
+  "hash": "3df9e16fa75a72bc",
+  "date": "2027-01-02",
   "scenes": [
+   100,
    96,
    88,
    94,
@@ -453,7 +454,7 @@
    92,
    93,
    92,
-   80,
+   81,
    95
   ],
   "why": []
