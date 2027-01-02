@@ -1,4 +1,4 @@
-/* 우산노트 · 살아 있는 세계(USAN_ENGINE living) v1.0.0 (2027-01-02) — 쓰는 법은 README.md
+/* 우산노트 · 살아 있는 세계(USAN_ENGINE living) v1.0.1 (2027-01-02) — 쓰는 법은 README.md
    지형 자동 디테일 · 3단 대기 원근 · 바람에 실린 먼지와 불티 · 기기별 자동 LOD 를 이미 있는 three.js 장면에 얹는다.
      import { createLiving } from '…/usan-world/living/index.js';
      const L = await createLiving({ T, renderer, scene, camera, sun, ground: { height, half }, wind: { dir, speed, gust } });
@@ -12,7 +12,9 @@ import { survey, terrace, rocks } from './terrain.js';
 import { AIR, airFrom, density } from './air.js';
 import { quads, MAX_FIRES } from './motes.js';
 export { Wind, TIERS, LEVELS, readDevice, pickTier, Governor, survey, AIR, density };
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
+/* 땅 결(가까운 땅의 자갈과 알갱이) 세기의 기준. 1.35 에서는 위에서 볼 때 말굽 자국이 땅 무늬에 묻혀, 자국과 지형 디테일이 함께 읽히는 .6 으로 정했다(feat/hulao-pbr 의 docs/HULAO-LIVING.md 에서 잼) */
+export const GRIT = .6;
 const merge = (a, b) => { const o = { ...a }; for (const k in b) if (b[k] !== undefined) o[k] = b[k]; return o; };
 
 export async function createLiving({ T, renderer, scene, camera, sun = [0, 1, 0], ground = null, wind = {}, tier = 'auto', level = null, calm = null, onLevel = null }) {
@@ -38,7 +40,7 @@ export async function createLiving({ T, renderer, scene, camera, sun = [0, 1, 0]
        cliff [시작, 끝] 비탈 · thick 지층 두께 m · rock 바위 세기 · sand [아래, 위] 높이와 sandAmount · grit 가까운 땅의 자갈과 알갱이 · moss [아래, 위]와 mossAmount · colors { light, dark, sand, moss } · near 잔무늬 거리 m
        carve 비탈을 층층이 깎는 세기(0 이면 그대로) · rocks 바위 수의 배수 · keep(x, z) 손대지 않을 자리 */
     terrain(mesh, o = {}) {
-      mesh.updateWorldMatrix(true, false); const s = survey(mesh), G = merge({ cliff: s.cliff, thick: Math.min(4.2, Math.max(.7, s.range * .075)), rock: .92, sand: [s.low + s.range * .01, s.low + s.range * .22], sandAmount: .7, grit: .8, moss: [s.low + s.range * .03, s.low + s.range * .80], mossAmount: .62, colors: {}, near: 75, carve: .8, rocks: 1, keep: null }, o), c = G.colors; ground0 = { ...s, ...G, rocks: 0 };
+      mesh.updateWorldMatrix(true, false); const s = survey(mesh), G = merge({ cliff: s.cliff, thick: Math.min(4.2, Math.max(.7, s.range * .075)), rock: .92, sand: [s.low + s.range * .01, s.low + s.range * .22], sandAmount: .7, grit: GRIT, moss: [s.low + s.range * .03, s.low + s.range * .80], mossAmount: .62, colors: {}, near: 75, carve: .8, rocks: 1, keep: null }, o), c = G.colors; ground0 = { ...s, ...G, rocks: 0 };
       if (G.carve && s.steepShare > .01) { const r = terrace(mesh, { ...s, cliff: G.cliff }, { amount: G.carve, keep: G.keep, step: o.step }); ground0.carved = r.moved; ground0.step = +r.step.toFixed(2); undo.push(() => r.restore()); }
       put('livCliff', [...G.cliff, G.thick, G.rock]); put('livSand', [...G.sand, G.sandAmount, G.grit]); put('livMoss', [...G.moss, G.mossAmount, 0]); if (c.light) put('livCa', c.light); if (c.dark) put('livCb', c.dark); if (c.sand) put('livCs', c.sand); if (c.moss) put('livCm', c.moss);
       K.near = G.near; undo.push(draw.ground(mesh)); const n = Math.round(Q.rocks * G.rocks); if (n && s.steepShare > .01) { rock = rocks(T, mesh, { ...s, cliff: G.cliff }, n, { keep: G.keep, size: Math.min(1.5, G.thick * .42) }); if (rock) { rock.material = draw.rock(); scene.add(rock); own.push(rock.geometry, rock.material, rock); undo.push(() => scene.remove(rock)); ground0.rocks = rock.count; } }

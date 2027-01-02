@@ -22,6 +22,22 @@ view.on('onWallCollapse', f);    // 나중에 듣기
 
 장면 파일은 `{ id, preset, dur, place, when, ground, build(E) }`를 내보낸다. 본보기는 `demo/scenes/` 여섯 개다. 작품 이름과 장면 번호는 엔진(`src/`)에 적지 않는다.
 
+## 살아 있는 세계(`living`)
+
+지형 자동 디테일, 3단 공기와 해무, 바람에 실린 먼지·모래·불티, 자동 LOD는 `assets/usan-world/living/`에 있고, 엔진이 `E.living()`으로 잇는다. 부르지 않은 장면은 내려받지도 않고 그림도 그대로다.
+
+```js
+async build(E) {
+  const L = await E.living({ wind: { dir: [1, 0], speed: 3.6, gust: .6 } });   // 알갱이가 땅에 묻히지 않게 하려면 ground: { height, half }
+  L.terrain(땅); L.air(); L.motes({ fires: [{ at: [x, y, z], r: .5 }] });
+}
+```
+
+- 단계, 해의 방향, 시각, 프레임 시간, 정리는 엔진이 맡는다. 장면에서 `L.tick`과 `L.dispose`를 부르지 않는다.
+- 단계는 엔진을 따른다: `low` → `lite`, `medium` → `mobile`, `high` → `high`(WebGPU로 그리면 `ultra`), `cinematic` → `high`.
+- 달리는 중의 자동 조절은 `engine.pace(ms)`로 받은 시간을 쓴다. `still()`과 `bench()`에서는 조절하지 않으므로 촬영과 측정은 늘 같은 그림이다. 지금 단계와 세기는 `engine.living()`으로 본다.
+- 땅 결(`grit`)의 기준은 **0.6**이고 `living/index.js`의 `GRIT` 한 곳에만 있다. 말굽·발자국이 찍히는 땅에서는 올리지 않는다.
+
 ## 이벤트 훅
 
 엔진은 소리를 내지 않는다. 무슨 일이 언제 어디서 일어났는지만 알린다. 이름은 `src/hooks.js`의 `HOOKS` 한 곳에 있다.

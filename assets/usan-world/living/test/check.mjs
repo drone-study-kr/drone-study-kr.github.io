@@ -6,6 +6,8 @@ import { survey, terrace } from '../terrain.js';
 import { AIR, density, veil } from '../air.js';
 import { noiseData } from '../noise.js';
 import { seeds } from '../motes.js';
+import { GRIT } from '../index.js';
+import { LAND } from '../adapters/hulao-data.js';
 let n = 0; const ok = (name, f) => { f(); n++; console.log('통과 · ' + name); };
 const W = new Wind({ dir: [-.55, .30], speed: 3.6, gust: .68 });
 
@@ -29,4 +31,5 @@ ok('느리면 한 단계씩 내리고, 좋아지면 올리되 다시 느려지�
 ok('화면을 벗어났다 온 긴 틈은 느린 것으로 세지 않는다', () => { const g = new Governor(16.7); for (let i = 0; i < 500; i++) g.push(5000); assert.equal(g.level, 0); });
 ok('알갱이는 앞에서부터 몇 개만 그려도 세 가지가 고르게 남는다', () => { const s = seeds(900, { haze: .15, sand: .57, ember: .28 }), c = [0, 0, 0]; for (let i = 0; i < 108; i++) c[s.kind[i]]++; assert.ok(Math.abs(c[0] - 16) <= 1 && Math.abs(c[1] - 62) <= 1 && Math.abs(c[2] - 30) <= 1); });
 ok('무늬 그림은 이어 붙인 자리에 이음매가 없다', () => { const S = 64, d = noiseData(S); let seam = 0, inner = 0; for (let y = 0; y < S; y++) { seam += Math.abs(d[y * S * 4] - d[(y * S + S - 1) * 4]); inner += Math.abs(d[(y * S + 30) * 4] - d[(y * S + 31) * 4]); } assert.ok(seam < inner * 1.8 + 60); });
+ok('땅 결의 기준은 .6 한 곳에만 있다(말굽 자국이 묻히지 않는 값)', () => { assert.equal(GRIT, .6); assert.ok(!('grit' in LAND)); });
 console.log(n + '항목 모두 통과');

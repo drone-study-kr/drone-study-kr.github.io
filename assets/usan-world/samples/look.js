@@ -1,16 +1,15 @@
 /* 대표 3편 샘플이 함께 쓰는 색과 연결부. 세 가지를 한 번에 얹는다
      우주 다크        색은 assets/core-v3.js 의 DARK ATLAS(먹빛 땅 · 남색 바다)와 같은 선형값에서 출발한다
      PBR v2           assets/usan-materials/tsl.js (createGPU)
-     3단 대기 원근    assets/usan-world/living/index.js (createLiving → air · backdrop · terrain · motes)
+     3단 대기 원근    assets/usan-world/living/index.js (엔진의 C.living() → air · backdrop · terrain · motes)
    그림을 그리는 엔진은 assets/usan-engine-gpt/ 이고, 이 파일은 그 엔진의 장면 파일(scenes/*.js)만 부른다
    전(before)은 같은 모형 · 같은 움직임 · 같은 카메라를 엔진의 비교용 기본 그림(off: ['base'])으로 그린 것이다 */
 import { createGPU } from '../../usan-materials/tsl.js';
-import { createLiving } from '../living/index.js';
 
 export const before = url => /[?&]mode=before/.test(url);
 export const SPACE = { shore: [.0085, .0198, .0335], shelf: [.0070, .0163, .0292], deep: [.0051, .0108, .0202], trench: [.0042, .0081, .0153], land: [.0186, .0175, .0153], peak: [.0330, .0310, .0262] };
-/* 엔진의 단계 → 재질 등급 · 공기 단계 */
-const UM = { low: 'LOW', medium: 'LOW', high: 'HIGH', cinematic: 'CINEMATIC' }, LIV = { low: 'lite', medium: 'mobile', high: 'high', cinematic: 'high' };
+/* 엔진의 단계 → 재질 등급. 공기 · 지형 · 알갱이의 단계는 엔진의 C.living 이 고른다 */
+const UM = { low: 'LOW', medium: 'LOW', high: 'HIGH', cinematic: 'CINEMATIC' };
 export const pick = (E, v) => v[E.tierName] ?? v.high;
 
 /* 밤하늘 톤. o 로 장면마다 조금씩 바꾼다 */
@@ -27,9 +26,8 @@ export const sunAt = (az, el) => { const a = az * Math.PI / 180, e = el * Math.P
 
 export async function dress(E, { kinds, climate, air, wind }) {
   const T = E.T3, um = await createGPU(T, { tier: UM[E.tierName], climate: climate && climate[0] }).load(kinds); if (climate) um.climate(...climate);
-  const k = E.U.key.value, L = await createLiving({ T, renderer: E.renderer, scene: E.scene, camera: E.cam, sun: [k.x, k.y, k.z], tier: LIV[E.tierName], wind, calm: E.calm });
-  L.air(air); E.trash.push({ dispose() { L.dispose(); um.dispose(); } });
-  let last = null; return { um, L, tick(t) { E.U.star.value = 1.6; um.update(t); L.tick(t, 0); last = t; } };
+  const L = await E.living({ wind });
+  L.air(air); E.trash.push(um); return { um, L, tick(t) { E.U.star.value = 1.6; um.update(t); } };
 }
 /* 꼭짓점 색 · 접지 그늘(aTint)을 재질에 곱하는 마디 */
 export const tintOf = (E, name = 'aTint', k = 1) => E.tsl.attribute(name, 'vec4').rgb.mul(k);
