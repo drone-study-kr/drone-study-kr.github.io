@@ -59,11 +59,11 @@ var TG='vec4 tg(sampler2D s,vec2 u){vec2 a=dFdx(u),b=dFdy(u);a.x-=round(a.x);b.x
 
 /* ---- relief: v1's fine hillshade + true DEM normals lit by the sun + ambient occlusion ---- */
 var REL='uniform sampler2D uRel,uNx,uNy,uAo;uniform vec4 uRB;uniform float uRK,uEK;\n'+TG+
-'vec2 reliefA(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+'vec2 reliefA(vec2 L,float gain){gain*=mix(.60,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n'+
 'vec2 relief(vec2 L,float gain){vec2 a=reliefA(L,gain*.80);if(uEK<.01)return a;vec2 u=vec2(L.x/360.+.5,.5-L.y/180.);vec3 N=sph(L),E=normalize(vec3(N.z,0.,-N.x)+1e-6),Q=cross(N,E);'+
-'float near=mix(.55,1.,smoothstep(.05,.40,length(uE)-1.));vec2 g=(vec2(tg(uNx,u).r,tg(uNy,u).r)*2.-1.004)*near;vec3 n=normalize(N*sqrt(max(1.-dot(g,g),.05))+(E*g.x+Q*g.y)*1.35*gain);'+
+'float near=mix(.55,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));vec2 g=(vec2(tg(uNx,u).r,tg(uNy,u).r)*2.-1.004)*near;vec3 n=normalize(N*sqrt(max(1.-dot(g,g),.05))+(E*g.x+Q*g.y)*1.35*gain);'+
 'float l=dot(N,uS),sh=clamp(1.+(dot(n,uS)-l)/max(l,.42)*1.05,.26,2.05),ao=tg(uAo,u).r*2.-1.;float oc=1.-.58*max(ao,0.)+.20*max(-ao,0.);'+
 'return vec2(clamp(a.x*mix(1.,sh*oc,uEK),.14,2.7),a.y);}\n';
 

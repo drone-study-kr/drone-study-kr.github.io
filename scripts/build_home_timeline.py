@@ -9,6 +9,7 @@
 연도   : 지도는 홈 카드의 연도 칸(.meta), 3D 작품은 그 쪽의 소개 글(meta description)에 적힌 기간, 없으면 assets/wordbook/<작품>.json 의 장면 연도.
          여기에 연도를 손으로 적지 않는다. 틀리면 작품 쪽을 고친다
 분류·색: assets/theme-map.json 의 works. 색 값은 이 자료에 넣지 않고 홈이 theme-map.json 에서 바로 읽는다
+원본   : works/<작품>/meta.json 이 있고 status 가 public 이면 이름과 연도는 그 파일 것을 쓴다(scripts/register_work.py). 없는 작품은 아래 방법 그대로다
 이름   : 홈 카드의 제목(5개국어). 왼쪽 칸에 길게 남는 것만 아래 SHORT 에 짧은 표기를 둔다. 말줄임표로 자르지 않는다
 
 막대가 없는 작품은 OUT 에 까닭과 함께 적는다. 연도를 찾지 못했는데 OUT 에도 없으면 멈춘다
@@ -134,6 +135,18 @@ def titles(home):
     return T
 
 
+def meta_of(k):
+    """works/<작품>/meta.json. 없거나 아직 draft 면 None"""
+    p = 'works/%s/meta.json' % k
+    m = json.loads(read(p)) if os.path.exists(os.path.join(ROOT, p)) else None
+    return m if m and m.get('status') == 'public' else None
+
+
+def point(v):
+    """meta.json 의 해: -753 또는 {"ago": 66000000} → (값, 몇 년 전)"""
+    return (NOW - v['ago'], v['ago']) if isinstance(v, dict) else (v, None)
+
+
 def build():
     home, theme = read('index.html'), json.loads(read('assets/theme-map.json'))['categories']
     cat = {w: k for k, c in theme.items() for w in c['works']}
@@ -146,13 +159,18 @@ def build():
     for p in sorted(x for g in ('*-map.html', 'museum/*.html', 'specials/*-3d.html') for x in glob.glob(os.path.join(ROOT, g))):
         p = os.path.relpath(p, ROOT).replace(os.sep, '/')
         k = os.path.basename(p)[:-5]
-        if k in OUT:
+        m = meta_of(k)
+        if not (m['timeline'] if m else k not in OUT):
             continue
         head = read(p)[:20000]
         if re.search(r'<meta name="robots" content="[^"]*noindex', head):
             continue                                         # 공개하지 않은 쪽
         if k not in cat:
             err.append('%s: assets/theme-map.json 의 works 에 없음' % k); continue
+        if m:
+            d, a, b = m['timeline'], point(m['timeline']['start']), point(m['timeline']['end'])
+            full = [m['title'][l] for l in LANGS]
+            works.append(dict(id=k, href='./' + p, cat=cat[k], a=a[0], b=b[0], n=[m['short'][l] for l in LANGS] if m.get('short') else full, t=full, y=label(a, b, d.get('tradition', False), d.get('endLabel')))); continue
         if k in meta:
             a, b, end = meta_span(meta[k])
             a, b, trad = (a, None), (b, None), meta[k].startswith('전승')
