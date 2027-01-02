@@ -20,12 +20,14 @@
   python scripts/usan_qa.py --scope maps|works    지도만 | 명작관·스페셜만
   python scripts/usan_qa.py --only roman          이름에 roman 이 들어간 편만
   python scripts/usan_qa.py --timeline            지도와 3D 영상 지도의 연표 자료만 브라우저 없이 몇 초 만에(T03~T09)
+  python scripts/usan_qa.py --tier quick --local --only ww1-map     엔진 QA 5단계(quick·standard·full·master·nightly)
+  python scripts/usan_qa.py --guard-verify        검사 기준이 사유 없이 바뀌지 않았는지(GUARD)
   python scripts/usan_qa.py --selftest            일부러 넣은 버그를 검사기가 모두 잡는지 확인
 필요한 것: playwright(크롬), pillow, numpy, ffmpeg
 
 새 작품은 *-map.html, museum/*.html, specials/*-3d.html 로 올리면 자동으로 목록에 들어온다.
 """
-import argparse, asyncio, base64, functools, glob, gzip, hashlib, html, http.server, io, json, math, os, re, shutil
+import argparse, asyncio, base64, contextlib, functools, glob, gzip, hashlib, html, http.server, io, json, math, os, re, shutil
 import subprocess, sys, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -33,6 +35,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
+import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
 VERSION = '1.0'
@@ -52,7 +55,7 @@ EXEMPT = [
 ]
 NO_PLAY = {'museum/world-architecture-3d.html'}     # 재생이 없는 전시형 작품(설계상)
 SPEC_WORK = 'museum/100-inventions-3d.html'          # --spec 이 S11 를 재는 대표 작품. 전편은 전체 검사가 본다
-CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성', '연표']
+CATS = ['링크', '실행', '넘침', '깜빡임', '화질', 'UX', '규격', '자막', '음성', '연표', '엔진']
 
 # 기준값은 여기서만 바꾼다
 LUFS, LUFS_TOL, TP_MAX, TP_TOL = -14.0, 1.0, -1.5, 0.1   # TP_TOL: 재는 도구의 반올림 오차
@@ -127,7 +130,7 @@ SPEC = {
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
-    'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
+    'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT. 영상 파일은 출고 전 60fps 모든 프레임(scripts/usan_engine_qa.py --tier master)', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -148,6 +151,32 @@ SPEC = {
     'A05': ('대항해시대 3D의 자막과 사건이 녹음이 말하는 시각에 뜸(0.5초 미만), 시각표와 녹음의 md5 일치', r'^A05'),
     'A06': ('첫 로드 → ▶ 1탭에 바로 소리(자동재생 제한을 켠 브라우저), 스피커 그림 = 실제 소리, 장면을 넘겨도 무음 재생 없음', r'^A06'),
     'W03': ('탈점토 점수 70점 이상, 하한선은 대항해시대 지도(scripts/anti_clay_qa.py)', r'^W03'),
+    # 엔진 QA: 검사 코드와 기준값은 scripts/usan_engine_qa.py 에 있다(--tier). G 는 작품이 내보낸 3D 훅 자료가 있을 때만 판정한다
+    'F01': ('FPS: PC 60·모바일 30의 95% 이상(scripts/usan_engine_qa.py)', r'^F01'),
+    'F02': ('100ms 이상 멈칫: 30초에 경고 2·차단 6(scripts/usan_engine_qa.py)', r'^F02'),
+    'F03': ('장면을 반복해 드나들어도(기본 5회, 최대 10회) 메모리와 GPU 자원이 쌓이지 않음(scripts/usan_engine_qa.py)', r'^F03'),
+    'F04': ('WebGL 을 일부러 끊어도 예외 없이 되살아나 장면을 다시 그림(scripts/usan_engine_qa.py)', r'^F04'),
+    'F05': ('최초 로딩: PC 8초·모바일 12초(scripts/usan_engine_qa.py)', r'^F05'),
+    'F06': ('보이지 않는 동안 그리는 장 2장 이하(scripts/usan_engine_qa.py)', r'^F06'),
+    'F07': ('GPU 부하: 그리기 호출·삼각형·텍스처 수(scripts/usan_engine_qa.py)', r'^F07'),
+    'F08': ('30분 이어 재생해도 오류 0(scripts/usan_engine_qa.py)', r'^F08'),
+    'F09': ('모든 장면을 돌고 돌아와도 버퍼·텍스처·프로그램이 늘지 않음(scripts/usan_engine_qa.py)', r'^F09'),
+    'F10': ('pageerror·unhandledrejection 0(scripts/usan_engine_qa.py)', r'^F10'),
+    'G01': ('3D 물리: 지면 접촉(공중에 뜸)(scripts/usan_engine_qa.py)', r'^G01'),
+    'G02': ('3D 물리: 지형 관통(scripts/usan_engine_qa.py)', r'^G02'),
+    'G03': ('3D 물리: 객체 겹침(scripts/usan_engine_qa.py)', r'^G03'),
+    'G04': ('3D 물리: 이동 방향과 차체 방향(scripts/usan_engine_qa.py)', r'^G04'),
+    'G05': ('3D 물리: 이동 속도와 발걸음(scripts/usan_engine_qa.py)', r'^G05'),
+    'G06': ('3D 물리: 그림자 누락·방향(scripts/usan_engine_qa.py)', r'^G06'),
+    'G07': ('3D 물리: 검은색·분홍색·미로딩 재질(scripts/usan_engine_qa.py)', r'^G07'),
+    'G08': ('3D 물리: Z-fighting 깜빡임(scripts/usan_engine_qa.py)', r'^G08'),
+    'G09': ('3D 물리: 카메라가 고체 안으로 들어감(scripts/usan_engine_qa.py)', r'^G09'),
+    'G10': ('3D 물리: LOD 전환의 갑작스러운 크기 변화(scripts/usan_engine_qa.py)', r'^G10'),
+    'G11': ('3D 물리: 파티클 수명(scripts/usan_engine_qa.py)', r'^G11'),
+    'G12': ('3D 물리: 배의 부유와 항적 방향(scripts/usan_engine_qa.py)', r'^G12'),
+    'G13': ('3D 물리: 이동 경로 끊김(scripts/usan_engine_qa.py)', r'^G13'),
+    'G14': ('3D 물리: NaN·Infinity·비정상 좌표와 회전(scripts/usan_engine_qa.py)', r'^G14'),
+    'G15': ('3D 물리: 병사 동작의 지나친 동기화(scripts/usan_engine_qa.py)', r'^G15'),
 }
 
 
@@ -165,6 +194,15 @@ def check_sync(root):
     doc = set(re.findall(r'^\| ([A-Z]\d\d) \|', t, flags=re.M))
     have = set(SPEC) | {e[0] for e in EXEMPT}
     return sorted(have - doc), sorted(doc - have)
+
+
+def engine_static(R, root):
+    """GUARD(기준을 사유 없이 지우거나 느슨하게 바꾸지 못하게)와 검사기 문법. 브라우저 없이 바로 끝난다"""
+    sev = {EQA.BLOCK: RED, EQA.REVIEW: YEL, EQA.WARN: YEL, EQA.PASS: GRN}
+    for g in (EQA.verify_lock(root), EQA.check_syntax(root)):
+        if g['verdict'] in sev:                                   # 재지 못한 것(SKIP)은 통과로 적지 않는다
+            t = g['title'] if g['title'].startswith('GUARD') else 'SYNTAX ' + g['title']
+            R.add('엔진', sev[g['verdict']], '사이트 전체', t, g.get('detail', ''), g.get('items'))
 
 
 # ────────────────────────────── 결과 모음 ──────────────────────────────
@@ -5107,6 +5145,7 @@ def run(args):
         custom_static(R, root)
         films_static(R, root)
         corner_static(R, root)
+        engine_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         miss, extra = check_sync(root)
@@ -5150,6 +5189,7 @@ def run(args):
         custom_static(R, root)
         films_static(R, root)
         corner_static(R, root)
+        engine_static(R, root)
     if not args.merge and (not args.only or args.scope == 'all'):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
@@ -5284,10 +5324,12 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
                         V('e', 900, 29, 41, '콘스탄티노폴리스', '지금의 이스탄불이다.'), V('f', 1279, 113, 22, '애산', '남송이 멸망했다.'), V('g', 1276, 120.2, 30.3, '임안', '남송의 수도 임안이 함락됐다.'), V('h', -338, 22.8, 38.5, '카이로네이아', '카이로네이아에서 기병 2,000명으로 이겼다.'), V('i', 1346, 35.4, 45, '카파', '역병이 번졌다.'), V('j', -332, 35.196, 33.269, '티레', '성벽이 뚫렸다.')], TL0)
     t89 = {'T09 자리·이름·멸망': all(x in tb['T09'] for x in ('baghdad-1258', '일남', '이스탄불', '남송 멸망은', '흑사병', '티레 확정 좌표')), 'T08 조사': '800명로' in tb['T08'] and '한국어 조사' in text_rules([('k', {'ko': '군사 800명로'})], zh), 'T08·T09 오탐': not any(fine.values())}
     name = text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh), text_rules([('k', {'ko': '이적', 'zh-CN': '唐朝李勣'})], zh, skip=['李勣'])
+    w('scripts/usan_qa.py', 'LOAD_LIMIT = 180\n'); EQA.update_lock(d)           # GUARD: 잠근 뒤 사유 없이 느슨하게
+    w('scripts/usan_qa.py', 'LOAD_LIMIT = 900\n')
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'GUARD': r'엔진\|red\|사이트 전체\|GUARD 기준 삭제·완화 1건.*LOAD_LIMIT: 180 → 900 \(relaxed\)', 'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -5325,6 +5367,16 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lit = lambda *v: luma_judge([(i, x) for i, x in enumerate(v)])
     if [len(lit(120, 121, 3, 122, 121)), len(lit(60, 61, 30, 60, 61)), len(lit(60, 61, 130, 60, 61)), len(lit(90, 90, 30, 30, 30)), len(lit(60, 66, 73, 80, 74, 66, 60))] != [1, 1, 1, 1, 0]:
         miss.append('V02 검은 프레임·휘도 급변 판정')
+    if any(luma_judge(list(enumerate(z))) != EQA.luma_judge(list(enumerate(z))) for z in ([120, 121, 3, 122, 121], [60, 61, 30, 60, 61], [60, 61, 130, 60, 61], [90, 90, 30, 30, 30], [60, 66, 73, 80, 74, 66, 60])):
+        miss.append('V02 화면 검사와 영상 파일 검사의 판정이 다름')
+    log = io.StringIO()
+    with contextlib.redirect_stdout(log):
+        if EQA.self_test():
+            miss.append('엔진 QA ' + log.getvalue()[-400:])
+    miss += ['엔진 QA 실브라우저 ' + x for x in EQA.browser_self_test(args.chrome)]
+    g = EQA.verify_lock(os.path.abspath(args.root))
+    if g['verdict'] == EQA.BLOCK:
+        miss.append(g['title'] + ' ' + ' / '.join(g['items'][:6]))
     fold = lambda box, sign: dict(fold=dict(box=box), sign=dict(box=sign, v=True))
     if [corner(fold([342, 740, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([465, 345, 44, 44], [517, 340, 315, 40]), 844, 390),      # 묶음 바로 위 · 바로 왼쪽
             corner(fold([342, 700, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([672, 345, 44, 44], [517, 340, 315, 40]), 844, 390)] != [True, True, False, False]:   # 떨어져 있음 · 묶음의 단추를 덮음
@@ -5374,6 +5426,8 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
 
 
 def main():
+    if any(x.split('=')[0] in ('--tier', '--guard-verify', '--guard-update', '--schema-dump', '--manifest', '--manifest-out') for x in sys.argv[1:]):
+        sys.exit(EQA.main(sys.argv[1:]))                         # 엔진 QA: quick · standard · full · master · nightly 와 기준 잠금
     a = argparse.ArgumentParser(description='우산노트 전편 자동 QA')
     a.add_argument('--base', default=LIVE)
     a.add_argument('--local', action='store_true', help='저장소 파일을 로컬 서버로 검사')
@@ -5387,7 +5441,7 @@ def main():
     a.add_argument('--shard', default='', help='i/n: 페이지를 n묶음으로 나눠 i번째 묶음의 브라우저 검사만 하고 part_i.json 으로 저장')
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
-    a.add_argument('--selftest', action='store_true')
+    a.add_argument('--selftest', '--self-test', action='store_true')
     a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 지도와 대표 작품의 사용자 커스텀 S33~S36, 누를 때 번쩍임 S32, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')

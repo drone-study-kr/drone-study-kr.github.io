@@ -1,0 +1,281 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "usan_engine_qa G-hook v1 (G01~G15 3D 물리 체크 훅)",
+ "type": "object",
+ "required": [
+  "version",
+  "work",
+  "mode",
+  "units"
+ ],
+ "properties": {
+  "version": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "work": {
+   "type": "string"
+  },
+  "sampled_at": {
+   "type": "string"
+  },
+  "mode": {
+   "enum": [
+    "map",
+    "scene"
+   ]
+  },
+  "units": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "kind",
+     "pos"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "soldier",
+       "cavalry",
+       "tank",
+       "vehicle",
+       "ship",
+       "building",
+       "aircraft",
+       "other"
+      ]
+     },
+     "pos": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "rot": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "velocity": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "bbox": {
+      "type": "object",
+      "required": [
+       "min",
+       "max"
+      ],
+      "properties": {
+       "min": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       },
+       "max": {
+        "type": "array",
+        "items": {
+         "type": "number"
+        },
+        "minItems": 3,
+        "maxItems": 3
+       }
+      }
+     },
+     "height": {
+      "type": "number",
+      "minimum": 0
+     },
+     "ground_y": {
+      "type": "number"
+     },
+     "heading_deg": {
+      "type": "number"
+     },
+     "anim_speed": {
+      "type": "number"
+     },
+     "stride_speed": {
+      "type": "number"
+     },
+     "speed": {
+      "type": "number"
+     },
+     "anim_phase_deg": {
+      "type": "number"
+     },
+     "material": {
+      "enum": [
+       "ok",
+       "black",
+       "pink",
+       "unloaded",
+       "missing"
+      ]
+     },
+     "shadow_present": {
+      "type": "boolean"
+     },
+     "shadow_azimuth_deg": {
+      "type": "number"
+     },
+     "sun_azimuth_deg": {
+      "type": "number"
+     },
+     "sea_level": {
+      "type": "number"
+     },
+     "wake_deg": {
+      "type": "number"
+     },
+     "wake_vec": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3
+     },
+     "solid": {
+      "type": "boolean"
+     },
+     "ignore_overlap": {
+      "type": "boolean"
+     },
+     "lod": {
+      "type": "integer"
+     },
+     "mounted_on": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "camera": {
+   "type": "object",
+   "properties": {
+    "pos": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "inside_solid": {
+     "type": "boolean"
+    }
+   }
+  },
+  "sun_azimuth_deg": {
+   "type": "number"
+  },
+  "particles": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "age_s",
+     "max_age_s"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "age_s": {
+      "type": "number"
+     },
+     "max_age_s": {
+      "type": "number"
+     },
+     "count": {
+      "type": "number"
+     },
+     "prev_count": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "zfight": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "flips"
+    ],
+    "properties": {
+     "where": {
+      "type": "string"
+     },
+     "flips": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "lod_events": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "screen_change_ratio"
+    ],
+    "properties": {
+     "unit": {
+      "type": "string"
+     },
+     "from": {},
+     "to": {},
+     "screen_change_ratio": {
+      "type": "number"
+     }
+    }
+   }
+  },
+  "paths": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "points"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "points": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+       "type": "array",
+       "items": {
+        "type": "number"
+       },
+       "minItems": 3,
+       "maxItems": 3
+      }
+     }
+    }
+   }
+  }
+ }
+}

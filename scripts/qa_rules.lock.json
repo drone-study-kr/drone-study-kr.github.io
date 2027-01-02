@@ -1,0 +1,254 @@
+{
+ "algo": "sha256",
+ "blocks": {
+  "claude.rules": {
+   "kind": "list",
+   "payload": {
+    "hashes": [
+     "5dbbc7d20de9c68d",
+     "d6a25e5dc30a5ebe",
+     "5fe41ff7671985f1",
+     "1af5862e746e8f35"
+    ],
+    "previews": [
+     "- **새 영구 규격이 확정되면 이 문서에 적고, 같은 푸시에서 반드시 `scripts/usan_qa.py`의 검사 규칙에도 추가한다.** 문서",
+     "- 추가하는 순서: ① 아래 표에 번호와 규격 ② `usan_qa.py`의 `SPEC`에 같은 번호와 검사 코드 ③ `selftest`에 일부러",
+     "- 규격을 바꾸거나 없앨 때도 두 곳을 함께 고친다. 번호는 다시 쓰지 않는다.",
+     "- 검사를 통과시키려고 기준을 느슨하게 고치지 않는다. 기준을 바꾸는 것은 사람이 정한다."
+    ]
+   },
+   "sha": "d4e85bf55bff01eca977421e0d8e6df8dc6efb4dd76cadf30448956d71cc272d"
+  },
+  "claude.spec": {
+   "kind": "items",
+   "payload": {
+    "A01": "9617eae3888ea041",
+    "A02": "88a8d15a67563a8d",
+    "A03": "e09c4eac7e1bf372",
+    "A04": "e422b62d468a0199",
+    "A05": "8ea5a2b4e52f40d0",
+    "C01": "2ef0a5ed15948860",
+    "E01": "b935707204941724",
+    "E02": "ea0f33c26238fc75",
+    "H01": "e7f5230fad458cd2",
+    "H02": "673adb5f3a1b18a3",
+    "H03": "66f71ccf98a1ae79",
+    "H04": "d4fc9d84c6aac674",
+    "H05": "ab71e965c0ae4291",
+    "H06": "49581b8e9fe767d8",
+    "H07": "1212c11d1ab9b973",
+    "H08": "67af83231a171cf1",
+    "H09": "f7d1856f4c134560",
+    "M01": "a91c7f88f9d0f70f",
+    "M02": "53656ab7c48cd40c",
+    "M03": "61d02a1a57192c6c",
+    "M04": "7e2cc6c132e0aba4",
+    "P01": "0fb5dc714a556069",
+    "P02": "0ccbd4b106315125",
+    "P03": "cf62d61df67274ce",
+    "P04": "e529ca77121fb364",
+    "S01": "f6890875e4b0615a",
+    "S02": "6dfef39c3a5047ed",
+    "S03": "b9815218e8b10464",
+    "S04": "033b600b4d406970",
+    "S05": "a76be24662ee10b0",
+    "S06": "3bcf04563d125e86",
+    "S07": "1f9cc4062dc4be28",
+    "S08": "06ff32310ecd9bac",
+    "S09": "28fe7e13a88d9b1d",
+    "S10": "6fc7e094ce04d760",
+    "S11": "33411b2e8350c9fe",
+    "S12": "e3243c48c55270c3",
+    "S13": "8f8ea54bc814a758",
+    "S14": "993b9384e9de2216",
+    "S15": "a74bc586b6ca0f82",
+    "S16": "6e616f93e885d124",
+    "S17": "2402da0c5f25e8aa",
+    "S18": "29a478fe9077943b",
+    "S19": "cb29ce51711b0655",
+    "S20": "4575f35177f9d630",
+    "S21": "cb52db85aa5fb563",
+    "S22": "7b4109dddcbf60f3",
+    "S23": "7dbebf1905eb6987",
+    "S24": "0a113e4de74f19e7",
+    "S25": "828e58a6b138179d",
+    "S26": "6e7693a58178d2ef",
+    "S27": "e992e6d9ae8489bd",
+    "S28": "8800b714941b3261",
+    "S29": "6ab8c4bbb5f6bc13",
+    "S30": "a8a6227bb2d121e3",
+    "S31": "b9df270e516b04b6",
+    "S32": "8cb990050c5fb0a5",
+    "T01": "23325487aebdea5b",
+    "T02": "d476cb68278cde15",
+    "T03": "4dbd271e5d363b1b",
+    "T04": "ea24a1f52d05ac50",
+    "T05": "03164dac44e51081",
+    "T06": "756efd15fb971d14",
+    "T07": "b84bb62cfeaef7e7",
+    "T08": "c1d934c7ce23f2f7",
+    "T09": "b79cc4be1f426ac7",
+    "V02": "00539de7a8704b81",
+    "W03": "08c83946df96345c"
+   },
+   "sha": "90b75bce37e0efd5eb56ae7fe1241e70f2ed7c0b52c3cd325b8bbc0fda675828"
+  },
+  "qa.consts": {
+   "kind": "consts",
+   "payload": {
+    "BLACKOUT": {
+     "exploration-map": [
+      7
+     ]
+    },
+    "BLACK_FPS": 12,
+    "BLACK_VIEWS": [
+     [
+      390,
+      844
+     ],
+     [
+      844,
+      390
+     ]
+    ],
+    "COSMIC": {
+     "__set__": [
+      "cosmic-zoom",
+      "earth-time-machine-3d",
+      "impact-to-humans-3d",
+      "mass-extinctions-3d",
+      "stardust-3d"
+     ]
+    },
+    "DROP": 0.6,
+    "EXPLORER": "https://usannote.com",
+    "FILM_TOL": 1.5,
+    "LOADER_LOCK": "71aa7c558d40639d",
+    "LOAD_LIMIT": 180,
+    "LUFS": -14.0,
+    "LUFS_TOL": 1.0,
+    "NO_PLAY": {
+     "__set__": [
+      "museum/world-architecture-3d.html"
+     ]
+    },
+    "RATE_TOL": 0.6,
+    "RECOVER": 0.85,
+    "SILENCE_DB": -50,
+    "SILENCE_SEC": 1.5,
+    "SPEC_WORK": "museum/100-inventions-3d.html",
+    "TP_MAX": -1.5,
+    "TP_TOL": 0.1
+   },
+   "sha": "0e5b13f24745c0c85bc411e4c1ea284cd414c3ca843ddb4bf1585859fcb07bd1"
+  },
+  "qa.exempt": {
+   "kind": "exempt",
+   "payload": [
+    [
+     "E01",
+     "history-map",
+     "李勣",
+     "당나라 장수 이적의 이름. 규범자 𪟝 은 구형 기기에서 빈 네모로 보일 수 있어 그대로 둔다"
+    ],
+    [
+     "E02",
+     "cosmic-zoom",
+     "384×192",
+     "달 표면 그림. 화면에서 수십 픽셀 이하라 큰 그림으로 바꿔도 차이가 없다"
+    ]
+   ],
+   "sha": "2c944e06da3124ca4afde4f9e125d01d09218b7f720b1c188d1faf7203b52268"
+  },
+  "qa.spec": {
+   "kind": "items",
+   "payload": {
+    "A01": "4820bde3b5cda319",
+    "A02": "5062b1b367ece327",
+    "A03": "249b5539f1746776",
+    "A04": "5567ac98251d2da8",
+    "A05": "4e8ee8f5291038c0",
+    "C01": "eb0408306201e5e2",
+    "H01": "fd52ad4983bc3398",
+    "H02": "0b42a6aaaec0c499",
+    "H03": "d710f1c35029cb05",
+    "H04": "3acc56756087df21",
+    "H05": "575c9baac1d573ab",
+    "H06": "566d2d3fd7ddba0c",
+    "H07": "d01368809a9d33f5",
+    "H08": "de85eca2e2735f77",
+    "H09": "118c7c81080c5d43",
+    "M01": "dcdc6f54f6640a6f",
+    "M02": "8de59a48c225deac",
+    "M03": "f689ff50bf6d1876",
+    "M04": "bc32cd03a997c2ab",
+    "P01": "f0863bb45ed58f59",
+    "P02": "c4783a182c232f40",
+    "P03": "b3df76cd02f36cab",
+    "P04": "2466ce69ccc9c71e",
+    "S01": "3bba793cb5533e4d",
+    "S02": "eb228a78269e82fe",
+    "S03": "afb4d448fd115155",
+    "S04": "a3343555d4d2117d",
+    "S05": "6625c753b651fad2",
+    "S06": "00604c2a5cd66764",
+    "S07": "78c03b3757df6374",
+    "S08": "664bb87df65a9f10",
+    "S09": "320b022b3e398831",
+    "S10": "d150f5fee8b75c91",
+    "S11": "b4462bd0defee1f9",
+    "S12": "0c8ef2b7e2b1de44",
+    "S13": "7bad7de6ebcf6fbf",
+    "S14": "6e6e1cc045fd508a",
+    "S15": "9f6623fcb6ec1349",
+    "S16": "7cb66a7c4d4acda6",
+    "S17": "759c96ef332ee5e6",
+    "S18": "d374f4262cdfff8f",
+    "S19": "71b4dd13a503d6b0",
+    "S20": "e180f5b55c622505",
+    "S21": "c98cf2fca1d43119",
+    "S22": "f9a0dd2972220fc5",
+    "S23": "c91fbc60b4f3b236",
+    "S24": "1b6e112efc3f7fca",
+    "S25": "6945b269cf1306c4",
+    "S26": "a1a4fd428713ff35",
+    "S27": "9c39c224daecca53",
+    "S28": "dacdbb1eb4417e3e",
+    "S29": "f0f98a0cbf2de7b3",
+    "S30": "eeb8b9997fa4166b",
+    "S31": "3e7e5c13d49a5d49",
+    "S32": "8fc5ae1d4c06b79f",
+    "T01": "73746dfb9f4e642a",
+    "T02": "ced31b8ccfd1092b",
+    "T03": "b2329e827b2fc37a",
+    "T04": "22e66fae5b9b5d34",
+    "T05": "23691a87a42b5538",
+    "T06": "6e3aca63c7ea34d5",
+    "T07": "f0c449eb4ec4f37d",
+    "T08": "7330c01c19dce16e",
+    "T09": "3db3c45eae7a6ab6",
+    "V02": "6c4f9616d54e1d4b",
+    "W03": "717d996b553fafc1"
+   },
+   "sha": "28eaf6af43a65792745759f394a5e15e75cb832f32bbb28ce3ba9d86d9702ad9"
+  }
+ },
+ "blocks_sha": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
+ "files": {
+  "CLAUDE.md": "55d3b68f199a01dcb8ae64454504ae7116b831f644da7d9f1796d28da2e4f27c",
+  "scripts/usan_qa.py": "34a7b8bfd736eedf6454b9f56c5ff902bee92aa0d88c68795f84c0f21e4cbab2"
+ },
+ "history": [
+  {
+   "action": "init",
+   "at": "2027-01-01 23:57:19 KST",
+   "changes": [],
+   "new": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
+   "prev": null,
+   "reason": "초기 잠금: 2027-01-01 main(ca865a6) 기준"
+  }
+ ],
+ "updated_at": "2027-01-01 23:57:19 KST",
+ "version": 1
+}
