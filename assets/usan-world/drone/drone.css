@@ -1,0 +1,63 @@
+/* 우산노트 · USAN_DRONE 모양 v1.0 — 박물관 젠 UI 원칙: 지도가 주인공, 글은 그림자만, 골드는 고른 것에만, 테두리 없음.
+   드론을 켰을 때만 내려받는다. 모든 규칙은 html.dr-on 아래에서만 듣는다 */
+html.dr-on{ --dt:#F1F0EB; --ds:#C3CCD8; --dp:rgba(17,29,46,.52); --dg:#D6B674; --dw:var(--usn-ws,42px); --dl:env(safe-area-inset-left,0px); --dr:env(safe-area-inset-right,0px); }
+/* 본편의 글과 단추는 물러난다. 🔍 · ⚙ · 서명은 그 자리 */
+html.dr-on:not(#_#_#_#_#_) :is(#brand,#world,#panel,#year,#basis,#bar,#ctl,#view,#pop,#shade,#cover,#uw,.usn-peek,.usn-joy,.usn-zoom,#gtPins){ display:none !important; }
+html.dr-on:not(#_#_#_#_#_) #uwb :is(.uwb-chip,.uwb-pocket){ display:none !important; }
+html.dr-on #labels button{ pointer-events:none !important; } html.dr-on #labels .ev{ opacity:0 !important; }
+html.dr-on.dr-quiet #labels, html.dr-on.dr-land #labels{ visibility:hidden; } html.dr-on.dr-quiet:not(#_#_#_#_#_) #labels button, html.dr-on.dr-land:not(#_#_#_#_#_) #labels button{ visibility:hidden !important; }
+
+/* 공용 셸은 body 를 서명 높이만큼 줄여 기준 틀로 쓴다(usn-foot). 드론 그림은 본편 캔버스처럼 화면 끝까지 잇는다 */
+.dr{ position:fixed; inset:0 0 auto; height:100vh; height:100dvh; z-index:1; overflow:hidden; color:var(--dt); font-size:14px; line-height:1.45; pointer-events:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; }
+.dr-gl{ position:absolute; inset:0; width:100%; height:100%; display:block; }
+.dr-pad{ position:absolute; inset:0; pointer-events:auto; touch-action:none; cursor:grab; } .dr-pad.is-on{ cursor:grabbing; }
+.dr button{ box-sizing:border-box; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; cursor:pointer; pointer-events:auto; touch-action:manipulation; -webkit-appearance:none; appearance:none; }
+.dr button:active{ opacity:.78; } .dr button:focus-visible{ outline:2px solid var(--dg); outline-offset:-2px; border-radius:10px; }
+.dr svg{ display:block; width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; } .dr svg .f{ fill:currentColor; stroke:none; }
+
+.dr-info{ position:absolute; top:calc(8px + env(safe-area-inset-top,0px)); left:calc(16px + var(--dl)); width:max-content; max-width:calc(100% - 128px - var(--dl) - var(--dr)); opacity:.94; text-shadow:0 1px 2px rgba(6,11,20,.9),0 0 12px rgba(6,11,20,.7); transition:opacity .35s ease,visibility 0s; }
+.dr-info p{ margin:0; }
+.dr .dr-place{ display:flex; align-items:center; gap:3px; width:max-content; max-width:calc(100% + 8px); min-height:44px; margin-left:-8px; padding:0 8px; font-family:var(--serif,serif); font-size:19px; font-weight:600; line-height:1.3; text-shadow:inherit; }
+.dr-place span{ overflow:hidden; white-space:nowrap; text-overflow:ellipsis; } .dr-place svg{ flex:0 0 16px; width:16px; height:16px; opacity:.7; filter:drop-shadow(0 1px 2px rgba(6,11,20,.9)); }
+.dr-n{ font-size:13.5px; line-height:20px; color:var(--dt); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.dr-src{ margin-top:5px !important; font-size:11px; line-height:1.45; color:var(--ds); opacity:.86; } .dr-src:empty{ display:none; }
+
+/* 서명 높이(--dw)만큼의 아래 띠는 body 밖이라 눌리지 않는다. 누르는 것은 모두 그 위에 둔다 */
+.dr-bar{ position:absolute; left:50%; bottom:calc(var(--dw) + 4px); translate:-50% 0; display:flex; align-items:center; padding:0 4px 0 8px; border-radius:16px; background:var(--dp); pointer-events:auto; transition:background-color .35s ease; }
+.dr-seg{ display:flex; margin-right:2px; } .dr .dr-seg button{ min-width:44px; height:44px; padding:0 9px; font-size:13px; white-space:nowrap; color:var(--ds); transition:opacity .35s ease,visibility 0s; } .dr .dr-seg button[aria-checked="true"]{ color:var(--dg); font-weight:600; }
+.dr .dr-b{ display:grid; place-items:center; width:44px; height:44px; color:var(--dt); transition:opacity .35s ease,visibility 0s; } .dr .dr-b[aria-pressed="true"]:not(.dr-eye){ color:var(--dg); }
+@media (hover:hover){ .dr .dr-b:hover,.dr .dr-seg button:hover{ color:var(--dg); } }
+
+.dr-tip{ position:absolute; left:50%; bottom:calc(var(--dw) + 60px); translate:-50% 0; width:max-content; max-width:calc(100% - 32px); margin:0; font-size:13px; text-align:center; color:var(--dt); text-shadow:0 1px 2px rgba(6,11,20,.95),0 0 10px rgba(6,11,20,.8); opacity:0; transition:opacity .6s ease; } .dr-tip.is-on{ opacity:.92; }
+
+.dr-joy{ position:absolute; display:none; box-sizing:border-box; width:112px; height:112px; border-radius:50%; background:radial-gradient(circle,rgba(17,29,46,.16) 0 40%,rgba(17,29,46,.42)); box-shadow:inset 0 0 0 1px rgba(241,240,235,.20); opacity:.72; pointer-events:auto; touch-action:none; transition:opacity .35s ease; } html.dr-touch:not(.dr-padon) .dr-joy{ display:block; }   /* 조종기가 꽂혀 있는 동안 터치 스틱은 물러난다 */
+.dr-joy.is-on{ opacity:.96; } .dr-joy0{ left:calc(18px + var(--dl)); } .dr-joy1{ right:calc(18px + var(--dr)); }
+.dr-joy b{ position:absolute; left:50%; top:50%; width:42px; height:42px; margin:-21px 0 0 -21px; border-radius:50%; background:rgba(241,240,235,.66); pointer-events:none; }
+.dr-joy i{ position:absolute; left:50%; top:50%; width:7px; height:7px; margin:-4px; border:solid var(--dt); border-width:1.6px 0 0 1.6px; opacity:.8; pointer-events:none; transition:opacity .35s ease; }
+.dr-joy .u{ transform:translateY(-42px) rotate(45deg); } .dr-joy .d{ transform:translateY(42px) rotate(225deg); } .dr-joy .l{ transform:translateX(-42px) rotate(315deg); } .dr-joy .r{ transform:translateX(42px) rotate(135deg); }
+/* 좌우가 다른 일을 하는 곳은 모양도 다르다: 왼쪽 스틱 = 선회(굽은 화살), 오른쪽 스틱 = 짐벌(아래 · 위를 보는 눈금) */
+.dr-joy0 :is(.l,.r){ width:11px; height:11px; margin:-6px; border-width:1.6px 1.6px 0 0; border-radius:0 100% 0 0; } .dr-joy0 .l{ transform:translateX(-41px) scaleX(-1); } .dr-joy0 .r{ transform:translateX(41px); }
+.dr-joy1 :is(.l,.r){ width:12px; height:0; margin:0 -6px; border-width:1.6px 0 0; } .dr-joy1 .l{ transform:translateX(-41px) rotate(-38deg); } .dr-joy1 .r{ transform:translateX(41px) rotate(-38deg) scaleX(1); }
+.dr-joy1 .l{ transform:translateX(-41px) rotate(38deg); }
+
+/* 조종기 배지와 설정 창 */
+.dr .dr-padb{ display:flex; align-items:center; gap:6px; min-height:44px; margin:0 0 0 -8px; padding:0 8px; font-size:12.5px; color:var(--ds); text-shadow:inherit; } .dr .dr-padb[hidden]{ display:none; } .dr-padb svg{ width:19px; height:19px; filter:drop-shadow(0 1px 2px rgba(6,11,20,.9)); } .dr .dr-padb.is-need{ color:var(--dg); }
+.dr-sheet{ position:absolute; top:calc(58px + env(safe-area-inset-top,0px)); left:calc(12px + var(--dl)); box-sizing:border-box; width:min(320px,calc(100% - 24px - var(--dl) - var(--dr))); max-height:calc(100% - 70px - var(--dw)); overflow:auto; overscroll-behavior:contain; padding:6px 16px 16px; border-radius:16px; background:rgba(17,29,46,.94); pointer-events:auto; outline:0; }
+.dr-sheet [hidden]{ display:none !important; } .dr-sh{ display:flex; align-items:center; gap:8px; } .dr-sh b{ font-family:var(--serif,serif); font-size:17px; font-weight:600; } .dr-sh small{ flex:1; font-size:12px; color:var(--ds); } .dr-sh .dr-b{ margin-right:-12px; }
+.dr-pv{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:2px 0 10px; text-align:center; font-size:12px; color:var(--ds); } .dr-pv i{ position:relative; display:block; width:64px; height:64px; margin:0 auto 5px; border-radius:50%; background:rgba(241,240,235,.08); } .dr-pv u{ position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px; border-radius:50%; background:var(--dt); }
+.dr-modes,.dr-acts{ display:grid; grid-template-columns:1fr 1fr; gap:8px; } .dr .dr-modes button,.dr .dr-acts button{ min-height:44px; padding:6px 8px; border-radius:10px; background:rgba(241,240,235,.07); font-size:13.5px; line-height:1.3; color:var(--dt); } .dr .dr-modes button[aria-checked="true"]{ color:var(--dg); font-weight:600; background:rgba(214,182,116,.13); }
+.dr-sheet label{ display:grid; grid-template-columns:1fr auto; align-items:center; margin-top:10px; font-size:13.5px; } .dr-sheet output{ color:var(--ds); font-variant-numeric:tabular-nums; } .dr-sheet input[type=range]{ grid-column:1/-1; width:100%; height:32px; margin:0; accent-color:var(--dg); cursor:pointer; touch-action:pan-y; }
+.dr-map{ margin:8px 0 12px; font-size:12px; line-height:1.55; color:var(--ds); } .dr-map:empty{ margin:12px 0 0; } .dr-wiz p{ min-height:66px; margin:6px 0 2px; font-size:15px; line-height:1.5; } .dr-wiz em{ display:block; margin-bottom:10px; font-style:normal; font-size:12px; color:var(--ds); font-variant-numeric:tabular-nums; }
+@media (max-height:480px){ .dr-sheet{ top:calc(8px + env(safe-area-inset-top,0px)); max-height:calc(100% - var(--dw) - 60px); } }
+
+/* 손가락 화면: 세로는 서명 위에 단추 줄, 그 위 양쪽에 스틱. 가로는 양쪽 구석에 스틱, 가운데에 단추 줄 */
+.dr-joy{ bottom:calc(var(--dw) + 10px); }
+@media (orientation:portrait) and (max-width:759px){ .dr-joy{ bottom:calc(var(--dw) + 66px); } html.dr-touch:not(.dr-padon) .dr-tip{ bottom:calc(var(--dw) + 194px); } }
+@media (max-height:480px){ .dr-bar{ bottom:var(--dw); } .dr-tip{ bottom:calc(var(--dw) + 52px); } .dr-joy{ width:104px; height:104px; } }
+
+/* 표시 숨김: 눈 단추만 옅게 남는다. 스틱은 날 수 있게 자리만 비친다 */
+html.dr-quiet :is(.dr-info,.dr-seg button,.dr-b:not(.dr-eye)){ opacity:0 !important; visibility:hidden; transition:opacity .35s ease,visibility 0s .35s !important; } html.dr-quiet .dr-bar{ background-color:transparent; pointer-events:none; } html.dr-quiet .dr .dr-eye{ opacity:.56; } html.dr-quiet .dr-eye svg{ filter:drop-shadow(0 0 3px rgba(6,11,20,.9)); } html.dr-quiet .dr-joy:not(.is-on){ opacity:.24; } html.dr-quiet .dr-joy i{ opacity:0; } html.dr-quiet .dr-tip{ opacity:0; }
+
+.dr-veil{ position:absolute; inset:0; display:grid; place-items:center; background:#0B1424; opacity:0; visibility:hidden; transition:opacity .4s ease,visibility 0s .4s; } .dr.is-veil .dr-veil{ opacity:1; visibility:visible; pointer-events:auto; transition:opacity .4s ease,visibility 0s; }
+.dr-wait{ margin:0; font-family:var(--serif,serif); font-size:16px; color:var(--ds); }
+@media (prefers-reduced-motion:reduce){ .dr *,.dr-veil,.dr.is-veil .dr-veil{ transition:none !important; } }
