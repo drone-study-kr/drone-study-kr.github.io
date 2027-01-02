@@ -79,9 +79,10 @@ SPEC = {
     'H05': ('홈 헤더 언어 칸의 ▾ 0건', r'^H05'),
     'H06': ('홈 목록 카드의 공유 버튼 0건', r'^H06'),
     'H07': ('멍 때리기 시계 단추 4개 360×780 잘림 0px', r'^H07'),
-    'H08': ('🔒 로딩 화면 영구 잠금: assets/usannote-loader.js v3.5 파일 전체와 홈 첫 화면(index.html 의 usanSplash)이 승인본 그대로, 우산 바깥 둥근 띠 0개', r'^H08'),
+    'H08': ('🔒 로딩 화면 영구 잠금: assets/usannote-loader.js v3.6 파일 전체와 홈 첫 화면(index.html 의 usanSplash)이 승인본 그대로, 우산 바깥 둥근 띠 0개', r'^H08'),
     'H09': ('홈 통합 연표: 공개 작품 전부(scripts/build_home_timeline.py), 막대·범위 목록 색 = theme-map.json 6색, 범위는 줄 오른쪽 끝의 단추 하나와 아래로 열리는 세로 목록, 이름 잘림 0, 눈금은 BC/AD, 5개국어', r'^H09'),
     'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
+    'H11': ('로딩 화면 전편: 쪽의 스타일이 번지지 않음(0·1 에 테두리 0, 눈알·얼룩 0), 움직이는 것은 svg 가 아니라 그것을 담은 상자', r'^H11'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
@@ -1698,8 +1699,8 @@ def color_spec(root, R):
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
 
 
-# 🔒 승인한 로딩 화면의 지문. 사람이 대화에서 잠금을 풀라고 직접 말했을 때만 바꾼다(_backup/loader-v35-approved/ 도 함께)
-LOADER_LOCK = {'assets/usannote-loader.js': '3edc42d5e931fd16', 'index.html 의 usanSplash': '7cb352553aa8dacd'}
+# 🔒 승인한 로딩 화면의 지문. 사람이 대화에서 잠금을 풀라고 직접 말했을 때만 바꾼다(_backup/loader-v36-approved/ 도 함께)
+LOADER_LOCK = {'assets/usannote-loader.js': '982148c9dcc2bbef', 'index.html 의 usanSplash': '7cb352553aa8dacd'}
 RING = re.compile(r'usl-o\b|ring[RA]\s*:|M-107 0a107')      # v3.3 까지 있던 우산 바깥의 둥근 띠(반원 고리)
 
 
@@ -1724,6 +1725,59 @@ def loader_spec(root, R):
             bad.append('%s: 우산 바깥의 둥근 띠(호·고리)가 있음' % k)
     R.add('규격', RED if bad else GRN, '사이트 전체', 'H08 로딩 화면이 승인한 확정본과 다름' if bad else 'H08 🔒 로딩 화면 = 승인한 확정본, 둥근 띠 0',
           '로딩 화면은 영구 잠금입니다(CLAUDE.md). 되돌리세요. 사람이 잠금을 풀라고 직접 말하기 전에는 지문도 바꾸지 않습니다.' if bad else '', bad)
+
+
+# ────────────────────────────── 로딩 화면 번짐 H11 ──────────────────────────────
+# 쪽에 적힌 svg{stroke:…;stroke-width:1.8} 은 눈금이 1 인 숫자 그림에서 글자보다 굵은 테두리가 되어 0·1 이 눈알과 얼룩처럼 보인다(2027-01-02 별의 먼지)
+LEAK = """(() => { const o = window.__qaLeak = { seen: 0, paths: 0, bad: {}, svg: {} }; (function f() {
+  const e = document.querySelector('#usLoader,#usanSplash'); if (e && e.querySelector('.usl-z')) { o.seen++;
+    e.querySelectorAll('.usl-z path,.usl-r path').forEach(p => { const c = getComputedStyle(p), k = []; o.paths++; if (c.stroke !== 'none' && parseFloat(c.strokeWidth) > 0) k.push('테두리 ' + c.strokeWidth); if (c.fill !== getComputedStyle(p.closest('.usl-z,.usl-r')).color) k.push('색 ' + c.fill); if (c.filter !== 'none') k.push('필터'); if (k.length) o.bad[k.join(', ')] = 1; });
+    (e.getAnimations ? e.getAnimations({ subtree: true }) : []).forEach(a => { const t = a.effect && a.effect.target; if (t instanceof SVGElement && a.animationName) o.svg[a.animationName] = 1; }); }
+  if (o.seen < 40) requestAnimationFrame(f); })(); })()"""
+
+
+def leak_judge(o):
+    bad = ['0·1 에 쪽의 스타일이 번짐: %s' % k for k in o['bad']]
+    if o['svg']:
+        bad.append('svg 를 바로 움직임(휴대폰에서 멈출 수 있음): %s' % ', '.join(o['svg']))
+    return bad
+
+
+async def leak_spec(args, R, base, root):
+    """H11: 로딩 화면을 부르는 쪽을 모두 연다(새 작품도 저절로 들어온다)"""
+    from playwright.async_api import async_playwright
+    ps = []
+    for dp, dn, fn in os.walk(root):
+        dn[:] = [x for x in dn if not x.startswith(('_', '.')) and x not in ('node_modules', 'vendor')]
+        ps += [os.path.relpath(os.path.join(dp, f), root).replace(os.sep, '/') for f in fn if f.endswith('.html') and 'usannote-loader.js' in open(os.path.join(dp, f), encoding='utf-8', errors='replace').read()]
+    ps = sorted(p for p in ps if not args.only or args.only in p)
+    if not ps:
+        return
+    bad, lost = [], []
+    async with async_playwright() as pw:
+        b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
+        for x in ps:
+            o = None
+            for _ in range(3):                                  # 아주 빨리 열려 로딩 화면을 보지 못하면 다시 연다
+                c = await b.new_context(viewport=dict(width=390, height=844), locale='ko-KR')
+                try:
+                    await c.add_init_script(LEAK)
+                    p = await c.new_page()
+                    await p.goto(base + '/' + x, wait_until='commit', timeout=LOAD_LIMIT * 1000)
+                    await asyncio.sleep(2)
+                    o = await p.evaluate('__qaLeak')
+                except Exception:
+                    o = None
+                await c.close()
+                if o and o['seen'] and o['paths']:
+                    break
+            if not o or not o['paths']:
+                lost.append(x)
+            else:
+                bad += ['%s: %s' % (x, k) for k in leak_judge(o)]
+        await b.close()
+    R.add('규격', RED if bad else YEL if lost else GRN, '사이트 전체', 'H11 로딩 화면 번짐 %d건' % len(bad) if bad else 'H11 로딩 화면을 확인하지 못한 쪽 %d' % len(lost) if lost else 'H11 로딩 화면 번짐 0: %d쪽' % len(ps),
+          '로딩 화면은 잠겨 있습니다. 먼저 그 쪽의 svg{…}·path{…} 규칙을 그 쪽의 상자 안으로 좁히고, 그래도 안 되면 사람에게 알립니다.' if bad else '', bad or lost)
 
 
 # ────────────────────────────── 지도 FPV 안내 S39 ──────────────────────────────
@@ -5148,6 +5202,7 @@ def run(args):
             asyncio.run(corner_spec(args, R, base, root))
             asyncio.run(sound_spec(args, R, base, root))
             asyncio.run(fpv_spec(args, R, base, root))
+            asyncio.run(leak_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
                        img={k: base64.b64encode(v).decode() for k, v in R.img.items()}),
@@ -5189,6 +5244,7 @@ def run(args):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(leak_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -5234,6 +5290,7 @@ def run(args):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(leak_spec(args, R, base, root))
     route_static(R, root, pages)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
@@ -5287,6 +5344,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('museum/badloader.html', head % '번진 로딩' + '<!-- usannote-loader.js --><style>svg{fill:none;stroke:currentColor;stroke-width:1.8}@keyframes usl-s{to{opacity:.5}}#usLoader{color:#a8f}.usl-s svg{animation:usl-s 9s}</style><div id="usLoader"><div class="usl-s"><svg width="9" height="9"></svg></div><div class="usl-z"><svg viewBox="-.5 -.5 1 1" width="12" style="fill:currentColor"><path d="M-.2 0h.4v.3h-.4z"/></svg></div></div></body></html>')   # H11
     w('assets/S32.css', '.modal:active{background:#ff0}')
     w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S29: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
     w('sw.js', "var MEDIA = /\\.(mp4)$/i; self.addEventListener('install', function () {});")      # P01: mp3 를 빼먹은 서비스 워커. manifest.json 과 사이트맵은 일부러 두지 않는다
@@ -5373,6 +5431,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
+            'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
