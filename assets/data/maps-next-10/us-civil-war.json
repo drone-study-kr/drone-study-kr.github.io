@@ -1,0 +1,539 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "us-civil-war",
+ "no": 8,
+ "status": "draft",
+ "title": {
+  "ko": "미국 남북전쟁 — 섬터 요새에서 애퍼매틱스까지",
+  "en": "The American Civil War — From Fort Sumter to Appomattox",
+  "ja": "アメリカ南北戦争 — サムター要塞からアポマトックスまで",
+  "zh-TW": "美國南北戰爭 — 從薩姆特堡到阿波馬托克斯",
+  "zh-CN": "美国南北战争 — 从萨姆特堡到阿波马托克斯"
+ },
+ "years": [1861, 1865],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-99, 24, -72, 42],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "uni": {
+   "name": {"ko": "북부(연방)", "en": "Union", "ja": "北部(連邦)", "zh-TW": "北方（聯邦）", "zh-CN": "北方（联邦）"},
+   "color": "#5B9BE6"
+  },
+  "csa": {
+   "name": {"ko": "남부(연합)", "en": "Confederacy", "ja": "南部(連合国)", "zh-TW": "南方（邦聯）", "zh-CN": "南方（邦联）"},
+   "color": "#C98F8A"
+  }
+ },
+ "units": {
+  "relief": {
+   "name": {"ko": "섬터로 간 보급선", "en": "Relief ships for Sumter", "ja": "サムターへの補給船", "zh-TW": "馳援薩姆特堡的船隊", "zh-CN": "驰援萨姆特堡的船队"},
+   "faction": "uni"
+  },
+  "potomac": {
+   "name": {"ko": "포토맥군", "en": "Army of the Potomac", "ja": "ポトマック軍", "zh-TW": "波多馬克軍團", "zh-CN": "波托马克军团"},
+   "faction": "uni"
+  },
+  "grant": {
+   "name": {"ko": "그랜트의 군대", "en": "Grant’s army", "ja": "グラントの軍", "zh-TW": "格蘭特軍", "zh-CN": "格兰特军"},
+   "faction": "uni"
+  },
+  "sherman": {
+   "name": {"ko": "셔먼의 군대", "en": "Sherman’s army", "ja": "シャーマンの軍", "zh-TW": "謝爾曼軍", "zh-CN": "谢尔曼军"},
+   "faction": "uni"
+  },
+  "farragut": {
+   "name": {"ko": "패러것의 함대", "en": "Farragut’s fleet", "ja": "ファラガットの艦隊", "zh-TW": "法拉格特艦隊", "zh-CN": "法拉格特舰队"},
+   "faction": "uni"
+  },
+  "johnston": {
+   "name": {"ko": "존스턴의 군대", "en": "Johnston’s army", "ja": "ジョンストンの軍", "zh-TW": "約翰斯頓軍", "zh-CN": "约翰斯顿军"},
+   "faction": "csa"
+  },
+  "lee": {
+   "name": {"ko": "리의 북버지니아군", "en": "Lee’s Army of Northern Virginia", "ja": "リーの北バージニア軍", "zh-TW": "李將軍的北維吉尼亞軍團", "zh-CN": "李将军的北弗吉尼亚军团"},
+   "faction": "csa"
+  },
+  "granger": {
+   "name": {"ko": "그레인저의 부대", "en": "Granger’s troops", "ja": "グレンジャーの部隊", "zh-TW": "格蘭傑的部隊", "zh-CN": "格兰杰的部队"},
+   "faction": "uni"
+  }
+ },
+ "places": {
+  "newyork": {
+   "name": {"ko": "뉴욕", "en": "New York", "ja": "ニューヨーク", "zh-TW": "紐約", "zh-CN": "纽约"},
+   "ll": [-74.010,40.705],
+   "kind": "port",
+   "anchor": [-73.9454,40.492]
+  },
+  "sumter": {
+   "name": {"ko": "섬터 요새(찰스턴)", "en": "Fort Sumter (Charleston)", "ja": "サムター要塞(チャールストン)", "zh-TW": "薩姆特堡（查爾斯頓）", "zh-CN": "萨姆特堡（查尔斯顿）"},
+   "ll": [-79.875,32.752],
+   "kind": "battle",
+   "anchor": [-79.800,32.700]
+  },
+  "washington": {
+   "name": {"ko": "워싱턴", "en": "Washington", "ja": "ワシントン", "zh-TW": "華盛頓", "zh-CN": "华盛顿"},
+   "ll": [-77.036,38.907],
+   "kind": "capital"
+  },
+  "richmond": {
+   "name": {"ko": "리치먼드", "en": "Richmond", "ja": "リッチモンド", "zh-TW": "里奇蒙", "zh-CN": "里士满"},
+   "ll": [-77.436,37.541],
+   "kind": "capital"
+  },
+  "winchester": {
+   "name": {"ko": "윈체스터", "en": "Winchester", "ja": "ウィンチェスター", "zh-TW": "溫徹斯特", "zh-CN": "温切斯特"},
+   "ll": [-78.163,39.186],
+   "kind": "city"
+  },
+  "manassas": {
+   "name": {"ko": "머내서스(불런)", "en": "Manassas (Bull Run)", "ja": "マナサス(ブルラン)", "zh-TW": "馬納薩斯（牛奔河）", "zh-CN": "马纳萨斯（牛奔河）"},
+   "ll": [-77.522,38.813],
+   "kind": "battle"
+  },
+  "cairo": {
+   "name": {"ko": "케이로(일리노이)", "en": "Cairo, Illinois", "ja": "カイロ(イリノイ州)", "zh-TW": "開羅（伊利諾州）", "zh-CN": "开罗（伊利诺伊州）"},
+   "ll": [-89.176,37.005],
+   "kind": "city"
+  },
+  "donelson": {
+   "name": {"ko": "도넬슨 요새", "en": "Fort Donelson", "ja": "ドネルソン要塞", "zh-TW": "唐納爾森堡", "zh-CN": "唐纳尔森堡"},
+   "ll": [-87.855,36.493],
+   "kind": "battle"
+  },
+  "shiloh": {
+   "name": {"ko": "샤일로", "en": "Shiloh", "ja": "シャイロー", "zh-TW": "夏伊洛", "zh-CN": "夏伊洛"},
+   "ll": [-88.332,35.148],
+   "kind": "battle"
+  },
+  "shipisland": {
+   "name": {"ko": "십섬", "en": "Ship Island", "ja": "シップ島", "zh-TW": "希普島", "zh-CN": "希普岛"},
+   "ll": [-88.970,30.210],
+   "kind": "port",
+   "anchor": [-88.970,30.210]
+  },
+  "delta": {
+   "name": {"ko": "미시시피강 어귀", "en": "Mouth of the Mississippi", "ja": "ミシシッピ川河口", "zh-TW": "密西西比河口", "zh-CN": "密西西比河口"},
+   "ll": [-89.150,28.990],
+   "kind": "port",
+   "anchor": [-89.140,28.930]
+  },
+  "neworleans": {
+   "name": {"ko": "뉴올리언스", "en": "New Orleans", "ja": "ニューオーリンズ", "zh-TW": "紐奧良", "zh-CN": "新奥尔良"},
+   "ll": [-90.070,29.951],
+   "kind": "battle"
+  },
+  "potomacmouth": {
+   "name": {"ko": "포토맥강 어귀", "en": "Mouth of the Potomac", "ja": "ポトマック川河口", "zh-TW": "波多馬克河口", "zh-CN": "波托马克河口"},
+   "ll": [-76.320,38.000],
+   "kind": "port",
+   "anchor": [-76.320,38.000]
+  },
+  "monroe": {
+   "name": {"ko": "먼로 요새", "en": "Fort Monroe", "ja": "モンロー要塞", "zh-TW": "門羅堡", "zh-CN": "门罗堡"},
+   "ll": [-76.308,37.003],
+   "kind": "port",
+   "anchor": [-76.308,37.003],
+   "shore": [-76.3556,37.0555]
+  },
+  "malvern": {
+   "name": {"ko": "맬번힐", "en": "Malvern Hill", "ja": "マルバーンヒル", "zh-TW": "莫爾文山", "zh-CN": "莫尔文山"},
+   "ll": [-77.251,37.412],
+   "kind": "battle"
+  },
+  "antietam": {
+   "name": {"ko": "앤티텀", "en": "Antietam", "ja": "アンティータム", "zh-TW": "安提坦", "zh-CN": "安提坦"},
+   "ll": [-77.745,39.474],
+   "kind": "battle"
+  },
+  "fredericksburg": {
+   "name": {"ko": "프레더릭스버그", "en": "Fredericksburg", "ja": "フレデリックスバーグ", "zh-TW": "弗雷德里克斯堡", "zh-CN": "弗雷德里克斯堡"},
+   "ll": [-77.461,38.303],
+   "kind": "battle"
+  },
+  "chancellorsville": {
+   "name": {"ko": "챈슬러즈빌", "en": "Chancellorsville", "ja": "チャンセラーズヴィル", "zh-TW": "錢瑟勒斯維爾", "zh-CN": "钱瑟勒斯维尔"},
+   "ll": [-77.635,38.310],
+   "kind": "battle"
+  },
+  "frederick": {
+   "name": {"ko": "프레더릭", "en": "Frederick", "ja": "フレデリック", "zh-TW": "弗雷德里克", "zh-CN": "弗雷德里克"},
+   "ll": [-77.411,39.414],
+   "kind": "city"
+  },
+  "gettysburg": {
+   "name": {"ko": "게티즈버그", "en": "Gettysburg", "ja": "ゲティスバーグ", "zh-TW": "蓋茲堡", "zh-CN": "葛底斯堡"},
+   "ll": [-77.231,39.811],
+   "kind": "battle"
+  },
+  "milliken": {
+   "name": {"ko": "밀리컨스벤드", "en": "Milliken’s Bend", "ja": "ミリケンズ・ベンド", "zh-TW": "米利肯灣", "zh-CN": "米利肯湾"},
+   "ll": [-91.100,32.460],
+   "kind": "city"
+  },
+  "hardtimes": {
+   "name": {"ko": "하드타임스(루이지애나)", "en": "Hard Times, Louisiana", "ja": "ハードタイムズ(ルイジアナ州)", "zh-TW": "哈德泰姆斯（路易斯安那州）", "zh-CN": "哈德泰姆斯（路易斯安那州）"},
+   "ll": [-91.240,32.030],
+   "kind": "city"
+  },
+  "bruinsburg": {
+   "name": {"ko": "브루인즈버그(도하 지점)", "en": "Bruinsburg (crossing)", "ja": "ブルーインズバーグ(渡河地点)", "zh-TW": "布魯因斯堡（渡河點）", "zh-CN": "布鲁因斯堡（渡河点）"},
+   "ll": [-91.090,31.950],
+   "kind": "pass"
+  },
+  "jackson": {
+   "name": {"ko": "잭슨", "en": "Jackson", "ja": "ジャクソン", "zh-TW": "傑克遜", "zh-CN": "杰克逊"},
+   "ll": [-90.184,32.299],
+   "kind": "battle"
+  },
+  "vicksburg": {
+   "name": {"ko": "빅스버그", "en": "Vicksburg", "ja": "ビックスバーグ", "zh-TW": "維克斯堡", "zh-CN": "维克斯堡"},
+   "ll": [-90.878,32.353],
+   "kind": "battle"
+  },
+  "culpeper": {
+   "name": {"ko": "컬페퍼", "en": "Culpeper", "ja": "カルペパー", "zh-TW": "卡爾佩珀", "zh-CN": "卡尔佩珀"},
+   "ll": [-77.997,38.473],
+   "kind": "city"
+  },
+  "wilderness": {
+   "name": {"ko": "윌더니스", "en": "The Wilderness", "ja": "ウィルダネス", "zh-TW": "荒原", "zh-CN": "荒原"},
+   "ll": [-77.728,38.318],
+   "kind": "battle"
+  },
+  "spotsylvania": {
+   "name": {"ko": "스폿실베이니아", "en": "Spotsylvania", "ja": "スポットシルバニア", "zh-TW": "斯波特瑟爾韋尼亞", "zh-CN": "斯波特西尔韦尼亚"},
+   "ll": [-77.597,38.220],
+   "kind": "battle"
+  },
+  "coldharbor": {
+   "name": {"ko": "콜드하버", "en": "Cold Harbor", "ja": "コールドハーバー", "zh-TW": "冷港", "zh-CN": "冷港"},
+   "ll": [-77.287,37.586],
+   "kind": "battle"
+  },
+  "petersburg": {
+   "name": {"ko": "피터즈버그", "en": "Petersburg", "ja": "ピーターズバーグ", "zh-TW": "彼得斯堡", "zh-CN": "彼得斯堡"},
+   "ll": [-77.401,37.228],
+   "kind": "battle"
+  },
+  "chattanooga": {
+   "name": {"ko": "채터누가", "en": "Chattanooga", "ja": "チャタヌーガ", "zh-TW": "查塔努加", "zh-CN": "查塔努加"},
+   "ll": [-85.309,35.046],
+   "kind": "city"
+  },
+  "atlanta": {
+   "name": {"ko": "애틀랜타", "en": "Atlanta", "ja": "アトランタ", "zh-TW": "亞特蘭大", "zh-CN": "亚特兰大"},
+   "ll": [-84.388,33.749],
+   "kind": "battle"
+  },
+  "savannah": {
+   "name": {"ko": "서배너", "en": "Savannah", "ja": "サバンナ", "zh-TW": "薩凡納", "zh-CN": "萨凡纳"},
+   "ll": [-81.091,32.081],
+   "kind": "port"
+  },
+  "columbia": {
+   "name": {"ko": "컬럼비아", "en": "Columbia", "ja": "コロンビア", "zh-TW": "哥倫比亞", "zh-CN": "哥伦比亚"},
+   "ll": [-81.034,34.001],
+   "kind": "city"
+  },
+  "bentonville": {
+   "name": {"ko": "벤턴빌", "en": "Bentonville", "ja": "ベントンビル", "zh-TW": "本頓維爾", "zh-CN": "本顿维尔"},
+   "ll": [-78.322,35.302],
+   "kind": "battle"
+  },
+  "bennett": {
+   "name": {"ko": "베넷 플레이스(더럼)", "en": "Bennett Place (Durham)", "ja": "ベネット・プレイス(ダーラム)", "zh-TW": "貝內特農莊（達勒姆）", "zh-CN": "贝内特农庄（达勒姆）"},
+   "ll": [-78.974,36.029],
+   "kind": "city"
+  },
+  "appomattox": {
+   "name": {"ko": "애퍼매틱스 코트하우스", "en": "Appomattox Court House", "ja": "アポマトックス・コートハウス", "zh-TW": "阿波馬托克斯法院", "zh-CN": "阿波马托克斯法院"},
+   "ll": [-78.796,37.377],
+   "kind": "battle"
+  },
+  "palmito": {
+   "name": {"ko": "팔미토 목장", "en": "Palmito Ranch", "ja": "パルミト牧場", "zh-TW": "帕爾米托牧場", "zh-CN": "帕尔米托牧场"},
+   "ll": [-97.300,25.950],
+   "kind": "battle"
+  },
+  "galveston": {
+   "name": {"ko": "갤버스턴", "en": "Galveston", "ja": "ガルベストン", "zh-TW": "加爾維斯頓", "zh-CN": "加尔维斯顿"},
+   "ll": [-94.797,29.301],
+   "kind": "port",
+   "anchor": [-94.763,29.2489]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1861, 1861],
+   "title": {"ko": "찰스턴항의 포성", "en": "Guns in Charleston Harbour", "ja": "チャールストン港の砲声", "zh-TW": "查爾斯頓港的炮聲", "zh-CN": "查尔斯顿港的炮声"},
+   "text": {
+    "ko": "남부 연합을 세운 주들의 군대가 4월 12일 섬터 요새를 포격했다. 7월 머내서스에서 맞붙은 첫 큰 싸움은 남군의 승리로 끝났다.",
+    "en": "On 12 April forces of the seceded states opened fire on Fort Sumter. In July the first large battle, at Manassas, ended in a Confederate victory.",
+    "ja": "連合国を立てた州の軍が四月十二日、サムター要塞を砲撃した。七月のマナサスでの最初の大きな戦いは南軍の勝利に終わった。",
+    "zh-TW": "脫離聯邦各州的軍隊於4月12日炮擊薩姆特堡。7月在馬納薩斯的首場大戰以南軍獲勝告終。",
+    "zh-CN": "脱离联邦各州的军队于4月12日炮击萨姆特堡。7月在马纳萨斯的首场大战以南军获胜告终。"
+   },
+   "camera": {
+    "center": [-76.787,36.596],
+    "span": 13.64
+   },
+   "pins": [
+    {"place": "sumter", "date": {"y": 1861, "m": 4, "d": 12}},
+    {"place": "washington", "date": {"y": 1861, "m": 7}},
+    {"place": "richmond", "date": {"y": 1861, "m": 5}},
+    {"place": "manassas", "date": {"y": 1861, "m": 7, "d": 21}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "relief", "mode": "sea", "from": "newyork", "to": "sumter", "t": [0, 35], "path": [[-73.9454,40.492],[-73.700,40.300],[-74.2248,38.8836],[-74.7497,37.4673],[-75.2745,36.0509],[-75.2745,35.5673],[-75.3436,35.2218],[-76.6564,34.0473],[-77.7273,33.6673],[-78.7982,33.2873],[-79.2818,32.8727],[-79.800,32.700]]},
+    {"id": "r1-2", "unit": "potomac", "mode": "land", "from": "washington", "to": "manassas", "t": [48, 72], "path": [[-77.036,38.907],[-77.3621,38.8846],[-77.522,38.813]]},
+    {"id": "r1-3", "unit": "johnston", "mode": "land", "from": "winchester", "to": "manassas", "t": [52, 80], "path": [[-78.163,39.186],[-77.990,38.950],[-77.522,38.813]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [1862, 1862],
+   "title": {"ko": "서쪽의 강들", "en": "The Rivers of the West", "ja": "西部の川", "zh-TW": "西部的河流", "zh-CN": "西部的河流"},
+   "text": {
+    "ko": "그랜트가 도넬슨 요새를 얻고 4월 샤일로에서 버텼다. 같은 달 패러것의 함대는 미시시피강을 거슬러 올라가 뉴올리언스를 차지했다.",
+    "en": "Grant took Fort Donelson and held on at Shiloh in April. That month Farragut’s fleet ran up the Mississippi and seized New Orleans.",
+    "ja": "グラントはドネルソン要塞を取り、四月にシャイローで持ちこたえた。同じ月、ファラガットの艦隊がミシシッピ川をさかのぼりニューオーリンズを占領した。",
+    "zh-TW": "格蘭特攻下唐納爾森堡，4月在夏伊洛堅守。同月，法拉格特的艦隊溯密西西比河而上，占領紐奧良。",
+    "zh-CN": "格兰特攻下唐纳尔森堡，4月在夏伊洛坚守。同月，法拉格特的舰队溯密西西比河而上，占领新奥尔良。"
+   },
+   "camera": {
+    "center": [-88.963,32.968],
+    "span": 14.13
+   },
+   "pins": [
+    {"place": "donelson", "date": {"y": 1862, "m": 2, "d": 16}},
+    {"place": "shiloh", "date": {"y": 1862, "m": 4, "d": 6}},
+    {"place": "neworleans", "date": {"y": 1862, "m": 4, "d": 25}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "grant", "mode": "land", "from": "cairo", "to": "donelson", "t": [0, 28], "path": [[-89.176,37.005],[-88.560,36.740],[-87.855,36.493]]},
+    {"id": "r2-2", "unit": "grant", "mode": "land", "from": "donelson", "to": "shiloh", "t": [34, 58], "path": [[-87.855,36.493],[-88.100,35.700],[-88.332,35.148]]},
+    {"id": "r2-3", "unit": "farragut", "mode": "sea", "from": "shipisland", "to": "delta", "t": [40, 56], "path": [[-88.970,30.210],[-88.7858,30.1336],[-88.7044,30.0522],[-88.6811,29.9824],[-88.6811,29.8776],[-88.8789,29.1911],[-88.8789,29.1329],[-88.9022,29.098],[-88.9138,29.0864],[-89.140,28.930]]},
+    {"id": "r2-4", "unit": "farragut", "mode": "river", "from": "delta", "to": "neworleans", "t": [60, 85], "path": [[-89.140,28.930],[-89.400,29.270],[-89.930,29.600],[-90.070,29.951]]}
+   ],
+   "figures": [
+    {"label": {"ko": "샤일로의 사상자(양쪽)", "en": "Casualties at Shiloh (both sides)", "ja": "シャイローの死傷者(両軍)", "zh-TW": "夏伊洛傷亡（雙方）", "zh-CN": "夏伊洛伤亡（双方）"}, "n": 23700, "unit": "people", "certainty": "estimated", "source": ["abt"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [1862, 1862],
+   "title": {
+    "ko": "리치먼드의 문턱, 앤티텀의 하루",
+    "en": "Richmond’s Doorstep, One Day at Antietam",
+    "ja": "リッチモンドの門前、アンティータムの一日",
+    "zh-TW": "里奇蒙城下，安提坦一日",
+    "zh-CN": "里士满城下，安提坦一日"
+   },
+   "text": {
+    "ko": "배로 반도에 내린 매클렐런은 리치먼드 앞에서 리에게 밀려났다. 북쪽으로 나아간 리는 9월 17일 앤티텀에서 막혔고, 닷새 뒤 링컨이 노예 해방 예비 선언을 냈다.",
+    "en": "McClellan landed on the Peninsula by ship but Lee drove him back from Richmond. Lee went north and was checked at Antietam on 17 September. Five days later Lincoln issued the preliminary emancipation proclamation.",
+    "ja": "船で半島に上陸したマクレランは、リッチモンドの前でリーに押し返された。北へ進んだリーは九月十七日アンティータムで阻まれ、五日後リンカーンが奴隷解放予備宣言を出した。",
+    "zh-TW": "麥克萊倫乘船登陸半島，在里奇蒙城前被李將軍擊退。李北上後於9月17日在安提坦受阻，五天後林肯發布解放奴隸預備宣言。",
+    "zh-CN": "麦克莱伦乘船登陆半岛，在里士满城前被李将军击退。李北上后于9月17日在安提坦受阻，五天后林肯发布解放奴隶预备宣言。"
+   },
+   "camera": {
+    "center": [-77.070,38.239],
+    "span": 4.32
+   },
+   "pins": [
+    {"place": "monroe", "date": {"y": 1862, "m": 3}},
+    {"place": "malvern", "date": {"y": 1862, "m": 7, "d": 1}},
+    {"place": "antietam", "date": {"y": 1862, "m": 9, "d": 17}},
+    {"place": "washington", "date": {"y": 1862, "m": 9, "d": 22}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "potomac", "mode": "river", "from": "washington", "to": "potomacmouth", "t": [0, 10], "path": [[-77.036,38.907],[-77.040,38.700],[-77.250,38.400],[-76.980,38.300],[-76.600,38.150],[-76.320,38.000]], "jump": true},
+    {"id": "r3-2", "unit": "potomac", "mode": "sea", "from": "potomacmouth", "to": "monroe", "t": [11, 20], "path": [[-76.320,38.000],[-76.1949,37.8713],[-76.1587,37.8532],[-76.1496,37.8441],[-76.1405,37.4634],[-76.1496,37.3275],[-76.2584,37.1009],[-76.2765,37.0284],[-76.308,37.003]]},
+    {"id": "r3-3", "unit": "potomac", "mode": "land", "from": "monroe", "to": "malvern", "t": [24, 44], "path": [[-76.3556,37.0555],[-76.700,37.270],[-77.100,37.560],[-77.251,37.412]]},
+    {"id": "r3-4", "unit": "lee", "mode": "land", "from": "richmond", "to": "antietam", "t": [48, 85], "path": [[-77.436,37.541],[-78.000,38.100],[-77.522,38.813],[-77.560,39.110],[-77.411,39.414],[-77.745,39.474]]}
+   ],
+   "figures": [
+    {"label": {"ko": "앤티텀의 하루 사상자(양쪽)", "en": "One day’s casualties at Antietam (both sides)", "ja": "アンティータム一日の死傷者(両軍)", "zh-TW": "安提坦單日傷亡（雙方）", "zh-CN": "安提坦单日伤亡（双方）"}, "n": 22700, "unit": "people", "certainty": "estimated", "source": ["abt"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [1863, 1863],
+   "title": {"ko": "게티즈버그의 사흘", "en": "Three Days at Gettysburg", "ja": "ゲティスバーグの三日間", "zh-TW": "蓋茲堡三日", "zh-CN": "葛底斯堡三日"},
+   "text": {
+    "ko": "챈슬러즈빌에서 이긴 리가 셰넌도어 골짜기를 따라 펜실베이니아로 들어갔다. 7월 1일부터 사흘 동안 싸운 끝에 미드의 군대가 언덕을 지켰다.",
+    "en": "After winning at Chancellorsville, Lee moved down the Shenandoah Valley into Pennsylvania. Over three days from 1 July, Meade’s army held the high ground.",
+    "ja": "チャンセラーズヴィルで勝ったリーはシェナンドー渓谷を通ってペンシルベニアへ入った。七月一日から三日間の戦いの末、ミードの軍が高地を守った。",
+    "zh-TW": "李將軍在錢瑟勒斯維爾獲勝後，沿謝南多厄河谷進入賓夕法尼亞。自7月1日起激戰三日，米德的軍隊守住高地。",
+    "zh-CN": "李将军在钱瑟勒斯维尔获胜后，沿谢南多厄河谷进入宾夕法尼亚。自7月1日起激战三日，米德的军队守住高地。"
+   },
+   "camera": {
+    "center": [-77.697,39.120],
+    "span": 2.86
+   },
+   "pins": [
+    {"place": "chancellorsville", "date": {"y": 1863, "m": 5}},
+    {"place": "frederick", "date": {"y": 1863, "m": 6, "d": 28}},
+    {"place": "gettysburg", "date": {"y": 1863, "m": 7, "d": 1}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "lee", "mode": "land", "from": "fredericksburg", "to": "gettysburg", "t": [0, 50], "path": [[-77.461,38.303],[-77.997,38.473],[-78.163,39.186],[-77.720,39.640],[-77.661,39.937],[-77.231,39.811]], "jump": true},
+    {"id": "r4-2", "unit": "potomac", "mode": "land", "from": "fredericksburg", "to": "gettysburg", "t": [12, 62], "path": [[-77.461,38.303],[-77.640,38.800],[-77.560,39.110],[-77.411,39.414],[-77.231,39.811]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "사상자와 실종·포로(양쪽)", "en": "Killed, wounded, captured or missing (both sides)", "ja": "死傷・捕虜・行方不明(両軍)", "zh-TW": "傷亡、被俘與失蹤（雙方）", "zh-CN": "伤亡、被俘与失踪（双方）"}, "n": 51000, "unit": "people", "certainty": "estimated", "source": ["abt", "nps"]},
+    {"label": {"ko": "사흘째 돌격한 남군", "en": "Confederates in the third day’s charge", "ja": "三日目に突撃した南軍", "zh-TW": "第三天衝鋒的南軍", "zh-CN": "第三天冲锋的南军"}, "n": 12500, "unit": "people", "certainty": "estimated", "source": ["abt"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1863, 1863],
+   "title": {"ko": "미시시피강의 요새", "en": "The Fortress on the Mississippi", "ja": "ミシシッピ川の要塞", "zh-TW": "密西西比河上的要塞", "zh-CN": "密西西比河上的要塞"},
+   "text": {
+    "ko": "그랜트는 강 서쪽으로 내려가 건넌 뒤 잭슨을 치고 돌아서 빅스버그를 에워쌌다. 도시는 47일을 버티다 7월 4일 항복했다.",
+    "en": "Grant marched down the west bank, crossed the river, struck Jackson and turned back to besiege Vicksburg. The city held forty-seven days and surrendered on 4 July.",
+    "ja": "グラントは川の西岸を下って渡り、ジャクソンを攻めてから引き返してビックスバーグを囲んだ。町は四十七日耐え、七月四日に降伏した。",
+    "zh-TW": "格蘭特沿西岸南下渡河，攻擊傑克遜後回師圍困維克斯堡。該城堅守47天，7月4日投降。",
+    "zh-CN": "格兰特沿西岸南下渡河，攻击杰克逊后回师围困维克斯堡。该城坚守47天，7月4日投降。"
+   },
+   "camera": {
+    "center": [-90.732,32.205],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "milliken", "date": {"y": 1863, "m": 3}},
+    {"place": "bruinsburg", "date": {"y": 1863, "m": 4, "d": 30}},
+    {"place": "jackson", "date": {"y": 1863, "m": 5, "d": 14}},
+    {"place": "vicksburg", "date": {"y": 1863, "m": 7, "d": 4}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "grant", "mode": "land", "from": "milliken", "to": "hardtimes", "t": [0, 20], "path": [[-91.100,32.460],[-91.280,32.220],[-91.240,32.030]], "jump": true},
+    {"id": "r5-2", "unit": "grant", "mode": "river", "from": "hardtimes", "to": "bruinsburg", "t": [23, 30], "path": [[-91.240,32.030],[-91.090,31.950]]},
+    {"id": "r5-3", "unit": "grant", "mode": "land", "from": "bruinsburg", "to": "jackson", "t": [34, 58], "path": [[-91.090,31.950],[-90.980,31.960],[-90.600,32.190],[-90.184,32.299]]},
+    {"id": "r5-4", "unit": "grant", "mode": "land", "from": "jackson", "to": "vicksburg", "t": [64, 88], "path": [[-90.184,32.299],[-90.520,32.320],[-90.878,32.353]]}
+   ],
+   "figures": [
+    {"label": {"ko": "빅스버그에서 항복한 남군", "en": "Confederates surrendered at Vicksburg", "ja": "ビックスバーグで降伏した南軍", "zh-TW": "在維克斯堡投降的南軍", "zh-CN": "在维克斯堡投降的南军"}, "n": 29500, "unit": "people", "certainty": "estimated", "source": ["abt"]},
+    {"label": {"ko": "포위 기간", "en": "Length of the siege", "ja": "包囲の期間", "zh-TW": "圍城天數", "zh-CN": "围城天数"}, "n": 47, "unit": "days", "certainty": "confirmed", "source": ["nps"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [1864, 1864],
+   "title": {"ko": "물러서지 않는 봄", "en": "A Spring without Retreat", "ja": "退かない春", "zh-TW": "不退之春", "zh-CN": "不退之春"},
+   "text": {
+    "ko": "총사령관이 된 그랜트는 윌더니스에서 콜드하버까지 싸울 때마다 남쪽으로 돌아 피터즈버그에 닿았다. 셔먼은 채터누가를 떠나 9월 애틀랜타에 들어갔다.",
+    "en": "Now general-in-chief, Grant swung south after every fight, from the Wilderness to Cold Harbor and on to Petersburg. Sherman left Chattanooga and entered Atlanta in September.",
+    "ja": "総司令官となったグラントは、ウィルダネスからコールドハーバーまで戦うたびに南へ回り、ピーターズバーグに達した。シャーマンはチャタヌーガを出て九月アトランタに入った。",
+    "zh-TW": "升任總司令的格蘭特自荒原至冷港，每戰之後都向南迂迴，直抵彼得斯堡。謝爾曼自查塔努加出發，9月進入亞特蘭大。",
+    "zh-CN": "升任总司令的格兰特自荒原至冷港，每战之后都向南迂回，直抵彼得斯堡。谢尔曼自查塔努加出发，9月进入亚特兰大。"
+   },
+   "camera": {
+    "center": [-81.215,36.111],
+    "span": 10.24
+   },
+   "pins": [
+    {"place": "wilderness", "date": {"y": 1864, "m": 5, "d": 5}},
+    {"place": "spotsylvania", "date": {"y": 1864, "m": 5, "d": 8}},
+    {"place": "coldharbor", "date": {"y": 1864, "m": 6, "d": 3}},
+    {"place": "petersburg", "date": {"y": 1864, "m": 6, "d": 15}},
+    {"place": "atlanta", "date": {"y": 1864, "m": 9, "d": 2}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "grant", "mode": "land", "from": "culpeper", "to": "spotsylvania", "t": [0, 28], "path": [[-77.997,38.473],[-77.728,38.318],[-77.597,38.220]], "jump": true},
+    {"id": "r6-2", "unit": "grant", "mode": "land", "from": "spotsylvania", "to": "petersburg", "t": [34, 66], "path": [[-77.597,38.220],[-77.450,37.850],[-77.287,37.586],[-77.120,37.340],[-77.2074,37.3725],[-77.2483,37.3807],[-77.2619,37.3807],[-77.2946,37.3562],[-77.401,37.228]]},
+    {"id": "r6-3", "unit": "sherman", "mode": "land", "from": "chattanooga", "to": "atlanta", "t": [30, 85], "path": [[-85.309,35.046],[-84.940,34.770],[-84.616,34.020],[-84.388,33.749]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [1864, 1865],
+   "title": {"ko": "바다로 가는 행군", "en": "The March to the Sea", "ja": "海への行軍", "zh-TW": "向海洋進軍", "zh-CN": "向海洋进军"},
+   "text": {
+    "ko": "셔먼은 약 62,000명을 이끌고 철도와 창고를 부수며 서배너까지 갔다. 해가 바뀌자 북쪽으로 돌아 컬럼비아를 지나 벤턴빌에서 존스턴과 싸웠다.",
+    "en": "Sherman led about 62,000 men to Savannah, wrecking railways and stores. In the new year he turned north through Columbia and fought Johnston at Bentonville.",
+    "ja": "シャーマンは約62,000人を率い、鉄道と倉庫を壊しながらサバンナへ進んだ。年が明けると北へ転じ、コロンビアを経てベントンビルでジョンストンと戦った。",
+    "zh-TW": "謝爾曼率約62,000人一路破壞鐵路與倉庫，抵達薩凡納。次年轉向北方，經哥倫比亞，在本頓維爾與約翰斯頓交戰。",
+    "zh-CN": "谢尔曼率约62,000人一路破坏铁路与仓库，抵达萨凡纳。次年转向北方，经哥伦比亚，在本顿维尔与约翰斯顿交战。"
+   },
+   "camera": {
+    "center": [-81.355,33.692],
+    "span": 7.58
+   },
+   "pins": [
+    {"place": "atlanta", "date": {"y": 1864, "m": 11, "d": 15}},
+    {"place": "savannah", "date": {"y": 1864, "m": 12, "d": 21}},
+    {"place": "columbia", "date": {"y": 1865, "m": 2, "d": 17}},
+    {"place": "bentonville", "date": {"y": 1865, "m": 3, "d": 19}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "sherman", "mode": "land", "from": "atlanta", "to": "savannah", "t": [0, 45], "path": [[-84.388,33.749],[-83.230,33.080],[-81.950,32.800],[-81.091,32.081]]},
+    {"id": "r7-2", "unit": "sherman", "mode": "land", "from": "savannah", "to": "bentonville", "t": [52, 92], "path": [[-81.091,32.081],[-81.200,32.800],[-81.034,34.001],[-79.957,34.5255],[-78.880,35.050],[-78.322,35.302]]}
+   ],
+   "figures": [
+    {"label": {"ko": "서배너로 간 병력", "en": "Troops marching to Savannah", "ja": "サバンナへ向かった兵", "zh-TW": "向薩凡納進軍的兵力", "zh-CN": "向萨凡纳进军的兵力"}, "n": 62000, "unit": "people", "certainty": "estimated", "source": ["abt"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [1865, 1865],
+   "title": {"ko": "애퍼매틱스와 그 뒤", "en": "Appomattox and After", "ja": "アポマトックスとその後", "zh-TW": "阿波馬托克斯與其後", "zh-CN": "阿波马托克斯与其后"},
+   "text": {
+    "ko": "4월 9일 리가 그랜트에게 항복했다. 존스턴은 26일에 항복했고, 텍사스에는 6월 19일에야 노예 해방을 알리는 명령이 닿았다.",
+    "en": "On 9 April Lee surrendered to Grant. Johnston followed on the 26th. Only on 19 June did the order announcing emancipation reach Galveston, Texas.",
+    "ja": "四月九日、リーがグラントに降伏した。ジョンストンは二十六日に降伏し、テキサスには六月十九日になって奴隷解放を告げる命令が届いた。",
+    "zh-TW": "4月9日，李將軍向格蘭特投降。約翰斯頓於26日投降，而宣告解放奴隸的命令到6月19日才傳抵德州。",
+    "zh-CN": "4月9日，李将军向格兰特投降。约翰斯顿于26日投降，而宣告解放奴隶的命令到6月19日才传抵得克萨斯。"
+   },
+   "camera": {
+    "center": [-87.350,31.745],
+    "span": 24.87
+   },
+   "pins": [
+    {"place": "petersburg", "date": {"y": 1865, "m": 4, "d": 2}},
+    {"place": "richmond", "date": {"y": 1865, "m": 4, "d": 3}},
+    {"place": "appomattox", "date": {"y": 1865, "m": 4, "d": 9}},
+    {"place": "bennett", "date": {"y": 1865, "m": 4, "d": 26}},
+    {"place": "palmito", "date": {"y": 1865, "m": 5, "d": 13}},
+    {"place": "galveston", "date": {"y": 1865, "m": 6, "d": 19}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "lee", "mode": "land", "from": "petersburg", "to": "appomattox", "t": [0, 25], "path": [[-77.401,37.228],[-77.980,37.340],[-78.230,37.290],[-78.796,37.377]], "jump": true},
+    {"id": "r8-2", "unit": "sherman", "mode": "land", "from": "bentonville", "to": "bennett", "t": [30, 48], "path": [[-78.322,35.302],[-78.640,35.780],[-78.974,36.029]]},
+    {"id": "r8-3", "unit": "granger", "mode": "sea", "from": "delta", "to": "galveston", "t": [60, 85], "certainty": "estimated", "source": ["tshl"], "path": [[-89.140,28.930],[-89.4212,28.7511],[-91.2018,28.917],[-92.9824,29.083],[-94.763,29.2489]]}
+   ],
+   "figures": [
+    {"label": {"ko": "4년 동안 전쟁으로 죽은 사람", "en": "War deaths over four years", "ja": "四年間の戦争による死者", "zh-TW": "四年間因戰爭死亡的人數", "zh-CN": "四年间因战争死亡的人数"}, "n": 698000, "unit": "people", "certainty": "estimated", "source": ["pnas"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "남북전쟁에서 죽은 사람은 620,000명이다.", "en": "620,000 people died in the Civil War.", "ja": "南北戦争の死者は620,000人である。", "zh-TW": "南北戰爭死亡人數為620,000人。", "zh-CN": "南北战争死亡人数为620,000人。"}, "adopted": {"ko": "불완전한 명부를 더한 옛 추정이다. 인구 조사로 다시 계산한 값은 2011년 약 750,000명, 2024년 약 698,000명이다. 지도에는 698,000명(추정)을 쓴다.", "en": "That is an old estimate from incomplete rolls. Census-based work gave about 750,000 in 2011 and about 698,000 in 2024. The map uses 698,000 as an estimate.", "ja": "不完全な名簿による古い推定である。国勢調査に基づく計算は2011年に約750,000人、2024年に約698,000人とした。地図では698,000人(推定)を使う。", "zh-TW": "此為依不完整名冊所得的舊估計。以人口普查重算，2011年約750,000人，2024年約698,000人。本圖採用698,000人（估計）。", "zh-CN": "此为依不完整名册所得的旧估计。以人口普查重算，2011年约750,000人，2024年约698,000人。本图采用698,000人（估计）。"}, "certainty": "estimated", "source": ["pnas", "hacker"]},
+  {"claim": {"ko": "1863년 1월 1일의 해방 선언으로 미국의 모든 노예가 자유로워졌다.", "en": "The Emancipation Proclamation of 1 January 1863 freed every enslaved person in the United States.", "ja": "1863年一月一日の解放宣言でアメリカの全ての奴隷が自由になった。", "zh-TW": "1863年1月1日的《解放奴隸宣言》使美國所有奴隸獲得自由。", "zh-CN": "1863年1月1日的《解放奴隶宣言》使美国所有奴隶获得自由。"}, "adopted": {"ko": "선언은 반란 중인 지역에만 적용됐고 북부에 남은 노예주는 빠졌다. 전국의 노예제는 1865년 12월 수정 헌법 제13조로 없어졌다.", "en": "It applied only to areas in rebellion and left out the slave states that stayed in the Union. The Thirteenth Amendment ended slavery nationwide in December 1865.", "ja": "宣言は反乱中の地域だけに適用され、連邦に残った奴隷州は除かれた。全国の奴隷制は1865年十二月の憲法修正第十三条で廃止された。", "zh-TW": "宣言僅適用於叛亂地區，留在聯邦的蓄奴州不在其內。全國性廢奴是在1865年12月由憲法第十三修正案實現。", "zh-CN": "宣言仅适用于叛乱地区，留在联邦的蓄奴州不在其内。全国性废奴是在1865年12月由宪法第十三修正案实现。"}, "certainty": "confirmed", "source": ["nara"]},
+  {"claim": {"ko": "애퍼매틱스에서 리가 항복하면서 전쟁이 모두 끝났다.", "en": "The whole war ended when Lee surrendered at Appomattox.", "ja": "アポマトックスでのリーの降伏で戦争は全て終わった。", "zh-TW": "李將軍在阿波馬托克斯投降，戰爭便全部結束。", "zh-CN": "李将军在阿波马托克斯投降，战争便全部结束。"}, "adopted": {"ko": "항복한 것은 리의 군대뿐이다. 존스턴은 4월 26일에 항복했고, 5월 12~13일에도 텍사스 팔미토 목장에서 싸움이 있었다.", "en": "Only Lee’s army surrendered there. Johnston gave up on 26 April, and fighting took place at Palmito Ranch, Texas, on 12–13 May.", "ja": "降伏したのはリーの軍だけである。ジョンストンは四月二十六日に降伏し、五月十二〜十三日にもテキサスのパルミト牧場で戦いがあった。", "zh-TW": "投降的只有李將軍的部隊。約翰斯頓於4月26日投降，5月12~13日德州帕爾米托牧場仍有戰鬥。", "zh-CN": "投降的只有李将军的部队。约翰斯顿于4月26日投降，5月12~13日得克萨斯帕尔米托牧场仍有战斗。"}, "certainty": "confirmed", "source": ["abt", "tshl"]},
+  {"claim": {"ko": "남부 주들은 노예제와 상관없이 관세와 주의 권리 때문에 연방을 떠났다.", "en": "The Southern states left over tariffs and states’ rights, not slavery.", "ja": "南部諸州は奴隷制ではなく関税と州の権利のために連邦を離れた。", "zh-TW": "南方各州脫離聯邦是因關稅與州權，與奴隸制無關。", "zh-CN": "南方各州脱离联邦是因关税与州权，与奴隶制无关。"}, "adopted": {"ko": "사우스캐롤라이나, 미시시피, 조지아, 텍사스가 낸 탈퇴 이유서는 노예제를 지키는 일을 중심에 적었다. 장면 글은 이 문서를 따른다.", "en": "The declarations of causes issued by South Carolina, Mississippi, Georgia and Texas put the protection of slavery at the centre. The scene text follows them.", "ja": "サウスカロライナ、ミシシッピ、ジョージア、テキサスの離脱理由書は奴隷制の維持を中心に掲げた。場面の文はこれらの文書に従う。", "zh-TW": "南卡羅來納、密西西比、喬治亞與德州發表的脫離理由書均以維護奴隸制為核心。場景文字依據這些文件。", "zh-CN": "南卡罗来纳、密西西比、佐治亚与得克萨斯发表的脱离理由书均以维护奴隶制为核心。场景文字依据这些文件。"}, "certainty": "confirmed", "source": ["decl"]}
+ ],
+ "sources": [
+  {"id": "abt", "cite": "American Battlefield Trust, 전투별 병력·사상자 자료", "url": "https://www.battlefields.org", "checked": "reference"},
+  {"id": "nps", "cite": "National Park Service, Gettysburg NMP·Vicksburg NMP", "url": "https://www.nps.gov", "checked": "reference"},
+  {"id": "pnas", "cite": "J. Barceló et al., New Estimates of US Civil War mortality from full-census records, PNAS 121(48) (2024)", "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11621511/", "checked": "web"},
+  {"id": "hacker", "cite": "J. D. Hacker, A Census-Based Count of the Civil War Dead(2011)를 소개한 글", "url": "https://www.history.com/news/american-civil-war-deaths", "checked": "web"},
+  {"id": "nara", "cite": "U.S. National Archives, The Emancipation Proclamation; 13th Amendment", "url": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation", "checked": "reference"},
+  {"id": "tshl", "cite": "Texas State Historical Association, Handbook of Texas: Palmito Ranch, Juneteenth", "url": "https://www.tshaonline.org", "checked": "reference"},
+  {"id": "decl", "cite": "Declarations of Causes of Secession(1860–1861)", "url": "https://avalon.law.yale.edu/subject_menus/csapage.asp", "checked": "reference"}
+ ]
+}

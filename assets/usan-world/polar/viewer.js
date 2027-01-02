@@ -1,7 +1,7 @@
 /* 우산노트 · 극지방 탐험 시리즈 시험 화면 v1.0 (2027-01-02) — 공용 코어(../webgl-map-core.js)를 극지방 7편의 자료로 돌린다. 공개 화면이 아니다(noindex)
    주소 값  ?map=gjoa franklin fram peary race endurance korea · ?scene=1부터 · ?lang=ko|en|ja|zh-TW|zh-CN · ?t=장면의 몇 %에서 멈춘 그림 · ?clean=1 · ?dpr=1.5 · ?mobile=1
    녹음이 아직 없어 장면의 길이로 잰다. 자막은 그 시각에 나타난 핀의 글이다 */
-import { createMap, VERSION } from '../webgl-map-core.js?v=2';
+import { createMap, VERSION } from '../webgl-map-core.js?v=5'; import './units.js?v=5';
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), LG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], NAME = ['한국어', 'English', '日本語', '繁體中文', '简体中文'];
 const TX = { ice: ['바다 얼음의 범위(모식)', 'Extent of sea ice (schematic)', '海氷の範囲（模式）', '海冰範圍（示意）', '海冰范围（示意）'], play: ['재생', 'Play', '再生', '播放', '播放'], pause: ['일시정지', 'Pause', '一時停止', '暫停', '暂停'], prev: ['이전 장면', 'Previous scene', '前の場面', '上一個場景', '上一个场景'], next: ['다음 장면', 'Next scene', '次の場面', '下一個場景', '下一个场景'], more: ['더보기', 'More', 'その他', '更多', '更多'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], seek: ['장면 안의 위치', 'Position in scene', '場面内の位置', '場景內的位置', '场景内的位置'], source: ['출처', 'Sources', '出典', '出處', '出处'], fail: ['지도를 열지 못했습니다. 새로 고쳐 주세요.', 'The map could not be opened. Please reload.', '地図を開けませんでした。再読み込みしてください。', '無法開啟地圖，請重新整理。', '无法打开地图，请刷新页面。'] };
 const SURE = { exact: '#d6b674', approx: '#d6b674', inferred: '#8fb3e0', disputed: '#e58d8d' };
