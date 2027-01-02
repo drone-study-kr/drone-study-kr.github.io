@@ -4,10 +4,12 @@
 새 사실을 여기서 적지 않는다. 글과 연도는 이미 공개된 원본에서 읽고, 이 파일에는 '무엇을 어느 칸에 넣는가'와 좌표만 적는다.
   유적/건축  assets/monuments/data/*.json(글은 assets/heritage/heritage.json) · 세계 10대 건축물 · 사라진 고대 도시 · 내 연표의 유적
   그림/미술  one-earth/data/art.json(사람이 2027-01-02에 확인) · 100대 발명의 동굴 벽화
+  박물관     위 그림들이 지금 걸려 있는 곳. 이름과 도시는 art.json 의 '곳'에서, 설명은 걸려 있는 작품의 제목에서 만든다(새로 적는 사실 없음)
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
   과학       100대 발명 · 전기의 밤 · 훈민정음
   탐험       내 연표의 항해 · 인류 최초의 대양 횡단 · 인류 대이동 · 등반의 역사
+여행 모드의 랜드마크(lm)는 아래 LM 목록이다. 건설 과정이 있는 여섯 점의 연도와 글은 one-earth/data/build.json 에 따로 있다
   고친 것    one-earth/data/edits.json(허브 assets/usan-master 가 지도와 영상에도 같은 값을 얹는다)
 나오는 파일: one-earth/data/items.json(좌표 메타) · text-<언어>.json(제목, 때, 곳, 설명). 칸의 뜻은 one-earth/SCHEMA.md
 --check 는 만들지 않고 지금 파일이 원본과 같은지만 본다"""
@@ -123,6 +125,19 @@ for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a[
 FICTION = {'moby-dick', 'nautilus'} | {'lit-' + i for i in ('odyssey-aeaea odyssey-cyclops odyssey-lotus odyssey-ogygia odyssey-scheria odyssey-scylla odyssey-sirens odyssey-thrin monte-cristo-auteuil monte-cristo-cave monte-cristo-helder moby-dick-japan moby-dick-midatl moby-dick-offing moby-dick-verde twenty-thousand-leagues-coral eighty-days-medicine treasure-island-atlantic treasure-island-hall treasure-island-home treasure-island-inn').split()}
 assert not FICTION - {b['id'] for b in rd('one-earth/data/literary.json')['items'] if b['certainty'] == 'inferred'}
 for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), fiction=int(b['id'] in FICTION), country=b.get('country'))
+
+# ───── 박물관 ───── 그림이 걸려 있는 곳. 교회와 궁전의 벽화, 석굴, 도서관은 박물관으로 적지 않는다
+MUS = {'inwang': 'korea', 'qingming': 'palace', 'nightwatch': 'rijks', 'pearl': 'mauritshuis', 'meninas': 'prado', 'guernica': 'sofia', 'scream': 'oslo', 'monalisa': 'louvre', 'starry': 'moma'}; HAVE = ['이 지구본에 실은 소장품: %s', 'On this globe: %s', 'この地球儀で見られる所蔵品：%s', '本地球儀收錄的館藏：%s', '本地球仪收录的馆藏：%s']
+def split(l, s):   # '프랑스 파리, 루브르 박물관' → (이름, 도시). 영어는 이름이 앞에 온다
+    a, b = re.split(r', |、|，', s, maxsplit=1); a, b = (a, b) if l == 1 else (b, a); return re.sub(r'^Collection of the | 소장$|(?<=館)[蔵藏]$|(?<=馆)藏$', '', a), b   # '… 소장'은 그림의 곳에만 쓰는 말이다
+for a in rd('one-earth/data/art.json')['items']:
+    if a['id'] in MUS: q = [split(n, x) for n, x in enumerate(a['p'])]; add('mus-' + MUS[a['id']], 'museum', a['lon'], a['lat'], 2026, a['source'], a['certainty'], [x[0] for x in q], NO, [x[1] for x in q], [HAVE[n] % a['t'][n] for n in range(5)], country=a['country'], noyear=1)
+
+# ───── 여행 모드의 랜드마크 ───── 지금도 서 있고 멀리서 알아보는 건축물. 나머지 유적은 '문화재'로 켜고 끈다
+LM = set('giza parthenon colosseum arch-pantheon petra angkor machu notredame taihe greatwall geunjeong arch-taj arch-sagrada her-eiffel-tower her-pisa-tower her-big-ben her-statue-of-liberty her-hagia-sophia her-dome-of-rock her-arc-de-triomphe her-brandenburg her-spasskaya her-florence-duomo her-belem-tower her-sungnyemun her-versailles her-winter-palace her-independence-gate'.split()); M3 = {'arch-pantheon': 'pantheon', 'her-eiffel-tower': 'eiffel'}; assert LM <= SEEN.keys() and not LM - {q[0]['id'] for q in ITEMS if q[0]['category'] == 'heritage'}, LM - SEEN.keys()
+for q in ITEMS:
+    if q[0]['id'] in LM: q[0]['lm'] = 1
+    if q[0]['id'] in M3: q[0]['m'] = M3[q[0]['id']]
 
 # ───── 고친 것 ───── one-earth/data/edits.json(사람이 승인한 것만). 고치기 전 값이 원본과 다르면 멈춘다. 검사와 작품으로 퍼뜨리는 일은 scripts/build_master.py
 for i, e in rd('one-earth/data/edits.json')['edits'].items():

@@ -10,7 +10,7 @@
     "materials":    { "title": "공용 PBR 재질", "version": "2.0.0", "type": "module", "files": ["assets/usan-materials/index.js"], "tree": ["assets/usan-materials"], "global": [], "branch": "feat/usan-pbr-materials", "commit": "472e9a9e", "paths": ["assets/usan-materials"], "merged": "merge" },
     "living":       { "title": "살아 있는 세계(지형·공기·바람)", "version": "1.0.0", "type": "module", "files": ["assets/usan-world/living/index.js"], "tree": ["assets/usan-world/living"], "global": ["USAN_ENGINE.living"], "branch": "feat/usan-world-living-90", "commit": "a09006f4", "paths": ["assets/usan-world/living"], "merged": "merge" }
   },
-  "data": ["one-earth/data/items.json", "one-earth/data/text-ko.json", "one-earth/data/text-en.json", "one-earth/data/text-ja.json", "one-earth/data/text-zh-TW.json", "one-earth/data/text-zh-CN.json", "assets/heritage/heritage.json", "assets/people/people.json"],
+  "data": ["one-earth/data/items.json", "one-earth/data/build.json", "one-earth/data/text-ko.json", "one-earth/data/text-en.json", "one-earth/data/text-ja.json", "one-earth/data/text-zh-TW.json", "one-earth/data/text-zh-CN.json", "assets/heritage/heritage.json", "assets/people/people.json"],
   "works": {
     "one-earth": { "state": "on", "kind": "earth", "page": "one-earth/index.html" },
     "roman-empire-map": {
