@@ -8,7 +8,7 @@
 
 만드는 것
   assets/portraits/people.json   이름을 누르면 뜨는 초상 팝업(assets/heritage/usn-heritage.js), 3D 영상의 인물 칩
-                                 (assets/portraits/usn-people-film.js), 연표의 작은 초상(assets/my-timeline/)이 함께 읽는다
+                                 (assets/portraits/usn-people-film.js), 연표의 작은 초상(assets/my-timeline/), One Earth 카드(one-earth/app.js)가 함께 읽는다
   assets/portraits/96/<이름>.webp 연표와 칩에 쓰는 작은 그림
   docs/PORTRAIT_REPORT.md        연결 보고서
 
@@ -123,7 +123,7 @@ ALIAS = {
     'truman': '트루먼|Truman|トルーマン|杜魯門|杜鲁门',
 }
 # 이름이 들어 있지만 그 사람이 아닌 말. 이 자리는 누를 수 없고 세지도 않는다 (ko|en|ja|zh-TW|zh-CN)
-NOT = ['위만조선,레닌그라드,스미스소니언,바르바로사 작전|Leningrad,Operation Barbarossa,Smithsonian|レニングラード,スミソニアン,バルバロッサ作戦,シェアする,ロムルス・アウグストゥス|君士坦丁堡,安東尼努斯,巴巴羅薩行動,列寧格勒,腓力斯,羅慕路斯·奧古斯都|君士坦丁堡,安东尼努斯,巴巴罗萨行动,列宁格勒,腓力斯,罗慕路斯·奥古斯都']
+NOT = ['위만조선,레닌그라드,스미스소니언,바르바로사 작전,솔로몬 제도,그레이트|Leningrad,Operation Barbarossa,Smithsonian,Solomon Islands|レニングラード,スミソニアン,バルバロッサ作戦,シェアする,ソロモン諸島,ロムルス・アウグストゥス|君士坦丁堡,安東尼努斯,巴巴羅薩行動,列寧格勒,腓力斯,所羅門群島,羅慕路斯·奧古斯都|君士坦丁堡,安东尼努斯,巴巴罗萨行动,列宁格勒,腓力斯,所罗门群岛,罗慕路斯·奥古斯都']
 # 이름은 같지만 다른 사람이거나 호칭인 장면 (편, 장면 번호, 인물): 까닭. 이 장면에서는 누를 수도 없다
 OTHER = {
     ('crusades', 5, 'baldwin1'): '라틴 제국의 보두앵 1세(플랑드르 백작). 초상은 예루살렘 왕 보두앵 1세',
@@ -147,6 +147,8 @@ MENTION = {
 THING = {'gojoseon-law': '인물이 아니라 8조법 도안. 한국사 1장면 명언 카드에 쓴다'}
 # 3D 영상에서 뺄 곳 (영상, 장, 박자, 인물): 까닭
 FILM_SKIP = {('crusades-3d', 7, 5, 'baldwin1'): '라틴 제국의 보두앵 1세(플랑드르 백작)'}
+# One Earth 에서 뺄 곳 (항목, 인물): 까닭
+OE_SKIP = {('her-theodosian-walls', 'theodosius'): '테오도시우스 2세 때의 성벽. 초상은 테오도시우스 1세'}
 # 연표에서 뺄 곳 (사건, 인물): 까닭
 EV_SKIP = {
     ('as1a', 'cleopatra'): '필리포스 2세의 딸', ('cs5c', 'baldwin1'): '라틴 제국의 보두앵 1세',
@@ -266,6 +268,11 @@ def build():
         h = [k for k in P.find(' ¶ '.join(r)) if (i, k) not in EV_SKIP]
         if h:
             events[i] = sorted(h, key=lambda k: (r[0].find(P.fig[k]['n'][0].split()[-1]) < 0, list(P.fig).index(k)))
+    earth = {}                                                          # ④ One Earth 박물관. 연표에서 온 사건(ev-)은 연표와 같은 사람을 쓴다
+    for i, r in load('one-earth/data/text-ko.json').items():
+        h = events.get(i[3:], []) if i.startswith('ev-') else [k for k in P.find(' ¶ '.join(r)) if (i, k) not in OE_SKIP]
+        if h:
+            earth[i] = h
     people = {}
     for k, f in P.fig.items():
         if k in THING:
@@ -283,8 +290,8 @@ def build():
             e['x'] = x
         people[k] = e
     data = dict(_='scripts/build_portraits.py 가 만든다. 손으로 고치지 않는다. people: n 이름 · r 직함과 생몰 · a 본문의 다른 표기 · k 그림 종류(im 상상화, old 옛 초상, own 도안) · w 이름을 누를 수 있는 지도 · x 이름만 같은 장면. '
-                'block: 이름이 들어 있지만 그 사람이 아닌 말. films: [장면, 박자, 인물]. events: 연표 사건 번호마다의 인물. 글의 차례는 ko, en, ja, zh-TW, zh-CN',
-                people=people, block=[[a for a in l.split(',') if a] for l in NOT[0].split('|')], films=films, events=events)
+                'block: 이름이 들어 있지만 그 사람이 아닌 말. films: [장면, 박자, 인물]. events: 연표 사건 번호마다의 인물. earth: One Earth 항목 번호마다의 인물. 글의 차례는 ko, en, ja, zh-TW, zh-CN',
+                people=people, block=[[a for a in l.split(',') if a] for l in NOT[0].split('|')], films=films, events=events, earth=earth)
     return P, data, scenes, gaps
 
 
@@ -303,6 +310,11 @@ def report(P, D, scenes, gaps):
     none = [k for k in P.files if k not in scenes]
     who = [k for k in P.files if k not in THING]
     nofilm, noev = [k for k in who if k not in inv], [k for k in who if k not in evs]
+    oes = {}
+    for i, ids in D['earth'].items():
+        for k in ids:
+            oes.setdefault(k, []).append(i)
+    nooe = [k for k in who if k not in oes]
     quotes = []
     for s in EPS:
         F = P.ep[s].get('figures', {})
@@ -318,12 +330,14 @@ def report(P, D, scenes, gaps):
          '| 장면 글에 나오는데 학습 카드에 빠진 인물 | %d |' % len(gaps),
          '| 지도에서 이름을 눌러 초상을 볼 수 있는 인물 | %d |' % len(D['people']),
          '| 3D 영상에 인물 칩이 뜨는 인물 / 박자 | %d / %d |' % (len(inv), sum(len(L) for L in D['films'].values())),
-         '| 연표 사건에 초상이 붙는 인물 / 사건 | %d / %d |' % (len(evs), len(D['events'])), '',
+         '| 연표 사건에 초상이 붙는 인물 / 사건 | %d / %d |' % (len(evs), len(D['events'])),
+         '| One Earth 카드에 초상이 붙는 인물 / 항목 | %d / %d |' % (len({k for v in D['earth'].values() for k in v}), len(D['earth'])), '',
          '## 1. 어느 작품에도 이어지지 않은 초상화', '', ', '.join('%s(`%s`)' % (nm(k), k) for k in none) or '없음', '',
          '## 2. 자리마다 아직 이어지지 않은 초상화', '',
          '그 자리의 글에 이름이 나오지 않아 붙일 곳이 없는 인물이다. 대본이나 연표 글에 이름이 들어가면 다시 만들 때 저절로 이어진다.', '',
          '- **3D 영상(%d명)**: %s' % (len(nofilm), ', '.join(nm(k) for k in nofilm)),
          '- **연표(%d명)**: %s' % (len(noev), ', '.join(nm(k) for k in noev)),
+         '- **One Earth(%d명)**: %s' % (len(nooe), ', '.join(nm(k) for k in nooe)),
          '- **인물이 아닌 도안**: %s' % '; '.join('`%s` %s' % x for x in THING.items()), '',
          '## 3. 초상화가 없는 지도', '', '| 지도 | 학습 카드에 초상이 있는 장면 | 인물 수 |', '|---|---|---|']
     for s in EPS:
@@ -333,14 +347,15 @@ def report(P, D, scenes, gaps):
           '## 4. 일부러 잇지 않은 곳', '', '이름만 같은 다른 사람이거나 호칭이다. 이 장면에서는 이름을 눌러도 초상이 뜨지 않는다.', '']
     o += ['- %s %d장면 · %s: %s' % (title[s], n, nm(k), why) for (s, n, k), why in OTHER.items()]
     o += ['- %s 3D 영상 %d장 %d번째 · %s: %s' % (title[FILMS[s]], a, b, nm(k), why) for (s, a, b, k), why in FILM_SKIP.items()]
+    o += ['- One Earth `%s` · %s: %s' % (i, nm(k), why) for (i, k), why in OE_SKIP.items()]
     o += ['- 연표 `%s` · %s: %s' % (i, nm(k), why) for (i, k), why in EV_SKIP.items()]
     o += ['', '같은 사람이지만 그 장면의 때에 움직인 인물이 아니라 학습 카드에는 올리지 않았다. 이름을 누르면 초상은 뜬다.', '']
     o += ['- %s %d장면 · %s: %s' % (title[s], n, nm(k), why) for (s, n, k), why in MENTION.items()]
-    o += ['', '## 5. 초상화마다 이어진 곳', '', '| 인물 | 파일 | 지도(장면) | 3D 영상(장) | 연표 사건 |', '|---|---|---|---|---|']
+    o += ['', '## 5. 초상화마다 이어진 곳', '', '| 인물 | 파일 | 지도(장면) | 3D 영상(장) | 연표 사건 | One Earth 항목 |', '|---|---|---|---|---|---|']
     for k in P.files:
         m = ', '.join('%s %s' % (title[s], '·'.join(map(str, sorted(v)))) for s, v in scenes.get(k, {}).items())
         f = ', '.join('%s %s' % (title[FILMS[s]], '·'.join(map(str, sorted(v)))) for s, v in inv.get(k, {}).items())
-        o.append('| %s | `%s` | %s | %s | %s |' % (nm(k), k, m or '**없음**', f or '-', len(evs.get(k, [])) or '-'))
+        o.append('| %s | `%s` | %s | %s | %s | %s |' % (nm(k), k, m or '**없음**', f or '-', len(evs.get(k, [])) or '-', len(oes.get(k, [])) or '-'))
     return '\n'.join(o) + '\n', none
 
 
