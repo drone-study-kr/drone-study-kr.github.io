@@ -1,0 +1,50 @@
+{
+  "usd_krw": 1400,
+  "min_views": 300,
+  "min_sessions": 50,
+  "min_starters": 30,
+  "credit_low_use": 0.5,
+  "api_spike": 0.3,
+  "action_weights": {
+    "conversion": 1,
+    "dropoff": 1,
+    "language": 1,
+    "cost": 1,
+    "reach": 1
+  },
+  "videos": {
+    "uTnslhmz0BY": "stardust-3d",
+    "V11OQj2r8Fk": "roman-empire-map"
+  },
+  "works": [
+    {"id": "stardust-3d", "title": "별의 먼지", "aliases": ["Stardust", "星の塵", "星塵", "星尘"]},
+    {"id": "earth-time-machine-3d", "title": "지구 타임머신", "aliases": ["Earth Time Machine", "地球タイムマシン", "地球时光机", "地球時光機"]},
+    {"id": "mass-extinctions-3d", "title": "5대 대멸종", "aliases": ["5대 대멸종 타임머신", "Five Mass Extinctions", "Time Machine: Five Mass Extinctions", "五大絶滅", "五大絶滅タイムマシン", "五次大滅絕", "五次大滅絕時光機", "五次大灭绝", "五次大灭绝时光机"]},
+    {"id": "impact-to-humans-3d", "title": "충돌에서 인류까지", "aliases": ["From Impact to Humankind", "Impact to Humankind", "从撞击到人类", "從撞擊到人類", "衝突から人類へ"]},
+    {"id": "100-inventions-3d", "title": "인류 100대 발명품", "aliases": ["100 Inventions", "100 Inventions of Humankind", "人类百大发明", "人類の100大発明", "人類百大發明"]},
+    {"id": "human-migration-3d", "title": "인류 대이동", "aliases": ["70,000 Years of Human Migration", "Human Migration", "人类大迁徙", "人类大迁徙 70,000年", "人類の大移動", "人類の大移動 70,000年", "人類大遷徙", "人類大遷徙 70,000年", "인류 대이동 70,000년"]},
+    {"id": "first-ocean-crossings-3d", "title": "최초의 대양 횡단", "aliases": ["First Ocean Crossings", "The First Ocean Crossings", "人类最初的跨洋航行", "人類初の大洋横断", "人類最初的跨洋航行", "最初的跨洋航行", "인류 최초의 대양 횡단"]},
+    {"id": "lost-cities-10-3d", "title": "사라진 고대 도시", "aliases": ["Ten Lost Cities", "十座消失的古城", "消えた古代都市", "消えた古代都市10選", "消失的古城", "사라진 고대 도시 10선"]},
+    {"id": "world-civ-map", "title": "세계 4대 문명", "aliases": ["Four Civilizations", "Four Great Civilizations", "世界四大文明"], "scenes": 8},
+    {"id": "world-architecture-3d", "title": "세계 10대 건축물", "aliases": ["Ten Great Buildings", "Ten Great Buildings, Cut Open", "世界の名建築10", "世界十大建筑", "世界十大建築"]},
+    {"id": "history-map", "title": "한국사", "aliases": ["Korean History", "韓国史", "韓國史", "韩国史"], "scenes": 25},
+    {"id": "bible-map", "title": "성경의 역사", "aliases": ["History of the Bible", "圣经的历史", "聖書の歴史", "聖經的歷史"], "scenes": 8},
+    {"id": "money-power-map", "title": "돈의 권력", "aliases": ["How Money Moved Power", "Money & Power", "お金が見せた権力の移動史", "お金の権力", "金錢與權力", "金錢與權力的遷移史", "金钱与权力", "金钱与权力的迁移史", "돈의 권력 이동사"], "scenes": 8},
+    {"id": "roman-empire-map", "title": "로마 제국", "aliases": ["Roman Empire", "ローマ帝国", "罗马帝国", "羅馬帝國"], "scenes": 10},
+    {"id": "naval-battles-12-3d", "title": "세계 12대 해전", "aliases": ["Twelve Great Sea Battles", "Twelve Sea Battles", "世界12大海戦", "世界十二大海战", "世界十二大海戰"]},
+    {"id": "alexander-map", "title": "알렉산드로스 대왕", "aliases": ["Alexander’s Campaigns", "アレクサンドロス大王", "アレクサンドロス大王の遠征", "亚历山大大帝", "亚历山大大帝远征", "亞歷山大大帝", "亞歷山大大帝遠征", "알렉산드로스 대왕 원정"], "scenes": 8},
+    {"id": "silkroad-trade-3d", "title": "실크로드 교역", "aliases": ["Silk Road Trade", "Silk Road Trade in 3D", "シルクロード3D交易", "シルクロード交易", "丝路 3D 贸易", "丝路贸易", "絲路 3D 貿易", "絲路貿易", "실크로드 3D 교역"]},
+    {"id": "chibi-battle-3d", "title": "적벽대전", "aliases": ["Battle of Red Cliffs", "赤壁の戦い", "赤壁之战", "赤壁之戰"]},
+    {"id": "crusades-map", "title": "십자군 전쟁", "aliases": ["The Crusades", "十字军东征", "十字軍東征", "十字軍遠征"], "scenes": 8},
+    {"id": "mongol-empire-map", "title": "몽골 제국", "aliases": ["Mongol Empire", "モンゴル帝国", "蒙古帝国", "蒙古帝國"], "scenes": 10},
+    {"id": "exploration-map", "title": "대항해시대", "aliases": ["Age of Exploration", "大航海时代", "大航海時代"], "scenes": 8},
+    {"id": "mountaineering-3d", "title": "등반의 역사", "aliases": ["A History of Climbing in 3D", "History of Climbing", "登山史", "登山史 3D", "登攀の歴史", "登攀の歴史 3D", "등반의 역사 3D"]},
+    {"id": "earth-at-night-3d", "title": "전기가 바꾼 밤", "aliases": ["Earth at Night", "The Night Electricity Changed", "电力改变世界的夜晚", "电力改变的夜晚", "電力改變世界的夜晚", "電力改變的夜晚", "電気が世界を変えた夜", "電気が変えた夜", "전기가 세상을 바꾼 밤"]},
+    {"id": "ww1-map", "title": "1차 세계대전", "aliases": ["World War I", "第一次世界大战", "第一次世界大戦", "第一次世界大戰"], "scenes": 8},
+    {"id": "ww2-map", "title": "2차 세계대전", "aliases": ["World War II", "第二次世界大战", "第二次世界大戦", "第二次世界大戰"], "scenes": 10},
+    {"id": "cosmic-zoom", "title": "원자에서 우주까지", "aliases": []},
+    {"id": "divine-comedy-3d", "title": "단테의 신곡", "aliases": ["신곡"]},
+    {"id": "journey-to-the-west-3d", "title": "서유기", "aliases": []},
+    {"id": "20000-leagues-3d", "title": "해저 2만 리", "aliases": ["해저 2만리"]}
+  ]
+}
