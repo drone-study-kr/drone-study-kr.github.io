@@ -9,15 +9,16 @@
 | 파일 | 맡은 일 |
 |---|---|
 | `engine.js` | 지형, 안개 가면, 길, 핀, 카메라, 밤의 이동. 글은 모른다 |
-| `app.js` · `style.css` · `index.html` | 화면, 언어, 저장, 배경 소리, 밤의 서재 |
+| `app.js` · `style.css` · `index.html` | 화면, 언어, 저장, 밤의 서재 |
 | `data/<책>.json` | 장면, 장소, 인물, 길(5개국어). `data/index.json`에 적은 차례로 보인다 |
 | `data/ui.json` | 화면 문구(5개국어) |
 | `data/geo/<책>.webp` | R 높이 · G 물가까지의 거리 · B 음영. `tools/bake_geo.py`가 굽는다 |
-| `audio/*.mp3` | 배경 소리 3종. `tools/make_ambience.py`가 합성한다. 낭독이 아니다 |
 | `tools/check_data.py` | 빈칸, 언어 섞임, 배의 길은 물 위·걷는 길은 땅 위, 글의 스포일러 |
-| `tools/qa.py` | 화면 겹침·넘침, 화면의 스포일러, 밤 밝기·섬광·카메라 빠르기, 소리, 뒤로 가기, 장소 근거 글의 넘침과 닫기 |
+| `tools/qa.py` | 화면 겹침·넘침, 화면의 스포일러, 밤 밝기·섬광·카메라 빠르기, 소리가 없는지, 뒤로 가기, 장소 근거 글의 넘침과 닫기 |
 
 공용 파일은 고치지 않고 불러 쓰기만 한다: `assets/vendor/three-r170`, `assets/shell/usn-back·head·shell·note`, `assets/usannote-logo-live.js`, `assets/3d-lite/fonts`.
+
+소리는 없다(2027-01-02 사람의 요청). 배경 소리, 효과음, 소리 단추를 다시 넣지 않는다. 설정의 `낭독`은 '준비 중' 표시만 있다.
 
 ## 라벨 3종
 

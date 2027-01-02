@@ -3,10 +3,10 @@
 
 A 구조    모든 책 × 모든 장면 × 5개국어 × 390×844 · 844×390 · 1440×900: 글 넘침, 제목 잘림, 가로 넘침, 겹침, 판의 자리 변화, 오류
 B 스포일러 새로 연 상태에서 아직 열지 않은 장소·인물·장면 제목이 화면과 읽어 주기 글에 없는지, 안개가 덮여 있는지, 건너뛰기 전에 묻는지
-C 밤      밝기 25·30·40 %, 0.033초 사이 밝기 변화, 카메라 빠르기, 소리 크기 변화
+C 밤      밝기 25·30·40 %, 0.033초 사이 밝기 변화, 카메라 빠르기
 E 여러 화면 태블릿·폴드·노트북·와이드 PC 여섯 크기에서 A 와 같은 검사(한국어·영어)
 G 밤의 글  모든 장면의 제목·내레이션·감상 포인트 × 5개국어 × 세 화면: 자리 넘침, 단추·머리글·서명과 겹침, 빠진 글
-D 조작    뒤로 가기, ▶ 한 번에 소리, 촬영 화면, 동작 줄이기
+D 조작    뒤로 가기, 소리가 없는지, 촬영 화면, 동작 줄이기
 F 근거 글 모든 장소를 눌러 연 글이 넘치지 않는지, 닫기 × 의 자리와 동작 (세 화면 × 5개국어, 나머지 여섯 크기 × 한국어·영어)
 """
 import json,os,sys,threading,functools,http.server,io
@@ -152,15 +152,11 @@ def partC(pw):
     note.append('C 밝기(설정→잰 값, %): '+', '.join(got));b.close()
 def partD(pw):
     b,p=start(pw,390,844,'?lang=ko');u=p.url
-    if p.evaluate('LITERARY.state.heard'):ng('누르기 전에 소리가 켜짐')
-    p.click('#bPlay');p.wait_for_timeout(1500);g=[];
-    if not p.evaluate('LITERARY.state.heard'):ng('▶ 한 번에 소리가 나지 않음')
-    for _ in range(50):g.append(p.evaluate('LITERARY.gain()'));p.wait_for_timeout(100)
-    if g[-1]<.5:ng('소리 크기',g[-1])
-    p.click('#bNight');
-    for _ in range(60):g.append(p.evaluate('LITERARY.gain()'));p.wait_for_timeout(100)
-    note.append(f'D 소리: ▶ 1회 뒤 {g[0]:.2f}→{g[49]:.2f}, 밤 전환 뒤 {g[-1]:.2f}, 0.1초 사이 가장 큰 변화 {max(abs(np.diff(g))):.3f}');
-    if max(abs(np.diff(g)))>.08:ng('소리가 갑자기 변함')
+    # 소리는 넣지 않는다(사람의 요청). ▶ 와 밤의 서재를 눌러도 소리 파일을 부르거나 소리 장치를 만들지 않는다
+    p.evaluate("()=>{window.__snd=0;for(const k of['AudioContext','webkitAudioContext','Audio']){const C=window[k];if(C)window[k]=class extends C{constructor(...a){super(...a);window.__snd++}}}const f=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){window.__snd++;return f.apply(this,arguments)}}")
+    au=[];p.on('request',lambda r:au.append(r.url) if r.url.split('?')[0].endswith(('.mp3','.wav','.ogg','.m4a')) else None)
+    p.click('#bPlay');p.wait_for_timeout(1500);p.click('#bPlay');p.click('#bNext');p.wait_for_timeout(500);p.click('#bNight');p.wait_for_timeout(2500)
+    if au or p.evaluate('window.__snd') or p.evaluate("!!document.querySelector('#bSnd,audio,video')"):ng('소리가 남아 있음',au)
     p.click('#bNight');p.click('#book');p.wait_for_timeout(200);
     if p.evaluate("document.querySelector('#shelf').hidden"):ng('책 고르기가 열리지 않음')
     u=p.url;p.go_back();p.wait_for_timeout(500)

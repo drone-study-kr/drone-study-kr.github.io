@@ -111,20 +111,6 @@
   "zh-TW": "暫停",
   "zh-CN": "暂停"
  },
- "snd": {
-  "ko": "배경 소리 켜기",
-  "en": "Turn background sound on",
-  "ja": "背景音をオンにする",
-  "zh-TW": "開啟背景聲",
-  "zh-CN": "打开背景声"
- },
- "mute": {
-  "ko": "배경 소리 끄기",
-  "en": "Turn background sound off",
-  "ja": "背景音をオフにする",
-  "zh-TW": "關閉背景聲",
-  "zh-CN": "关闭背景声"
- },
  "night": {
   "ko": "밤의 서재",
   "en": "Night library",
