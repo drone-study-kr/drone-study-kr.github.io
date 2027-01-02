@@ -156,6 +156,7 @@
  },
  "credit": {"map": "Border reference: Cliopatria · CC BY 4.0", "foot": "Historical border reference: Cliopatria (Seshat Global History Databank)", "license": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"},
  "clean": {
+  "no": 3,
   "hook": "Three ships sail west, looking for Asia.",
   "hookB": "Who would claim the sea routes?",
   "startScene": 3

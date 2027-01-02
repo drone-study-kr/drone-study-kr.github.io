@@ -18364,7 +18364,8 @@ function uxFooterBrand(){
 }
 
 /* ⑧-2 시대의 흐름 — 4색 시대 구분 + 오디오 currentTime/duration 실시간 게이지 */
-window.USAN_ERA_COLORS = ['#E06D53', '#D9A043', '#4E90C8', '#5BAE7F'];
+/* 색은 assets/theme-map.json 의 bar(6색 중 그 작품의 색을 뺀 네 색, C02)이고 assets/shell/usn-shell.js 가 --usn-bar-0~3 에 넣는다 */
+window.USAN_ERA_COLORS = [0, 1, 2, 3].map(function(i){ return 'var(--usn-bar-' + i + ',currentColor)'; });
 window.USAN_ERA_DATA = {}; if (EP.eraBar) window.USAN_ERA_DATA[EP.slug] = EP.eraBar;
 function uxEraGauge(){
   if (!root.classList.contains('gv2')) return;
@@ -18760,7 +18761,7 @@ function uxPlayGaugeInit(){
   var slug = EP.slug;
   var E = (window.USAN_ERA_DATA || {})[slug];
   var segs = (E && E.segs && E.segs.length) ? E.segs : [{ w: 25 }, { w: 25 }, { w: 25 }, { w: 25 }];
-  var colors = window.USAN_ERA_COLORS || ['#E06D53', '#D9A043', '#4E90C8', '#5BAE7F'];
+  var colors = window.USAN_ERA_COLORS;
   var sumW = 0; segs.forEach(function(s){ sumW += (s.w || 25); }); sumW = sumW || (segs.length * 25);
   var TXT = {
     ko: { part: '구간', hint: '톡: 구간 점프 · 드래그: 위치 이동', aria: '재생 위치 — 드래그 탐색, 구간 터치 점프', tip: '장면' },
@@ -20871,7 +20872,7 @@ if (window.USANQuiz) { USANQuiz.register(EP.quiz); USANQuiz.setMap(EP.slug); }
    quote 명대사가 있는 장면의 영어 명대사(place 자리를 넘겨받음)     brand 한 줄 우산 + usannote.com 하나(규격 S25: 안쪽 작품 색 60%, 연회색 글씨 50%, 촬영이 시작될 때 한 번 펴지고 0·1 비). 다른 표기는 넣지 않는다
    hook · place · quote 는 한 번에 하나만 보인다 */
 MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
-  var C=EP.clean||{}, H=3000, QA=C.quoteAt||[60,90], t0=0, box, el={}, st={hook:'',place:'',quote:''}, last=0, calm=0, up=0;
+  var C=EP.clean||{}, H=3000, QA=C.quoteAt||[60,90], t0=0, ZOOM=.92, kick='', box, el={}, st={hook:'',place:'',quote:''}, last=0, calm=0, up=0;
   var s=doc.createElement('style'); s.textContent=[
     'html.usn-clean,html.usn-clean body{overflow:hidden!important;background:#071423}',
     'html.usn-clean body *:not(#globeOverlay):not(#globeOverlay *):not(canvas):not(#usnClean):not(#usnClean *){visibility:hidden!important}',
@@ -20883,19 +20884,24 @@ MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
     '#usnClean>div{position:absolute;left:7%;right:7%;opacity:0;transition:opacity .35s ease;text-wrap:balance}',
     '#usnClean>div.on{opacity:1}',
     '#ucHook{top:16%;font-size:clamp(30px,8.6vmin,104px);line-height:1.12;font-weight:700}',
-    '#ucPlace{bottom:15%;font-size:clamp(24px,5.6vmin,68px);line-height:1.15;font-weight:700}#ucPlace small{display:block;margin-top:.3em;font:600 .56em/1.2 system-ui,sans-serif;color:#ffd98a;letter-spacing:.02em}',
-    '#ucQuote{bottom:14%;font-size:clamp(22px,4.8vmin,58px);line-height:1.28;font-style:italic}#ucQuote small{display:block;margin-top:.5em;font:600 .54em/1.3 system-ui,sans-serif;font-style:normal;color:#ffd98a}',
+    '#ucPlace{bottom:15%;font-size:clamp(24px,5.6vmin,68px);line-height:1.15;font-weight:700}#ucPlace small{display:block;width:fit-content;margin:.3em auto 0;padding:.14em .6em;border-radius:99px;background:var(--uc-band,rgba(7,20,35,.86));font:600 .56em/1.2 system-ui,sans-serif;color:var(--uc-point,inherit);letter-spacing:.02em;text-shadow:none}',
+    '#ucQuote{bottom:14%;font-size:clamp(22px,4.8vmin,58px);line-height:1.28;font-style:italic}#ucQuote small{display:block;margin-top:.5em;font:600 .54em/1.3 system-ui,sans-serif;font-style:normal;opacity:.82}',
     '#usnClean>#ucBrand{bottom:calc(4.5% + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:center;gap:.4em;color:#D3D7DE;font:700 clamp(15px,2.6vmin,32px)/1 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:-.01em;text-shadow:none}#ucBrand b{opacity:.5;text-shadow:0 1px 2px rgba(0,0,0,.45)}',
     '#ucBrand i{position:relative;display:block;flex:0 0 auto;width:2.654em;height:2.654em;margin:-.601em -.477em -.352em}#ucBrand svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#ucBrand svg path:first-child{fill:var(--uc-cat,transparent);fill-opacity:.6}',
-    /* 세로 촬영(쇼츠) 안전 영역: 1080×1920 기준 글자는 X 110~800 · Y 270~1,248. 제목 270~430, 자막 1,080~1,248 */
-    '@media (max-aspect-ratio:3/4){#usnClean>div{left:10.19%!important;right:25.92%!important}#ucHook{top:14.07%;height:8.32%;display:flex;align-items:center;justify-content:center;font-size:6.1vw;line-height:1.1}#ucPlace,#ucQuote{top:56.26%;bottom:auto;height:8.72%}#ucPlace{font-size:6vw;line-height:1.1}#ucQuote{font-size:4.1vw;line-height:1.16}#ucQuote small{font-size:.62em;margin-top:.25em}#ucPlace small{font-size:.6em;margin-top:.2em}#usnClean>#ucBrand{top:24.2%;bottom:auto;height:1.6%;font-size:2.5vw}}'].join('\n'); doc.head.appendChild(s);
+    '#ucHook b{font-weight:inherit}#ucHook i,#ucHook u{display:none}',
+    /* 세로 촬영(쇼츠) 안전 영역: 1080×1920 기준 글자는 X 110~800 · Y 270~1,248. 제목 270~430, 자막 1,080~1,248. 값은 scripts/usan_visual.py 의 SHORTS 와 한 쌍이다(V03)
+       자막은 v1.0 보다 8% 크다: 지명 70px · 명대사 48px. 지도는 아래 ZOOM 이 카메라를 당겨 키운다 */
+    '@media (max-aspect-ratio:3/4){#usnClean>div{left:10.19%!important;right:25.92%!important}#ucHook{top:14.07%;height:8.32%;display:flex;align-items:center;justify-content:center;font-size:6.1vw;line-height:1.1}#ucPlace,#ucQuote{top:56.26%;bottom:auto;height:8.72%}#ucPlace{font-size:6.5vw;line-height:1.1}#ucQuote{font-size:4.45vw;line-height:1.16}#ucQuote small{font-size:.62em;margin-top:.25em}#ucPlace small{font-size:.56em;margin-top:.22em}#usnClean>#ucBrand{top:24.2%;bottom:auto;height:1.6%;font-size:2.5vw}#usnClean::before{content:"";position:absolute;left:0;right:0;top:7.5%;height:22.5%;opacity:0;transition:opacity .35s ease;background:linear-gradient(transparent,var(--uc-band,rgba(7,20,35,.86)) 36%,var(--uc-band,rgba(7,20,35,.86)) 64%,transparent)}#usnClean:has(#ucHook.on)::before{opacity:1}#ucHook.ep{top:14.07%;height:9.55%;flex-direction:column;justify-content:space-between}#ucHook.ep :is(i,u){display:block;flex:0 0 auto;font-style:normal;text-decoration:none}#ucHook.ep i{font:600 2.3vw/1.2 "Pretendard Variable",Pretendard,system-ui,sans-serif;letter-spacing:.16em;color:var(--uc-point,inherit)}#ucHook.ep b{line-height:1.06}#ucHook.ep u{width:11.5vw;height:max(1px,.19vw);background:var(--uc-point,currentColor)}}'].join('\n'); doc.head.appendChild(s);
   root.classList.add('usn-clean'); box=doc.createElement('div'); box.id='usnClean'; box.lang='en'; ['Hook','Place','Quote','Brand'].forEach(function(n){ var d=doc.createElement('div'); d.id='uc'+n; box.appendChild(d); el[n]=d; }); doc.body.appendChild(box);
   el.Brand.innerHTML='<i><svg viewBox="0 0 64 64"><path d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0"/></svg></i><b>usannote.com</b>';
-  fetch(A('theme-map.json?v=9')).then(function(r){ return r.json(); }).then(function(m){ for(var k in m.categories) if(m.categories[k].works.indexOf(EP.slug)>=0) box.style.setProperty('--uc-cat',m.categories[k].color); }).catch(function(){});
+  fetch(A('theme-map.json?v=9')).then(function(r){ return r.json(); }).then(function(m){ for(var k in m.categories) if(m.categories[k].works.indexOf(EP.slug)>=0){ var c=m.categories[k], p=c.color, n; for(n in m.categories) if(m.categories[n].clip===c.point) p=m.categories[n].color;
+    box.style.setProperty('--uc-cat',c.color); box.style.setProperty('--uc-band','color-mix(in srgb,'+c.band+' 88%,transparent)'); box.style.setProperty('--uc-point','color-mix(in srgb,#fff '+(m.pointMix||.5)*100+'%,'+p+')'); if(C.no&&c.label) kick=c.label.en.toUpperCase()+' · EPISODE '+('0'+C.no).slice(-2); } }).catch(function(){});
+  /* 쇼츠: 자동 카메라가 잡은 구도는 그대로 두고 지표면까지의 거리만 8% 당긴다(지도 약 1.09배). 가로 촬영은 그대로다 */
+  function near(){ if(window.USHELL){ USHELL.z=tall()?ZOOM:1; if(USHELL.dirty) USHELL.dirty(); } } near(); window.addEventListener('resize',near);
   /* 우산은 촬영이 시작되는 0초(usn:roll)에 펴기 시작한다 */
   var rolled=false, sign=doc.createElement('script'); function unfurl(){ if(rolled&&(window.UsanLogoLive||sign.failed)){ el.Brand.classList.add('on'); if(window.UsanLogoLive) UsanLogoLive.mount(el.Brand.firstChild); } }
   sign.onload=unfurl; sign.onerror=function(){ sign.failed=1; unfurl(); }; sign.src=A('usannote-logo-live.js?v=3.1.1'); doc.head.appendChild(sign); window.addEventListener('usn:roll',function(){ rolled=true; unfurl(); });
-  function put(d,on,main,sub){ if(on){ var k=main+'|'+(sub||''); if(d._k!==k){ d._k=k; d.textContent=main; if(sub){ var m=doc.createElement('small'); m.textContent=sub; d.appendChild(m); } fit(d); } } d.classList.toggle('on',!!on); }
+  function put(d,on,main,sub){ if(on){ var k=main+'|'+(sub||'')+(d===el.Hook?kick:''); if(d._k!==k){ d._k=k; d.textContent=main; if(d===el.Hook&&kick&&tall()){ d.innerHTML='<i></i><b></b><u></u>'; d.firstChild.textContent=kick; d.childNodes[1].textContent=main; d.classList.add('ep'); } if(sub){ var m=doc.createElement('small'); m.textContent=sub; d.appendChild(m); } fit(d); } } d.classList.toggle('on',!!on); }
   /* 세로 화면: 칸 높이를 넘으면 글자를 조금씩 줄인다. 제목 46px·자막 44px(1080 기준) 아래로는 줄이지 않는다 */
   function fit(d){ d.style.fontSize=''; if(!tall()) return; var u=innerWidth/1080, f=parseFloat(getComputedStyle(d).fontSize), lo=(d===el.Hook?46:44)*u; while(d.scrollHeight>d.clientHeight+1&&f-1>=lo){ f-=1; d.style.fontSize=f+'px'; } }
   /* 지명: 핀의 영어 short("Palos 1492.8.3")에서 해를 뗀다. 해는 아래 줄에 따로 쓴다 */
@@ -20908,7 +20914,7 @@ MOD.push({ id:'clean', when:function(){ return CLEAN; }, run:function(EP,A,USN){
     var now=performance.now(), dt=now-last; last=now; if(!t0){ if(!up) up=now; calm=dt<220?calm+1:0; if(calm<4&&now-up<8000) return; t0=now; root.classList.add('usn-roll'); try{ window.dispatchEvent(new CustomEvent('usn:roll')); }catch(e){} }   /* 첫 화면 준비가 끝나 프레임이 고르게 나올 때를 0초로 삼는다 */
      var t=now-t0, i=R.cur(), S=R.scene(i,'en'), W=R.scene(i,'en',true), d=window.USAN_DGATE&&USAN_DGATE.state(), pct=d&&d.scene===i?d.pct:0, hk=(EP.scenes[i].hook&&(EP.scenes[i].hook.en||EP.scenes[i].hook))||C.hook||'', hook=t<H-300&&!!hk, busy=t<H, q=W&&W.quote&&pct>=QA[0]&&pct<QA[1]?W.quote:null, p=S&&S.pins&&S.pins.length?S.pins[S.pins.length-1]:null;
     if(d&&d.on===false&&p&&d.scene===i) p=S.pins[Math.min(S.pins.length-1,G.v2&&G.v2.stage?G.v2.stage():0)]||p;
-    put(el.Hook,hook,hk); var qt=''; if(q){ var CD=cards(q.lines.join(' '),tall()?52:110), qi=Math.min(CD.length-1,Math.floor((pct-QA[0])/(QA[1]-QA[0])*CD.length)); qt=(qi?'':'“')+CD[qi]+(qi===CD.length-1?'”':''); }
+    put(el.Hook,hook,hk,''); var qt=''; if(q){ var CD=cards(q.lines.join(' '),tall()?52:110), qi=Math.min(CD.length-1,Math.floor((pct-QA[0])/(QA[1]-QA[0])*CD.length)); qt=(qi?'':'“')+CD[qi]+(qi===CD.length-1?'”':''); }
     put(el.Quote,!busy&&!!q,qt,q?q.who:''); put(el.Place,!busy&&!q&&!!p,p?spot(p):'',p?when(p.year):'');
     st={t:Math.round(t),scene:i,pct:pct,hook:hook?hk:'',place:!busy&&!q&&p?spot(p):'',quote:!busy&&q?qt:'',brand:el.Brand.textContent}; }
   requestAnimationFrame(tick); USN.cleanState=function(){ return st; };

@@ -191,12 +191,12 @@
 | 첫 글자 | 분야 | 번호 | 검사 명령 |
 |---|---|---|---|
 | H | 홈과 로딩 화면 | 01~11 | `python3 scripts/usan_qa.py --local --spec` |
-| C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
+| C | 작품 색과 인트로·아웃트로 색, 포인트 색과 재생 바 색 | 01~02 | `python3 scripts/usan_qa.py --local --spec` |
 | M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다 |
 | S | 화면 조작과 배치 | 01~40 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29, FPV가 있는 지도의 S39는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다. S38은 `python3 scripts/view_qa.py --only <파일 이름>`, `--spec`에는 홈과 대표 3편이 들어 있다. S40은 `--only exploration-map`, `--only roman-empire-map`과 `--spec`에 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
-| V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
+| V | 연속 프레임(검은 프레임, 휘도 급변) | 02~03 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다. V03은 `python3 scripts/visual_qa.py 꾸러미.json`, 지도 촬영 화면은 `--clean <파일 이름>`이며 `--spec`에는 두 편이 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
 | F | 성능, 메모리·GPU 자원 누수, WebGL 복구 | 01~10 | `python3 scripts/usan_qa.py --tier <단계> --local --only <파일 이름>` |
@@ -216,6 +216,7 @@
 | H10 | 홈(`index.html`) 모서리는 네 값만 쓴다: 카드·창·목록 상자·사진 `12px`, 버튼·입력·누르는 줄 `8px`, 칩·배지와 알약 모양 단추 `999px`, 원형 아이콘 `50%`. 7~18px 사이의 다른 값은 0건이다. 색 띠와 화면 폭을 채우는 요소의 `0`은 그대로 둔다. 로고와 머리글 `⚙` 묶음(H04·S26), 20px 이상인 대표 배너와 큰 팝업은 이 규격에 넣지 않는다 |
 | H11 | 🔴 로딩 화면 번짐 0건: `usannote-loader.js`를 부르는 모든 쪽에서 ① 로딩 화면의 `0·1`에 테두리가 없고 색은 장르 색이다(쪽의 `svg{stroke…}`가 번져 눈알이나 얼룩처럼 보이면 불합격) ② 우산, 시계, 숫자를 움직일 때 `svg`가 아니라 그것을 담은 상자를 움직인다. 새 작품은 파일만 있으면 저절로 검사한다 |
 | C01 | 🔴 작품마다 색은 하나다. `assets/theme-map.json` 한 곳에서 정하고, 홈 카드·탭, 로딩 화면, 404, 인트로·아웃트로 영상(`usannote_` 파일 이름의 navy·burgundy·purple·teal·green·gold)이 모두 그 색을 쓴다. navy `#56779B` 메인·세계사 / burgundy `#A3625A` 전쟁사·제국 / purple `#84709A` 종교·문명·우주·천문 / teal `#46858C` 과학·기술·해양 / green `#5C8468` 자연·생명·지구 / gold `#A67C1A` 경제사·3D 명작관·특별편. 홈 탭: 세계사 navy, 전쟁사 burgundy, 종교·문명과 과학·우주 purple, 경제사와 3D 명작관 gold. 홈 우산 안쪽은 탭 색 60%, 전체 탭은 딥 네이비. 작품을 더하거나 색을 바꾸면 `theme-map.json`과 `usan_qa.py`의 `CLIP`을 함께 고치고 `theme-map.json`의 `?v=`를 올린다. 어긋나면 푸시하지 않는다 |
+| C02 | 🔴 포인트 색과 재생 바는 `assets/theme-map.json`의 6색에서만 만든다. 새 색 값(HEX)을 적지 않는다. ① `point` = 짝꿍 포인트 색의 바탕이 되는 색 이름. 그 색에 흰색을 `pointMix`(50%)만큼 섞은 파스텔이며 셈은 `assets/shell/usn-shell.js`(웹), `core-v3.js`의 `clean`(촬영 화면), `scripts/usan_visual.py`(영상) 세 곳이 같은 식을 쓴다 ② 포인트 색을 쓰는 곳은 위쪽 `카테고리 · EPISODE 번호`, 제목 아래 얇은 구분선, 핵심 포인트 배지 셋뿐이다. 제목과 자막은 아이보리/화이트로 고정한다 ③ `bar` = 지도 하단 재생 바와 시대의 흐름, 홈 미리보기 막대의 네 색 이름. 그 작품의 색은 넣지 않는다 ④ 로딩 화면은 이 규격의 대상이 아니다(H08 잠금) |
 | M01 | 지도와 3D 영상 지도: 육지 위의 배 0척. 나일강처럼 강을 다니는 배와 실제로 배를 육지로 옮긴 사건은 예외 |
 | M02 | 지도와 3D 영상 지도: 바다 위의 병사 0명 |
 | M03 | 유적은 실제 위치에 작게: `390×844`에서 건물 12px, 배 84px 안에 서고 크기는 84px 이하 |
@@ -279,6 +280,7 @@
 | S36 | 다음 추천작 카드: 작품이 스스로 끝났을 때 한 번만. 색 = 권하는 작품의 `theme-map.json` 색, `[닫기]`와 `[보러 가기]`의 크기가 같고, 저절로 넘어가지 않는다. `[7일간 보지 않기]`는 한 번에 7일 숨김(`usannote_next_off_v1`), `⚙` 설정의 스위치로 다시 켜진다. 목록은 `scripts/build_next.py --check` |
 | S39 | 지도 FPV 안내: FPV가 들어간 지도는 `▶`를 누른 뒤 1초 안에 `[FPV ON/OFF]` 단추(`data-usn-fpv`)가 저절로 나타나 3~5초 머문 뒤 페이드아웃한다. 누르기 전에는 보이지 않는다. 시간은 `assets/hud-config.json`의 `fpvHintMs`(3000~5000). FPV가 있는 지도가 아직 없으면 대상 0편으로 통과한다 |
 | V02 | 🔴 연속 프레임: `usan_qa.py`의 `BLACKOUT`에 적은 장면(지금은 대항해시대 지도 7장면)을 `울트라 · 풀 연출`로 `390×844`, `844×390`에서 처음부터 끝까지 초당 12장씩 이어서 재어 검은 프레임과 휘도 급변 0건. 아직 나타나지 않은 물체는 0에 가깝게 줄여 두지 말고 그리지 않는다(화소보다 작은 삼각형은 NaN이 되어 빛 번짐을 타고 화면 전체를 검게 만든다). 빛 번짐을 쓰는 3D는 그 앞에서 NaN 화소를 막는다 공개할 영상 파일은 출고 전에 `--tier master --media <영상>`으로 60fps의 모든 프레임과 12fps 표본을 함께 보고, 산출물은 SHA-256 목록(`--manifest-out`)으로 묶어 대조한다 |
+| V03 | 🔴 썸네일·영상·쇼츠를 내보내기 전에 `python3 scripts/visual_qa.py 꾸러미.json`을 돌린다. Q1 썸네일과 영상의 카테고리 색이 서로, 그리고 작품 색과 같다 Q2 글자 대비 4.5:1 이상 Q3 쇼츠 안전 영역(X 110~800 · Y 270~1,248) 밖과 썸네일 아래 140px(재생 시간 자리)에 글자 0, 글끼리 겹침 0 Q4 글자 잘림 0 Q5 포인트 색은 C02의 세 곳에만. 재지 못한 것은 🟡이다. 쇼츠 판형은 `scripts/usan_visual.py`의 `SHORTS` 한 곳에 있다: 안전 영역은 그대로, 지도 칸 높이 985px(원본을 1,184px 폭으로 자름, 1.08배), 자막 39~52px. 지도의 `?clean=1` 세로 화면은 카메라 거리 0.92배, 지명 70px·명대사 48px이다. 장식과 입자를 더하지 않는다. 회차 번호는 `episode.json`의 `clean.no`에 적은 편에만 나온다 |
 | P01 | 설치와 오프라인: `manifest.json`의 필수 값과 192·512·maskable 아이콘이 실제 크기와 같고, `sw.js`는 문법 오류가 없으며 옛 저장소를 지우고, 소리와 영상을 저장하지 않고, 끊겼을 때 `offline.html`을 보여 준다. 저장 방식을 바꾸면 `sw.js`의 `VERSION`을 올린다 |
 | P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
 | P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |

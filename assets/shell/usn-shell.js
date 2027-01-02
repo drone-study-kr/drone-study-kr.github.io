@@ -136,7 +136,7 @@ function setup(){
 /* ═ 장르 색 ═  assets/theme-map.json 의 color(포인트) · band(딥 틴트)에서 아래 값을 셈해 <html> 에 넣는다. 이 파일에는 색을 적지 않는다
      --usn-cat 테두리 · 채움    --usn-accent 글자·아이콘으로 쓰는 밝힌 포인트(바탕과 5.5:1 이상)    --usn-panel(-a · -s · -2) 바탕(비침 · 창 · 한 단계 밝은 줄)    --usn-edge 외곽선 42%    --usn-hair 구분선 28%    --usn-soft 고른 칸 바탕
    작품은 <meta name="usan-theme"> → works 의 파일 이름 → museum/ · specials/ 는 '3D 명작관' 차례로 찾는다. 홈은 탭이 바뀔 때 오는 'usannote:theme' 를 받아 새로고침 없이 바꾼다. 못 찾으면(홈 '전체') 원래 딥 네이비 */
-var TOK=['cat','accent','panel','panel-a','panel-s','panel-2','edge','hair','soft'];
+var TOK=['cat','accent','panel','panel-a','panel-s','panel-2','edge','hair','soft','point','bar-0','bar-1','bar-2','bar-3'];
 function genre(){
   var map=null, R=d.documentElement, home=!!d.getElementById('hdrCapsule'), want=R.getAttribute('data-usn-cat')||'';
   function rgb(h){ return [1,3,5].map(function(i){ return parseInt(h.substr(i,2),16); }); }
@@ -147,17 +147,22 @@ function genre(){
   function lum(c){ var v=c.map(function(x){ x/=255; return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4); }); return .2126*v[0]+.7152*v[1]+.0722*v[2]; }
   function ratio(a,b){ a=lum(a); b=lum(b); return (Math.max(a,b)+.05)/(Math.min(a,b)+.05); }
   function find(k){ var c=map.categories, n; if(!k) return ''; if(c[k]) return k; for(n in c) if(c[n].topic===k||(c[n].works||[]).indexOf(k)>=0) return n; return ''; }
+  /* 짝꿍 포인트 색과 재생 바 네 색(C02). 색 값을 새로 적지 않는다: theme-map.json 에는 6색의 이름만 있고, 파스텔은 그 색에 흰색을 섞어 셈한다. 재생 바에는 그 작품의 색을 쓰지 않는다 */
+  function named(n){ for(var k in map.categories) if(map.categories[k].clip===n) return map.categories[k].color; return ''; }
+  function point(c){ return css(mix([255,255,255],rgb(named(c.point||c.clip)||c.color),map.pointMix||.5)); }
+  function bar(c){ var all=[], k, x; for(k in map.categories){ x=map.categories[k].color; if(all.indexOf(x)<0&&x!==c.color) all.push(x); } return ((c.bar||[]).map(named).filter(function(x){ return x&&x!==c.color; }).concat(all)).slice(0,4); }
+  w.USN_VIS={ bar:function(k){ var n=map&&find(k); return n?bar(map.categories[n]):null; }, point:function(k){ var n=map&&find(k); return n?point(map.categories[n]):''; } };
   function wear(){
     if(!map) return; var k=find(want), c=map.categories[k], v={};
     if(!k&&!home&&/\/(museum|specials)\//.test(location.pathname)) c=map.categories[k='museum'];
     if(c){ var cat=rgb(c.color), deep=rgb(c.band||map.fallback), p=mix(deep,cat,.9), p2=mix(deep,cat,.76), a=cat, l=.5; while(ratio(a,p2)<5.5&&l<.95){ a=light(cat,l); l+=.01; }
-      v={cat:c.color,accent:css(a),panel:css(p),'panel-a':css(p,.9),'panel-s':css(p,.96),'panel-2':css(p2),edge:css(cat,.42),hair:css(cat,.28),soft:css(a,.18)}; }
+      v={cat:c.color,accent:css(a),panel:css(p),'panel-a':css(p,.9),'panel-s':css(p,.96),'panel-2':css(p2),edge:css(cat,.42),hair:css(cat,.28),soft:css(a,.18),point:point(c)}; bar(c).forEach(function(x,i){ v['bar-'+i]=x; }); }
     TOK.forEach(function(n){ if(v[n]) R.style.setProperty('--usn-'+n,v[n]); else R.style.removeProperty('--usn-'+n); });
     if(c) R.setAttribute('data-usn-genre',k); else R.removeAttribute('data-usn-genre');
   }
   if(home) d.addEventListener('usannote:theme',function(e){ want=e.detail&&e.detail.key||''; wear(); });
   else { var m=d.querySelector('meta[name="usan-theme"]'); want=m&&m.content||(location.pathname.split('/').pop()||'').replace(/\.html$/,''); }
-  try{ fetch(new URL('../theme-map.json?v=9',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); }).catch(function(){}); }catch(e){}
+  try{ fetch(new URL('../theme-map.json?v=9',URL0).href).then(function(r){ return r.json(); }).then(function(j){ map=j; wear(); d.dispatchEvent(new CustomEvent('usannote:vis')); }).catch(function(){}); }catch(e){}
 }
 /* 접힘·펼침·숨김과 시간. 새로 만든 상자와 이미 있는 상자가 함께 쓴다. v={el:상태 이름을 붙일 요소, b:⚙ 단추, box:펼친 상자, set:⚙ 가 대신하는 설정 칸, lock(접혔는지):안쪽 단추를 못 누르게, measure} */
 function brain(o,v){

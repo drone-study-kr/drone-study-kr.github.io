@@ -89,6 +89,7 @@ SPEC = {
     'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
     'H11': ('로딩 화면 전편: 쪽의 스타일이 번지지 않음(0·1 에 테두리 0, 눈알·얼룩 0), 움직이는 것은 svg 가 아니라 그것을 담은 상자', r'^H11'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
+    'C02': ('포인트 색(짝꿍 파스텔)과 지도 재생 바 네 색은 theme-map.json 6색의 이름만 쓰고, 재생 바에 그 작품의 색이 없음(scripts/visual_qa.py)', r'^C02'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
@@ -136,6 +137,7 @@ SPEC = {
     'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
     'S40': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S40'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT. 영상 파일은 출고 전 60fps 모든 프레임(scripts/usan_engine_qa.py --tier master)', r'^V02'),
+    'V03': ('썸네일·영상·쇼츠: 카테고리 색 일치, 자막 대비 4.5:1, UI 가림 0, 글자 잘림 0, 포인트 색은 세 곳에만(scripts/visual_qa.py)', r'^V03'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -1744,6 +1746,22 @@ def color_spec(root, R):
         bad.append('assets/usannote-logo-live.js: 홈 우산 안쪽이 장르 색 60%가 아님')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'C01 작품 색과 인트로·아웃트로 색이 어긋남 %d건 BLOCK' % len(bad) if bad else 'C01 작품 %d편의 색 = 인트로·아웃트로 6색' % len(pages),
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
+
+
+def visual_static(root, R):
+    """C02 포인트 색과 재생 바 색. 셈과 기준은 scripts/visual_qa.py 한 곳에 있다"""
+    import visual_qa as VQ
+    bad = VQ.static_bad(root)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'C02 포인트 색·재생 바 색이 규격과 다름 %d건' % len(bad) if bad else 'C02 포인트 색·재생 바 = 6색 이름만, 작품 색과 같은 구간 0', '', bad)
+
+
+def visual_clean(R, base, pages=('roman-empire-map', 'ww1-map')):
+    """V03 세로 촬영 화면(쇼츠). --spec 은 회차 번호가 있는 편과 없는 편 하나씩 본다. 전편은 scripts/visual_qa.py --clean"""
+    import visual_qa as VQ
+    for w, rows in VQ.check_clean(base, pages).items():
+        b = ['%s %s: %s' % (r['q'], r['where'], r['msg']) for r in rows if r['sev'] != 'green']
+        red = any(r['sev'] == 'red' for r in rows)
+        R.add('규격', RED if red else YEL if b else GRN, w, 'V03 세로 촬영 화면 확인 필요 %d건' % len(b) if b else 'V03 세로 촬영 화면: 대비·가림·잘림·포인트 색 정상', '', b)
 
 
 # 🔒 승인한 로딩 화면의 지문. 사람이 대화에서 잠금을 풀라고 직접 말했을 때만 바꾼다(_backup/loader-v36-approved/ 도 함께)
@@ -5489,6 +5507,7 @@ def run(args):
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
+        visual_static(root, R)
         axis_static(R, root)
         pwa_static(R, root)
         sign_static(R, root)
@@ -5506,6 +5525,7 @@ def run(args):
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
+        visual_clean(R, base)
         miss, extra = check_sync(root)
         if srv:
             srv.shutdown()
@@ -5536,6 +5556,7 @@ def run(args):
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
+        visual_static(root, R)
         axis_static(R, root)
         pwa_static(R, root)
         sign_static(R, root)
@@ -5691,7 +5712,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     a2 = argparse.Namespace(**{**vars(args), 'root': d, 'local': True, 'shard': '', 'merge': '', 'spec': False, 'timeline': False, 'scope': 'all', 'only': '', 'out': os.path.join(d, 'out')})
     R, _ = run(a2)
     txt = '\n'.join('%s|%s|%s|%s|%s' % (r['cat'], r['sev'], r['page'], r['title'], ' / '.join(r['items'])) for r in R.rows)
-    want = {'GUARD': r'엔진\|red\|사이트 전체\|GUARD 기준 삭제·완화 1건.*LOAD_LIMIT: 180 → 900 \(relaxed\)', 'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
+    want = {'C02': r'\[C02\] 포인트 색·재생 바 색이 규격과 다름.*point 가 6색 이름이 아님.*bar 는 6색 이름 네 개', 'GUARD': r'엔진\|red\|사이트 전체\|GUARD 기준 삭제·완화 1건.*LOAD_LIMIT: 180 → 900 \(relaxed\)', 'S38': r'규격\|red\|나쁜 지도.*\[S38\].*가로 넘침: 쪽 너비 900px.*겹침.*시야 왜곡: 그림판 800×300', 'S37': r'규격\|red\|나쁜 지도.*\[S37\].*되감김 5\.0% → 0\.0%.*지난 자막이 다시.*아이콘이 실제와 다름', 'M05': r'규격\|red\|나쁜 지도.*\[M05\] 이어지는 길이 끊김 1곳.*길 1 → 2', 'S32': r'\[S32\].*bad-map\.html: 누름 강조색을 끄지 않음.*S32\.css:1 누르는 동안 칠함 background:#ff0', 'S29': r'\[S29\].*bad-map\.html: 단추를 부르지 않음.*noopener noreferrer.*단위 검사 실패',
             '404 링크': r'링크\|red.*404', '깨진 그림': r'깨진 그림', 'pageerror': r'pageerror 1', '콘솔 에러': r'심은 콘솔 오류', '가로 넘침': r'넘침\|red.*메인.*넘침', '깜빡임': r'깜빡임\|red\|나쁜 지도',
             '재생 단추 없음': r'나쁜 작품.*재생 단추 없음', '탐험 모드 재생 단추 없음': r'탐험 모드에 재생 단추가 없음', '홈 한 줄 없음': r'메인.*가로 한 줄 단추 없음', 'S01': r'나쁜 지도.*\[S01\] 위쪽 캡슐에 화면 전환 단추가 남아 있음', 'S08 지도': r'나쁜 지도.*\[S08\] ⚙ 패널에 없는 옵션 · 화면 위에 따로 떠 있는 보조 단추.*usn-quad', 'S08 작품': r'나쁜 작품.*\[S08\] ⚙ 패널에 없는 옵션', '4×2 없음': r'나쁜 작품.*4×2 박스 없음', '접힌 ⚙ 없음': r'나쁜 작품.*접힌 ⚙ 없음', 'S11 없음': r'나쁜 작품.*\[S11\].*네모 ⚙ 없음', 'S11 위반': r'나쁜 스페셜.*\[S11\].*52×52.*펼쳐져 있음.*#filters 이 제목 줄에서 88px.*움직임이 다름.*접히지 않음', 'S11 거꾸로 도는 ⚙': r'나쁜 스페셜.*\[S11\].*⚙ 회전이 다름: 열 때 반시계', 'S11 두 번 누르기': r'나쁜 스페셜.*\[S11\].*⚙ 를 두 번 눌러도 접히지 않음', 'S18 홈': r'메인.*\[S18\].*⚙ 가 없음', 'S12 셸': r'\[S12\].*usn-shell\.js: 서명', 'S18 작품': r'나쁜 스페셜.*\[S18\].*위 40 · 오른쪽 60', 'S14 장르 색': r'나쁜 지도.*\[S14\].*⚙ 테두리가 장르 색', 'S11 도는 ⚙ 동작 줄이기': r'나쁜 스페셜.*\[S11\].*동작 줄이기에서도 ⚙ 가 돌아감',
             'H01': r'\[H01\] 한글 우산노트 워드마크 5곳', 'H02': r'\[H02\].*겹치는 작품 1편', 'H03': r'\[H03\] 편수 불일치', 'H04 화면': r'나쁜 지도.*\[H04\]', 'H04 코드': r'사이트 전체\|\[H04\].*코드 2곳', 'H04 상자': r'나쁜 지도.*\[H04\] 투명 우산에 테두리·배경이 붙음.*usn-wm: 배경.*테두리', 'H04 고정': r'나쁜 지도.*\[H04\] 서명 고정 위반.*fixed 12px', 'H04 단일 기준': r'\[H04\] 우산 단일 기준 위반.*다시 접는.*position:fixed.*로딩 화면의 우산이 공용 우산과 다름', 'H04 옛 서명': r'나쁜 지도.*\[H04\].*oldsign', 'H05': r'\[H05\] 언어 칸에 ▾',
@@ -5749,6 +5770,10 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     if [corner(fold([342, 740, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([465, 345, 44, 44], [517, 340, 315, 40]), 844, 390),      # 묶음 바로 위 · 바로 왼쪽
             corner(fold([342, 700, 44, 44], [63, 794, 315, 40]), 390, 844), corner(fold([672, 345, 44, 44], [517, 340, 315, 40]), 844, 390)] != [True, True, False, False]:   # 떨어져 있음 · 묶음의 단추를 덮음
         miss.append('S09 접기 단추 자리 판정')
+    import visual_qa as VQ                                       # V03: 일부러 어긋난 썸네일 · 자막 · 포인트 색을 모두 잡고 정상 여섯 색은 통과하는지
+    with contextlib.redirect_stdout(io.StringIO()):
+        if not VQ.selftest():
+            miss.append('V03 썸네일·영상·쇼츠 판정')
     if not all(tl):
         miss.append('T03~T07 읽기 규칙 %s' % tl)
     if re.search(r'나쁜 지도.*\[T0[3-7]\].*(?:정상 도시|영상 s 1610)', txt):

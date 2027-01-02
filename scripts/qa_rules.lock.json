@@ -33,6 +33,7 @@
     "A05": "8ea5a2b4e52f40d0",
     "A06": "b35fbbdedb94a090",
     "C01": "2ef0a5ed15948860",
+    "C02": "bdf1da0444e47a37",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
     "F01": "ac880a2aa01c4079",
@@ -131,9 +132,10 @@
     "T08": "c1d934c7ce23f2f7",
     "T09": "b79cc4be1f426ac7",
     "V02": "afec82f203d7b87b",
+    "V03": "1a823dba1ca1348d",
     "W03": "08c83946df96345c"
    },
-   "sha": "24c0daa57fe00257fed3fe7dd17c3af072fd891760d90be6f9cf06309cacd04b"
+   "sha": "e65dace1e66cb5e067ca4eb9e61b408c9df1092017ebec948df5ce99db023af9"
   },
   "engine.consts": {
    "kind": "consts",
@@ -371,6 +373,7 @@
     "A05": "4e8ee8f5291038c0",
     "A06": "da8c9ac1d3a1405d",
     "C01": "eb0408306201e5e2",
+    "C02": "af5591e2343d3a1e",
     "F01": "1baa5b9ff3c3c077",
     "F02": "89044cbf4501f75a",
     "F03": "23e9031e447ae4f3",
@@ -467,15 +470,16 @@
     "T08": "7330c01c19dce16e",
     "T09": "3db3c45eae7a6ab6",
     "V02": "df5479c131df3937",
+    "V03": "c7d016895f26c6b6",
     "W03": "717d996b553fafc1"
    },
-   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
+   "sha": "30fcbb5d7fbf6630b61e1bcb40de7db5280658145886b8b52fb32e64a1cf3fa9"
   }
  },
- "blocks_sha": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+ "blocks_sha": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
  "files": {
-  "CLAUDE.md": "1351a7c1cfd16c73ae81b83a260cc924c4ef05a5421fc871f719741d79c3dc85",
-  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
+  "CLAUDE.md": "aa9113fdc0741d450c7441eafbe5e90e6b37832edcd4590bdc27e921b54c098f",
+  "scripts/usan_qa.py": "b13a8ae9079f2fba3eb6563ba88f60b45d7bb8e5793b82052fade254db7f8fec"
  },
  "history": [
   {
@@ -947,8 +951,41 @@
    "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
    "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 12:39:08 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "C02",
+     "kind": "added",
+     "text": "규칙 C02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "V03",
+     "kind": "added",
+     "text": "규칙 V03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "C02",
+     "kind": "added",
+     "text": "규칙 C02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "V03",
+     "kind": "added",
+     "text": "규칙 V03 추가"
+    }
+   ],
+   "new": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "비주얼 아이덴티티 v1.0 보강: 포인트 색·재생 바 색 C02, 썸네일·영상·쇼츠 자동 검수 V03 추가. 2027-01-02 사람의 요청(자동 검수 추가)"
   }
  ],
- "updated_at": "2027-01-02 11:42:42 KST",
+ "updated_at": "2027-01-02 12:39:08 KST",
  "version": 1
 }
