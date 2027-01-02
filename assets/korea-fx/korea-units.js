@@ -193,7 +193,7 @@ function axis(f, C, E) {
 function foeAxis(o, A, E) { return axis(o === o._bt.c ? A : o, o._bt.c, E); }
 function besides(o, E, R) { if (R.sx != null) return R.sx; bouts(o); var x = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (!foe || foeAxis(o, A, E) !== 'x') return; var sd = o._sd || -A._sd, near = 1 - ss(.75, 1.6, Math.abs(R.G[1] - Q.G[1]) / (high(R, Q) + .1 * R.H)), half = T.L.length === 1 ? .5 : o === T.c ? 0 : 1; x += Math.max(0, wide(R, Q) - (R.G[0] - Q.G[0]) * sd) * half * near * sd * w; }); return R.sx = x; }
 function apart(o, E, R) {
-  var x = besides(o, E, R), y = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (foe && foeAxis(o, A, E) === 'x') return; var sg = north(o, A), half = !foe || T.L.length === 1 ? .5 : o === T.c ? 0 : 1, dx = R.G[0] + x - Q.G[0] - besides(A, E, Q), side = 1 - ss(.95, 1.25, Math.abs(dx) / (R.half + Q.half)); y += Math.max(0, high(R, Q) - (R.G[1] - Q.G[1]) * sg) * half * side * sg * w; }); return [x, y];
+  var x = besides(o, E, R), y = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (foe && foeAxis(o, A, E) === 'x') return; var sg = north(o, A), half = !foe || T.L.length === 1 ? .5 : o === T.c ? 0 : 1, dx = R.G[0] + x - Q.G[0] - besides(A, E, Q), side = 1 - ss(1.1, 1.4, Math.abs(dx) / (R.half + Q.half)); y += Math.max(0, high(R, Q) - (R.G[1] - Q.G[1]) * sg) * half * side * sg * w; }); return [x, y];
 }
 function army(c, o, E) {
   var R = rank(o, E), B = R.B, H = R.H, G = R.G, f = R.f, cav = R.cav, run = R.run, kf = R.kf, dir = R.dir, per = R.per, gx2 = R.gx, L = o._lk || (o._lk = looks(o)), sunk = R.sunk, i; if (!B.length || sunk <= .02) return;

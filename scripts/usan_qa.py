@@ -2348,7 +2348,7 @@ async def view_spec(pw, args, R, base, pg):
 
 
 async def troop_spec(pw, args, R, base, pg):
-    """M07 움직임. 전투와 행군마다 병사의 자리를 1초에 30장씩 2초 동안 읽어 끼임·떨림·튐을 잰다. --spec 은 장면마다 맞붙은 때만"""
+    """M07 움직임. 전투와 행군마다 병사의 자리를 1초에 30장씩 3초 동안 읽어 끼임·떨림·튐을 잰다. --spec 은 장면마다 맞붙은 때만"""
     bad, yel, n, men = await TROOP.page_scan(pw, base, pg['path'], args.chrome, quick=args.spec)
     if bad or yel or n:
         R.add('규격', RED if bad else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']), 'M07 병사가 끼거나 떨거나 튐 %d곳' % len(bad) if bad else 'M07 병사의 자리를 읽지 못함 %d건' % len(yel) if yel else 'M07 병사 대열: %d곳에서 병사 %s명, 끼임·떨림·튐 0' % (n, format(men, ',')), '자리와 간격은 assets/usan-world/troops.js 가 정합니다. 처방은 docs/USAN_STEADY.md 8절.', bad or yel)

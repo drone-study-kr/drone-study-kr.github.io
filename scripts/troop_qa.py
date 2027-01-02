@@ -10,9 +10,9 @@
 코드
   ① 병사를 그리는 지도는 공용 모듈 assets/usan-world/troops.js 를 core-v3.js 보다 먼저 부른다
   ② 병사마다 다른 박자로 빠르게 흔드는 식 Math.sin(t*5+i*1.7) 이 없다(초당 0.4번 넘는 것)
-움직임(지도가 스스로 적는 병사의 화면 자리 __TROOPS 로 잰다. 카메라를 세우고 1초에 30장씩 2초를 잰다)
+움직임(지도가 스스로 적는 병사의 화면 자리 __TROOPS 로 잰다. 카메라를 세우고 1초에 30장씩 3초를 잰다)
   ③ 끼임: 몸통이 겹친 병사 0명(적과도, 제 편과도)
-  ④ 떨림: 제 부대와 다르게 앞뒤로 흔들리는 병사 0명(둘레 21장의 평균 움직임을 뺀 나머지 0.15px 이상이 1초에 0.7번 넘게 오감)
+  ④ 떨림: 제 부대와 다르게 앞뒤로 흔들리는 병사 0명(둘레 21장의 평균 움직임을 뺀 나머지 0.15px 이상이 1초에 0.6번 넘게 오감)
   ⑤ 튐: 한 장의 움직임이 둘레 9장의 평균에서 4px 넘게 벗어나지 않음(순간 이동)
 usan_qa.py 가 이 파일을 불러 --spec 과 전편 검사에 함께 쓴다."""
 import argparse, asyncio, collections, glob, json, math, os, re, sys
@@ -72,7 +72,7 @@ def judge(F):
             if abs(e) > SHAKE:
                 n += bool(s and sg(e) != s)
                 s = sg(e)
-        return n / max(.5, (len(v) - 2 * half) / 30)
+        return n / max(.5, (len(v) - 2 * half) / 30) if n > 2 else 0      # 두 번까지는 다가섰다 멈추는 한 번의 움직임이다
     for (u, _), d in step.items():
         ks = sorted(d)
         if len(ks) < 36:
@@ -80,7 +80,7 @@ def judge(F):
         for i, k in enumerate(ks):
             near = [d[x] for x in ks[max(0, i - 4):i + 5]]
             jump = max(jump, math.hypot(d[k][0] - sum(x[0] for x in near) / len(near), d[k][1] - sum(x[1] for x in near) / len(near)))
-        shake += max(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]) for ax in (0, 1)) >= 1.4 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
+        shake += max(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]) for ax in (0, 1)) >= 1.2 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
     foe, ally = set(), set()
     live = [q for q in (F[len(F) // 2] if F else []) if q[5] > .5 and not q[8]]
     for i, q in enumerate(live):
@@ -102,7 +102,7 @@ HOOK = """() => { if (window.__tq) return; const cv = document.createElement('ca
     const s = window.USAN_STAGE, f = s && s.draw; if (f && !f.__w) { s.draw = function (c, E) { Q.E = E; return f.call(s, c, E); }; s.draw.__w = 1; s.draw.alx = f.alx; Q.sd = f; } };
   Q.sweep = (p, dur, n) => { const k = Q.kind(), R = [], r3 = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v; for (let i = 0; i < n; i++) { const q = p + i / 30 * 100 / dur, t = 20 + i / 30; let L = window.__TROOPS = [];
       try { if (k === 'show') L = EXPLORATION_GLOBE.troops(q, t);
-        else if (k === 'field') { const now = Math.max(0, ...Object.values(last).map(z => z[3])); Object.values(last).forEach(z => { if (now - z[3] > 250) return; const E = Object.create(z[2]), o = z[1], a = o.a, n0 = L.length; E.pct = q; E.T = t; cx.globalAlpha = 1; z[0].call(null, cx, o, E); o.a = a;
+        else if (k === 'field') { const now = Object.values(last).sort((a, b) => b[3] - a[3])[0]; Object.values(last).forEach(z => { if (now[3] - z[3] > 250 || now[2].st !== z[2].st) return; const E = Object.create(z[2]), o = z[1], a = o.a, n0 = L.length; E.pct = q; E.T = t; cx.globalAlpha = 1; z[0].call(null, cx, o, E); o.a = a;
             if (L.length === n0 && !window.HIST_UNITS && q > o.startPct) { const F = UsanFX, f = F.fieldFrame(o, q); for (let u = 0; u < o.count; u += 1) { const m = F.fieldMan(o, u, q, f.m, f.mv, t, {}), P = E.at(m.x, m.z); L.push([o.i, u, P[0], P[1], .8 * o.size * E.s, 1, m.yaw, o.unit === 'cavalry' ? 1 : 0, m.fall > .05 ? 1 : 0, o.color]); } } }); }
         else if (k === 'stage' && Q.E && Q.sd) { const G = USAN_DGATE, st = G.state, s0 = st(), E = Object.create(Q.E); E.t = t; E.qaPct = q; G.state = () => Object.assign({}, s0, { pct: q }); try { cx.globalAlpha = 1; Q.sd.call(USAN_STAGE, cx, E); } finally { G.state = st; } }
       } catch (e) { Q.err = String(e && e.stack || e).slice(0, 300); } R.push(L.map(z => z.map(r3))); } window.__TROOPS = null; return R; }; }"""
@@ -172,7 +172,7 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
                 await p.wait_for_timeout(700)
                 await p.evaluate('__tq.hook()')
                 await p.wait_for_timeout(900)
-                F = await p.evaluate('a => __tq.sweep(a[0], a[1], 60)', [q, dur])
+                F = await p.evaluate('a => __tq.sweep(a[0], a[1], 90)', [q, dur])
                 r = judge(F)
                 n, men = n + 1, men + r['men']
                 x = faults(r)
@@ -188,7 +188,7 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
             for q in (34, 62) if quick else (12, 27, 34, 45, 52, 62, 68, 80):
                 await p.evaluate('q => __qf.seek(q)', q)
                 await p.wait_for_timeout(500)
-                r = judge(await p.evaluate('q => __tq.sweep(q, 40, 60)', q))
+                r = judge(await p.evaluate('q => __tq.sweep(q, 40, 90)', q))
                 x = faults(r) + ([] if r['men'] else ['병사를 그리지 않음'])
                 n, men, bad = n + 1, men + r['men'], bad + (['야전 모듈 %s%%: %s' % (q, ' · '.join(x))] if x else [])
                 if log:
@@ -202,10 +202,10 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
 
 def selftest():
     man = lambda a, i, x, y, col='red', al=1: [a, i, x, y, 20, al, 0, 0, 0, col]
-    grid = lambda f: [[man(0, i, 100 + i * 12 + f(i, k), 100) for i in range(5)] + [man(1, i, 100 + i * 12 + f(i, k), 110, 'blue') for i in range(5)] for k in range(60)]
+    grid = lambda f: [[man(0, i, 100 + i * 12 + f(i, k), 100) for i in range(5)] + [man(1, i, 100 + i * 12 + f(i, k), 110, 'blue') for i in range(5)] for k in range(90)]
     ok = lambda i, k: k * .8 + 1.5 * math.sin(2 * math.pi * .17 * k / 30)
     far = [[q if q[0] == 0 else man(1, q[1], q[2], q[3] - 9, 'blue') for q in fr] for fr in grid(ok)]
-    cases = [('정상', grid(ok), []), ('제각각 흔들기', grid(lambda i, k: 2 * math.sin(k / 30 * 9 + i * 1.9)), ['떠는']), ('걸어가며 흔들기', grid(lambda i, k: k + 3.4 * math.sin(k / 30 * 5 + i * 1.9)), ['떠는']), ('길을 돌아가기', [[man(0, i, 100 + i * 30 + 60 * math.sin(k / 40), 100 + 60 * math.cos(k / 40)) for i in range(5)] for k in range(60)], []), ('적과 겹침', far, ['적과']), ('제 편 겹침', [[man(0, i, 100 + i * 5, 100) for i in range(5)] for _ in range(60)], ['제 편']), ('순간 이동', grid(lambda i, k: 40 if k > 20 else 0), ['튐'])]
+    cases = [('정상', grid(ok), []), ('제각각 흔들기', grid(lambda i, k: 2 * math.sin(k / 30 * 9 + i * 1.9)), ['떠는']), ('걸어가며 흔들기', grid(lambda i, k: k + 3.4 * math.sin(k / 30 * 5 + i * 1.9)), ['떠는']), ('길을 돌아가기', [[man(0, i, 100 + i * 30 + 60 * math.sin(k / 40), 100 + 60 * math.cos(k / 40)) for i in range(5)] for k in range(90)], []), ('적과 겹침', far, ['적과']), ('제 편 겹침', [[man(0, i, 100 + i * 5, 100) for i in range(5)] for _ in range(90)], ['제 편']), ('순간 이동', grid(lambda i, k: 40 if k > 20 else 0), ['튐'])]
     fail = [n for n, F, w in cases if len(faults(judge(F))) < len(w) or any(not any(y in x for x in faults(judge(F))) for y in w) or (not w and faults(judge(F)))]
     fail += [n for n, js, w in (('흔드는 식', 'x+=Math.sin(t*5+u*1.9)*gp; y+=Math.sin(E.T * 5 + i * 1.7)*H;', 2), ('느린 너울', 'Math.sin(t*1.7+s*2)+Math.sin(T * 4 - j)', 0)) if len(shaky(js)) != w]
     print('M07 자가 점검 %s' % ('실패: ' + ', '.join(fail) if fail else '통과 (%d종)' % (len(cases) + 2)))
