@@ -1107,8 +1107,16 @@
    "new": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
    "prev": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
    "reason": "최신 main(위인 초상화, 다음 지도 묶음 1)과 합친 뒤 다시 잠금. 더한 것은 B01~B07 · A07 뿐"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 23:55:59 KST",
+   "changes": [],
+   "new": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
+   "prev": "814056a48ffb9c81566aa9d1f059e952dd81fd77eb4de6bf9607bcef06302944",
+   "reason": "최신 main 과 합친 뒤 다시 잠금. 더한 것은 B01~B07 · A07 뿐"
   }
  ],
- "updated_at": "2027-01-02 23:21:32 KST",
+ "updated_at": "2027-01-02 23:55:59 KST",
  "version": 1
 }
