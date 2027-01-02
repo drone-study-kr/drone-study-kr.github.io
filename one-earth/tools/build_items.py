@@ -6,6 +6,7 @@
   그림/미술  one-earth/data/art.json(사람의 확인이 필요한 새 글) · 100대 발명의 동굴 벽화
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
+             갈래(subCategory 육상전·해전·공중전), 3D 장면(d3), 대표 전투(star)는 이 파일의 '전투의 갈래'에 적는다
   과학       100대 발명 · 전기의 밤 · 훈민정음
   탐험       내 연표의 항해 · 인류 최초의 대양 횡단 · 인류 대이동 · 등반의 역사
 나오는 파일: one-earth/data/items.json(좌표 메타) · text-<언어>.json(제목, 때, 곳, 설명). 칸의 뜻은 one-earth/SCHEMA.md
@@ -123,6 +124,42 @@ FICTION = {'moby-dick', 'nautilus'} | {'lit-' + i for i in ('odyssey-aeaea odyss
 assert not FICTION - {b['id'] for b in rd('one-earth/data/literary.json')['items'] if b['certainty'] == 'inferred'}
 for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), fiction=int(b['id'] in FICTION), country=b.get('country'))
 
+# ───── 전투의 갈래 ───── subCategory: land 육상전 · sea 해전 · air 공중전. 모든 전투가 셋 가운데 꼭 하나다
+# 기준은 그 글이 다루는 싸움이 벌어진 곳이다. 배로 건너가 뭍에서 싸운 상륙전과 섬·항구의 공성전은 육상전, 물 위의 싸움과 해상 봉쇄·군함은 해전, 하늘에서 벌인 싸움과 폭격은 공중전
+SEAS = {'naval-' + q[0] for q in NL} | {'ev-k40', 'ev-he8b', 'ev-k76', 'ev-hc2e', 'ev-os3d', 'ev-os5b', 'ev-ts5d', 'ev-ts6b', 'her-u-boat', 'her-carrier'}   # 백강 · 기벌포(676) · 진포 · 노량 · 다르다넬스 봉쇄 · 북해 봉쇄 · 쿠안탄 · 산호해 · U보트 · 항공모함
+AIRS = {'ev-ts3a', 'ev-ts3b', 'ev-ts3c', 'ev-ts3d', 'ev-ts5a', 'ev-ts6a', 'ev-ts10b'}   # 영국 본토 항공전 넷 · 진주만 · 둘리틀 공습 · 원자폭탄 투하
+# 전투가 나오는 3D 장면(d3). 영상은 '몇 장면의 몇째 사건'으로 적고 시작하는 초는 영상의 시각표에서 셈한다(다섯 언어가 같다). 시각표를 고치면 이 파일을 다시 돌린다
+# 영상의 사건과 연도(4년 안. 항공모함은 취역한 해로 적혀 있다)와 자리(150km 안, 넷째 값이 있으면 그 안)가 맞지 않으면 멈춘다
+def film3(f):
+    if f != 'roman-empire-3d': return rd(f[:-3] + '-timeline.json')
+    s = open(os.path.join(ROOT, f + '.html'), encoding='utf-8').read(); k = 'window.__SCENE_TIMELINE||'; return json.JSONDecoder().raw_decode(s, s.index(k) + len(k))[0]
+def beats(f):
+    tl = film3(f); t, o = (tl.get('hook') or {}).get('dur', 0), {}
+    for n, c in enumerate(tl['scenes'], 1):
+        B, a = c['beats'], c.get('intro'); a = 3.2 if a is None else a; x, W = t + a, sum(b.get('w') or 1 for b in B)
+        for m, b in enumerate(B, 1): x = t + b['at'] if b.get('at') is not None else x; o[n, m] = (x, b); x += (c['dur'] - a) * (b.get('w') or 1) / W
+        t += c['dur']
+    return o
+D3 = {
+ 'ww2-3d': {'ts1c': (1, 5), 'ts1e': (1, 4), 'ts2a': (2, 2), 'ts2c': (2, 3), 'ts2d': (2, 4), 'ts3a': (2, 5), 'ts3b': (2, 5), 'ts3c': (2, 5), 'ts3d': (2, 5), 'ts4a': (4, 1), 'ts4b': (4, 2), 'ts4c': (4, 3), 'ts4d': (4, 4), 'ts5a': (5, 2), 'ts5c': (5, 3), 'ts6a': (6, 1), 'ts6b': (6, 2), 'her-carrier': (6, 4, 320), 'ts7a': (7, 2), 'ts7b': (7, 2), 'ts7c': (7, 4), 'ts7e': (7, 5), 'ts8a': (9, 1), 'ts8b': (9, 1), 'ts8c': (9, 1), 'her-longues-battery': (9, 1), 'ts8e': (9, 4), 'ts9c': (10, 4), 'ts10b': (10, 6)},
+ 'ww1-3d': {'os1a': (1, 2), 'os2a': (3, 1), 'os2b': (3, 3), 'os2c': (3, 2), 'os2d': (3, 5, 300), 'os3a': (5, 3), 'os3c': (6, 3), 'os4a': (7, 1), 'os4b': (7, 3), 'her-mark1-tank': (7, 4), 'os4c': (6, 4, 160), 'her-u-boat': (8, 2, 1700), 'os7b': (10, 1), 'os7c': (10, 2)},   # U보트는 같은 일(1917년 무제한 잠수함전)을 대서양에서 보여 준다
+ 'korea-3d': {'k19': (2, 1), 'he1a': (2, 2), 'k25': (2, 3), 'he2b': (2, 4), 'he3b': (2, 6), 'he4a': (3, 1), 'he5a': (3, 2), 'he6a': (3, 3), 'he6b': (3, 3), 'he6c': (3, 3), 'he7a': (3, 4), 'he8b': (3, 5), 'k46': (4, 2), 'hn2c': (4, 6), 'hn4a': (5, 2), 'hn6d': (5, 4), 'k72': (5, 5), 'k73': (6, 1), 'k76': (6, 2), 'hc2a': (7, 1), 'k89': (7, 3), 'hc2c': (7, 4), 'hc2e': (7, 6), 'hc3b': (8, 1), 'k105': (8, 4), 'hc5d': (9, 5), 'hc7a': (10, 3), 'hc7b': (10, 4), 'hc7c': (10, 5), 'hc7d': (10, 6, 210), 'hc7e': (10, 7), 'hc8a': (10, 8)},
+ 'crusades-3d': {'cs1e': (1, 6), 'cs2b': (2, 2), 'cs2c': (2, 3), 'cs2d': (2, 4), 'cs2e': (2, 5), 'cs2f': (3, 2), 'cs2g': (3, 3), 'cs3b': (4, 1), 'cs3c': (4, 4), 'cs3e': (5, 4), 'cs4b': (6, 1), 'her-trebuchet': (6, 3), 'cs4c': (6, 5), 'cs5b': (7, 2), 'cs5c': (7, 3), 'cs6a': (8, 1), 'cs6c': (9, 2), 'cs6d': (9, 6), 'cs6e': (9, 7), 'cs7a': (10, 3)},
+ 'roman-empire-3d': {'rs1b': (1, 2, 180), 'rs1c': (1, 3), 'rs1d': (1, 4), 'rs2a': (1, 6), 'rs2b': (2, 2), 'rs2c': (2, 3), 'rs2d': (2, 4), 'rs2e': (2, 5), 'rs3a': (3, 1), 'rs3b': (3, 2), 'rs3c': (3, 3), 'rs3d': (3, 4), 'rs4d': (4, 4), 'rs5d': (5, 4), 'rs6b': (6, 2), 'rs6c': (6, 3), 'rs6d': (6, 4), 'rs7a': (7, 1), 'rs8b': (8, 2), 'rs9a': (9, 1), 'rs9b': (9, 2), 'rs9c': (9, 3), 'rs9d': (9, 4), 'rs9e': (9, 5)}}   # 베이(rs1b)는 내 연표의 좌표(42.9, 10.7)가 영상의 자리(42.02, 12.40)와 170km 다르다. 좌표는 사람의 승인을 받아 고친다
+WAR = {(2, 3), (6, 4), (7, 2), (9, 1)}   # 2차 세계대전 3D 에서 War Engine 무대가 서는 사건(덩케르크 · 미드웨이 · 스탈린그라드 · 노르망디). 울트라에서만 나오므로 그렇게 연다
+SAME = {'naval-' + q[0] for q in NL} | {'ev-as4a', 'ev-as6b', 'ev-as7a', 'ev-xs1a'}   # 여는 작품(h)의 그 장면이 곧 3D 무대인 것: 12대 해전, 티레 · 가우가멜라 · 페르세폴리스, 1453년 공성전
+# 대표 전투(star). 이 차례로 늘어선다. 모두 3D 장면이 있어야 한다
+STAR = ['ev-ts8b', 'ev-rs2e', 'ev-as6b', 'ev-as4a', 'ev-rs2c', 'ev-cs2f', 'ev-xs1a', 'ev-he4a', 'ev-hn4a', 'ev-hc2c', 'ev-ts2c', 'ev-ts7b', 'ev-hc7c'] + ['naval-' + q[0] for q in NL] + ['ev-ts3d', 'ev-ts5a', 'ev-ts6a']
+BAT = {q[0]['id']: q[0] for q in ITEMS if q[0]['category'] == 'battle'}; assert not SEAS & AIRS and not (SEAS | AIRS | SAME | set(STAR)) - BAT.keys(), (SEAS | AIRS | SAME | set(STAR)) - BAT.keys()
+for i, it in BAT.items(): it['subCategory'] = 'sea' if i in SEAS else 'air' if i in AIRS else 'land'
+for i in SAME: BAT[i]['d3'] = BAT[i]['h']
+for f, M in D3.items():
+    bt = beats(f)
+    for i, v in M.items():
+        it = BAT[i if i[:4] == 'her-' else 'ev-' + i]; s, b = bt[v[:2]]; (lon, lat), y = b['pin'], math.radians(it['lat']); km = 111.2 * math.hypot((lon - it['lon']) * math.cos(y), lat - it['lat'])
+        assert 'd3' not in it and abs(b['year'] - it['year']) <= 4 and km <= (v[2] if len(v) > 2 else 150), (f, i, v, b['year'], it['year'], round(km)); it['d3'] = '%s.html?t=%.1f' % (f, math.ceil(s * 10 + .5) / 10) + ('&gfx=ultra' if f == 'ww2-3d' and v[:2] in WAR else '')
+for n, i in enumerate(STAR, 1): assert BAT[i].get('d3'), i; BAT[i]['star'] = n
+
 ITEMS.sort(key=lambda q: (q[0]['year'], q[0]['id'])); out = {}
 out['items.json'] = '{"_":"one-earth/tools/build_items.py 가 만든다. 손으로 고치지 않는다","schema":"usannote.place/1","items":[\n' + ',\n'.join(json.dumps(q[0], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n]}\n'
 for n, l in enumerate(LANG): out['text-%s.json' % l] = '{\n' + ',\n'.join(json.dumps(q[0]['id']) + ':' + json.dumps([q[1][n], q[2][n], q[3][n], q[4][n]], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n}\n'
@@ -132,4 +169,4 @@ for f, s in out.items():
     if '--check' in sys.argv:
         if not os.path.exists(p) or open(p, encoding='utf-8').read() != s: bad += 1; print('원본과 다름: one-earth/data/' + f)
     else: open(p, 'w', encoding='utf-8').write(s)
-import collections; print(len(ITEMS), '점', dict(collections.Counter(q[0]['category'] for q in ITEMS)), len({q[0]['country'] for q in ITEMS}), '곳', dict(collections.Counter(q[0]['certainty'] for q in ITEMS))); sys.exit(1 if bad else 0)
+import collections; print(len(ITEMS), '점', dict(collections.Counter(q[0]['category'] for q in ITEMS)), len({q[0]['country'] for q in ITEMS}), '곳', dict(collections.Counter(q[0]['certainty'] for q in ITEMS)), '전투', dict(collections.Counter(i['subCategory'] for i in BAT.values())), '3D 장면', sum('d3' in i for i in BAT.values()), '대표', len(STAR)); sys.exit(1 if bad else 0)

@@ -2,24 +2,24 @@
 """One Earth 박물관 검사. 저장소 맨 위에서: python3 one-earth/tools/qa.py [--shots]   하나라도 어긋나면 1 로 끝난다
 세 화면(390×844 · 844×390 · 1440×900) × 5개국어에서 처음 화면, 카테고리 7개, 나라 창, 모형 카드, ⚙ 패널의 겹침 · 잘림 · 가로 넘침 · JS 오류 · 4xx 를 재고,
 카메라가 닿기 전에 카드가 먼저 뜨지 않는지, 배지 셋과 지구본 색 셋을 보고,
-실제 마우스와 터치로 두 방향 탐색, 확대, 모형 돌리기, 뒤로 가기를 해 본다. 524점의 카드와 79곳의 목록은 언어마다 모두 열어 본다. --shots 는 captures/ 의 그림도 다시 찍는다"""
+실제 마우스와 터치로 두 방향 탐색, 확대, 모형 돌리기, 뒤로 가기를 해 본다. 524점의 카드와 79곳의 목록은 언어마다 모두 열어 본다. 전투의 갈래 셋과 대표 전투 28곳, 3D 장면으로 가는 시각도 본다. --shots 는 captures/ 의 그림도 다시 찍는다"""
 import functools, http.server, io, json, os, sys, threading
 from PIL import Image
 from playwright.sync_api import sync_playwright
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); CAP = os.path.join(ROOT, 'one-earth/captures'); SHOT = '--shots' in sys.argv
 class Hd(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
-srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Hd, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
+srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Hd, directory=ROOT)); srv.handle_error = lambda *x: None; threading.Thread(target=srv.serve_forever, daemon=True).start()
 URL = f'http://127.0.0.1:{srv.server_port}/one-earth/'; LANGS = ('ko', 'en', 'ja', 'zh-TW', 'zh-CN'); CATS = ('', 'heritage', 'art', 'literature', 'battle', 'science', 'exploration'); bad, n = [], 0
 def ok(name, v, info=''):
     global n; n += 1; print(('  ✓ ' if v else '  ✗ ') + name + (f'  [{info}]' if info not in ('', [], None) else ''), flush=True)
     if not v: bad.append(name)
 # 겹침: 화면에 떠 있는 것끼리 1px 넘게 포개진 짝. 잘림: 글이 제 상자보다 긴 것(밀어서 보는 줄은 그 안의 낱칸만 잰다)
 MEASURE = """()=>{const seen=e=>{for(let x=e;x&&x!==document.documentElement;x=x.parentElement){const c=getComputedStyle(x);if(x.hidden||c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}const r=e.getBoundingClientRect();return r.width>0&&r.height>0},q=s=>[...document.querySelectorAll(s)].filter(seen);
-const P=[...q('#home'),...q('#h1'),...q('#sub'),...q('.usn-find-b'),...q('.usn-gear-b'),...q('#cats'),...q('#lands'),...q('#hint'),...q('.pane'),...q('.usn-wm'),...q('.lb'),...q('#aT'),...q('#aM')],o=[],R=e=>{const r=e.getBoundingClientRect();if(e.id==='cats'||e.id==='lands'){const k=[...e.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.right>r.left&&b.left<r.right&&b.bottom>r.top&&b.top<r.bottom);return {left:Math.max(r.left,Math.min(...k.map(b=>b.left))),right:Math.min(r.right,Math.max(...k.map(b=>b.right))),top:Math.max(r.top,Math.min(...k.map(b=>b.top))),bottom:Math.min(r.bottom,Math.max(...k.map(b=>b.bottom)))}}return r},nm=e=>e.id||e.textContent.trim().slice(0,18)||e.className;
+const P=[...q('#home'),...q('#h1'),...q('#sub'),...q('.usn-find-b'),...q('.usn-gear-b'),...q('#cats'),...q('#modes'),...q('#lands'),...q('#hint'),...q('.pane'),...q('.usn-wm'),...q('.lb'),...q('#aT'),...q('#aM')],o=[],R=e=>{const r=e.getBoundingClientRect();if(e.id==='cats'||e.id==='modes'||e.id==='lands'){const k=[...e.querySelectorAll('button')].map(b=>b.getBoundingClientRect()).filter(b=>b.right>r.left&&b.left<r.right&&b.bottom>r.top&&b.top<r.bottom);return {left:Math.max(r.left,Math.min(...k.map(b=>b.left))),right:Math.min(r.right,Math.max(...k.map(b=>b.right))),top:Math.max(r.top,Math.min(...k.map(b=>b.top))),bottom:Math.min(r.bottom,Math.max(...k.map(b=>b.bottom)))}}return r},nm=e=>e.id||e.textContent.trim().slice(0,18)||e.className;
 for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i].contains(P[j])||P[j].contains(P[i]))continue;const a=R(P[i]),b=R(P[j]),w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>1&&h>1)o.push(nm(P[i])+' × '+nm(P[j])+' '+Math.round(w)+'×'+Math.round(h))}
 const inner=[['#cB>*:not(img)','#cB'],['#cA>*','#cA'],['.ph>*','.ph']];for(const [s] of inner){const L=q(s);for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=L[i].getBoundingClientRect(),b=L[j].getBoundingClientRect(),w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>1&&h>1)o.push(nm(L[i])+' × '+nm(L[j]))}}
-const cut=q('#h1,#sub,#landB span,#cE,#cM,#cW span,.land em,.chip span,.chip small,.land span,.land small,.lb span,.lb small,#sT,#sS,#cT,#cY,#cD,#cG span,#cC,#cO,.it b,.it span,.it em,.oe-pan button,.oe-pan b').filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||['H1','H2'].includes(e.tagName)&&e.scrollWidth>e.clientWidth+1).map(nm).concat(q('.lb').filter(e=>{const k=[...e.children].filter(seen).pop().getBoundingClientRect(),z=e.getBoundingClientRect();return k.right>z.right-4}).map(nm));
+const cut=q('#h1,#sub,#landB span,#cE,#cM,#cW span,.land em,.chip span,.chip small,.star,#cH,.land span,.land small,.lb span,.lb small,#sT,#sS,#cT,#cY,#cD,#cG span,#cC,#cO,.it b,.it span,.it em,.oe-pan button,.oe-pan b').filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline'||['H1','H2'].includes(e.tagName)&&e.scrollWidth>e.clientWidth+1).map(nm).concat(q('.lb').filter(e=>{const k=[...e.children].filter(seen).pop().getBoundingClientRect(),z=e.getBoundingClientRect();return k.right>z.right-4}).map(nm));
 const out=q('#aT,#aM,#landB,#h1,#sub,.pane,#hint,.lb,.usn-wm,.usn-gear-b').filter(e=>{const r=e.getBoundingClientRect();return r.left<-1||r.top<-1||r.right>innerWidth+1||r.bottom>innerHeight+1}).map(nm);
 return {o,cut,out,x:document.documentElement.scrollWidth-innerWidth,lb:q('.lb').length}}"""
 def clean(r): return not r['o'] and not r['cut'] and not r['out'] and r['x'] <= 0
@@ -126,6 +126,30 @@ with sync_playwright() as p:
     ok('고른 모형도 1~2회', all(1 <= q[1] <= 2 for q in N), ' '.join(f'{q[0]}:{q[1]}' for q in N)); ok('모형의 밑면 한가운데가 항목의 위도 · 경도에 있다(오차 0.01도 안, 땅 높이)', all(q[2] < .01 and abs(q[3] - 1) < 1e-4 for q in N), max(round(q[2], 5) for q in N)); ok('오류 0', not pg.errs, pg.errs[:3])
     if SHOT: json.dump({'batch': {'draws': 2, 'tris': round(s['tris']), 'models': 12}, 'near': {q[0]: {'draws': q[1], 'tris': round(q[4])} for q in N}}, open(os.path.join(CAP, 'stats.json'), 'w'), indent=1)
     pg.context.close()
+
+    print('\n■ 전투의 갈래와 대표 전투')
+    for w, h, touch in ((1440, 900, False), (390, 844, True), (844, 390, True)):
+        pg = page(w, h, 'lang=ko&cat=battle', touch); R = []
+        for l in LANGS:
+            pg.evaluate('l=>OE.lang(l)', l); pg.wait_for_timeout(300); z = pg.evaluate("[...document.querySelectorAll('#modes .chip small')].map(e=>+e.textContent)"); R.append([l, z]) if z != [192, 163, 22, 7] else None
+            for m in ('land', 'sea', 'air'):
+                pg.evaluate('m=>OE.mode(m)', m); rest(pg); r = pg.evaluate(MEASURE); v = pg.evaluate("m=>OE.items.every(x=>x.vis===(x.category==='battle'&&x.subCategory===m))&&[...document.querySelectorAll('#modes .star')].every(b=>OE.by[b.dataset.i].subCategory===m)&&new URLSearchParams(location.search).get('mode')===m", m); (R.append([l, m, why(r), v]) if not (clean(r) and v) else None)
+            pg.evaluate("OE.mode('')")
+        ok(f'{w}×{h} 갈래 칩의 수(192 · 163 · 22 · 7)와 걸러진 핀, 겹침 · 잘림 0, 5개국어', not R, R[:2]); R = []; pg.evaluate("OE.lang('ko')"); pg.wait_for_timeout(300); rest(pg)
+        if w == 390: ok('휴대폰에서 갈래 칩 넷이 한눈에 보인다', pg.evaluate("document.querySelectorAll('#modes .chip')[3].getBoundingClientRect().right<=innerWidth"))
+        shot(pg, f'{w}x{h}-7-battle-modes.jpg')
+        for i in pg.evaluate("[...document.querySelectorAll('#modes .star')].map(b=>b.dataset.i)"):
+            pg.evaluate("i=>document.querySelector('.star[data-i=\"'+i+'\"]').click()", i); pg.wait_for_timeout(200); pg.wait_for_function('OE.idle()', timeout=60000); r = pg.evaluate(MEASURE); z = pg.evaluate("i=>{const x=OE.by[i],c=OE.G.pose,a=document.getElementById('cO').getAttribute('href');return Math.hypot(c.lat-x.lat,c.lon-x.lon)<.01&&c.d<.31&&a.startsWith('../'+x.d3)&&OE.S.list.length===28}", i); (R.append([i, why(r), z]) if not (clean(r) and z) else None)
+            if i == 'ev-ts8b': shot(pg, f'{w}x{h}-8-battle-normandy.jpg')
+        ok(f'{w}×{h} 대표 전투 28곳: 그 자리로 다가가고 3D 장면 단추가 나온다', not R, R[:2]); ok('오류 0', not pg.errs, pg.errs[:3]); pg.context.close()
+    pg = page(1440, 900, 'lang=ko&mode=air'); ok('?mode=air 주소로 바로 열린다', pg.evaluate("OE.S.cat==='battle'&&OE.S.mode==='air'&&OE.items.filter(x=>x.vis).length===7")); pg.evaluate("OE.land('GB','battle')"); rest(pg); ok('나라 창에도 갈래가 이어진다(영국의 공중전 4점)', pg.evaluate("OE.S.list.length===4&&OE.S.list.every(x=>x.subCategory==='air')") and pg.inner_text('#sS').startswith('공중전 4점'), pg.inner_text('#sS')); pg.evaluate("OE.cat('art')"); ok('다른 카테고리로 가면 둘째 줄이 사라진다', not pg.is_visible('#modes') and 'mode=' not in pg.url); pg.context.close()
+    # 3D 장면이 시작하는 초(build_items.py 가 셈한 것)가 영상이 스스로 잰 시각과 같은지
+    c = b.new_context(viewport={'width': 960, 'height': 600}); c.route(lambda u: '127.0.0.1' not in u and not u.startswith('blob:'), lambda r: r.fulfill(status=200, content_type='text/javascript', body='')); R, k = [], 0; D = json.load(open(os.path.join(ROOT, 'one-earth/data/items.json')))['items']
+    for f in sorted({x['d3'].split('?t=')[0] for x in D if '?t=' in x.get('d3', '')}):
+        pg = c.new_page(); pg.goto(URL.replace('one-earth/', '') + f + '?lang=ko', wait_until='domcontentloaded'); pg.wait_for_function('window.__INFO&&__INFO.scenes', timeout=90000); S = [q for s in pg.evaluate('__INFO.scenes.map(s=>s.beats.map(q=>q.start))') for q in s]; pg.close()
+        for x in D:
+            if x.get('d3', '').startswith(f + '?t='): k += 1; t = float(x['d3'].split('t=')[1].split('&')[0]); (R.append([x['id'], t]) if not any(0 <= t - q < .2 for q in S) else None)
+    ok(f'3D 영상으로 가는 {k}점이 모두 그 사건이 시작하는 시각에 닿는다', k and not R, R[:3]); c.close()
 
     print('\n■ 마우스(PC)'); pg = page(1440, 900, 'lang=ko'); pg.click('#cats .chip:nth-child(5)'); rest(pg); ok('칩 → 전투만 남고 나라 목록의 수도 바뀐다', pg.evaluate("OE.S.cat==='battle'&&[...document.querySelectorAll('.land small')].reduce((a,e)=>a+ +e.textContent,0)>=OE.items.filter(x=>x.category==='battle').length")); pg.click('.land[data-c=TR]'); rest(pg); ok('카테고리 → 나라: 튀르키예의 전투만', pg.evaluate("OE.S.land==='TR'&&OE.S.list.length>3&&OE.S.list.every(x=>x.country==='TR'&&x.category==='battle')"))
     pg.click('#sF .chip:first-child'); pg.wait_for_timeout(400); ok('창 안의 전체 칩 → 그 나라의 전 항목', pg.evaluate("OE.S.list.length===OE.items.filter(x=>x.country==='TR').length")); pg.keyboard.press('Escape'); rest(pg); ok('Esc 로 닫힌다', not pg.is_visible('#sheet')); pg.click('#cats .chip:first-child'); rest(pg)
