@@ -191,7 +191,7 @@
 | 첫 글자 | 분야 | 번호 | 검사 명령 |
 |---|---|---|---|
 | H | 홈과 로딩 화면 | 01~11 | `python3 scripts/usan_qa.py --local --spec` |
-| C | 작품 색과 인트로·아웃트로 색 | 01 | `python3 scripts/usan_qa.py --local --spec` |
+| C | 작품 색과 인트로·아웃트로 색, 영상·쇼츠·썸네일 색 | 01~02 | `python3 scripts/usan_qa.py --local --spec`. 완성한 썸네일·쇼츠는 `python3 tools/visual-identity/vi_qa.py --work <작품> --thumb <그림> --video <영상>` |
 | M | 지도 위의 배, 병사, 유적, 이동 경로, 해안선 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. M05는 `python3 scripts/route_qa.py --only <파일 이름>`, `--timeline`(좌표)과 `--spec`에도 들어 있다. M06은 `--timeline`과 `--spec`에 들어 있다 |
 | S | 화면 조작과 배치 | 01~40 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29, FPV가 있는 지도의 S39는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다. S38은 `python3 scripts/view_qa.py --only <파일 이름>`, `--spec`에는 홈과 대표 3편이 들어 있다. S40은 `--only exploration-map`, `--only roman-empire-map`과 `--spec`에 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
@@ -216,6 +216,7 @@
 | H10 | 홈(`index.html`) 모서리는 네 값만 쓴다: 카드·창·목록 상자·사진 `12px`, 버튼·입력·누르는 줄 `8px`, 칩·배지와 알약 모양 단추 `999px`, 원형 아이콘 `50%`. 7~18px 사이의 다른 값은 0건이다. 색 띠와 화면 폭을 채우는 요소의 `0`은 그대로 둔다. 로고와 머리글 `⚙` 묶음(H04·S26), 20px 이상인 대표 배너와 큰 팝업은 이 규격에 넣지 않는다 |
 | H11 | 🔴 로딩 화면 번짐 0건: `usannote-loader.js`를 부르는 모든 쪽에서 ① 로딩 화면의 `0·1`에 테두리가 없고 색은 장르 색이다(쪽의 `svg{stroke…}`가 번져 눈알이나 얼룩처럼 보이면 불합격) ② 우산, 시계, 숫자를 움직일 때 `svg`가 아니라 그것을 담은 상자를 움직인다. 새 작품은 파일만 있으면 저절로 검사한다 |
 | C01 | 🔴 작품마다 색은 하나다. `assets/theme-map.json` 한 곳에서 정하고, 홈 카드·탭, 로딩 화면, 404, 인트로·아웃트로 영상(`usannote_` 파일 이름의 navy·burgundy·purple·teal·green·gold)이 모두 그 색을 쓴다. navy `#56779B` 메인·세계사 / burgundy `#A3625A` 전쟁사·제국 / purple `#84709A` 종교·문명·우주·천문 / teal `#46858C` 과학·기술·해양 / green `#5C8468` 자연·생명·지구 / gold `#A67C1A` 경제사·3D 명작관·특별편. 홈 탭: 세계사 navy, 전쟁사 burgundy, 종교·문명과 과학·우주 purple, 경제사와 3D 명작관 gold. 홈 우산 안쪽은 탭 색 60%, 전체 탭은 딥 네이비. 작품을 더하거나 색을 바꾸면 `theme-map.json`과 `usan_qa.py`의 `CLIP`을 함께 고치고 `theme-map.json`의 `?v=`를 올린다. 어긋나면 푸시하지 않는다 |
+| C02 | 🔴 영상·쇼츠·썸네일의 색과 자리(`tools/visual-identity/`). ① 색의 원본은 `assets/theme-map.json`의 6색뿐이고 새 HEX를 적지 않는다. 짝꿍 포인트 색(페일 스카이·더스티 로즈·소프트 라벤더·페일 아쿠아·세이지·골드)은 카테고리 색의 밝기만 올려 `vi.py`가 셈한다. ② 포인트 색은 위쪽 `카테고리 · EPISODE 번호`, 제목 아래 얇은 구분선, 핵심 배지(한 장면에 하나) 세 곳에만 쓴다. 본 제목은 아이보리나 화이트다. ③ 재생 바에는 지금 작품의 카테고리 색과 같은 구간을 두지 않는다. ④ 쇼츠 `1080×1920`: 지도 칸 448~1456(1.105배), 자막 40~54px·아래 끝 1400, 글은 앱 단추를 비킨 자리(84, 225)~(891, 1515) 안. 장식과 입자를 더하지 않는다. ⑤ 내보내기 전에 `vi_qa.py`로 썸네일↔영상 색, 자막 대비 4.5:1, UI 가림, 글자 잘림을 본다. 로딩 화면은 이 규격에 넣지 않는다(3장의 잠금) |
 | M01 | 지도와 3D 영상 지도: 육지 위의 배 0척. 나일강처럼 강을 다니는 배와 실제로 배를 육지로 옮긴 사건은 예외 |
 | M02 | 지도와 3D 영상 지도: 바다 위의 병사 0명 |
 | M03 | 유적은 실제 위치에 작게: `390×844`에서 건물 12px, 배 84px 안에 서고 크기는 84px 이하 |

@@ -89,6 +89,7 @@ SPEC = {
     'H10': ('홈 모서리: 카드 12px, 버튼·입력 8px, 칩·배지 999px, 원형 아이콘 50%. 7~18px 예외 0', r'^H10'),
     'H11': ('로딩 화면 전편: 쪽의 스타일이 번지지 않음(0·1 에 테두리 0, 눈알·얼룩 0), 움직이는 것은 svg 가 아니라 그것을 담은 상자', r'^H11'),
     'C01': ('작품 색 = 인트로·아웃트로 색: theme-map.json, 홈 카드, 404, 작품 화면, usannote_ 영상 파일 이름', r'^C01'),
+    'C02': ('영상·쇼츠·썸네일 색: theme-map.json 6색과 거기서 셈한 짝꿍 색만(임의 HEX 0), 재생 바에 그 작품의 색 0, 본 제목 아이보리, 쇼츠 지도·자막 자리(tools/visual-identity)', r'^C02'),
     'M01': ('지도와 3D 영상 지도: 육지 위의 배 0척', r'^M01'),
     'M02': ('지도와 3D 영상 지도: 바다 위의 병사 0명', r'^M02'),
     'M03': ('유적은 실제 위치에 작게(건물 12px·배 84px 안)', r'^M03'),
@@ -1744,6 +1745,18 @@ def color_spec(root, R):
         bad.append('assets/usannote-logo-live.js: 홈 우산 안쪽이 장르 색 60%가 아님')
     R.add('규격', RED if bad else GRN, '사이트 전체', 'C01 작품 색과 인트로·아웃트로 색이 어긋남 %d건 BLOCK' % len(bad) if bad else 'C01 작품 %d편의 색 = 인트로·아웃트로 6색' % len(pages),
           'assets/theme-map.json 과 scripts/usan_qa.py 의 CLIP 을 함께 고치세요. 푸시하지 않습니다.' if bad else '', bad)
+
+
+def identity_spec(root, R):
+    """C02 영상·쇼츠·썸네일의 색과 자리. 셈은 tools/visual-identity/vi.py 한 곳에 있고, 나온 그림과 영상은 같은 폴더의 vi_qa.py 가 본다"""
+    import importlib.util
+    here = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'tools', 'visual-identity')
+    sp = importlib.util.spec_from_file_location('usan_vi', os.path.join(here, 'vi.py'))
+    vi = importlib.util.module_from_spec(sp)
+    sp.loader.exec_module(vi)
+    bad = vi.static_problems(root)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'C02 영상·쇼츠 색과 자리가 규격과 다름 %d건' % len(bad) if bad else 'C02 영상·쇼츠 색 = theme-map 6색과 짝꿍 색, 재생 바 충돌 0',
+          'tools/visual-identity/spec.json 을 되돌리세요. 카테고리 색은 assets/theme-map.json 에서만 정합니다.' if bad else '', bad)
 
 
 # 🔒 승인한 로딩 화면의 지문. 사람이 대화에서 잠금을 풀라고 직접 말했을 때만 바꾼다(_backup/loader-v36-approved/ 도 함께)
@@ -5489,6 +5502,7 @@ def run(args):
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
+        identity_spec(root, R)
         axis_static(R, root)
         pwa_static(R, root)
         sign_static(R, root)
@@ -5536,6 +5550,7 @@ def run(args):
         note_static(R, root)
         loader_spec(root, R)
         color_spec(root, R)
+        identity_spec(root, R)
         axis_static(R, root)
         pwa_static(R, root)
         sign_static(R, root)
@@ -5607,6 +5622,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     # C01: 지도는 세계사에 적고 표에는 전쟁(burgundy), 스페셜은 색 값이 틀림, 점토 작품은 어디에도 없음, 작품은 다른 색 영상을 부름
     CLIP['burgundy'][2].append('bad-map'); CLIP['teal'][2].append('bad-3d')
     w('assets/theme-map.json', json.dumps(dict(categories=dict(world=dict(clip='navy', color='#56779B', band='#132336', topic='world', works=['bad-map']), sci=dict(clip='teal', color='#5C8468', band='#102428', topic='science', works=['bad-3d'])))))
+    w('tools/visual-identity/spec.json', json.dumps(dict(text=dict(title='#FF00AA', caption='#FFFFFF'), point=dict(lightness=.74, saturation=[1.3, .5]), labels={}, shorts=dict(safe=[84, 225, 891, 1515], map=[448, 1456], map_before=[448, 1360], caption=dict(bottom=1700)))))   # C02: 임의 색, 분홍 제목, 앱 제목 칸까지 내려간 자막
     w('museum/badloader.html', head % '번진 로딩' + '<!-- usannote-loader.js --><style>svg{fill:none;stroke:currentColor;stroke-width:1.8}@keyframes usl-s{to{opacity:.5}}#usLoader{color:#a8f}.usl-s svg{animation:usl-s 9s}</style><div id="usLoader"><div class="usl-s"><svg width="9" height="9"></svg></div><div class="usl-z"><svg viewBox="-.5 -.5 1 1" width="12" style="fill:currentColor"><path d="M-.2 0h.4v.3h-.4z"/></svg></div></div></body></html>')   # H11
     w('assets/S32.css', '.modal:active{background:#ff0}')
     w('assets/usannote-ask.js', 'module.exports = {AIS: [], LANGS: []};')   # S29: 주소도 링크 속성도 없는 가짜. 나쁜 쪽들은 부르지도 않는다
@@ -5698,7 +5714,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H09 화면': r'메인.*\[H09\].*한국어: 막대 bad-map: 색 #123456 ≠ #56779B.*한국어: 이름 잘림 "아주 긴 작품 이름" \d+px.*한국어: 눈금 500', 'H09 범위': r'메인.*\[H09\].*한국어: 범위 단추 높이 30px < 40px.*한국어: 범위 단추에 색 점이나 ▾ 가 없음.*한국어: 범위 항목 "통합" 높이 20px.*한국어: 범위 목록: 바깥 누르기 뒤에도 닫히지 않음', 'H09 자료': r'사이트 전체\|\[H09\].*bad-map: 기간을 찾지 못함',
             'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
-            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
+            'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'C02 임의 HEX': r'\[C02\].*임의 HEX #FF00AA', 'C02 재생 바 · 자리': r'\[C02\].*자막이 아래 안전 영역을 벗어남', 'C02 제목 색': r'\[C02\].*본 제목은 아이보리', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
             'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
@@ -5810,7 +5826,7 @@ def main():
     a.add_argument('--merge', default='', help='part_*.json 이 있는 폴더: 브라우저 검사 대신 읽어 와 리포트 하나로 합침')
     a.add_argument('--fail-on-red', action='store_true', help='심각 항목이 있으면 종료 코드 1')
     a.add_argument('--selftest', '--self-test', action='store_true')
-    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 지도와 대표 작품의 사용자 커스텀 S33~S36, 누를 때 번쩍임 S32, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
+    a.add_argument('--spec', action='store_true', help='홈·로딩 확정 규격 H01~H10, 작품 색 C01·C02, 지도 9편 재생 바 S09·S10 과 화면 틀 S15~S19, 카메라 고정 S30 과 사진·녹화 S31, 대표 작품의 S11·S16·S18·S19, 홈과 지도의 ⚙(S11·S14), 대항해시대 3D 의 S12·S13, 홈·대표 지도·대표 작품의 뒤로 가기 S23, AI로 더 묻기 S29, 지도와 대표 작품의 사용자 커스텀 S33~S36, 누를 때 번쩍임 S32, 설치·사이트맵·링크 P01~P03 만 빠르게(푸시 전). 위반이 있으면 종료 코드 1')
     a.add_argument('--events', default='', help='저장소 밖의 사건 연표 JSON 하나만 T08·T09 로 검사(브라우저 없이)')
     a.add_argument('--timeline', action='store_true', help='연표·지도 원본 자료 T03~T07 만 브라우저 없이 빠르게. 심각한 위반이 있으면 종료 코드 1')
     args = a.parse_args()
