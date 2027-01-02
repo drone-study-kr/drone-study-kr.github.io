@@ -145,14 +145,11 @@ def svg(kind):
               '<path d="M92 84q148-14 296 0v196q-148 14-296 0z" fill="url(#p)" stroke="#8d6a33" stroke-width="2"/>',
               '<g stroke="#b8954f" stroke-width="1" opacity=".55">'] + ['<path d="M92 %dq148 %d 296 0"/>' % (y, -12 + (y - 96) // 9) for y in range(96, 274, 9)] + ['<path d="M%d 80v204"/>' % x for x in range(104, 384, 14)] + ['</g>',
               '<rect x="62" y="68" width="34" height="228" rx="15" fill="url(#r)" stroke="#6e5126" stroke-width="2"/><rect x="384" y="68" width="34" height="228" rx="15" fill="url(#r)" stroke="#6e5126" stroke-width="2"/>',
-              '<g fill="none" stroke="#3c2a12" stroke-width="2.6" stroke-linecap="round">']
-        for r in range(6):
-            x = 364
-            while x > 122:
-                n = (x * 7 + r * 13) % 5
-                w.append('<path d="%s"/>' % ['M%d %dq-6 8-14 2' % (x, 108 + r * 26), 'M%d %dl-9 10' % (x, 102 + r * 26), 'M%d %dq-4-9-10 0t-9 4' % (x, 110 + r * 26), 'M%d %dq-12 2-8 10' % (x, 102 + r * 26), 'M%d %dh-8M%d %dl-5 7' % (x, 104 + r * 26, x - 2, 109 + r * 26)][n])
-                x -= 17 + n * 2
-        w += ['</g><path d="M238 100h126" stroke="#9b3a1e" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>']
+              '<g fill="#3c2a12" fill-rule="evenodd">']
+        # 실제 파피루스의 글이다: 프리스 파피루스의 한 대목 13줄(신관문자, 오른쪽에서 왼쪽으로 읽음). 출처는 hieratic-prisse.json
+        h = load('assets/heritage/tools/hieratic-prisse.json')
+        x0, y0, x1, y1 = h['box']
+        w.append('<path transform="translate(240 182) scale(.312) translate(%g %g)" d="%s"/></g>' % (-(x0 + x1) / 2, -(y0 + y1) / 2, h['d']))
     return ''.join(w) + '</svg>'
 
 
