@@ -1,0 +1,2486 @@
+{
+ "_": "scripts/build_polar_maps.py 가 assets/usan-world/polar/source/ 에서 만든다. 손으로 고치지 않는다. 합치는 법은 docs/polar/SPEC.md",
+ "schema": "usannote.place/1",
+ "items": [
+  {
+   "id": "polar-beechey-f",
+   "lat": 74.72,
+   "lon": -91.82,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1845,
+   "source": "https://canadianmysteries.ca/sites/franklin/archive/text/FranklinVictoryPoint_en.htm",
+   "certainty": "exact",
+   "t": [
+    "비치섬 겨울나기",
+    "Wintering at Beechey Island",
+    "ビーチー島での越冬",
+    "比奇島過冬",
+    "比奇岛过冬"
+   ],
+   "y": [
+    "1845년~1846년",
+    "1845–1846",
+    "1845年～1846年",
+    "1845年至1846年",
+    "1845年至1846年"
+   ],
+   "p": [
+    "캐나다 북극 제도",
+    "Canadian Arctic Archipelago",
+    "カナダ北極諸島",
+    "加拿大北極群島",
+    "加拿大北极群岛"
+   ],
+   "d": [
+    "첫 겨울을 난 섬에 선원 세 사람의 무덤이 남았다. 쪽지에는 이 겨울이 1846~47년으로 잘못 적혀 있다.",
+    "Three sailors were buried where they spent the first winter. The later note misdates this winter as 1846–47.",
+    "最初の冬を過ごした島に船員3人の墓が残る。後の書き置きは、この冬を1846～47年と誤って記した。",
+    "第一個冬天的營地留下三名船員的墳墓。後來的字條誤記為1846至47年。",
+    "第一个冬天的营地留下三名船员的坟墓。后来的字条误记为1846至47年。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-lastseen",
+   "lat": 74.8,
+   "lon": -66.2,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1845,
+   "source": "https://www.canada.ca/en/news/archive/2012/08/history-1845-franklin-expedition-his-lost-ships-hms-erebus-hms-terror.html",
+   "certainty": "approx",
+   "t": [
+    "마지막 목격",
+    "Last sighting",
+    "最後の目撃",
+    "最後一次目擊",
+    "最后一次目击"
+   ],
+   "y": [
+    "1845년 7월",
+    "July 1845",
+    "1845年7月",
+    "1845年7月",
+    "1845年7月"
+   ],
+   "p": [
+    "배핀만",
+    "Baffin Bay",
+    "バフィン湾",
+    "巴芬灣",
+    "巴芬湾"
+   ],
+   "d": [
+    "포경선 엔터프라이즈호와 프린스오브웨일스호가 두 배를 보았다. 그 뒤 유럽인은 아무도 이들을 보지 못했다.",
+    "The whalers Enterprise and Prince of Wales met the two ships. No European saw them again.",
+    "捕鯨船エンタープライズ号とプリンスオブウェールズ号が2隻を見た。その後、ヨーロッパ人で彼らを見た者はいない。",
+    "捕鯨船企業號與威爾斯親王號遇見這兩艘船，此後再無歐洲人見過他們。",
+    "捕鲸船企业号与威尔士亲王号遇见这两艘船，此后再无欧洲人见过他们。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-whalefish",
+   "lat": 68.97,
+   "lon": -53.4,
+   "country": "GL",
+   "category": "exploration",
+   "year": 1845,
+   "source": "https://parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/histoire-history/expedition",
+   "certainty": "approx",
+   "t": [
+    "웨일피시 제도",
+    "Whalefish Islands",
+    "ホエールフィッシュ諸島",
+    "鯨魚群島",
+    "鲸鱼群岛"
+   ],
+   "y": [
+    "1845년 7월",
+    "July 1845",
+    "1845年7月",
+    "1845年7月",
+    "1845年7月"
+   ],
+   "p": [
+    "그린란드 디스코만",
+    "Disko Bay, Greenland",
+    "グリーンランド・ディスコ湾",
+    "格陵蘭迪斯科灣",
+    "格陵兰迪斯科湾"
+   ],
+   "d": [
+    "수송선에서 마지막 짐을 옮겨 실었다. 여기서 남은 129명이 얼음 바다로 들어갔다.",
+    "The last stores were moved over from a transport ship. From here 129 men went on into the ice.",
+    "輸送船から最後の荷を積み替えた。ここから129人が氷の海へ入った。",
+    "他們從運輸船轉運最後一批物資，129人由此駛入冰海。",
+    "他们从运输船转运最后一批物资，129人由此驶入冰海。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-beset-f",
+   "lat": 70.083,
+   "lon": -98.383,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1846,
+   "source": "https://canadianmysteries.ca/sites/franklin/archive/text/FranklinVictoryPoint_en.htm",
+   "certainty": "exact",
+   "t": [
+    "얼음에 갇힌 곳",
+    "Beset in the ice",
+    "氷に閉ざされた場所",
+    "受困冰中之處",
+    "受困冰中之处"
+   ],
+   "y": [
+    "1846년 9월 12일",
+    "12 September 1846",
+    "1846年9月12日",
+    "1846年9月12日",
+    "1846年9月12日"
+   ],
+   "p": [
+    "킹윌리엄섬 북서쪽 바다",
+    "North-west of King William Island",
+    "キングウィリアム島の北西の海",
+    "威廉王島西北海域",
+    "威廉王岛西北海域"
+   ],
+   "d": [
+    "북위 70도 5분, 서경 98도 23분. 두 배는 이듬해 여름에도 풀려나지 못했다.",
+    "70°5′N, 98°23′W. The ice did not release the two ships even the next summer.",
+    "北緯70度5分、西経98度23分。2隻は翌年の夏になっても抜け出せなかった。",
+    "北緯70度5分，西經98度23分。兩艘船到次年夏天仍未脫困。",
+    "北纬70度5分，西经98度23分。两艘船到次年夏天仍未脱困。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-desert-f",
+   "lat": 69.86,
+   "lon": -98.96,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1848,
+   "source": "https://canadianmysteries.ca/sites/franklin/archive/text/FranklinVictoryPoint_en.htm",
+   "certainty": "inferred",
+   "t": [
+    "배를 버린 곳",
+    "Ships deserted",
+    "船を捨てた場所",
+    "棄船處",
+    "弃船处"
+   ],
+   "y": [
+    "1848년 4월 22일",
+    "22 April 1848",
+    "1848年4月22日",
+    "1848年4月22日",
+    "1848年4月22日"
+   ],
+   "p": [
+    "빅토리포인트에서 북북서로 5리그",
+    "5 leagues NNW of Victory Point",
+    "ビクトリーポイントの北北西5リーグ",
+    "勝利角北北西5里格",
+    "胜利角北北西5里格"
+   ],
+   "d": [
+    "105명이 배를 떠났다. 이때까지 장교 9명과 선원 15명이 숨졌다. 자리는 쪽지의 방향과 거리로 계산했다.",
+    "105 men left the ships. Nine officers and 15 men had died by then. The position is worked out from the note’s bearing and distance.",
+    "105人が船を離れた。それまでに士官9人と船員15人が死んでいた。位置は書き置きの方角と距離から計算した。",
+    "105人離船，此前已有9名軍官與15名船員死亡。位置依字條的方位與距離推算。",
+    "105人离船，此前已有9名军官与15名船员死亡。位置依字条的方位与距离推算。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-victory",
+   "lat": 69.628,
+   "lon": -98.683,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1848,
+   "source": "https://canadianmysteries.ca/sites/franklin/archive/text/FranklinVictoryPoint_en.htm",
+   "certainty": "exact",
+   "t": [
+    "빅토리포인트의 쪽지",
+    "The Victory Point note",
+    "ビクトリーポイントの書き置き",
+    "勝利角字條",
+    "胜利角字条"
+   ],
+   "y": [
+    "1848년 4월 25일",
+    "25 April 1848",
+    "1848年4月25日",
+    "1848年4月25日",
+    "1848年4月25日"
+   ],
+   "p": [
+    "킹윌리엄섬 북서 해안",
+    "North-west King William Island",
+    "キングウィリアム島の北西岸",
+    "威廉王島西北岸",
+    "威廉王岛西北岸"
+   ],
+   "d": [
+    "돌무더기에 쪽지를 남겼다. 탐험대의 마지막 글은 내일 백강으로 떠난다는 말로 끝난다. 1859년에 발견됐다.",
+    "They left a note in a cairn. It ends with the plan to start next day for Back’s Fish River. It was found in 1859.",
+    "石積みに書き置きを残した。最後は、明日バック川へ発つという言葉で終わる。1859年に見つかった。",
+    "他們在石堆中留下字條，結尾寫著明日前往巴克河。字條於1859年被發現。",
+    "他们在石堆中留下字条，结尾写着明日前往巴克河。字条于1859年被发现。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-chelyuskin",
+   "lat": 77.72,
+   "lon": 104.3,
+   "country": "RU",
+   "category": "exploration",
+   "year": 1893,
+   "source": "https://gutenberg.org/cache/epub/30197/pg30197-images.html",
+   "certainty": "exact",
+   "t": [
+    "첼류스킨곶",
+    "Cape Chelyuskin",
+    "チェリュスキン岬",
+    "切柳斯金角",
+    "切柳斯金角"
+   ],
+   "y": [
+    "1893년 9월",
+    "September 1893",
+    "1893年9月",
+    "1893年9月",
+    "1893年9月"
+   ],
+   "p": [
+    "유라시아 대륙의 북쪽 끝",
+    "Northern tip of Eurasia",
+    "ユーラシア大陸の北端",
+    "歐亞大陸最北端",
+    "欧亚大陆最北端"
+   ],
+   "d": [
+    "시베리아 해안을 따라 유라시아 대륙의 북쪽 끝을 돌았다.",
+    "Following the Siberian coast, they rounded the northern tip of Eurasia.",
+    "シベリアの岸に沿って、ユーラシア大陸の北端を回った。",
+    "他們沿西伯利亞海岸繞過歐亞大陸最北端。",
+    "他们沿西伯利亚海岸绕过欧亚大陆最北端。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-dec93",
+   "lat": 79.0,
+   "lon": 139.233,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1893,
+   "source": "https://gutenberg.org/cache/epub/30197/pg30197-images.html",
+   "certainty": "exact",
+   "t": [
+    "뒷걸음친 표류",
+    "Drifting backwards",
+    "後戻りの漂流",
+    "倒退的漂流",
+    "倒退的漂流"
+   ],
+   "y": [
+    "1893년 12월 9일",
+    "9 December 1893",
+    "1893年12月9日",
+    "1893年12月9日",
+    "1893年12月9日"
+   ],
+   "p": [
+    "북위 79도 0분",
+    "79°0′N",
+    "北緯79度0分",
+    "北緯79度0分",
+    "北纬79度0分"
+   ],
+   "d": [
+    "처음 석 달 가까이 배는 제자리를 맴돌며 오히려 남동쪽으로 밀렸다.",
+    "For nearly three months the ship wandered, and even slipped south-east.",
+    "はじめの3か月近く、船はさまよい、南東へ押し戻されさえした。",
+    "最初近三個月，船原地徘徊，甚至被推向東南。",
+    "最初近三个月，船原地徘徊，甚至被推向东南。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-frozen",
+   "lat": 78.833,
+   "lon": 133.617,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1893,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "approx",
+   "t": [
+    "얼음에 들어간 곳",
+    "Into the ice",
+    "氷に入った場所",
+    "進入冰區處",
+    "进入冰区处"
+   ],
+   "y": [
+    "1893년 9월 22일",
+    "22 September 1893",
+    "1893年9月22日",
+    "1893年9月22日",
+    "1893年9月22日"
+   ],
+   "p": [
+    "랍테프해 북쪽",
+    "North of the Laptev Sea",
+    "ラプテフ海の北",
+    "拉普捷夫海以北",
+    "拉普捷夫海以北"
+   ],
+   "d": [
+    "배를 얼음에 묶었다. 얼음이 북극점 가까이로 실어다 주리라는 것이 난센의 생각이었다.",
+    "They moored the ship to the ice. Nansen expected the drift to carry her close to the Pole.",
+    "船を氷につないだ。氷が北極点の近くまで運ぶというのがナンセンの考えだった。",
+    "他們把船繫在浮冰上。南森預期漂流會把船帶近北極點。",
+    "他们把船系在浮冰上。南森预期漂流会把船带近北极点。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-vardo",
+   "lat": 70.37,
+   "lon": 31.11,
+   "country": "NO",
+   "category": "exploration",
+   "year": 1893,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "exact",
+   "t": [
+    "바르되 출항",
+    "Leaving Vardø",
+    "ヴァードー出港",
+    "瓦爾德啟航",
+    "瓦尔德起航"
+   ],
+   "y": [
+    "1893년 7월 21일",
+    "21 July 1893",
+    "1893年7月21日",
+    "1893年7月21日",
+    "1893年7月21日"
+   ],
+   "p": [
+    "노르웨이 북쪽 끝",
+    "Northern tip of Norway",
+    "ノルウェーの北の端",
+    "挪威最北端",
+    "挪威最北端"
+   ],
+   "d": [
+    "난센과 열두 사람이 얼음의 압력을 견디도록 지은 프람호를 타고 동쪽으로 갔다.",
+    "Nansen and twelve men headed east in the Fram, a ship built to withstand the pressure of ice.",
+    "ナンセンと12人が、氷の圧力に耐えるよう造られたフラム号で東へ向かった。",
+    "南森與十二名同伴搭乘為抵抗冰壓而造的前進號向東航行。",
+    "南森与十二名同伴乘坐为抵抗冰压而造的前进号向东航行。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-feb94",
+   "lat": 80.167,
+   "lon": 132.167,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1894,
+   "source": "https://gutenberg.org/cache/epub/30197/pg30197-images.html",
+   "certainty": "exact",
+   "t": [
+    "북위 80도를 넘다",
+    "Past 80° north",
+    "北緯80度を越える",
+    "越過北緯80度",
+    "越过北纬80度"
+   ],
+   "y": [
+    "1894년 2월 2일",
+    "2 February 1894",
+    "1894年2月2日",
+    "1894年2月2日",
+    "1894年2月2日"
+   ],
+   "p": [
+    "북위 80도 10분",
+    "80°10′N",
+    "北緯80度10分",
+    "北緯80度10分",
+    "北纬80度10分"
+   ],
+   "d": [
+    "마침내 북서쪽으로 흐르기 시작했다. 그러나 이 속도로는 북극점에 닿을 수 없었다.",
+    "At last the drift turned north-west, but at this pace and heading the ship would miss the Pole.",
+    "ようやく北西へ流れ始めた。だが、このままでは北極点に届かない。",
+    "船終於向西北漂流，但照此速度與方向無法抵達北極點。",
+    "船终于向西北漂流，但照此速度与方向无法抵达北极点。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-farthest",
+   "lat": 86.233,
+   "lon": 95,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1895,
+   "source": "https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/487.pdf",
+   "certainty": "approx",
+   "t": [
+    "가장 북쪽",
+    "Farthest north",
+    "最北点",
+    "最北點",
+    "最北点"
+   ],
+   "y": [
+    "1895년 4월 8일",
+    "8 April 1895",
+    "1895年4月8日",
+    "1895年4月8日",
+    "1895年4月8日"
+   ],
+   "p": [
+    "북위 86도 14분 무렵",
+    "About 86°14′N",
+    "北緯86度14分ごろ",
+    "約北緯86度14分",
+    "约北纬86度14分"
+   ],
+   "d": [
+    "그때까지 사람이 간 가장 북쪽이다. 얼음 언덕이 끝없이 막아서 남쪽으로 돌아섰다. 경도는 어림한 값이다.",
+    "No one had been farther north. Endless ice ridges forced them to turn south. The longitude is approximate.",
+    "それまで人が達した最も北の地点。果てしない氷丘に阻まれ、南へ引き返した。経度はおよその値。",
+    "這是當時人類到達的最北處。無盡的冰脊迫使他們南返。經度為約略值。",
+    "这是当时人类到达的最北处。无尽的冰脊迫使他们南返。经度为约略值。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-framnorth",
+   "lat": 85.925,
+   "lon": 66.52,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1895,
+   "source": "https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/663.pdf",
+   "certainty": "exact",
+   "t": [
+    "프람호의 가장 북쪽",
+    "The Fram’s farthest north",
+    "フラム号の最北点",
+    "前進號最北點",
+    "前进号最北点"
+   ],
+   "y": [
+    "1895년 11월",
+    "November 1895",
+    "1895年11月",
+    "1895年11月",
+    "1895年11月"
+   ],
+   "p": [
+    "북위 85도 55분",
+    "85°55′N",
+    "北緯85度55分",
+    "北緯85度55分",
+    "北纬85度55分"
+   ],
+   "d": [
+    "선장 스베르드루프의 관측표에 적힌 값이다. 프람 박물관은 10월 16일 북위 85도 57분을 가장 북쪽으로 적는다.",
+    "This is from Captain Sverdrup’s table. The Fram Museum gives 85°57′N on 16 October as the farthest point.",
+    "船長スヴェルドルップの観測表の値。フラム博物館は10月16日の北緯85度57分を最北としている。",
+    "數據出自船長斯韋德魯普的觀測表。前進號博物館則記為10月16日北緯85度57分。",
+    "数据出自船长斯韦德鲁普的观测表。前进号博物馆则记为10月16日北纬85度57分。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-hut",
+   "lat": 81.2,
+   "lon": 55.6,
+   "country": "RU",
+   "category": "exploration",
+   "year": 1895,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "approx",
+   "t": [
+    "돌집의 겨울",
+    "Winter in a stone hut",
+    "石小屋の冬",
+    "石屋過冬",
+    "石屋过冬"
+   ],
+   "y": [
+    "1895년 8월~1896년 5월",
+    "August 1895–May 1896",
+    "1895年8月～1896年5月",
+    "1895年8月至1896年5月",
+    "1895年8月至1896年5月"
+   ],
+   "p": [
+    "제믈랴프란차요시파 잭슨섬",
+    "Jackson Island, Franz Josef Land",
+    "フランツ・ヨーゼフ諸島ジャクソン島",
+    "法蘭士約瑟夫地傑克森島",
+    "法兰士约瑟夫地群岛杰克逊岛"
+   ],
+   "d": [
+    "돌과 바다코끼리 가죽으로 집을 짓고 곰 고기로 아홉 달 가까이 버텼다.",
+    "They built a hut of stone and walrus hide and lived on bear meat for almost nine months.",
+    "石とセイウチの皮で小屋を造り、クマの肉で9か月近くをしのいだ。",
+    "他們用石頭與海象皮搭屋，靠熊肉撐過近九個月。",
+    "他们用石头与海象皮搭屋，靠熊肉撑过近九个月。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-leave",
+   "lat": 84.067,
+   "lon": 102.0,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1895,
+   "source": "https://www.geology.19thcenturyscience.org/books/1897-Nansen-FarthestNorth/Vol-2/PDFpages/487.pdf",
+   "certainty": "exact",
+   "t": [
+    "배를 떠난 두 사람",
+    "Two men leave the ship",
+    "船を離れた二人",
+    "兩人離船",
+    "两人离船"
+   ],
+   "y": [
+    "1895년 3월 14일",
+    "14 March 1895",
+    "1895年3月14日",
+    "1895年3月14日",
+    "1895年3月14日"
+   ],
+   "p": [
+    "북위 84도 4분",
+    "84°4′N",
+    "北緯84度4分",
+    "北緯84度4分",
+    "北纬84度4分"
+   ],
+   "d": [
+    "난센과 요한센이 개썰매로 북극점을 향해 떠났다. 떠내려가는 배로 돌아올 길은 없었다.",
+    "Nansen and Johansen set off for the Pole with dog sledges. They could never find the drifting ship again.",
+    "ナンセンとヨハンセンが犬ぞりで北極点へ発った。流れ続ける船に戻るすべはなかった。",
+    "南森與約翰森駕狗拉雪橇前往北極點，再也無法回到漂流的船上。",
+    "南森与约翰森驾狗拉雪橇前往北极点，再也无法回到漂流的船上。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-flora",
+   "lat": 79.95,
+   "lon": 50.08,
+   "country": "RU",
+   "category": "exploration",
+   "year": 1896,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "exact",
+   "t": [
+    "플로라곶의 만남",
+    "Meeting at Cape Flora",
+    "フローラ岬の出会い",
+    "弗洛拉角相遇",
+    "弗洛拉角相遇"
+   ],
+   "y": [
+    "1896년 6월 17일",
+    "17 June 1896",
+    "1896年6月17日",
+    "1896年6月17日",
+    "1896年6月17日"
+   ],
+   "p": [
+    "제믈랴프란차요시파",
+    "Franz Josef Land",
+    "フランツ・ヨーゼフ諸島",
+    "法蘭士約瑟夫地",
+    "法兰士约瑟夫地群岛"
+   ],
+   "d": [
+    "개 짖는 소리를 따라가 영국 탐험가 잭슨을 만났다. 두 사람은 그의 배로 노르웨이에 돌아갔다.",
+    "Following the sound of a dog, Nansen met the British explorer Jackson, whose ship took them home to Norway.",
+    "犬の声をたどり、英国の探検家ジャクソンに出会った。二人は彼の船でノルウェーへ帰った。",
+    "南森循著狗吠聲遇見英國探險家傑克森，兩人搭他的船返回挪威。",
+    "南森循着狗吠声遇见英国探险家杰克逊，两人搭他的船返回挪威。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-freed",
+   "lat": 80.0,
+   "lon": 12.0,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1896,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "inferred",
+   "t": [
+    "얼음을 벗어난 곳",
+    "Free of the ice",
+    "氷を抜けた場所",
+    "脫離海冰處",
+    "脱离海冰处"
+   ],
+   "y": [
+    "1896년 8월 13일",
+    "13 August 1896",
+    "1896年8月13日",
+    "1896年8月13日",
+    "1896年8月13日"
+   ],
+   "p": [
+    "스피츠베르겐 북쪽 바다",
+    "North of Spitsbergen",
+    "スピッツベルゲンの北の海",
+    "斯匹次卑爾根以北",
+    "斯匹次卑尔根以北"
+   ],
+   "d": [
+    "거의 세 해 만에 트인 바다로 나왔다. 같은 날 난센은 노르웨이 바르되에 닿았다. 배의 좌표는 어림한 값이다.",
+    "After almost three years she reached open water. Nansen landed at Vardø the same day. The ship’s position is an estimate.",
+    "ほぼ3年ぶりに開けた海へ出た。同じ日、ナンセンはヴァードーに着いた。船の座標は推定。",
+    "近三年後船終於駛入開闊水域。同一天南森抵達瓦爾德。船位為推估。",
+    "近三年后船终于驶入开阔水域。同一天南森抵达瓦尔德。船位为推估。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-skjervoy",
+   "lat": 70.03,
+   "lon": 20.97,
+   "country": "NO",
+   "category": "exploration",
+   "year": 1896,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-first-fram-expedition-1893-1896/",
+   "certainty": "exact",
+   "t": [
+    "셰르뵈위 귀환",
+    "Home at Skjervøy",
+    "シェルヴォイに帰る",
+    "返抵謝爾沃伊",
+    "返抵谢尔沃伊"
+   ],
+   "y": [
+    "1896년 8월 20일",
+    "20 August 1896",
+    "1896年8月20日",
+    "1896年8月20日",
+    "1896年8月20日"
+   ],
+   "p": [
+    "노르웨이 북부",
+    "Northern Norway",
+    "ノルウェー北部",
+    "挪威北部",
+    "挪威北部"
+   ],
+   "d": [
+    "배도 사람도 모두 무사했다. 얼음이 북극해를 가로질러 흐른다는 난센의 생각이 맞았다.",
+    "Ship and men were safe. Nansen was right that the ice drifts across the Arctic Ocean.",
+    "船も人も無事だった。氷が北極海を横切って流れるというナンセンの考えは正しかった。",
+    "船與人員全部平安。南森關於海冰橫越北冰洋漂流的看法得到證實。",
+    "船与人员全部平安。南森关于海冰横越北冰洋漂流的看法得到证实。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=fram&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-beechey-g",
+   "lat": 74.71,
+   "lon": -91.85,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1903,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "exact",
+   "t": [
+    "비치섬",
+    "Beechey Island",
+    "ビーチー島",
+    "比奇島",
+    "比奇岛"
+   ],
+   "y": [
+    "1903년 8월",
+    "August 1903",
+    "1903年8月",
+    "1903年8月",
+    "1903年8月"
+   ],
+   "p": [
+    "캐나다 북극 제도",
+    "Canadian Arctic Archipelago",
+    "カナダ北極諸島",
+    "加拿大北極群島",
+    "加拿大北极群岛"
+   ],
+   "d": [
+    "58년 전 프랭클린 탐험대가 겨울을 난 섬이다. 아문센은 여기서 남쪽 필해협으로 방향을 잡았다.",
+    "Franklin’s men had wintered here 58 years earlier. Amundsen now turned south into Peel Sound.",
+    "58年前にフランクリン隊が冬を越した島。アムンセンはここから南のピール海峡へ向かった。",
+    "58年前富蘭克林探險隊曾在此過冬。阿蒙森由此轉向南方，駛入皮爾灣。",
+    "58年前富兰克林探险队曾在此过冬。阿蒙森由此转向南方，驶入皮尔湾。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-dalrymple",
+   "lat": 76.47,
+   "lon": -69.95,
+   "country": "GL",
+   "category": "exploration",
+   "year": 1903,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "approx",
+   "t": [
+    "댈림플 바위섬",
+    "Dalrymple Rock",
+    "ダルリンプル岩",
+    "達爾林普爾岩",
+    "达尔林普尔岩"
+   ],
+   "y": [
+    "1903년 8월",
+    "August 1903",
+    "1903年8月",
+    "1903年8月",
+    "1903年8月"
+   ],
+   "p": [
+    "그린란드 북서쪽 앞바다",
+    "Off north-west Greenland",
+    "グリーンランド北西の沖",
+    "格陵蘭西北外海",
+    "格陵兰西北外海"
+   ],
+   "d": [
+    "스코틀랜드 포경선이 맡겨 둔 식량과 등유를 찾아 갑판에 가득 쌓았다.",
+    "Supplies and kerosene left by Scottish whalers were piled high on the deck.",
+    "スコットランドの捕鯨船が預けた食料と灯油を甲板いっぱいに積んだ。",
+    "他們取回蘇格蘭捕鯨船寄放的補給與煤油，堆滿甲板。",
+    "他们取回苏格兰捕鲸船寄放的补给与煤油，堆满甲板。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-gjoahaven",
+   "lat": 68.62,
+   "lon": -95.89,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1903,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "exact",
+   "t": [
+    "이외아 하븐",
+    "Gjoa Haven",
+    "ジョアヘブン",
+    "約阿港",
+    "约阿港"
+   ],
+   "y": [
+    "1903년 9월 9일",
+    "9 September 1903",
+    "1903年9月9日",
+    "1903年9月9日",
+    "1903年9月9日"
+   ],
+   "p": [
+    "킹윌리엄섬 남동쪽",
+    "South-east King William Island",
+    "キングウィリアム島の南東",
+    "威廉王島東南",
+    "威廉王岛东南"
+   ],
+   "d": [
+    "배를 묶고 두 해를 머물렀다. 이웃한 네트실릭 이누이트에게 털옷 짓기와 개썰매를 배웠다.",
+    "They stayed two years. Their Netsilik Inuit neighbours taught them to make fur clothing and drive dogs.",
+    "ここに2年とどまった。近くのネツリク・イヌイットから毛皮の服と犬ぞりを学んだ。",
+    "他們在此停留兩年，向鄰近的內特西利克因紐特人學習縫製毛皮衣與駕馭狗拉雪橇。",
+    "他们在此停留两年，向邻近的内特西利克因纽特人学习缝制毛皮衣与驾驭狗拉雪橇。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-godhavn",
+   "lat": 69.25,
+   "lon": -53.54,
+   "country": "GL",
+   "category": "exploration",
+   "year": 1903,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "exact",
+   "t": [
+    "고드하븐",
+    "Godhavn",
+    "ゴットハウン",
+    "戈德港",
+    "戈德港"
+   ],
+   "y": [
+    "1903년 7월",
+    "July 1903",
+    "1903年7月",
+    "1903年7月",
+    "1903年7月"
+   ],
+   "p": [
+    "그린란드(지금의 케케르타르수아크)",
+    "Greenland (now Qeqertarsuaq)",
+    "グリーンランド（現ケケルタルスアク）",
+    "格陵蘭（今凱凱塔蘇瓦克）",
+    "格陵兰（今凯凯塔苏瓦克）"
+   ],
+   "d": [
+    "그린란드에 들러 썰매 개를 더 실었다.",
+    "They called in Greenland to take on more sledge dogs.",
+    "グリーンランドに寄り、そり犬を積み足した。",
+    "他們在格陵蘭停靠，補充了雪橇犬。",
+    "他们在格陵兰停靠，补充了雪橇犬。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-matty",
+   "lat": 69.5,
+   "lon": -95.27,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1903,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "inferred",
+   "t": [
+    "좌초한 암초",
+    "Aground on a reef",
+    "座礁した暗礁",
+    "觸礁擱淺處",
+    "触礁搁浅处"
+   ],
+   "y": [
+    "1903년 9월",
+    "September 1903",
+    "1903年9月",
+    "1903年9月",
+    "1903年9月"
+   ],
+   "p": [
+    "매티섬 부근",
+    "Near Matty Island",
+    "マティ島付近",
+    "馬蒂島附近",
+    "马蒂岛附近"
+   ],
+   "d": [
+    "기관실에 불이 나고 암초에 걸렸다. 갑판의 짐을 바다에 던지고 나서야 배가 떴다. 정확한 자리는 알려지지 않았다.",
+    "Fire broke out in the engine room and the ship struck a reef. She floated only after deck cargo went overboard. The exact spot is not recorded here.",
+    "機関室で火が出て、船は暗礁に乗り上げた。甲板の荷を捨ててようやく浮いた。正確な位置は分からない。",
+    "機艙起火，船又擱淺在暗礁上，拋棄甲板貨物後才脫困。確切位置不明。",
+    "机舱起火，船又搁浅在暗礁上，抛弃甲板货物后才脱困。确切位置不明。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-magpole",
+   "lat": 70.52,
+   "lon": -96.57,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1904,
+   "source": "https://website.whoi.edu/deeptow/the-magnetic-north-pole/",
+   "certainty": "inferred",
+   "t": [
+    "1904년의 자북극",
+    "North magnetic pole, 1904",
+    "1904年の北磁極",
+    "1904年的北磁極",
+    "1904年的北磁极"
+   ],
+   "y": [
+    "1904년",
+    "1904",
+    "1904年",
+    "1904年",
+    "1904年"
+   ],
+   "p": [
+    "부시아반도",
+    "Boothia Peninsula",
+    "ブーシア半島",
+    "布西亞半島",
+    "布西亚半岛"
+   ],
+   "d": [
+    "1831년 로스가 찾은 자리에서 옮겨 가 있었다. 자북극이 움직인다는 증거다. 계산에 따라 좌표가 조금씩 다르다.",
+    "It had shifted since Ross found it in 1831, proof that the magnetic pole moves. Published positions differ slightly.",
+    "1831年にロスが見つけた場所からずれていた。磁極が動く証拠だ。計算によって座標は少し違う。",
+    "它已偏離羅斯1831年找到的位置，證明磁極會移動。各種計算的座標略有出入。",
+    "它已偏离罗斯1831年找到的位置，证明磁极会移动。各种计算的坐标略有出入。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-colborne",
+   "lat": 68.9,
+   "lon": -105.3,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1905,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "approx",
+   "t": [
+    "콜본곶",
+    "Cape Colborne",
+    "コルボーン岬",
+    "科爾本角",
+    "科尔本角"
+   ],
+   "y": [
+    "1905년 8월 17일",
+    "17 August 1905",
+    "1905年8月17日",
+    "1905年8月17日",
+    "1905年8月17日"
+   ],
+   "p": [
+    "빅토리아섬 남동쪽",
+    "South-east Victoria Island",
+    "ビクトリア島の南東",
+    "維多利亞島東南",
+    "维多利亚岛东南"
+   ],
+   "d": [
+    "얕은 심프슨 해협을 수심을 재며 빠져나왔다. 여기부터는 서쪽에서 온 배들이 이미 다녀간 바다였다.",
+    "They had sounded their way through shallow Simpson Strait. Ships from the west had already reached these waters.",
+    "浅いシンプソン海峡を測深しながら抜けた。ここから先は、西から来た船がすでに通った海だった。",
+    "他們邊測深邊穿過淺窄的辛普森海峽。從此往西，已有從太平洋來的船到過。",
+    "他们边测深边穿过浅窄的辛普森海峡。从此往西，已有从太平洋来的船到过。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-eagle",
+   "lat": 64.79,
+   "lon": -141.2,
+   "country": "US",
+   "category": "exploration",
+   "year": 1905,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "exact",
+   "t": [
+    "이글시티의 전보",
+    "Telegram from Eagle City",
+    "イーグルシティの電報",
+    "伊格爾城的電報",
+    "伊格尔城的电报"
+   ],
+   "y": [
+    "1905년 12월",
+    "December 1905",
+    "1905年12月",
+    "1905年12月",
+    "1905年12月"
+   ],
+   "p": [
+    "알래스카",
+    "Alaska",
+    "アラスカ",
+    "阿拉斯加",
+    "阿拉斯加"
+   ],
+   "d": [
+    "전신국을 찾아 겨울 산을 넘었다. 북서항로를 지났다는 소식이 여기서 세상에 나갔다.",
+    "He crossed the winter mountains to reach a telegraph office. News of the passage went out from here.",
+    "電信局を求めて冬の山を越えた。北西航路を抜けた知らせはここから世界に伝わった。",
+    "他翻越冬季群山尋找電報局，貫通航道的消息由此傳向世界。",
+    "他翻越冬季群山寻找电报局，贯通航道的消息由此传向世界。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-hansson",
+   "lat": 70.75,
+   "lon": -123.5,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1905,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "inferred",
+   "t": [
+    "포경선 찰스 핸슨호",
+    "Whaler Charles Hansson",
+    "捕鯨船チャールズ・ハンソン号",
+    "捕鯨船查爾斯·漢森號",
+    "捕鲸船查尔斯·汉森号"
+   ],
+   "y": [
+    "1905년 8월 26일",
+    "26 August 1905",
+    "1905年8月26日",
+    "1905年8月26日",
+    "1905年8月26日"
+   ],
+   "p": [
+    "아문센만",
+    "Amundsen Gulf",
+    "アムンゼン湾",
+    "阿蒙森灣",
+    "阿蒙森湾"
+   ],
+   "d": [
+    "샌프란시스코에서 온 포경선의 돛이 보였다. 북서항로가 이어졌다는 뜻이었다. 만난 자리는 어림한 것이다.",
+    "The sail of a San Francisco whaler came into view. The passage was joined up. The meeting point is an estimate.",
+    "サンフランシスコの捕鯨船の帆が見えた。北西航路がつながった。出会った場所は推定。",
+    "他們望見一艘來自舊金山的捕鯨船，西北航道就此貫通。相遇地點為推估。",
+    "他们望见一艘来自旧金山的捕鲸船，西北航道就此贯通。相遇地点为推估。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-kingpoint",
+   "lat": 69.11,
+   "lon": -137.97,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1905,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "approx",
+   "t": [
+    "킹포인트",
+    "King Point",
+    "キングポイント",
+    "金角",
+    "金角"
+   ],
+   "y": [
+    "1905년 9월 2일",
+    "2 September 1905",
+    "1905年9月2日",
+    "1905年9月2日",
+    "1905年9月2日"
+   ],
+   "p": [
+    "캐나다 유콘 북쪽 해안",
+    "North coast of Yukon, Canada",
+    "カナダ・ユーコンの北岸",
+    "加拿大育空北岸",
+    "加拿大育空北岸"
+   ],
+   "d": [
+    "얼음에 막혀 세 번째 겨울을 났다. 이듬해 봄 자기 관측을 맡은 비크가 병으로 숨졌다.",
+    "Ice stopped them for a third winter. In spring Wiik, who ran the magnetic station, fell ill and died.",
+    "氷に阻まれ、3度目の冬を越した。翌春、磁気観測を担ったウィークが病死した。",
+    "海冰迫使他們度過第三個冬天。次年春天，負責地磁觀測的維克病逝。",
+    "海冰迫使他们度过第三个冬天。次年春天，负责地磁观测的维克病逝。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-nome",
+   "lat": 64.5,
+   "lon": -165.41,
+   "country": "US",
+   "category": "exploration",
+   "year": 1906,
+   "source": "https://frammuseum.no/polar-history/expeditions/the-gjoa-expedition-1903-1906/",
+   "certainty": "exact",
+   "t": [
+    "놈",
+    "Nome",
+    "ノーム",
+    "諾姆",
+    "诺姆"
+   ],
+   "y": [
+    "1906년 8월 31일",
+    "31 August 1906",
+    "1906年8月31日",
+    "1906年8月31日",
+    "1906年8月31日"
+   ],
+   "p": [
+    "알래스카 서해안",
+    "West coast of Alaska",
+    "アラスカ西岸",
+    "阿拉斯加西岸",
+    "阿拉斯加西岸"
+   ],
+   "d": [
+    "이외아호가 베링 해협을 지나 놈에 들어왔다. 한 배로 북서항로를 끝까지 지난 첫 항해다.",
+    "The Gjøa passed Bering Strait and came into Nome, the first ship to sail the whole passage.",
+    "ヨーア号はベーリング海峡を抜けてノームに入った。1隻で北西航路を通り抜けた最初の航海だ。",
+    "約阿號穿過白令海峽駛入諾姆，成為首艘走完全程西北航道的船。",
+    "约阿号穿过白令海峡驶入诺姆，成为首艘走完全程西北航道的船。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=gjoa&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-etah",
+   "lat": 78.32,
+   "lon": -72.6,
+   "country": "GL",
+   "category": "exploration",
+   "year": 1908,
+   "source": "https://gutenberg.org/files/18975/18975-h/18975-h.htm",
+   "certainty": "approx",
+   "t": [
+    "에타",
+    "Etah",
+    "エタ",
+    "伊塔",
+    "伊塔"
+   ],
+   "y": [
+    "1908년 8월",
+    "August 1908",
+    "1908年8月",
+    "1908年8月",
+    "1908年8月"
+   ],
+   "p": [
+    "그린란드 북서쪽",
+    "North-west Greenland",
+    "グリーンランド北西部",
+    "格陵蘭西北",
+    "格陵兰西北"
+   ],
+   "d": [
+    "루스벨트호에 이누이트 가족들과 많은 썰매 개를 태웠다. 탐험은 이들의 기술에 기댔다.",
+    "Inuit families and many sledge dogs joined the Roosevelt here. The expedition relied on their skills.",
+    "ルーズベルト号にイヌイットの家族と多くのそり犬を乗せた。探検は彼らの技に頼っていた。",
+    "羅斯福號在此接載因紐特家庭與大批雪橇犬。探險仰賴他們的技能。",
+    "罗斯福号在此接载因纽特家庭与大批雪橇犬。探险仰赖他们的技能。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=peary&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-sheridan",
+   "lat": 82.47,
+   "lon": -61.5,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1908,
+   "source": "https://snaccooperative.org/view/50287818",
+   "certainty": "approx",
+   "t": [
+    "셰리던곶",
+    "Cape Sheridan",
+    "シェリダン岬",
+    "謝里登角",
+    "谢里登角"
+   ],
+   "y": [
+    "1908년 9월",
+    "September 1908",
+    "1908年9月",
+    "1908年9月",
+    "1908年9月"
+   ],
+   "p": [
+    "엘즈미어섬",
+    "Ellesmere Island",
+    "エルズミーア島",
+    "埃爾斯米爾島",
+    "埃尔斯米尔岛"
+   ],
+   "d": [
+    "얼음을 헤치고 올라와 배를 댔다. 여기서 해가 뜨지 않는 겨울을 났다.",
+    "The ship pushed through the ice to winter here, through months without sun.",
+    "氷を押し分けて船を着け、太陽の昇らない冬を過ごした。",
+    "船破冰至此停泊，度過不見太陽的冬天。",
+    "船破冰至此停泊，度过不见太阳的冬天。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=peary&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-bartlett",
+   "lat": 87.783,
+   "lon": -70,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1909,
+   "source": "https://gutenberg.org/files/18975/18975-h/18975-h.htm",
+   "certainty": "approx",
+   "t": [
+    "바틀릿이 돌아선 곳",
+    "Bartlett turns back",
+    "バートレットが引き返した場所",
+    "巴特利特折返處",
+    "巴特利特折返处"
+   ],
+   "y": [
+    "1909년 4월 1일",
+    "1 April 1909",
+    "1909年4月1日",
+    "1909年4月1日",
+    "1909年4月1日"
+   ],
+   "p": [
+    "북위 87도 47분",
+    "87°47′N",
+    "北緯87度47分",
+    "北緯87度47分",
+    "北纬87度47分"
+   ],
+   "d": [
+    "스스로 위도를 잴 수 있는 마지막 동행 바틀릿이 돌아갔다. 남은 헨슨과 이누이트 네 사람은 관측을 맡지 않았다.",
+    "Bartlett, the last companion able to check the latitude, went back. Henson and the four Inuit who stayed took no sights.",
+    "緯度を自分で測れる最後の同行者バートレットが戻った。残ったヘンソンとイヌイット4人は観測をしなかった。",
+    "最後一位能自行測量緯度的同伴巴特利特折返。留下的亨森與四名因紐特人未做觀測。",
+    "最后一位能自行测量纬度的同伴巴特利特折返。留下的亨森与四名因纽特人未做观测。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=peary&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-columbia",
+   "lat": 83.11,
+   "lon": -69.96,
+   "country": "CA",
+   "category": "exploration",
+   "year": 1909,
+   "source": "https://snaccooperative.org/view/50287818",
+   "certainty": "exact",
+   "t": [
+    "컬럼비아곶",
+    "Cape Columbia",
+    "コロンビア岬",
+    "哥倫比亞角",
+    "哥伦比亚角"
+   ],
+   "y": [
+    "1909년 2~3월",
+    "February–March 1909",
+    "1909年2～3月",
+    "1909年2至3月",
+    "1909年2至3月"
+   ],
+   "p": [
+    "엘즈미어섬 북쪽 끝",
+    "Northern tip of Ellesmere Island",
+    "エルズミーア島の北端",
+    "埃爾斯米爾島北端",
+    "埃尔斯米尔岛北端"
+   ],
+   "d": [
+    "바다 얼음 위로 나서는 출발점이다. 여러 조가 번갈아 길을 내고 짐을 나르며 북쪽으로 갔다.",
+    "The jumping-off point onto the sea ice. Teams took turns breaking trail and hauling supplies north.",
+    "海氷へ踏み出す出発点。いくつもの班が交代で道を開き、荷を運びながら北へ進んだ。",
+    "踏上海冰的出發點。各小隊輪流開路、運送補給，向北推進。",
+    "踏上海冰的出发点。各小队轮流开路、运送补给，向北推进。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=peary&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-jesup",
+   "lat": 89.95,
+   "lon": -70,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1909,
+   "source": "https://gutenberg.org/files/18975/18975-h/18975-h.htm",
+   "certainty": "inferred",
+   "t": [
+    "캠프 제섭 [논쟁]",
+    "Camp Jesup [disputed]",
+    "キャンプ・ジェサップ [論争]",
+    "傑瑟普營地 [爭議]",
+    "杰瑟普营地 [争议]"
+   ],
+   "y": [
+    "1909년 4월 6일",
+    "6 April 1909",
+    "1909年4月6日",
+    "1909年4月6日",
+    "1909年4月6日"
+   ],
+   "p": [
+    "피어리의 기록: 북위 89도 57분",
+    "Peary’s figure: 89°57′N",
+    "ピアリーの記録：北緯89度57分",
+    "皮里的紀錄：北緯89度57分",
+    "皮里的记录：北纬89度57分"
+   ],
+   "d": [
+    "피어리는 북극점에 닿았다고 발표했다. 함께 간 사람은 헨슨, 우타, 에깅와, 시글루, 우케아다.",
+    "Peary announced that he had reached the Pole. With him were Henson, Ootah, Egingwah, Seegloo and Ooqueah.",
+    "ピアリーは北極点に達したと発表した。同行したのはヘンソン、ウータ、エギングワ、シーグルー、ウーケア。",
+    "皮里宣布到達北極點。同行者為亨森、烏塔、埃金瓦、西格魯與烏奎亞。",
+    "皮里宣布到达北极点。同行者为亨森、乌塔、埃金瓦、西格鲁与乌奎亚。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=peary&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-wreck-erebus",
+   "lat": 68.233,
+   "lon": -98.705,
+   "country": "CA",
+   "category": "exploration",
+   "year": 2014,
+   "source": "https://gazette.gc.ca/rp-pr/p2/2015/2015-04-22/html/sor-dors88-eng.html",
+   "certainty": "approx",
+   "t": [
+    "에러버스호",
+    "HMS Erebus",
+    "エレバス号",
+    "幽冥號",
+    "幽冥号"
+   ],
+   "y": [
+    "2014년 9월",
+    "September 2014",
+    "2014年9月",
+    "2014年9月",
+    "2014年9月"
+   ],
+   "p": [
+    "윌멋 앤드 크램프턴만",
+    "Wilmot and Crampton Bay",
+    "ウィルモット・アンド・クランプトン湾",
+    "威爾莫特與克蘭普頓灣",
+    "威尔莫特与克兰普顿湾"
+   ],
+   "d": [
+    "캐나다 국립공원청 조사대가 찾았다. 핀은 법으로 정한 보호 구역의 한가운데이며 정확한 자리는 공개되지 않았다.",
+    "Found by a search led by Parks Canada. The pin marks the centre of the protected area, as the exact position is not public.",
+    "パークス・カナダの調査隊が発見した。ピンは保護区域の中心で、正確な位置は公開されていない。",
+    "由加拿大公園管理局的搜索隊發現。圖釘為保護區中心，確切位置未公開。",
+    "由加拿大公园管理局的搜索队发现。图钉为保护区中心，确切位置未公开。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-wreck-terror",
+   "lat": 68.88,
+   "lon": -98.95,
+   "country": "CA",
+   "category": "exploration",
+   "year": 2016,
+   "source": "https://www.parks.canada.ca/lhn-nhs/nu/epaveswrecks/culture/inuit/qaujimajatuqangit",
+   "certainty": "approx",
+   "t": [
+    "테러호",
+    "HMS Terror",
+    "テラー号",
+    "驚恐號",
+    "惊恐号"
+   ],
+   "y": [
+    "2016년 9월",
+    "September 2016",
+    "2016年9月",
+    "2016年9月",
+    "2016年9月"
+   ],
+   "p": [
+    "테러만",
+    "Terror Bay",
+    "テラー湾",
+    "驚恐灣",
+    "惊恐湾"
+   ],
+   "d": [
+    "이누이트의 말을 따라간 끝에 테러만에서 나왔다. 배를 버린 곳에서 한참 남쪽이다.",
+    "Found in Terror Bay by following Inuit knowledge, far south of where the crews had left the ships.",
+    "イヌイットの話をたどり、テラー湾で見つかった。船を捨てた場所よりずっと南だ。",
+    "循著因紐特人的說法，在驚恐灣找到，位置遠在棄船處以南。",
+    "循着因纽特人的说法，在惊恐湾找到，位置远在弃船处以南。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=franklin&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-axel",
+   "lat": -85.42,
+   "lon": -163,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://www.ebsco.com/research-starters/history/amundsen-reaches-south-pole",
+   "certainty": "approx",
+   "t": [
+    "악셀헤이베르그 빙하",
+    "Axel Heiberg Glacier",
+    "アクセル・ハイバーグ氷河",
+    "阿克塞爾海伯格冰川",
+    "阿克塞尔海伯格冰川"
+   ],
+   "y": [
+    "1911년 11월",
+    "November 1911",
+    "1911年11月",
+    "1911年11月",
+    "1911年11月"
+   ],
+   "p": [
+    "퀸모드산맥",
+    "Queen Maud Mountains",
+    "クイーンモード山脈",
+    "毛德皇后山脈",
+    "毛德皇后山脉"
+   ],
+   "d": [
+    "아무도 가 본 적 없는 빙하를 나흘 만에 올랐다. 꼭대기에서 쓸모를 다한 개 24마리를 죽여 식량으로 삼았다.",
+    "They climbed an unknown glacier in four days. At the top 24 dogs were killed for food.",
+    "誰も知らなかった氷河を4日で登った。頂上で犬24頭を殺して食料にした。",
+    "他們四天登上無人到過的冰川，在頂端宰殺24隻狗作為糧食。",
+    "他们四天登上无人到过的冰川，在顶端宰杀24只狗作为粮食。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-beardmore",
+   "lat": -83.6,
+   "lon": 171,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://gutenberg.org/cache/epub/14363/pg14363-images.html",
+   "certainty": "approx",
+   "t": [
+    "비어드모어 빙하 어귀",
+    "Foot of the Beardmore Glacier",
+    "ベアードモア氷河の下",
+    "比爾德莫爾冰川口",
+    "比尔德莫尔冰川口"
+   ],
+   "y": [
+    "1911년 12월",
+    "December 1911",
+    "1911年12月",
+    "1911年12月",
+    "1911年12月"
+   ],
+   "p": [
+    "로스 빙붕 남쪽 끝",
+    "South end of the Ross Ice Shelf",
+    "ロス棚氷の南端",
+    "羅斯冰棚南端",
+    "罗斯冰架南端"
+   ],
+   "d": [
+    "모터 썰매는 일찍 고장 났고 조랑말은 여기서 끝났다. 이제부터는 사람이 썰매를 끌었다.",
+    "The motor sledges had failed early and the ponies went no farther. From here men hauled the sledges.",
+    "モーターそりは早くに故障し、ポニーもここまでだった。この先は人がそりを引いた。",
+    "機動雪橇早已故障，矮種馬也到此為止，此後由人力拖拉雪橇。",
+    "机动雪橇早已故障，矮种马也到此为止，此后由人力拖拉雪橇。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-capeevans",
+   "lat": -77.636,
+   "lon": 166.4,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://gutenberg.org/cache/epub/14363/pg14363-images.html",
+   "certainty": "exact",
+   "t": [
+    "케이프에번스(스콧)",
+    "Cape Evans (Scott)",
+    "ケープ・エバンス（スコット）",
+    "埃文斯角（史考特）",
+    "埃文斯角（斯科特）"
+   ],
+   "y": [
+    "1911년 1월",
+    "January 1911",
+    "1911年1月",
+    "1911年1月",
+    "1911年1月"
+   ],
+   "p": [
+    "로스섬",
+    "Ross Island",
+    "ロス島",
+    "羅斯島",
+    "罗斯岛"
+   ],
+   "d": [
+    "스콧은 조랑말과 개, 모터 썰매와 사람의 힘을 함께 쓰려 했다. 과학 조사도 큰 목적이었다.",
+    "Scott planned to use ponies, dogs, motor sledges and manpower. Scientific work was also a main aim.",
+    "スコットはポニー、犬、モーターそり、人の力を組み合わせた。科学調査も大きな目的だった。",
+    "史考特打算併用矮種馬、狗、機動雪橇與人力，科學考察也是主要目的。",
+    "斯科特打算并用矮种马、狗、机动雪橇与人力，科学考察也是主要目的。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-framheim",
+   "lat": -78.63,
+   "lon": -163.62,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://gutenberg.org/cache/epub/3415/pg3415-images.html",
+   "certainty": "approx",
+   "t": [
+    "프람헤임(아문센)",
+    "Framheim (Amundsen)",
+    "フラムハイム（アムンセン）",
+    "弗拉姆海姆（阿蒙森）",
+    "弗拉姆海姆（阿蒙森）"
+   ],
+   "y": [
+    "1911년 1월",
+    "January 1911",
+    "1911年1月",
+    "1911年1月",
+    "1911年1月"
+   ],
+   "p": [
+    "로스 빙붕 끝 고래만",
+    "Bay of Whales, Ross Ice Shelf",
+    "ロス棚氷・クジラ湾",
+    "羅斯冰棚鯨灣",
+    "罗斯冰架鲸湾"
+   ],
+   "d": [
+    "떠 있는 얼음 위에 집을 지었다. 남극점에 위도로 1도쯤 더 가깝고, 개를 몰 줄 아는 사람들이 모였다.",
+    "Built on floating ice, about one degree of latitude nearer the Pole, and staffed by skilled dog drivers.",
+    "浮いた氷の上に小屋を建てた。南極点に緯度で約1度近く、犬ぞりに慣れた人が集まった。",
+    "基地建在漂浮的冰棚上，比史考特近約一個緯度，隊員都善於駕馭雪橇犬。",
+    "基地建在漂浮的冰架上，比斯科特近约一个纬度，队员都善于驾驭雪橇犬。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-oneton",
+   "lat": -79.483,
+   "lon": 169.0,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://gilbertwhiteshouse.org.uk/?p=21588",
+   "certainty": "approx",
+   "t": [
+    "1톤 저장소",
+    "One Ton Depot",
+    "1トン・デポ",
+    "一噸補給站",
+    "一吨补给站"
+   ],
+   "y": [
+    "1911년 2월 17일",
+    "17 February 1911",
+    "1911年2月17日",
+    "1911年2月17日",
+    "1911年2月17日"
+   ],
+   "p": [
+    "남위 79도 29분",
+    "79°29′S",
+    "南緯79度29分",
+    "南緯79度29分",
+    "南纬79度29分"
+   ],
+   "d": [
+    "남위 80도에 두려던 식량을 약 50km 못 미친 곳에 묻었다. 아문센은 80도, 81도, 82도에 저장소를 두었다.",
+    "Meant for 80°S, it was laid some 50 km short. Amundsen placed depots at 80°, 81° and 82°S.",
+    "南緯80度に置くはずの食料を、約50km手前に埋めた。アムンセンは80度、81度、82度に置いた。",
+    "原定設在南緯80度，實際短少約50公里。阿蒙森則在80、81、82度設站。",
+    "原定设在南纬80度，实际短少约50公里。阿蒙森则在80、81、82度设站。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-polheim",
+   "lat": -89.975,
+   "lon": 60,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1911,
+   "source": "https://research.chalmers.se/publication/532558/file/532558_Fulltext.pdf",
+   "certainty": "approx",
+   "t": [
+    "남극점과 폴헤임",
+    "The Pole and Polheim",
+    "南極点とポールハイム",
+    "南極點與波爾海姆",
+    "南极点与波尔海姆"
+   ],
+   "y": [
+    "1911년 12월 14일",
+    "14 December 1911",
+    "1911年12月14日",
+    "1911年12月14日",
+    "1911年12月14日"
+   ],
+   "p": [
+    "남위 90도 부근",
+    "Close to 90°S",
+    "南緯90度付近",
+    "南緯90度附近",
+    "南纬90度附近"
+   ],
+   "d": [
+    "12월 14일에 닿아 며칠 동안 둘레를 확인했다. 남긴 천막 폴헤임은 남극점에서 3km쯤 떨어진 곳으로 계산된다.",
+    "They arrived on 14 December and spent days checking the spot. The tent they left, Polheim, is calculated to have stood about 3 km from the Pole.",
+    "12月14日に着き、数日かけて周りを確かめた。残したテント「ポールハイム」は南極点から約3kmの所と計算される。",
+    "12月14日抵達，並花數日確認位置。留下的帳篷波爾海姆經計算距南極點約3公里。",
+    "12月14日抵达，并花数日确认位置。留下的帐篷波尔海姆经计算距南极点约3公里。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-evans",
+   "lat": -83.55,
+   "lon": 171,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://new.plymouth.gov.uk/terra-nova",
+   "certainty": "inferred",
+   "t": [
+    "에드거 에번스의 죽음",
+    "Edgar Evans dies",
+    "エドガー・エバンスの死",
+    "埃德加·埃文斯去世",
+    "埃德加·埃文斯去世"
+   ],
+   "y": [
+    "1912년 2월 17일",
+    "17 February 1912",
+    "1912年2月17日",
+    "1912年2月17日",
+    "1912年2月17日"
+   ],
+   "p": [
+    "비어드모어 빙하 어귀",
+    "Foot of the Beardmore Glacier",
+    "ベアードモア氷河の下",
+    "比爾德莫爾冰川口",
+    "比尔德莫尔冰川口"
+   ],
+   "d": [
+    "빙하를 내려온 뒤 쓰러졌다. 머리를 다친 탓으로 본다.",
+    "He collapsed after the descent of the glacier. A head injury is thought to be the cause.",
+    "氷河を下りた後に倒れた。頭のけがが原因とみられる。",
+    "他走下冰川後倒下，一般認為是頭部受傷所致。",
+    "他走下冰川后倒下，一般认为是头部受伤所致。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-inexpressible",
+   "lat": -74.9,
+   "lon": 163.7,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://www.legislation.gov.au/F2007L02623/2011-12-15/2011-12-15/text/original/epub/OEBPS/document_1/document_1.html",
+   "certainty": "approx",
+   "t": [
+    "백 년 전의 얼음굴",
+    "An ice cave a century earlier",
+    "100年前の氷の穴",
+    "一百年前的冰洞",
+    "一百年前的冰洞"
+   ],
+   "y": [
+    "1912년 3월",
+    "March 1912",
+    "1912年3月",
+    "1912年3月",
+    "1912年3月"
+   ],
+   "p": [
+    "인익스프레서블섬",
+    "Inexpressible Island",
+    "イネクスプレシブル島",
+    "難言島",
+    "难言岛"
+   ],
+   "d": [
+    "스콧 탐험대의 북쪽 조는 이 만에서 얼음굴을 파고 겨울을 났다. 만의 이름은 스콧의 배 테라노바호에서 왔다.",
+    "Scott’s Northern Party wintered in an ice cave on this bay, which is named after his ship, the Terra Nova.",
+    "スコット隊の北方班は、この湾で氷の穴を掘って冬を越した。湾の名はスコットの船テラノバ号にちなむ。",
+    "史考特探險隊的北方分隊曾在此灣挖冰洞過冬。海灣以史考特的船新地號命名。",
+    "斯科特探险队的北方分队曾在此湾挖冰洞过冬。海湾以斯科特的船新地号命名。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=korea&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-lastcamp",
+   "lat": -79.667,
+   "lon": 169,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://www.cambridge.org/core/journals/polar-record/article/abs/captain-scotts-last-camp-ross-ice-shelf/84D4D3674F9DE7200B98693B3E0DF8AC",
+   "certainty": "approx",
+   "t": [
+    "마지막 야영지",
+    "The last camp",
+    "最後の野営地",
+    "最後的營地",
+    "最后的营地"
+   ],
+   "y": [
+    "1912년 3월",
+    "March 1912",
+    "1912年3月",
+    "1912年3月",
+    "1912年3月"
+   ],
+   "p": [
+    "남위 79도 40분",
+    "79°40′S",
+    "南緯79度40分",
+    "南緯79度40分",
+    "南纬79度40分"
+   ],
+   "d": [
+    "3월 19일 눈보라에 갇혔다. 1톤 저장소까지 18km쯤 남은 곳이다. 마지막 일기는 3월 29일이다.",
+    "A blizzard pinned them down from 19 March, about 18 km from One Ton Depot. The last diary entry is dated 29 March.",
+    "3月19日から吹雪に閉じ込められた。1トン・デポまで約18kmだった。最後の日記は3月29日。",
+    "3月19日起被暴風雪困住，距一噸補給站約18公里。最後一篇日記寫於3月29日。",
+    "3月19日起被暴风雪困住，距一吨补给站约18公里。最后一篇日记写于3月29日。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-lastsupport",
+   "lat": -87.533,
+   "lon": 160,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://gutenberg.org/cache/epub/14363/pg14363-images.html",
+   "certainty": "approx",
+   "t": [
+    "마지막 지원조",
+    "Last supporting party",
+    "最後の支援隊",
+    "最後的支援隊",
+    "最后的支援队"
+   ],
+   "y": [
+    "1912년 1월 4일",
+    "4 January 1912",
+    "1912年1月4日",
+    "1912年1月4日",
+    "1912年1月4日"
+   ],
+   "p": [
+    "남위 87도 32분",
+    "87°32′S",
+    "南緯87度32分",
+    "南緯87度32分",
+    "南纬87度32分"
+   ],
+   "d": [
+    "세 사람이 돌아가고 스콧, 윌슨, 바워스, 오츠, 에드거 에번스 다섯이 남았다.",
+    "Three men turned back. Scott, Wilson, Bowers, Oates and Edgar Evans went on.",
+    "3人が引き返し、スコット、ウィルソン、バワーズ、オーツ、エドガー・エバンスの5人が残った。",
+    "三人折返，史考特、威爾遜、鮑爾斯、奧茨與埃德加·埃文斯五人繼續前進。",
+    "三人折返，斯科特、威尔逊、鲍尔斯、奥茨与埃德加·埃文斯五人继续前进。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-oates",
+   "lat": -79.85,
+   "lon": 169,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://gutenberg.org/cache/epub/14363/pg14363-images.html",
+   "certainty": "inferred",
+   "t": [
+    "오츠가 나간 눈보라",
+    "Oates walks out",
+    "オーツが出て行った吹雪",
+    "奧茨走入暴風雪",
+    "奥茨走入暴风雪"
+   ],
+   "y": [
+    "1912년 3월",
+    "March 1912",
+    "1912年3月",
+    "1912年3月",
+    "1912年3月"
+   ],
+   "p": [
+    "로스 빙붕",
+    "Ross Ice Shelf",
+    "ロス棚氷",
+    "羅斯冰棚",
+    "罗斯冰架"
+   ],
+   "d": [
+    "동상이 심해진 오츠는 동료의 짐이 되지 않으려고 눈보라 속으로 걸어 나갔다.",
+    "Badly frostbitten, Oates walked out into a blizzard so as not to hold the others back.",
+    "凍傷がひどくなったオーツは、仲間の重荷になるまいと吹雪の中へ歩き出た。",
+    "嚴重凍傷的奧茨不願拖累同伴，走入暴風雪之中。",
+    "严重冻伤的奥茨不愿拖累同伴，走入暴风雪之中。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-pole-scott",
+   "lat": -89.99,
+   "lon": 160,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1912,
+   "source": "https://www.cambridge.org/core/journals/polar-record/article/abs/captain-scotts-last-camp-ross-ice-shelf/84D4D3674F9DE7200B98693B3E0DF8AC",
+   "certainty": "approx",
+   "t": [
+    "스콧의 남극점",
+    "Scott at the Pole",
+    "スコットの南極点",
+    "史考特抵達南極點",
+    "斯科特抵达南极点"
+   ],
+   "y": [
+    "1912년 1월 17일",
+    "17 January 1912",
+    "1912年1月17日",
+    "1912年1月17日",
+    "1912年1月17日"
+   ],
+   "p": [
+    "남위 90도",
+    "90°S",
+    "南緯90度",
+    "南緯90度",
+    "南纬90度"
+   ],
+   "d": [
+    "노르웨이 깃발과 천막이 먼저 와 있었다. 돌아갈 길은 1,300km쯤 남아 있었다.",
+    "The Norwegian flag and tent were already there. Some 1,300 km of the journey back lay ahead.",
+    "ノルウェーの旗とテントが先にあった。帰り道は約1,300km残っていた。",
+    "挪威的旗幟與帳篷已在那裡。回程還有約1,300公里。",
+    "挪威的旗帜与帐篷已在那里。回程还有约1,300公里。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=race&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-grytviken",
+   "lat": -54.28,
+   "lon": -36.51,
+   "country": "GS",
+   "category": "exploration",
+   "year": 1914,
+   "source": "https://www.rgs.org/media/ev4lehtv/wseshackletonexpeditiontimeline.pdf",
+   "certainty": "exact",
+   "t": [
+    "그뤼트비켄 출항",
+    "Leaving Grytviken",
+    "グリトビケン出港",
+    "古利德維肯啟航",
+    "古利德维肯起航"
+   ],
+   "y": [
+    "1914년 12월 5일",
+    "5 December 1914",
+    "1914年12月5日",
+    "1914年12月5日",
+    "1914年12月5日"
+   ],
+   "p": [
+    "사우스조지아섬",
+    "South Georgia",
+    "サウスジョージア島",
+    "南喬治亞島",
+    "南乔治亚岛"
+   ],
+   "d": [
+    "섀클턴은 남극 대륙을 걸어서 가로지르려 했다. 배에 탄 사람은 모두 28명이었다.",
+    "Shackleton meant to cross Antarctica on foot. There were 28 men aboard.",
+    "シャクルトンは南極大陸を歩いて横断するつもりだった。乗っていたのは28人。",
+    "沙克爾頓計劃徒步橫越南極大陸。船上共28人。",
+    "沙克尔顿计划徒步横越南极大陆。船上共28人。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-abandon",
+   "lat": -69.083,
+   "lon": -51.5,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://gutenberg.org/files/5199/5199-h/5199-h.htm",
+   "certainty": "exact",
+   "t": [
+    "배를 버리다",
+    "Abandon ship",
+    "船を捨てる",
+    "棄船",
+    "弃船"
+   ],
+   "y": [
+    "1915년 10월 27일",
+    "27 October 1915",
+    "1915年10月27日",
+    "1915年10月27日",
+    "1915年10月27日"
+   ],
+   "p": [
+    "남위 69도 5분, 서경 51도 30분",
+    "69°5′S, 51°30′W",
+    "南緯69度5分、西経51度30分",
+    "南緯69度5分，西經51度30分",
+    "南纬69度5分，西经51度30分"
+   ],
+   "d": [
+    "섀클턴이 배를 떠나라고 명령했다. 모두 얼음 위에 천막을 쳤다.",
+    "Shackleton ordered everyone off. They pitched their tents on the ice.",
+    "シャクルトンは船を離れるよう命じた。全員が氷の上にテントを張った。",
+    "沙克爾頓下令離船，眾人在浮冰上搭起帳篷。",
+    "沙克尔顿下令离船，众人在浮冰上搭起帐篷。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-august",
+   "lat": -72.433,
+   "lon": -48.167,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://gutenberg.org/files/5199/5199-h/5199-h.htm",
+   "certainty": "exact",
+   "t": [
+    "겨울의 얼음 압력",
+    "Winter ice pressure",
+    "冬の氷の圧力",
+    "冬季冰壓",
+    "冬季冰压"
+   ],
+   "y": [
+    "1915년 8월 1일",
+    "1 August 1915",
+    "1915年8月1日",
+    "1915年8月1日",
+    "1915年8月1日"
+   ],
+   "p": [
+    "남위 72도 26분",
+    "72°26′S",
+    "南緯72度26分",
+    "南緯72度26分",
+    "南纬72度26分"
+   ],
+   "d": [
+    "배를 둘러싼 얼음판이 깨졌다. 얼음이 밀려들며 배가 삐걱거리기 시작했다.",
+    "The floe around the ship broke up, and the ice began to press and grind against her.",
+    "船を囲む氷盤が割れた。氷が押し寄せ、船がきしみ始めた。",
+    "船周圍的浮冰破裂，冰塊擠壓，船身開始嘎吱作響。",
+    "船周围的浮冰破裂，冰块挤压，船身开始嘎吱作响。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-beset-e",
+   "lat": -76.567,
+   "lon": -31.5,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://www.rgs.org/media/ev4lehtv/wseshackletonexpeditiontimeline.pdf",
+   "certainty": "approx",
+   "t": [
+    "얼음에 갇히다",
+    "Beset",
+    "氷に閉ざされる",
+    "受困冰中",
+    "受困冰中"
+   ],
+   "y": [
+    "1915년 1월 18일",
+    "18 January 1915",
+    "1915年1月18日",
+    "1915年1月18日",
+    "1915年1月18日"
+   ],
+   "p": [
+    "남위 76도 34분",
+    "76°34′S",
+    "南緯76度34分",
+    "南緯76度34分",
+    "南纬76度34分"
+   ],
+   "d": [
+    "예정한 상륙지까지 하루 거리였다. 바람이 얼음을 밀어붙여 배를 꼼짝 못 하게 조였다.",
+    "The planned landing was a day away when wind packed the ice tight around the ship.",
+    "予定の上陸地まで1日の距離だった。風が氷を押し固め、船は動けなくなった。",
+    "距預定登陸點只有一天航程，強風把浮冰壓緊，船動彈不得。",
+    "距预定登陆点只有一天航程，强风把浮冰压紧，船动弹不得。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-patience",
+   "lat": -67.8,
+   "lon": -52.3,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://gutenberg.org/files/5199/5199-h/5199-h.htm",
+   "certainty": "inferred",
+   "t": [
+    "인내의 야영지",
+    "Patience Camp",
+    "ペイシェンス・キャンプ",
+    "忍耐營地",
+    "忍耐营地"
+   ],
+   "y": [
+    "1915년 12월 29일",
+    "29 December 1915",
+    "1915年12月29日",
+    "1915年12月29日",
+    "1915年12月29日"
+   ],
+   "p": [
+    "웨들해의 얼음판 위",
+    "On a floe in the Weddell Sea",
+    "ウェッデル海の氷盤の上",
+    "威德爾海浮冰上",
+    "威德尔海浮冰上"
+   ],
+   "d": [
+    "걸어서 땅에 닿으려다 포기하고 얼음에 몸을 맡겼다. 석 달 반을 기다렸다.",
+    "After failing to march to land, they let the ice carry them and waited three and a half months.",
+    "歩いて陸へ向かうのをあきらめ、氷に身を任せた。3か月半待った。",
+    "步行前往陸地失敗後，他們隨冰漂流，等待了三個半月。",
+    "步行前往陆地失败后，他们随冰漂流，等待了三个半月。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-south-e",
+   "lat": -77.0,
+   "lon": -35,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://gutenberg.org/files/5199/5199-h/5199-h.htm",
+   "certainty": "approx",
+   "t": [
+    "표류의 가장 남쪽",
+    "Farthest south of the drift",
+    "漂流の最南点",
+    "漂流最南點",
+    "漂流最南点"
+   ],
+   "y": [
+    "1915년 2월 22일",
+    "22 February 1915",
+    "1915年2月22日",
+    "1915年2月22日",
+    "1915年2月22日"
+   ],
+   "p": [
+    "남위 77도 무렵",
+    "About 77°S",
+    "南緯77度ごろ",
+    "約南緯77度",
+    "约南纬77度"
+   ],
+   "d": [
+    "배는 얼음에 갇힌 채 여기까지 떠내려온 뒤 천천히 북쪽으로 방향을 바꾸었다.",
+    "Still held fast, the ship drifted this far before the ice slowly carried her north.",
+    "船は氷に閉じ込められたままここまで流され、その後ゆっくり北へ向かった。",
+    "船被冰封著漂流至此，之後緩緩轉向北方。",
+    "船被冰封着漂流至此，之后缓缓转向北方。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-wreck-e",
+   "lat": -68.739,
+   "lon": -52.33,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1915,
+   "source": "https://hgss.copernicus.org/articles/14/1/2023/",
+   "certainty": "approx",
+   "t": [
+    "인듀어런스호가 잠든 곳",
+    "Where the Endurance lies",
+    "エンデュアランス号の眠る場所",
+    "堅忍號沉沒處",
+    "坚忍号沉没处"
+   ],
+   "y": [
+    "1915년 11월 21일",
+    "21 November 1915",
+    "1915年11月21日",
+    "1915年11月21日",
+    "1915年11月21日"
+   ],
+   "p": [
+    "웨들해 바닥, 깊이 약 3,000m",
+    "Floor of the Weddell Sea, about 3,000 m deep",
+    "ウェッデル海の底、深さ約3,000m",
+    "威德爾海底，約3,000公尺深",
+    "威德尔海底，约3,000米深"
+   ],
+   "d": [
+    "2022년 3월 5일에 발견됐다. 선장 워슬리가 계산한 자리에서 9.4km 떨어져 있었다.",
+    "Found on 5 March 2022, 9.4 km from the position worked out by Captain Worsley.",
+    "2022年3月5日に発見された。船長ワースリーの計算した位置から9.4kmの所だった。",
+    "2022年3月5日被發現，距船長沃斯利推算的位置9.4公里。",
+    "2022年3月5日被发现，距船长沃斯利推算的位置9.4公里。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=2",
+   "new": 1
+  },
+  {
+   "id": "polar-caird",
+   "lat": -61.09,
+   "lon": -54.86,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1916,
+   "source": "https://www.rgs.org/media/ev4lehtv/wseshackletonexpeditiontimeline.pdf",
+   "certainty": "approx",
+   "t": [
+    "제임스 케어드호",
+    "The James Caird",
+    "ジェームズ・ケアード号",
+    "詹姆斯·凱爾德號",
+    "詹姆斯·凯尔德号"
+   ],
+   "y": [
+    "1916년 4월 24일",
+    "24 April 1916",
+    "1916年4月24日",
+    "1916年4月24日",
+    "1916年4月24日"
+   ],
+   "p": [
+    "엘리펀트섬 포인트와일드",
+    "Point Wild, Elephant Island",
+    "エレファント島ポイント・ワイルド",
+    "象島懷爾德角",
+    "象岛怀尔德角"
+   ],
+   "d": [
+    "여섯 사람이 작은 보트로 구조를 청하러 떠났다. 22명이 섬에 남아 기다렸다.",
+    "Six men set off in a small boat to find help. Twenty-two stayed behind to wait.",
+    "6人が小さなボートで救助を求めて出た。22人が島に残って待った。",
+    "六人駕小艇外出求援，22人留在島上等待。",
+    "六人驾小艇外出求援，22人留在岛上等待。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-elephant",
+   "lat": -61.1,
+   "lon": -54.65,
+   "country": "AQ",
+   "category": "exploration",
+   "year": 1916,
+   "source": "https://hgss.copernicus.org/articles/14/1/2023/",
+   "certainty": "approx",
+   "t": [
+    "엘리펀트섬",
+    "Elephant Island",
+    "エレファント島",
+    "象島",
+    "象岛"
+   ],
+   "y": [
+    "1916년 4월 15일",
+    "15 April 1916",
+    "1916年4月15日",
+    "1916年4月15日",
+    "1916年4月15日"
+   ],
+   "p": [
+    "사우스셰틀랜드 제도",
+    "South Shetland Islands",
+    "サウスシェトランド諸島",
+    "南昔德蘭群島",
+    "南设得兰群岛"
+   ],
+   "d": [
+    "사우스조지아를 떠난 지 497일 만에 땅을 밟았다. 그러나 아무도 지나지 않는 무인도였다.",
+    "Their first solid ground in 497 days, but on an empty island far from any shipping route.",
+    "サウスジョージアを出て497日ぶりに陸を踏んだ。だが船の通らない無人島だった。",
+    "他們497天來首次踏上陸地，卻是遠離航線的無人島。",
+    "他们497天来首次踏上陆地，却是远离航线的无人岛。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-haakon",
+   "lat": -54.17,
+   "lon": -37.4,
+   "country": "GS",
+   "category": "exploration",
+   "year": 1916,
+   "source": "https://www.coolantarctica.com/Antarctica%20fact%20file/History/Ernest_Shackleton_map_time_line.php",
+   "certainty": "approx",
+   "t": [
+    "킹호콘만",
+    "King Haakon Bay",
+    "キング・ホーコン湾",
+    "哈康國王灣",
+    "哈康国王湾"
+   ],
+   "y": [
+    "1916년 5월 10일",
+    "10 May 1916",
+    "1916年5月10日",
+    "1916年5月10日",
+    "1916年5月10日"
+   ],
+   "p": [
+    "사우스조지아섬 남쪽 해안",
+    "South coast of South Georgia",
+    "サウスジョージア島の南岸",
+    "南喬治亞島南岸",
+    "南乔治亚岛南岸"
+   ],
+   "d": [
+    "약 1,300km의 거친 바다를 16일 만에 건넜다. 그러나 포경 기지는 섬 반대편에 있었다.",
+    "They crossed about 1,300 km of wild sea in 16 days, only to land on the wrong side of the island.",
+    "約1,300kmの荒海を16日で渡った。だが捕鯨基地は島の反対側だった。",
+    "他們以16天橫渡約1,300公里的怒海，捕鯨站卻在島的另一側。",
+    "他们以16天横渡约1,300公里的怒海，捕鲸站却在岛的另一侧。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-launch",
+   "lat": -61.95,
+   "lon": -53.9,
+   "country": "XZ",
+   "category": "exploration",
+   "year": 1916,
+   "source": "https://gutenberg.org/files/5199/5199-h/5199-h.htm",
+   "certainty": "approx",
+   "t": [
+    "보트를 띄우다",
+    "Boats launched",
+    "ボートを下ろす",
+    "放下救生艇",
+    "放下救生艇"
+   ],
+   "y": [
+    "1916년 4월 9일",
+    "9 April 1916",
+    "1916年4月9日",
+    "1916年4月9日",
+    "1916年4月9日"
+   ],
+   "p": [
+    "엘리펀트섬 남동쪽 바다",
+    "South-east of Elephant Island",
+    "エレファント島の南東の海",
+    "象島東南海域",
+    "象岛东南海域"
+   ],
+   "d": [
+    "얼음판이 갈라지자 보트 세 척에 나누어 탔다. 엿새 동안 얼음과 파도 사이를 저었다.",
+    "When the floe split, 28 men took to three boats and fought ice and waves for six days.",
+    "氷盤が割れ、3隻のボートに分かれて乗った。6日間、氷と波の間をこいだ。",
+    "浮冰裂開後，28人分乘三艘小艇，在冰與浪之間奮戰六天。",
+    "浮冰裂开后，28人分乘三艘小艇，在冰与浪之间奋战六天。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=3",
+   "new": 1
+  },
+  {
+   "id": "polar-stromness-e",
+   "lat": -54.16,
+   "lon": -36.71,
+   "country": "GS",
+   "category": "exploration",
+   "year": 1916,
+   "source": "https://www.coolantarctica.com/Antarctica%20fact%20file/History/Ernest_Shackleton_map_time_line.php",
+   "certainty": "exact",
+   "t": [
+    "스트롬니스 포경 기지",
+    "Stromness whaling station",
+    "ストロムネス捕鯨基地",
+    "斯特羅姆內斯捕鯨站",
+    "斯特罗姆内斯捕鲸站"
+   ],
+   "y": [
+    "1916년 5월 20일",
+    "20 May 1916",
+    "1916年5月20日",
+    "1916年5月20日",
+    "1916年5月20日"
+   ],
+   "p": [
+    "사우스조지아섬 북쪽 해안",
+    "North coast of South Georgia",
+    "サウスジョージア島の北岸",
+    "南喬治亞島北岸",
+    "南乔治亚岛北岸"
+   ],
+   "d": [
+    "섀클턴, 워슬리, 크린 세 사람이 지도에 없는 산과 빙하를 넘어왔다.",
+    "Shackleton, Worsley and Crean crossed the unmapped mountains and glaciers on foot.",
+    "シャクルトン、ワースリー、クリーンの3人が、地図にない山と氷河を越えた。",
+    "沙克爾頓、沃斯利與克林三人徒步翻越地圖上沒有的山嶺與冰川。",
+    "沙克尔顿、沃斯利与克林三人徒步翻越地图上没有的山岭与冰川。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=endurance&scene=4",
+   "new": 1
+  },
+  {
+   "id": "polar-sejong",
+   "lat": -62.2276,
+   "lon": -58.7886,
+   "country": "AQ",
+   "category": "science",
+   "year": 1988,
+   "source": "https://www.comnap.aq/s/Korea_Antarctic_Station_Catalogue_Aug2017.pdf",
+   "certainty": "exact",
+   "t": [
+    "남극세종과학기지",
+    "King Sejong Station",
+    "南極世宗科学基地",
+    "南極世宗科學站",
+    "南极世宗科考站"
+   ],
+   "y": [
+    "1988년 2월 17일",
+    "17 February 1988",
+    "1988年2月17日",
+    "1988年2月17日",
+    "1988年2月17日"
+   ],
+   "p": [
+    "남위 62도 13분, 서경 58도 47분",
+    "62°13′S, 58°47′W",
+    "南緯62度13分、西経58度47分",
+    "南緯62度13分，西經58度47分",
+    "南纬62度13分，西经58度47分"
+   ],
+   "d": [
+    "남극의 여름이 끝나기 전에 두 달 만에 준공했다. 한국은 18번째로 남극 상주기지를 가진 나라가 됐다.",
+    "It was finished in two months, before summer ended. Korea became the 18th country with a year-round station.",
+    "南極の夏が終わる前に、2か月で完成した。韓国は18番目に常駐基地を持つ国になった。",
+    "趕在南極夏季結束前以兩個月完工，韓國成為第18個擁有常年站的國家。",
+    "赶在南极夏季结束前以两个月完工，韩国成为第18个拥有常年站的国家。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=korea&scene=1",
+   "new": 1
+  },
+  {
+   "id": "polar-jangbogo",
+   "lat": -74.6272,
+   "lon": 164.2378,
+   "country": "AQ",
+   "category": "science",
+   "year": 2014,
+   "source": "https://www.comnap.aq/s/Korea_Antarctic_Station_Catalogue_Aug2017.pdf",
+   "certainty": "exact",
+   "t": [
+    "남극장보고과학기지",
+    "Jang Bogo Station",
+    "南極張保皐科学基地",
+    "南極張保皋科學站",
+    "南极张保皋科考站"
+   ],
+   "y": [
+    "2014년 2월 12일",
+    "12 February 2014",
+    "2014年2月12日",
+    "2014年2月12日",
+    "2014年2月12日"
+   ],
+   "p": [
+    "테라노바만",
+    "Terra Nova Bay",
+    "テラノバ湾",
+    "特拉諾瓦灣",
+    "特拉诺瓦湾"
+   ],
+   "d": [
+    "2012년 12월에 공사를 시작해 문을 열었다. 빙하와 운석, 높은 하늘의 대기를 연구하기 좋은 자리다.",
+    "Work began in December 2012. The site suits research on glaciers, meteorites and the upper atmosphere.",
+    "2012年12月に工事を始めて開いた。氷河、隕石、高層大気の研究に向く場所だ。",
+    "2012年12月動工後啟用，適合研究冰川、隕石與高層大氣。",
+    "2012年12月动工后启用，适合研究冰川、陨石与高层大气。"
+   ],
+   "h": "assets/usan-world/polar/index.html?map=korea&scene=2",
+   "new": 1
+  }
+ ]
+}

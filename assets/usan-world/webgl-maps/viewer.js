@@ -1,7 +1,7 @@
 /* 우산노트 · WebGL 지도 시험 화면 v1.0 (2027-01-02) — 공용 코어(../webgl-map-core.js)를 11편의 자료로 돌려 본다. 공개 화면이 아니다(noindex)
    주소 값  ?map=alexander … · ?scene=1부터 · ?lang=ko|en|ja|zh-TW|zh-CN · ?t=장면의 몇 %에서 멈춘 그림 · ?clean=1(조작 요소 없는 촬영 화면) · ?dpr=1.5(배율 고정) · ?mobile=1
    시계는 녹음(audio.currentTime) 하나다. 녹음이 없는 편과 막힌 경우에만 장면의 길이로 잰다. 소리 파일은 이미 있는 주소를 부르기만 한다 */
-import { createMap, VERSION } from '../webgl-map-core.js?v=1';
+import { createMap, VERSION } from '../webgl-map-core.js?v=2';
 const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), LG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], NAME = ['한국어', 'English', '日本語', '繁體中文', '简体中文'];
 const WORKS = ['alexander', 'roman-empire', 'mongol-empire', 'crusades', 'exploration', 'history', 'ww1', 'ww2', 'world-civ', 'bible', 'money-power'];
 const TX = { note: ['장면을 이해하기 위한 모식 재현', 'Schematic reconstruction', '場面を理解するための模式再現', '為理解場面所做的示意重現', '为理解场面所做的示意重现'], play: ['재생', 'Play', '再生', '播放', '播放'], pause: ['일시정지', 'Pause', '一時停止', '暫停', '暂停'], prev: ['이전 장면', 'Previous scene', '前の場面', '上一個場景', '上一个场景'], next: ['다음 장면', 'Next scene', '次の場面', '下一個場景', '下一个场景'], more: ['더보기', 'More', 'その他', '更多', '更多'], close: ['닫기', 'Close', '閉じる', '關閉', '关闭'], seek: ['장면 안의 위치', 'Position in scene', '場面内の位置', '場景內的位置', '场景内的位置'], fail: ['지도를 열지 못했습니다. 새로 고쳐 주세요.', 'The map could not be opened. Please reload.', '地図を開けませんでした。再読み込みしてください。', '無法開啟地圖，請重新整理。', '无法打开地图，请刷新页面。'] };
