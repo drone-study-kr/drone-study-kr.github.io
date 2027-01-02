@@ -149,7 +149,7 @@ void main(){
     G.stop = function () { fly = null; }; G.flying = function () { return !!fly; };
     /* 카드가 가리는 만큼 지구를 옆으로 민다(화소) */
     G.shift = function (x, y, now) { off.tx = x; off.ty = y; if (now || o.calm) { off.x = x; off.y = y; } dirty = true; };
-    G.resize = function (cw, ch, dpr) { W = cw; H = ch; R.setPixelRatio(dpr); R.setSize(cw, ch, false); dirty = true; }; G.touch = function () { dirty = true; };
+    G.resize = function (cw, ch, dpr) { W = cw; H = ch; R.setPixelRatio(dpr); R.setSize(cw, ch, false); dirty = true; }; G.touch = function () { dirty = true; }; G.stale = function () { return dirty; };
     G.size = function () { return [W, H]; };
 
     /* ───── 한 장 ───── 움직일 것이 없으면 그리지 않는다 */
