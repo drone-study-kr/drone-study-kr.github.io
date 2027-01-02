@@ -11,6 +11,7 @@
 |---|---:|---:|---:|---:|---:|
 | 1. 한니발 전쟁 — 알프스에서 자마까지 | 8 | 18 | 2 | 25 | 4 |
 | 2. 나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지 | 10 | 36 | 2 | 14 | 4 |
+| 3. 흑사병의 길 1338~1377 | 8 | 20 | 2 | 33 | 5 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -163,3 +164,107 @@
 3. World History Encyclopedia, Napoleon’s Invasion of Russia <https://www.worldhistory.org/Napoleon's_Invasion_of_Russia/> — 웹 확인
 4. The Ice Incident at Austerlitz — 연못을 뺀 뒤의 기록을 모은 논문 <https://zenodo.org/record/2107068/files/article.pdf> — 웹 확인
 5. F. L. Norden, Voyage d’Égypte et de Nubie (1755, 1737년 그림); U. Haarmann, Saeculum 29 (1978) — 문헌
+
+## 3. 흑사병의 길 1338~1377 · The Path of the Black Death, 1338–1377 · 黒死病の道 1338〜1377 · 黑死病之路 1338~1377 · 黑死病之路 1338~1377
+
+### 수정 · Corrections
+
+**3-1** [추정] [3] [4]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 카파에서 시신을 던져 넣은 일이 목격자의 기록으로 확인된다. | 글을 쓴 데 무시스는 그곳에 없었다. 있었던 일이라는 견해와 믿기 어렵다는 견해가 맞서며, 유럽 전파는 배를 통한 것으로 설명된다. |
+| English | An eyewitness recorded plague corpses being catapulted into Caffa. | De’ Mussis was not there. Scholars disagree on whether it happened, and ships alone are enough to explain the spread to Europe. |
+| 日本語 | カッファに遺体を投げ込んだことは目撃者の記録で確かめられている。 | 記したデ・ムシスは現地にいなかった。実際にあったとする説と疑う説があり、ヨーロッパへの伝播は船で説明できる。 |
+| 繁體中文 | 卡法投屍一事有目擊者記錄為證。 | 記錄者德穆西斯並不在場。學界對此事真偽看法不一，而疫病傳入歐洲以船運即可解釋。 |
+| 简体中文 | 卡法投尸一事有目击者记录为证。 | 记录者德穆西斯并不在场。学界对此事真伪看法不一，而疫病传入欧洲以船运即可解释。 |
+
+**3-2** [2] [7]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 흑사병은 중국에서 시작된 것이 확인됐다. | 2022년 고대 DNA 연구는 1338~1339년 키르기스스탄 북부의 묘지에서 나온 균이 대유행 계통의 바로 앞에 놓인다고 밝혔다. 중국 기원은 확인되지 않았다. |
+| English | The Black Death has been shown to have begun in China. | Ancient DNA published in 2022 places strains from northern Kyrgyz graves of 1338–1339 just before the pandemic lineages. An origin in China is unproven. |
+| 日本語 | 黒死病は中国で始まったと確認されている。 | 2022年の古代DNA研究は、キルギス北部の1338〜1339年の墓から出た菌が大流行の系統の直前に位置することを示した。中国起源は確認されていない。 |
+| 繁體中文 | 已證實黑死病起源於中國。 | 2022年的古DNA研究顯示，吉爾吉斯北部1338~1339年墓葬中的菌株位於大流行譜系分化之前。中國起源說未獲證實。 |
+| 简体中文 | 已证实黑死病起源于中国。 | 2022年的古DNA研究显示，吉尔吉斯斯坦北部1338~1339年墓葬中的菌株位于大流行谱系分化之前。中国起源说未获证实。 |
+
+**3-3** [8]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 당시 사람들이 이 병을 ‘흑사병’이라 불렀다. | 그때는 ‘큰 죽음’, ‘역병’이라 했다. ‘흑사병’에 해당하는 이름은 여러 세기 뒤에 퍼졌다. 그래서 장면 글에서는 ‘역병’이라 적는다. |
+| English | People at the time called it the ‘Black Death’. | They spoke of the ‘great mortality’ or ‘pestilence’. ‘Black Death’ spread centuries later, so the scene text says ‘plague’. |
+| 日本語 | 当時の人々はこの病を「黒死病」と呼んだ。 | 当時は「大量死」「疫病」と言った。「黒死病」にあたる名は数世紀後に広まった。そのため場面の文では「疫病」と書く。 |
+| 繁體中文 | 當時的人稱之為「黑死病」。 | 當時多稱「大死亡」或「瘟疫」，「黑死病」之名在數百年後才流行，因此場景文字使用「疫病」。 |
+| 简体中文 | 当时的人称之为“黑死病”。 | 当时多称“大死亡”或“瘟疫”，“黑死病”之名在数百年后才流行，因此场景文字使用“疫病”。 |
+
+**3-4** [9]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 중세의 의사들은 새 부리 가면을 쓰고 흑사병 환자를 돌봤다. | 부리 가면의 기록은 17세기부터 나온다. 14세기 장면에는 그리지 않는다. |
+| English | Medieval doctors wore beaked masks during the Black Death. | Beaked masks are documented only from the seventeenth century. The map does not draw them in fourteenth-century scenes. |
+| 日本語 | 中世の医師は鳥のくちばしの仮面をつけて黒死病患者を診た。 | くちばし型の仮面の記録は十七世紀からである。十四世紀の場面には描かない。 |
+| 繁體中文 | 中世紀醫生戴著鳥嘴面具診治黑死病患者。 | 鳥嘴面具的記錄始於17世紀，本圖不在14世紀場景中使用。 |
+| 简体中文 | 中世纪医生戴着鸟嘴面具诊治黑死病患者。 | 鸟嘴面具的记录始于17世纪，本图不在14世纪场景中使用。 |
+
+**3-5** [추정] [10]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 병은 쥐벼룩만으로 번졌다. | 사람의 벼룩과 이가 옮겼을 때의 계산이 사망 기록과 더 잘 맞는다는 연구가 있다. 전파 방식은 아직 연구 중이다. |
+| English | Rat fleas alone spread the disease. | A 2018 model fits the death records better with human fleas and lice as carriers. How it spread is still being studied. |
+| 日本語 | 病はネズミのノミだけで広がった。 | 人のノミやシラミが運んだとする計算のほうが死亡記録に合うという研究がある。伝わり方はなお研究中である。 |
+| 繁體中文 | 疫病只靠鼠蚤傳播。 | 有研究指出，以人蚤與體蝨為媒介的模型更符合死亡紀錄。傳播方式仍在研究中。 |
+| 简体中文 | 疫病只靠鼠蚤传播。 | 有研究指出，以人蚤与体虱为媒介的模型更符合死亡记录。传播方式仍在研究中。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 사라이 / Sarai / サライ / 薩萊 / 萨莱 | 47.44, 47.17 | [1] |
+| 연대 | 사라이 / Sarai / サライ / 薩萊 / 萨莱 | AD 1345 | [1] |
+| 경로 | 초원길을 따라 번진 역병 / Plague along the steppe roads / 草原の道を伝った疫病 / 沿草原之路擴散的疫病 / 沿草原之路扩散的疫病 | 사라이 → 카파 | [1] |
+| 연대 | 마르세유 / Marseille / マルセイユ / 馬賽 / 马赛 | AD 1347.11 | [1] |
+| 연대 | 알렉산드리아 / Alexandria / アレクサンドリア / 亞歷山卓 / 亚历山大 | AD 1347 | [5] |
+| 경로 | 동지중해로 간 역병 / Plague in the eastern Mediterranean / 東地中海へ向かった疫病 / 傳向東地中海的疫病 / 传向东地中海的疫病 | 콘스탄티노폴리스 → 알렉산드리아 | [5] |
+| 연대 | 카이로 / Cairo / カイロ / 開羅 / 开罗 | AD 1348 | [5] |
+| 연대 | 가자 / Gaza / ガザ / 加薩 / 加沙 | AD 1348 | [5] |
+| 연대 | 다마스쿠스 / Damascus / ダマスカス / 大馬士革 / 大马士革 | AD 1348 | [5] |
+| 연대 | 튀니스 / Tunis / チュニス / 突尼斯 / 突尼斯 | AD 1348 | [5] |
+| 연대 | 메카 / Mecca / メッカ / 麥加 / 麦加 | AD 1349 | [5] |
+| 수치 | 피렌체의 사망자(보카치오의 말, 부풀린 수) / Florence’s dead (Boccaccio, inflated) / フィレンツェの死者(ボッカッチョの記述、誇張) / 佛羅倫斯的死者（薄伽丘所述，誇大） / 佛罗伦萨的死者（薄伽丘所述，夸大） | 100,000명 | [6] |
+| 경로 | 이탈리아 상선을 탄 역병 / Plague aboard Italian ships / イタリア商船に乗った疫病 / 隨義大利商船擴散的疫病 / 随意大利商船扩散的疫病 | 메시나 → 베네치아 | [1] |
+| 경로 | 서유럽으로 간 역병 / Plague in western Europe / 西ヨーロッパへ向かった疫病 / 傳向西歐的疫病 / 传向西欧的疫病 | 메시나 → 피사 | [1] |
+| 경로 | 동지중해로 간 역병 / Plague in the eastern Mediterranean / 東地中海へ向かった疫病 / 傳向東地中海的疫病 / 传向东地中海的疫病 | 알렉산드리아 → 다마스쿠스 | [5] |
+| 연대 | 보르도 / Bordeaux / ボルドー / 波爾多 / 波尔多 | AD 1348 | [1] |
+| 연대 | 파리 / Paris / パリ / 巴黎 / 巴黎 | AD 1348.8 | [1] |
+| 연대 | 런던 / London / ロンドン / 倫敦 / 伦敦 | AD 1348.10 | [1] |
+| 경로 | 서유럽으로 간 역병 / Plague in western Europe / 西ヨーロッパへ向かった疫病 / 傳向西歐的疫病 / 传向西欧的疫病 | 마르세유 → 보르도 | [1] |
+| 경로 | 서유럽으로 간 역병 / Plague in western Europe / 西ヨーロッパへ向かった疫病 / 傳向西歐的疫病 / 传向西欧的疫病 | 지롱드강 어귀 → 멜컴 리지스 | [1] |
+| 경로 | 이탈리아 상선을 탄 역병 / Plague aboard Italian ships / イタリア商船に乗った疫病 / 隨義大利商船擴散的疫病 / 随意大利商船扩散的疫病 | 마르세유 → 파리 | [1] |
+| 경로 | 서유럽으로 간 역병 / Plague in western Europe / 西ヨーロッパへ向かった疫病 / 傳向西歐的疫病 / 传向西欧的疫病 | 멜컴 리지스 → 런던 | [1] |
+| 경로 | 서유럽으로 간 역병 / Plague in western Europe / 西ヨーロッパへ向かった疫病 / 傳向西歐的疫病 / 传向西欧的疫病 | 아비뇽 → 쾰른 | [1] |
+| 연대 | 베르겐 / Bergen / ベルゲン / 卑爾根 / 卑尔根 | AD 1349 | [1] |
+| 연대 | 리가 / Riga / リガ / 里加 / 里加 | AD 1351 | [1] |
+| 수치 | 유럽 인구 가운데 죽은 사람 / Share of Europe’s people who died / ヨーロッパの人口のうち死んだ割合 / 歐洲死亡人口比例 / 欧洲死亡人口比例 | 30~60% | [1] [7] |
+| 경로 | 북유럽으로 간 역병 / Plague in northern Europe / 北ヨーロッパへ向かった疫病 / 傳向北歐的疫病 / 传向北欧的疫病 | 린(킹스린) → 베르겐 | [1] |
+| 경로 | 북유럽으로 간 역병 / Plague in northern Europe / 北ヨーロッパへ向かった疫病 / 傳向北歐的疫病 / 传向北欧的疫病 | 베르겐 → 뤼베크 | [1] |
+| 경로 | 북유럽으로 간 역병 / Plague in northern Europe / 北ヨーロッパへ向かった疫病 / 傳向北歐的疫病 / 传向北欧的疫病 | 뤼베크 → 리가 | [1] |
+| 경로 | 북유럽으로 간 역병 / Plague in northern Europe / 北ヨーロッパへ向かった疫病 / 傳向北歐的疫病 / 传向北欧的疫病 | 리가 → 모스크바 | [1] |
+| 경로 | 격리를 기다리는 상선 / Merchant ship awaiting isolation / 隔離を待つ商船 / 等待隔離的商船 / 等待隔离的商船 | 알렉산드리아 → 므르칸섬 | [11] |
+
+### 출처 · Sources
+
+1. O. J. Benedictow, The Black Death 1346–1353: The Complete History (2004) — 문헌
+2. M. A. Spyrou et al., The source of the Black Death in fourteenth-century central Eurasia, Nature 606 (2022) <https://doi.org/10.1038/s41586-022-04800-3> — 문헌
+3. 데 무시스의 카파 기록을 다시 살핀 논문(PMC10556421) <https://pmc.ncbi.nlm.nih.gov/articles/PMC10556421> — 웹 확인
+4. M. Wheelis, Biological Warfare at the 1346 Siege of Caffa, Emerging Infectious Diseases 8(9) (2002) <https://pmc.ncbi.nlm.nih.gov/articles/PMC2732530/> — 웹 확인
+5. M. W. Dols, The Black Death in the Middle East (1977) — 문헌
+6. G. Boccaccio, Decameron, 첫째 날 머리말 — 문헌
+7. M. H. Green (ed.), Pandemic Disease in the Medieval World (2014) — 문헌
+8. J. L. Bolton, in Black Death studies; Oxford English Dictionary, ‘Black Death’ — 문헌
+9. C. de Lorme의 복장에 관한 17세기 기록; M. M. Ruisinger, NTM 28 (2020) — 문헌
+10. K. R. Dean et al., Human ectoparasites and the spread of plague in Europe, PNAS 115(6) (2018) <https://doi.org/10.1073/pnas.1715640115> — 문헌
+11. Z. Blažina Tomić & V. Blažina, Expelling the Plague: The Health Office and the Implementation of Quarantine in Dubrovnik, 1377–1533 (2015) — 문헌
