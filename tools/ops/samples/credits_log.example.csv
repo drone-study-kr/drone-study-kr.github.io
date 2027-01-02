@@ -1,0 +1,7 @@
+date,provider,episode,quantity,unit,chars,model,cost,currency,note
+2027-01-01,elevenlabs,sample-a,5600,credits,5600,eleven_v4,,,예시 값
+2027-01-01,claude,sample-a,,,,,12.5,USD,예시 값
+2027-01-01,gpt,sample-a,40,messages,,,3,USD,예시 값
+2027-01-02,elevenlabs,sample-b,2900,credits,2900,eleven_v4,,,예시 값
+2027-01-02,claude,sample-b,120000,tokens,,,,,예시 값: 비용 미입력
+2027-01-02,claude,,,,,,20,USD,예시 값: 월 구독(공용)
