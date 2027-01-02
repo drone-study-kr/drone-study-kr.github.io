@@ -22,7 +22,7 @@ MANIFEST, MASTERS = 'assets/usan-audio/manifest.json', 'assets/sfx'
 LOSSLESS, LOSSY = ('.flac', '.wav'), ('.mp3', '.m4a', '.ogg', '.opus', '.aac')
 
 # 사람이 확정한 값(2027-01-02). 바꾸려면 사람의 승인이 먼저다
-GAIN = 0.013
+GAIN, GAIN_BGM = 0.2, 0.013
 LOOP = {'war_horse_gallop', 'war_army_march', 'war_distant_battle', 'city_construction', 'sea_wooden_hull', 'sea_shore_wave', 'ww2_tracked_vehicle'}
 CONFIRMED = LOOP | {'war_armor_foley', 'siege_trebuchet', 'wall_collapse_stone', 'sea_sail_rope', 'ww2_distant_artillery', 'ww2_aircraft_pass',
                     'science_mechanical_motion', 'literature_page_turn', 'ui_scene_transition', 'ui_map_pin'}
@@ -94,6 +94,8 @@ def problems(root=ROOT):
         return ['%s 를 읽을 수 없음: %s' % (MANIFEST, type(e).__name__)], []
     if m.get('defaultGain') != GAIN:
         bad.append('defaultGain %s ≠ 확정값 %s' % (m.get('defaultGain'), GAIN))
+    if m.get('defaultGainBgm') != GAIN_BGM:
+        bad.append('defaultGainBgm %s ≠ 확정값 %s' % (m.get('defaultGainBgm'), GAIN_BGM))
     if m.get('duck') != DUCK:
         bad.append('duck 값이 확정값과 다름')
     if m.get('highpassRangeHz') != [20, 45]:

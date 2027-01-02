@@ -39,7 +39,8 @@ def sine(hz, sec=3, sr=48000, amp=1.0):
     return b'RIFF' + struct.pack('<I', 36 + len(d)) + b'WAVEfmt ' + struct.pack('<IHHIIHH', 16, 1, 1, sr, sr * 2, 2, 16) + b'data' + struct.pack('<I', len(d)) + d
 
 
-TONES = {'war_distant_battle': 300, 'sea_shore_wave': 2828, 'city_construction': 30, 'sea_wooden_hull': 1000, 'literature_page_turn': 500, 'bgm_history': 300, 'bgm_science': 300}
+TONES = {'sea_sail_rope': 500, 'war_distant_battle': 300, 'sea_shore_wave': 2828, 'city_construction': 30, 'sea_wooden_hull': 1000, 'literature_page_turn': 500, 'bgm_history': 300, 'bgm_science': 300}
+FULL = 'sea_sail_rope'                                     # 상한을 볼 때만 쓰는 꽉 찬 사인파
 LOST = 'ui_map_pin'                                        # 목록에는 있는데 서버에 없는 파일
 
 
@@ -55,7 +56,8 @@ def main():
     srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     base = 'http://127.0.0.1:%d' % srv.server_port
-    wav = {k: sine(f) for k, f in TONES.items()}
+    AMP = .1                                               # 문지기의 상한에 눌리지 않는 크기
+    wav = {k: sine(f, amp=1 if k == FULL else AMP) for k, f in TONES.items()}
     man = json.load(open(os.path.join(ROOT, 'assets/usan-audio/manifest.json'), encoding='utf-8'))
     real = {k: e for k, e in man['sounds'].items() if e['file']}
     empty = [k for k, e in man['sounds'].items() if not e['file']]
@@ -63,6 +65,7 @@ def main():
     for k in list(wav) + [LOST]:
         man['sounds'][k].pop('loopRangeSec', None)
         man['sounds'][k]['trimDb'] = 0
+        man['sounds'][k]['loopCrossfadeSec'] = 0               # 사인파는 겹치면 커지므로 시험음에서만 끈다
         man['sounds'][k]['file'] = dict(name=k + '.wav', sha256=hashlib.sha256(wav.get(k, b'')).hexdigest())
     sys.path.insert(0, os.path.join(ROOT, 'scripts')); sys.dont_write_bytecode = True
     import build_sfx as SFX
@@ -147,25 +150,25 @@ def main():
         ok('루프 %d개의 이음매가 꺼지지 않음' % len(names), len(seams) == len(names) and not weak, str(weak) if weak else ', '.join('%s %+.0f dB/%.1f초' % (k, j - m, d) for k, (j, m, d) in zip(names, seams)))
         g.context.close()
 
-        # 2. 음량: 꽉 찬 사인파가 정확히 0.013 으로 나간다
+        # 2. 음량: 사인파가 정확히 기본 음량으로 나간다
+        G = man['defaultGain']
         for guard in (True, False):
             g = page(files=True, guard=guard)
             g.click('[data-id=sea_wooden_hull]')
             g.wait_for_timeout(1300)
             pk = g.evaluate('__rms()') * math.sqrt(2)
-            ok('기본 음량 0.013 (문지기 %s)' % ('있음' if guard else '없음'), abs(dbr(pk, .013)) < .15, '최댓값 %.5f = %.2f dBFS' % (pk, dbr(pk, 1)))
+            ok('기본 음량 %s (문지기 %s)' % (G, '있음' if guard else '없음'), abs(dbr(pk, G * AMP)) < .15, '최댓값 %.5f = %.2f dBFS' % (pk, dbr(pk, 1)))
             if guard:
                 off = []
-                for b in ('0.05', '0.10'):
+                for b in ('0.05', '0.10', '0.40'):
                     g.click('#pre button:text-is("%s")' % b); g.wait_for_timeout(400)
                     v, want = g.evaluate('__rms()') * math.sqrt(2), float(b)
-                    lim = .1258 * math.tanh(want / .1258)              # 꽉 찬 사인파는 문지기의 상한에 조금 눌린다
-                    if abs(dbr(v, lim)) > .6 or abs(g.evaluate("USAN_AUDIO.gain('sfx')") / want - 1) > .01:
+                    if abs(dbr(v, want * AMP)) > .15 or abs(g.evaluate("USAN_AUDIO.gain('sfx')") / want - 1) > .01:
                         off.append('%s → %.4f' % (b, v))
                 ok('비교 단추가 그 배율로 나감', not off, ', '.join(off) or g.inner_text('#lvO'))
                 g.evaluate("USAN_AUDIO.volume('sfx', 0)"); g.wait_for_timeout(400)
                 ok('슬라이더 0 = 무음', g.evaluate('__rms()') < 1e-6)
-                g.evaluate("USAN_AUDIO.volume('sfx', 100)"); g.wait_for_timeout(400)
+                g.evaluate("USAN_AUDIO.volume('sfx', 100)"); g.click('[data-id=%s]' % FULL); g.wait_for_timeout(900)
                 v = g.evaluate('__peak()')
                 ok('슬라이더 100, 상한 -18 dBFS 안', dbr(v, 1) < -18, '%.1f dBFS' % dbr(v, 1))
                 g.reload(); g.wait_for_selector('[data-id=bgm_literature]')
@@ -196,7 +199,7 @@ def main():
         # 4. 하이패스
         g = page(files=True)
         g.click('[data-id=city_construction]'); g.wait_for_timeout(1400)
-        v = dbr(g.evaluate('__rms()') * math.sqrt(2), .013)
+        v = dbr(g.evaluate('__rms()') * math.sqrt(2), man['defaultGain'] * AMP)
         ok('하이패스: 30 Hz 는 깎임', v < -10, '%.1f dB' % v)
 
         # 5. 한 번만 받아 한 번만 푼다, 짧은 소리는 겹쳐도 4개까지, 배경 음악은 바꿔 탄다

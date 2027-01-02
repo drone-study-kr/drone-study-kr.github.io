@@ -1,14 +1,15 @@
 {
   "engine": "USAN AUDIO ENGINE",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "schema": 1,
   "_": "소리 목록은 이 파일 한 곳에만 있다. 작품은 ID 로만 부르고 파일 주소를 적지 않는다. file 은 손으로 적지 않는다: assets/sfx/ 에 <ID>.flac 또는 <ID>.wav 를 넣고 python3 scripts/build_sfx.py 를 돌리면 채워진다. file 이 null 인 칸은 요청을 보내지 않고 조용히 건너뛴다.",
   "masters": "../sfx/",
-  "defaultGain": 0.013,
+  "defaultGain": 0.2,
+  "defaultGainBgm": 0.013,
   "volume": {
-    "downDb": 14,
+    "downDb": 24,
     "maxGain": 0.5,
-    "_": "슬라이더 0 = 무음, 1~50 = 기본보다 14 dB 아래부터 기본(defaultGain)까지, 50~100 = 기본부터 maxGain 까지. dB 로 고르게 움직인다"
+    "_": "슬라이더 50 = 기본(defaultGain, 배경 음악은 defaultGainBgm), 0 = 무음, 1~50 = downDb 아래부터 기본까지, 50~100 = 기본부터 maxGain 까지. dB 로 고르게 움직인다"
   },
   "duck": {
     "db": -10,

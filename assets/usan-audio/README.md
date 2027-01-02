@@ -32,7 +32,7 @@
 
 ```html
 <script src="/assets/usannote-audio-guard.js?v=1.2"></script>   <!-- 언제나 먼저 -->
-<script src="/assets/usan-audio/usan-audio.js?v=1.1.0"></script>
+<script src="/assets/usan-audio/usan-audio.js?v=1.2.0"></script>
 <script>
 USAN_AUDIO.narration(audio);                                     // 해설 <audio>
 button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른 그 이벤트 안에서
@@ -46,7 +46,7 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 | `bgm(ID)` / `bgm(null)` | 배경 음악을 바꾸거나 끈다(1.5초 겹침) |
 | `narration(audio)` | 이 해설이 나오는 동안 낮춘다. 해제하는 함수를 돌려준다 |
 | `settings(상자, { lang })` | `⚙` 패널에 스위치, 슬라이더 둘, 기본값 단추를 넣는다 |
-| `enabled(참·거짓)` `volume('sfx'·'bgm', 0~100)` | 켜기·끄기, 음량. 기억한다(`usannote_sfx_v2`) |
+| `enabled(참·거짓)` `volume('sfx'·'bgm', 0~100)` | 켜기·끄기, 음량. 기억한다(`usannote_sfx_v3`) |
 | `gain('sfx'·'bgm', 0.1)` | 음량을 배율로 정하거나 읽는다 |
 | `status(ID)` | `ready` `empty`(파일 없음) `broken`(받거나 풀지 못함) `unknown` |
 | `preload([ID])` `unload(ID)` `playing(ID)` `state()` `on(함수)` | 미리 받기, 비우기, 지금 상태, 바뀔 때 알림 |
@@ -57,14 +57,14 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 
 | | 값 |
 |---|---|
-| 기본 음량 | `defaultGain` 0.013 (계산하면 −37.72 dB) |
-| 슬라이더 | 50이 기본, 아래로 14 dB, 위로 배율 0.5까지(`volume.maxGain`), 0은 무음 |
+| 기본 음량 | 효과음 `defaultGain` 0.2(−14 dB, 2027-01-02 사람이 듣고 확정). 해설보다 20 dB, 해설 중에는 30 dB 작다. 배경 음악 `defaultGainBgm` 0.013 |
+| 슬라이더 | 50이 기본, 아래로 24 dB, 위로 배율 0.5까지(`volume.maxGain`), 0은 무음 |
 | 덕킹 | −10 dB, 0.4초에 내려가고 3초에 돌아온다 |
 | 다이내믹 EQ | 2~4 kHz를 −3~−6 dB. 효과음과 음악이 그 대역에 몰려 있을수록 깊게 판다 |
 | 하이패스 | 24 dB/oct, 20~45 Hz 안에서 칸마다. 효과음 45, 배경 음악 30, `science_deep_resonance` 20 |
 
-- 소리 문지기(`usannote-audio-guard.js`)는 WebAudio를 9 dB 낮춘다. 엔진이 그만큼 올려 보내므로 문지기가 있든 없든 0.013으로 나간다. 상한 −18 dBFS는 그대로 걸린다.
-- 배경 음악의 기본 음량은 효과음과 같은 값으로 시작한다. 아직 귀로 확인하지 않았다.
+- 소리 문지기(`usannote-audio-guard.js`)는 WebAudio를 9 dB 낮춘다. 엔진이 그만큼 올려 보내므로 문지기가 있든 없든 정한 음량으로 나간다. 상한 −18 dBFS는 그대로 걸린다.
+- 배경 음악은 음원이 아직 없어 처음 값 0.013에 둔다. 음원이 들어오면 귀로 듣고 정한다.
 - 루프는 끝부분을 첫머리에 겹쳐 잇는다(`loopCrossfadeSec`). 원본의 앞뒤가 서서히 사라지면 `loopRangeSec`의 구간만 되풀이한다. 원본은 그대로이고 메모리의 사본에만 한다. 박자가 있는 말발굽과 행군은 0.02초다.
 
 ## 작품에 연결할 때

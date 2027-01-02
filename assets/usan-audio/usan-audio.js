@@ -1,5 +1,5 @@
 /*!
- * USAN AUDIO ENGINE v1.1.0 · 우산노트 공용 효과음·배경 음악
+ * USAN AUDIO ENGINE v1.2.0 · 우산노트 공용 효과음·배경 음악
  * 완성된 소리 파일만 재생한다. 브라우저에서 소리를 만들어 내는 코드는 없다.
  *
  *   USAN_AUDIO.play('war_horse_gallop');        // 반드시 누른 그 이벤트 안에서. 루프는 stop() 까지 이어진다
@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (window.USAN_AUDIO) return;
-  var W = window, D = document, VERSION = '1.1.0', KEY = 'usannote_sfx_v2';
+  var W = window, D = document, VERSION = '1.2.0', KEY = 'usannote_sfx_v3';
   var HERE = new URL('.', (D.currentScript && D.currentScript.src) || location.href).href;
   var MAX_VOICES = 4, BGM_FADE = 1.5;
 
@@ -47,14 +47,14 @@
   function url(s) { return new URL((M.masters || '../sfx/') + s.file.name + '?v=' + String(s.file.sha256 || '').slice(0, 8), HERE).href; }
 
   /* 슬라이더 50 이 기본 음량이다. 0 은 무음, 아래로 downDb, 위로 maxGain 까지 dB 로 고르게 움직인다 */
-  function scale() { var v = (M && M.volume) || {}, g = (M && M.defaultGain) || 0.013; return { g: g, down: v.downDb || 14, up: db((v.maxGain || 0.5) / g) }; }
-  function gainAt(p) {
-    p = clamp(p, 0, 100); if (!p) return 0;
-    var s = scale(); return s.g * lin((p - 50) / 50 * (p < 50 ? s.down : s.up));
+  function scale(kind) { var v = (M && M.volume) || {}, g = kind === 'bgm' ? (M && M.defaultGainBgm) || 0.013 : (M && M.defaultGain) || 0.2; return { g: g, down: v.downDb || 24, up: db((v.maxGain || 0.5) / g) }; }
+  function gainAt(kind) {
+    var p = clamp(pos[kind], 0, 100), s = scale(kind); if (!p) return 0;
+    return s.g * lin((p - 50) / 50 * (p < 50 ? s.down : s.up));
   }
-  function posAt(g) {
+  function posAt(kind, g) {
     if (!(g > 0)) return 0;
-    var s = scale(), d = db(g / s.g); return clamp(50 + d / (d < 0 ? s.down : s.up) * 50, 0.1, 100);
+    var s = scale(kind), d = db(g / s.g); return clamp(50 + d / (d < 0 ? s.down : s.up) * 50, 0.1, 100);
   }
 
   /* ───────── 소리 길: 목소리 → 하이패스 → 음량 → 다이내믹 EQ → 덕킹 → 출구 ───────── */
@@ -74,7 +74,7 @@
       bus.band.connect(bus.part);
       bus.eq.connect(bus.duck); bus.duck.connect(bus.out); bus.out.connect(ctx.destination);
       bus.out.gain.value = 1 / guardSlope();
-      bus.sfx.gain.value = gainAt(pos.sfx); bus.bgm.gain.value = gainAt(pos.bgm);
+      bus.sfx.gain.value = gainAt('sfx'); bus.bgm.gain.value = gainAt('bgm');
       dip.bind(bus.duck.gain); eq.bind(bus.eq.gain);
     }
     if (ctx.state !== 'running') quiet(ctx.resume());
@@ -95,7 +95,7 @@
   }
   function applyVolume() {
     if (!ctx) return;
-    ['sfx', 'bgm'].forEach(function (k) { bus[k].gain.setTargetAtTime(gainAt(pos[k]), ctx.currentTime, 0.03); });
+    ['sfx', 'bgm'].forEach(function (k) { bus[k].gain.setTargetAtTime(gainAt(k), ctx.currentTime, 0.03); });
   }
 
   /* ───────── 덕킹 ───────── */
@@ -292,7 +292,7 @@
     re.addEventListener('click', function () { volume('sfx', 50); volume('bgm', 50); });
     function paint() {
       sw.firstChild.textContent = L[0]; re.textContent = L[4]; sw.setAttribute('aria-checked', on);
-      ['sfx', 'bgm'].forEach(function (k, n) { var r = rows[k], g = gainAt(pos[k]), t = g ? '−' + Math.abs(db(g)).toFixed(1) + ' dB' : L[3]; r.s.textContent = L[n + 1]; r.o.textContent = t; r.i.value = pos[k]; r.i.setAttribute('aria-valuetext', t); });
+      ['sfx', 'bgm'].forEach(function (k, n) { var r = rows[k], g = gainAt(k), t = g ? '−' + Math.abs(db(g)).toFixed(1) + ' dB' : L[3]; r.s.textContent = L[n + 1]; r.o.textContent = t; r.i.value = pos[k]; r.i.setAttribute('aria-valuetext', t); });
     }
     lists.push(paint); paint(); host.appendChild(box);
     return { lang: function (l) { L = T[l] || T.ko; paint(); } };
@@ -300,7 +300,7 @@
 
   W.USAN_AUDIO = {
     version: VERSION, ready: ready, play: play, stop: stop, bgm: bgm, narration: narration, enabled: enabled, volume: volume,
-    gain: function (kind, g) { if (g !== undefined) volume(kind, posAt(g)); return gainAt(pos[kind]); }, settings: settings, playing: playing, hold: hold,
+    gain: function (kind, g) { if (g !== undefined) volume(kind, posAt(kind, g)); return gainAt(kind); }, settings: settings, playing: playing, hold: hold,
     stopAll: function (f) { want = {}; Object.keys(live).forEach(function (id) { stop(id, f); }); bgm(null); },
     preload: function (ids) { return ready.then(function () { return on && context() ? Promise.all([].concat(ids).filter(function (id) { return has(id) && item(id).kind === 'sfx'; }).map(function (id) { return load(id).then(function () {}, function () {}); })) : []; }); },
     unload: function (id) { stop(id); delete buffers[id]; },
@@ -308,6 +308,6 @@
     audition: function (id, file) { if (!item(id)) return false; stop(id, 0.03); if (tune && tune.id === id) bgm(null); delete buffers[id]; delete broken[id]; local[id] = file; tell('change'); return true; },
     status: function (id) { return !item(id) ? 'unknown' : broken[id] ? 'broken' : has(id) ? 'ready' : 'empty'; },
     on: function (f) { lists.push(f); return function () { lists = lists.filter(function (x) { return x !== f; }); }; },
-    state: function () { return { on: on, voice: voice, duckDb: dip.at(), eqDb: eq.at(), gain: { sfx: gainAt(pos.sfx), bgm: gainAt(pos.bgm) }, held: held, bgm: tune && tune.id, playing: Object.keys(live).filter(function (k) { return live[k].length; }), context: ctx && ctx.state }; }
+    state: function () { return { on: on, voice: voice, duckDb: dip.at(), eqDb: eq.at(), gain: { sfx: gainAt('sfx'), bgm: gainAt('bgm') }, held: held, bgm: tune && tune.id, playing: Object.keys(live).filter(function (k) { return live[k].length; }), context: ctx && ctx.state }; }
   };
 })();
