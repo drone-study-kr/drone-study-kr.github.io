@@ -107,8 +107,10 @@ def dry(works):
     return json.loads(r.stdout)
 
 def build(check):
-    if not earth(check): return {}
-    items = {i['id']: i for i in rj('one-earth/data/items.json')['items']}; text = [rj('one-earth/data/text-%s.json' % l) for l in LANG]; E = edits(items); was = {}
+    load = lambda: {i['id']: i for i in rj('one-earth/data/items.json')['items']}
+    E = edits(load())      # 승인·근거·거리부터 본다. 하나라도 걸리면 One Earth 파일도 쓰지 않는다
+    if RED or not earth(check): return {}
+    items = load(); text = [rj('one-earth/data/text-%s.json' % l) for l in LANG]; was = {}
     for i in E:
         was[i] = {'source': items[i]['source'], **{k: [t[i][n] for t in text] for k, n in (('t', 0), ('y', 1), ('d', 3))}}; was[i].update({k: v for k, v in E[i]['was'].items() if k in 'tyd'})
     out, works, D, L = {}, {}, {}, {}
