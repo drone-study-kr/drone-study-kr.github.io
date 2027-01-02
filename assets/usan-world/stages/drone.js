@@ -74,7 +74,7 @@ var got = null;
 function need() {
   return got || (got = Promise.all(['flight.js', 'worlds.js', 'pad.js', 'drone.css'].map(function (f) { return new Promise(function (ok, no) { var css = /css$/.test(f), s = D.createElement(css ? 'link' : 'script'); if (css) { s.rel = 'stylesheet'; s.href = DIR + f + VER; } else s.src = DIR + f + VER; s.onload = ok; s.onerror = function () { s.remove(); no(new Error(f)); }; D.head.appendChild(s); }); })).catch(function (e) { got = null; throw e; }));
 }
-function ready() { return new Promise(function (ok) { (function q() { if (W.GTM && W.GTM.ready) ok(); else setTimeout(q, 60); })(); }); }
+function ready() { return new Promise(function (ok, no) { (function q() { if (W.GTM && W.GTM.ready) ok(); else if (D.body.classList.contains('failed')) no(new Error('3d')); else setTimeout(q, 60); })(); }); }   /* 3D 를 열 수 없는 기기에서는 기다리지 않고 알린다 */
 
 /* ═ 3. 상태 ═ */
 var PAD = null, KEY = 'usannote_drone_pad_v1', info = null, sheet = null, heldT = 0, flown = 0, on = false, busy = false, ui = null, F = null, X = null, globe = null, world = null, fly = null, raf = 0, last = 0, tier = 'std', quiet = false, played = false, clock = 0, hold = 0, token = 0, lens = 0;
