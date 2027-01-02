@@ -3927,15 +3927,17 @@ html .astra-hero .hero-body{ z-index:4; margin-top:var(--sc-top); padding-bottom
 html .astra-hero .hero-body .hero-cta{ pointer-events:auto; display:block; }
 html .astra-hero .sc-h, html[data-lang="ja"] .astra-hero .sc-h{ font-family:var(--sans); font-weight:800; font-size:25px; line-height:1.3; color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.85), 0 2px 12px rgba(3,8,17,.75); }
 html .astra-hero .sc-h span{ color:#FFDC82; white-space:nowrap; }
+@media (max-width:639.98px){ html[data-lang="ja"] .astra-hero .sc-h{ font-size:22px; letter-spacing:-.02em; } }
+@media (max-width:374px){ html[data-lang] .astra-hero .sc-h{ font-size:22px; } html[data-lang="ja"] .astra-hero .sc-h{ font-size:20px; } }
 html .astra-hero .sc-k{ margin:5px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.42; letter-spacing:-.015em; color:#FFFFFF; word-break:keep-all; text-wrap:balance; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 9px rgba(3,8,17,.85); }
-html[data-lang="ja"] .astra-hero .sc-k, html[data-lang^="zh"] .astra-hero .sc-k{ word-break:normal; overflow-wrap:anywhere; letter-spacing:0; }
+html[data-lang="ja"] .astra-hero .sc-k, html[data-lang^="zh"] .astra-hero .sc-k{ overflow-wrap:anywhere; letter-spacing:0; }
 html[data-lang="en"] .astra-hero .sc-k{ font-size:13.5px; }
 html .astra-hero .hero-meta, html[data-lang="en"] .astra-hero .hero-meta{ font-size:12px; letter-spacing:-.01em; white-space:normal; word-break:keep-all; color:#FFDC82; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 8px rgba(3,8,17,.9); }
 html[data-lang] .astra-hero .hero-btn-primary{ width:100%; font-size:14px; letter-spacing:-.02em; }
 html .astra-hero .hero-btn-primary svg{ width:15px; height:15px; }
 @media (min-width:640px){
   html section.astra-hero{ --sc-top:calc(clamp(220px, 26vw, 300px) - 34px); }
-  html body .astra-hero .hero-media img{ object-fit:contain; object-position:100% 50%; }
+  html body .astra-hero .hero-media img{ object-position:100% 50%; }
   html .astra-hero .hero-media::after, html body .astra-hero .hero-media::after{ background:linear-gradient(90deg, rgba(6,10,20,.80) 0%, rgba(6,10,20,.62) 34%, rgba(6,10,20,0) 62%); }
   html .astra-hero .hero-body{ padding-bottom:24px; }
   html .astra-hero .sc-h, html[data-lang="ja"] .astra-hero .sc-h{ font-size:clamp(26px, 2.7vw, 38px); }
