@@ -90,7 +90,7 @@
 
 `--screens`는 세 화면(`390×844`, `844×390`, `1440×900`) × 5개국어에서 글자 잘림, 겹침, 핀 창, 뒤로 가기를 본다.
 
-결과(2027-01-02, 그래픽카드 없는 서버, 모든 장면을 초당 30장으로 처음부터 끝까지):
+결과(2027-01-03, 그래픽카드 없는 서버, 모든 장면을 초당 30장으로 처음부터 끝까지):
 
 | 편 | 떨림 최대 | 글 이동 최대 | 휴대폰 그래픽 메모리 | 내려받기 | 삼각형(휴대폰 / PC) | 캡처 |
 |---|---|---|---|---|---|---|
@@ -102,7 +102,7 @@
 | 인듀어런스호 | 0.35px | 20.0px | 23.1MB | 1.5MB | 371,044 / 851,088 | [휴대폰](endurance-mobile.webp) · [PC](endurance-pc.webp) |
 | 한국 기지 | 0.00px | 19.8px | 20.7MB | 1.4MB | 267,080 / 591,480 | [휴대폰](korea-mobile.webp) · [PC](korea-pc.webp) |
 
-모든 편에서 땅 위의 배 0, 이름표 겹침 0, 5개국어 빈칸 0, 오류 0. 세 화면 × 5개국어 검사와 공용 코어의 끊김 복구 · 누수 검사도 통과했다.
+모든 편에서 땅 위의 배 0, 이름표 겹침 0, 5개국어 빈칸 0, 오류 0. 세 화면 × 5개국어 검사와 공용 코어의 끊김 복구 · 누수 검사도 통과했다. 코어를 v1.1로 바꾼 뒤에도 공개된 WebGL 지도 16편은 main과 글자 자리와 화소가 같다(편마다 3순간).
 **실기기 확인 필요**: 휴대폰의 실제 속도, 발열, 30분 연속 재생, 실제 그래픽 메모리(그림판과 브라우저 몫은 위의 셈에 없다).
 
 ## 5. One Earth 핀
@@ -129,6 +129,7 @@ for b in rd('one-earth/data/polar.json')['items']: add(b['id'], b['category'], b
 | `assets/usan-world/polar/source/<편>.json` · `refs.json` | **원고. 고칠 곳은 여기뿐이다** |
 | `assets/usan-world/polar/<편>.json` · `<편>.episode.json` · `series.json` | 만든 자료. 손으로 고치지 않는다 |
 | `assets/usan-world/polar/index.html` · `viewer.js` | 시험 화면 |
+| `assets/usan-world/polar/units.js` | 극지방 이동체 15종. 공용 `webgl-maps/units.js`는 고치지 않고 `KIND`·`EXTRA`에 더한다. `?v=`는 코어와 같게 적는다 |
 | `scripts/build_polar_maps.py` | 원고 → 지도, One Earth 핀, FACTS.md. `--check`로 확인 |
 | `scripts/build_polar_geo.py` | 해안선과 높이 그림 굽기(자료를 바꿀 때만) |
 | `scripts/polar_maps_qa.py` | 검사, 모음 그림, 캡처 |
