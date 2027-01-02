@@ -32,7 +32,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
+import alive_qa as ALIVE, play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # V03 살아 있는 움직임 · S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
 VERSION = '1.0'
@@ -128,6 +128,7 @@ SPEC = {
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
+    'V03': ('살아 있는 움직임: 3D 인물·말이 얼어붙음·공중부양·굳은 얼굴·똑같은 박자 0. 몸통·머리·손·무기·발·표정을 GPU 에서 되읽어 잼(scripts/alive_qa.py)', r'^V03'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
     'P03': ('깨진 내부 링크·없는 파일 참조·JSON 문법 오류 0건(scripts/check_assets.py)', r'^P03'),
@@ -2211,6 +2212,15 @@ async def view_spec(pw, args, R, base, pg):
     red, yel = await VIEW.page_scan(pw, base, pg['path'], args.chrome, beats=2 if args.spec else 3)
     R.add('규격', RED if red else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']) if pg['kind'] != 'main' else '메인 (index.html)',
           'S38 여러 화면 위반 %d건' % len(red) if red else 'S38 여러 화면 확인 필요 %d건' % len(yel) if yel else 'S38 여섯 화면에서 넘침·겹침·검은 여백·시야 왜곡 0', '태블릿 · 폴드 · 노트북 · 와이드 PC', red + yel)
+
+
+def alive_static(R, root):
+    """V03. 등록한 쪽을 8초 굴리며 사람과 말의 자리를 되읽는다. 쪽마다 5분쯤 걸린다"""
+    t = subprocess.run([sys.executable, os.path.join(root, 'scripts', 'alive_qa.py')], capture_output=True, text=True, timeout=1500 * max(1, len(ALIVE.PAGES)))
+    bad = [x.strip()[2:] for x in t.stdout.splitlines() if x.strip().startswith('✗ V03')]
+    if t.returncode and not bad:
+        bad = [(t.stderr or t.stdout).strip()[-300:] or '검사를 마치지 못함']
+    R.add('규격', RED if bad else GRN, ', '.join(ALIVE.PAGES), 'V03 살아 있는 움직임 위반 %d건' % len(bad) if bad else 'V03 얼어붙음·공중부양·굳은 얼굴·똑같은 박자 0', '', bad)
 
 
 def route_static(R, root, pages):
@@ -5107,6 +5117,7 @@ def run(args):
         custom_static(R, root)
         films_static(R, root)
         corner_static(R, root)
+        alive_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         miss, extra = check_sync(root)
@@ -5363,7 +5374,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest()), ('V03 판정', not ALIVE.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

@@ -20,7 +20,7 @@ const INV = REST.map(M.inv);
 /* 발 하나의 한 바퀴. q 0~1(0 = 닿는 순간), travel = 디딘 동안 뒤로 가는 거리. → {z 앞뒤, y 들린 높이, a 기울기(+ 면 앞 끝이 아래), down 디뎠는가} */
 export function footCycle(front, q, travel, o) {
   const D = o.duty, h = travel / 2; if (q < D) { const u = q / D; return { z: h - travel * u, y: 0, a: -.10 * (1 - ss(0, .16, u)) + .62 * ss(.66, 1, u), down: true, u }; }
-  const u = (q - D) / (1 - D), lift = (front ? .33 : .25) * o.lift, e = u * u * (3 - 2 * u), over = h + .10 * Math.sin(Math.PI * ss(.45, 1, u)); /* 앞으로 뻗었다가 조금 당겨 닿는다 */
+  const u = (q - D) / (1 - D), lift = (front ? .40 : .31) * o.lift, e = u * u * (3 - 2 * u), over = h + .10 * Math.sin(Math.PI * ss(.45, 1, u)); /* 앞으로 뻗었다가 조금 당겨 닿는다 */
   const y = lift * Math.pow(Math.sin(Math.PI * Math.pow(u, front ? .72 : .80)), 1.25), a = mix(.62, -.10, ss(.45, 1, u)) + (front ? 1.15 : .80) * Math.sin(Math.PI * Math.min(1, u * 1.35)) * (1 - ss(.55, .9, u)) + .0; return { z: mix(-h, over, e), y, a, down: false, u };
 }
 /* 발굽 좌표계: 바닥 가운데가 평평할 때 (x, y, z) 에 놓이는 발굽을 a 만큼 기울인다. slope 는 땅의 앞뒤 기울기, roll 은 옆 기울기 */
@@ -34,12 +34,12 @@ export const PLAIN = { lead: 1, bob: 1, neck: 0, lift: 1, duty: GAIT.duty, toss:
 export const legPhase = (i, h) => GAIT.ph[h.lead > 0 ? i : i ^ 1];
 /* 몸통 사슬. go 0(서 있음)~1(질주) · tilt 땅의 앞뒤 기울기 · bank 옆 기울기 · sink 몸을 더 낮춤 · rear 고삐를 당겨 윗몸을 드는 정도 */
 export function trunk(ph, h, o) {
-  const g = o.go === undefined ? 1 : o.go, c = p => Math.cos(TAU * (ph - p)), b = h.bob * g, pit = .060 * b * c(.60) - .10 * (o.rear || 0), K = [];
-  const body = M.euler(pit + (o.tilt || 0), 0, o.bank || 0); body.p = [0, J.body[1] - .062 * g + .034 * b * c(.87) - (o.sink || 0), J.body[2]]; K[HB.body] = body;
+  const g = o.go === undefined ? 1 : o.go, c = p => Math.cos(TAU * (ph - p)), b = h.bob * g, pit = .088 * b * c(.60) - .10 * (o.rear || 0), rol = .030 * b * h.lead * c(.30), K = [];
+  const body = M.euler(pit + (o.tilt || 0), 0, (o.bank || 0) + rol); /* 네 발이 뜬 순간(.87)에 가장 높고, 앞발이 몸무게를 받을 때(.45) 깊이 가라앉는다 */ body.p = [0, J.body[1] - .066 * g + .060 * b * c(.87) + .016 * b * Math.cos(TAU * 2 * (ph - .90)) - (o.sink || 0), J.body[2]]; K[HB.body] = body;
   const nx = (par, pk, k, x, y) => { const m = M.mul(par, M.euler(x, y || 0, 0)); m.p = M.pt(par, V.sub(J[k], J[pk])); return m; }, turn = o.turn || 0;
-  const rump = K[HB.rump] = nx(body, 'body', 'rump', -.02 * g - .115 * b * c(.97), -turn * .3), nod = .085 * b * h.toss * c(.64);
+  const rump = K[HB.rump] = nx(body, 'body', 'rump', -.02 * g - .150 * b * c(.97), -turn * .3), nod = .150 * b * h.toss * c(.66);
   const neck = K[HB.neck] = nx(body, 'body', 'neck', (.30 + h.neck) * g + nod - .28 * (o.rear || 0), turn * .5), n2 = K[HB.neck2] = nx(neck, 'neck', 'neck2', .08 * g + nod * .5 + .12 * (o.rear || 0), turn * .4); K[HB.head] = nx(n2, 'neck2', 'head', -.26 * g - nod * 1.1 + .30 * (o.rear || 0), turn * .3);
-  const sw = (o.sway || 0), t0 = K[HB.tail0] = nx(rump, 'rump', 'tail0', .95 * g - .10 * b * c(.10), sw * .25), t1 = K[HB.tail1] = nx(t0, 'tail0', 'tail1', .22 * g - .16 * b * c(.22), sw * .35); K[HB.tail2] = nx(t1, 'tail1', 'tail2', -.18 * g - .22 * b * c(.36), sw * .45); return K;
+  const sw = (o.sway || 0), t0 = K[HB.tail0] = nx(rump, 'rump', 'tail0', .95 * g - .22 * b * c(.10), sw * .25 + .07 * b * Math.sin(TAU * ph)), t1 = K[HB.tail1] = nx(t0, 'tail0', 'tail1', .22 * g - .30 * b * c(.24), sw * .35 + .10 * b * Math.sin(TAU * (ph - .15))); K[HB.tail2] = nx(t1, 'tail1', 'tail2', -.18 * g - .38 * b * c(.38), sw * .45 + .14 * b * Math.sin(TAU * (ph - .30))); return K;
 }
 /* 몸통 K 와 발굽 넷의 좌표계 F[HL,HR,FL,FR] → 뼈 행렬(뿌리 기준). info.miss = 다리가 닿지 못한 거리 */
 export function solveHorse(K, F, out, info) {

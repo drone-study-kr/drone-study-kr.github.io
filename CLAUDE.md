@@ -89,6 +89,7 @@
 - 컷신과 영상 지도의 장면 안내 글("모식 재현")은 왼쪽 위 한 자리에만 둔다. 새 편도 문구를 따로 적지 않고 `assets/shell/usn-note.js`의 `USN_NOTE`를 부른다(규격 S22).
 - 지도의 `녹화`·`사진 저장`(서명 합성, S31)은 `⚙` 패널 안에 둔다. 카메라 거리와 구도를 바꾸는 새 연출을 넣을 때는 `3D 지구본 회전`(S30)을 끈(화면 고정) 동안 움직이지 않게 한다.
 - 움직임은 `prefers-reduced-motion`을 따른다.
+- 사람과 말이 나오는 3D를 만들거나 고치기 전에 `docs/USAN_ALIVE.md`를 먼저 읽는다(V03).
 
 ### 홈 목록 카드 공통 규격
 
@@ -166,7 +167,7 @@
 | S | 화면 조작과 배치 | 01~38 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 지도 9편의 S09~S11·S14~S22·S30·S31과 서명 고정(H04), 대표 작품의 S11·S14·S16·S18·S19·H04, 홈의 S11·S14·S18, 대항해시대 3D의 S13, 3D 영상 9편의 S12·S25, 홈·한국사 지도·대표 작품의 S23, 홈·지도·대표 작품의 S24, 홈의 S26, 사이트 전체의 S28·S32, 전편의 S29는 `--spec`에도 들어 있다. 지도 전편과 대표 작품의 S33~S36도 같다. S29의 주소만 볼 때는 `node scripts/test_ask.js`. S37은 `python3 scripts/play_qa.py --only <파일 이름>`, `--spec`에는 편마다 네 장면씩 들어 있다. S38은 `python3 scripts/view_qa.py --only <파일 이름>`, `--spec`에는 홈과 대표 3편이 들어 있다 |
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
-| V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
+| V | 연속 프레임(검은 프레임, 휘도 급변), 사람과 말의 움직임 | 02~03 | V02는 `python3 scripts/usan_qa.py --local --only exploration-map`. V03은 `python3 scripts/alive_qa.py`(쪽마다 약 5분). 둘 다 `--spec`에도 들어 있다 |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
 
@@ -245,6 +246,7 @@
 | S35 | 🔴 S33과 S34의 모든 조작(옮기기, 크기, 원복, 팝업 열기·크기·닫기)을 하는 동안 `pause()` 호출 0회, 재생 시각은 뒤로 가지 않고 계속 흐른다 |
 | S36 | 다음 추천작 카드: 작품이 스스로 끝났을 때 한 번만. 색 = 권하는 작품의 `theme-map.json` 색, `[닫기]`와 `[보러 가기]`의 크기가 같고, 저절로 넘어가지 않는다. `[7일간 보지 않기]`는 한 번에 7일 숨김(`usannote_next_off_v1`), `⚙` 설정의 스위치로 다시 켜진다. 목록은 `scripts/build_next.py --check` |
 | V02 | 🔴 연속 프레임: `usan_qa.py`의 `BLACKOUT`에 적은 장면(지금은 대항해시대 지도 7장면)을 `울트라 · 풀 연출`로 `390×844`, `844×390`에서 처음부터 끝까지 초당 12장씩 이어서 재어 검은 프레임과 휘도 급변 0건. 아직 나타나지 않은 물체는 0에 가깝게 줄여 두지 말고 그리지 않는다(화소보다 작은 삼각형은 NaN이 되어 빛 번짐을 타고 화면 전체를 검게 만든다). 빛 번짐을 쓰는 3D는 그 앞에서 NaN 화소를 막는다 |
+| V03 | 🔴 살아 있는 움직임. 3D로 가까이 보여 주는 사람과 말은 숨 쉬듯 움직인다. 얼어붙은 자세, 공중부양, 굳은 얼굴, 이웃과 똑같은 박자는 0건이다. ① 땅의 충격은 아래에서 위로 늦게 전해진다(말 → 골반 → 가슴 → 어깨 → 목 → 머리) ② 든 것을 쓴다: 칼은 치켜들어 내리긋고, 창은 당겼다 내지르고, 같은 동작을 연달아 되풀이하지 않는다 ③ 표정이 바뀌고 눈을 깜박인다 ④ 디딘 발은 땅에 닿고 발 밑에 접지 그늘이 있다 ⑤ 잴 때는 셈한 값이 아니라 GPU에 올라간 뼈에서 되읽는다. 숫자와 만드는 법은 `docs/USAN_ALIVE.md`. 공용 인물 생성기(`assets/characters-aaa`)를 쓰는 쪽은 `window.USAN_ALIVE`를 내주고 `scripts/alive_qa.py`의 `PAGES`에 더한다. 통과해도 `--strip`으로 뽑은 연속 12장을 사람이나 만든 이가 눈으로 본다. 사람의 요청(2027-01-02) |
 | P01 | 설치와 오프라인: `manifest.json`의 필수 값과 192·512·maskable 아이콘이 실제 크기와 같고, `sw.js`는 문법 오류가 없으며 옛 저장소를 지우고, 소리와 영상을 저장하지 않고, 끊겼을 때 `offline.html`을 보여 준다. 저장 방식을 바꾸면 `sw.js`의 `VERSION`을 올린다 |
 | P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
 | P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |

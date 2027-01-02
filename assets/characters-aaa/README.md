@@ -6,9 +6,10 @@
 
 ```js
 import * as THREE from '/assets/usan-world/vendor/three-r188/three.js';
-import { CharacterKit } from '/assets/characters-aaa/characters.js?v=2';
+import { CharacterKit } from '/assets/characters-aaa/characters.js?v=3';
 
 const kit = new CharacterKit(THREE, renderer);   // tier: 'mobile' | 'desktop' | 'studio'. 비우면 기기에 맞춘다
+// 표정을 움직이려면 new CharacterKit(THREE, renderer, { faces: true }). 망마다 morphTargetInfluences = [함성, 집중, 지침, 눈 감기] 를 바꾼다. 가까이 보여 주는 쪽은 docs/USAN_ALIVE.md(V03)를 따른다
 scene.add(kit.group);
 kit.weather = 0.5;                                // 낡음 0~1. 언제든 바꿀 수 있다
 kit.world = {

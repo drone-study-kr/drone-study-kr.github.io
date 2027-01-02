@@ -22,6 +22,7 @@
 | `src/stage.js` `src/shots.js` `src/ui.js` | 무대, 카메라 여섯 구도, 글·단추·5개국어·속도 재기 |
 | `tools/bake-horse.mjs` `tools/bake-riders.mjs` | `models/`를 다시 굽는다(`npm i meshoptimizer`를 저장소 바깥에서 받아 `MESHOPT=`로 알려 준다) |
 | `tools/verify.mjs` | 숫자 검사: 중복 얼굴, 접지, 겹침, 속도와 행동의 차이 |
+| `../scripts/alive_qa.py` | 살아 있는 움직임 검사(V03): 그려진 뼈를 되읽어 얼어붙음·공중부양·굳은 얼굴을 잡는다. 기준은 `docs/USAN_ALIVE.md` |
 | `tools/qa.py` | 세 화면 × 5개국어 화면 검사와 조작 |
 | `tools/capture.py` `tools/build_preview.py` | 촬영, 비공개 미리보기 묶음 |
 
@@ -29,7 +30,7 @@
 
 | 상태 | 걸을 때(언덕의 병사) | 말 위 |
 |---|---|---|
-| `sprint` | 전력 질주 | 돌격: 칼을 겨누거나 휘두름, 창 겨눔, 활 당김 |
+| `sprint` | 전력 질주 | 돌격: 박자마다 칼을 내리긋기·겨누기·휘돌리기로 바꿈, 창을 당겼다 내지름, 활 당김 |
 | `patrol` | 경계 보행 | 좌우 살피기 |
 | `crawl` | 포복 | 말 목에 엎드리기 |
 | `cover` | 엄폐 | 방패나 팔로 가리고 숙이기 |

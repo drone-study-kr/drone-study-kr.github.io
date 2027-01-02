@@ -35,12 +35,16 @@ function hands(buf, b, k, q) {
   const a = buf.count; put(k.R, -1, B.handR); put(k.L, 1, B.handL); buf.marks.hands = [a, buf.count]; put(k.R2, -1, B.handR2, 1); put(k.L2, 1, B.handL2, 1);
 }
 /* 정점 배열 한 벌을 만든다. part 'head' 면 얼굴만 */
+/* 표정 넷: 평온한 얼굴에서 얼마나 움직이는지(정점마다의 차이). 머리 정점만 다르므로 머리만 다시 빚는다 */
+export const FACES = ['shout', 'focus', 'weary', 'blink'], MIX = { shout: { sh: 1 }, focus: { fo: 1 }, weary: { we: 1 }, blink: { bl: 1 } };
+function faceMorphs(d, S, q, lim, A, mark) { const [n0, n1] = mark, N = A.position.length, out = { names: FACES, position: [], normal: q.id === 'mid' ? null : [] }; for (const k of FACES) { const b = new Buf(), e = Object.assign({}, d, { mix: MIX[k] }); addHead(b, S, q, lim, buildHead(e, q)); if (b.count !== n1 - n0) throw new Error('표정 격자가 다르다: ' + d.seed + ' ' + k); const P = new Float32Array(N), M_ = out.normal && new Float32Array(N); for (let i = 0; i < b.p.length; i++) { P[n0 * 3 + i] = b.p[i] - A.position[n0 * 3 + i]; if (M_) M_[n0 * 3 + i] = b.n[i] - A.normal[n0 * 3 + i]; } out.position.push(P); if (M_) out.normal.push(M_); } return out; }
+/* o.faces 면 평온한 얼굴로 빚고 표정 넷의 차이를 a.morph 에 담는다 */
 export function build(d, quality, o) {
-  o = o || {}; const q = typeof quality === 'string' ? QUALITY[quality] : quality, a = o.actor || actor(d), S = a.S, buf = new Buf(), b = new Body(buf, S, q, rng(d.seed, 'dress')); const H = buildHead(d, q); b.H = H;
+  o = o || {}; if (o.faces) d = Object.assign({}, d, { expr: 'calm', mix: {}, mouth: 1 }); const q = typeof quality === 'string' ? QUALITY[quality] : quality, a = o.actor || actor(d), S = a.S, buf = new Buf(), b = new Body(buf, S, q, rng(d.seed, 'dress')); const H = buildHead(d, q); b.H = H;
   const F = dress(b, H); buf.marks.dress = [0, buf.count]; addHead(buf, S, q, F.lim, H); hands(buf, b, a.kit, q);
   const prop = (parts, bone) => { for (const e of parts) buf.add(e[0], { col: e[5] ? rgb(e[1]).map(v => v * e[5]) : rgb(e[1]), mat: e[2], w: W(bone), wk: e[3] || 0, slot: [SLOT.MAIN, SLOT.TRIM, SLOT.SHIELD, SLOT.LEATHER].includes(e[4]) ? e[4] : SLOT.PROP }); };
   const n0 = buf.count; if (a.kit.prop) prop(a.kit.prop.parts, B.prop); buf.marks.prop = [n0, buf.count]; if (a.kit.shield) prop(a.kit.shield.parts, B.shield); if (a.kit.load) prop(loadParts(a.kit.load), B.load);
-  return { a: buf.done(d), H, actor: a };
+  const A = buf.done(d); if (o.faces) A.morph = faceMorphs(d, S, q, F.lim, A, buf.marks.head); return { a: A, H, actor: a };
 }
 /* 칸별 평균색: 원경이 쓴다 */
 const EMB = ['#8c2018', '#1f3f5c', '#7c1f22', '#3d3a24'].map(rgb);

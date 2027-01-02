@@ -15,8 +15,9 @@ const TELEV = (e, p) => { e /= DEG; for (let i = 0; i < 5; i++) { const a = rowE
 export const uvOf = p => [SPHI(Math.atan2(p[0], p[2])), TELEV(Math.atan2(p[1], Math.hypot(p[0], p[2])), Math.atan2(p[0], p[2]))];
 
 export function faceParams(d) {
-  const g = d.g, f = d.sex === 'f' ? 1 : 0, r = d.face === 'round' ? 1 : 0, a = d.face === 'angular' ? 1 : 0, l = d.face === 'long' ? 1 : 0, P = {}, e = d.expr, sh = e === 'shout' ? 1 : 0, fo = e === 'focus' ? 1 : 0, we = e === 'weary' ? 1 : 0;
-  P.f = f; P.sh = sh; P.fo = fo; P.we = we; P.old = d.old;
+  const g = d.g, f = d.sex === 'f' ? 1 : 0, r = d.face === 'round' ? 1 : 0, a = d.face === 'angular' ? 1 : 0, l = d.face === 'long' ? 1 : 0, P = {}, e = d.expr; let sh = e === 'shout' ? 1 : 0, fo = e === 'focus' ? 1 : 0, we = e === 'weary' ? 1 : 0;
+  /* d.mix {sh, fo, we, bl}: 표정을 0~1 로 섞는다(함성·집중·피로·눈 감기). 표정 변화(build 의 faces)가 쓴다 */ if (d.mix) { sh = d.mix.sh || 0; fo = d.mix.fo || 0; we = d.mix.we || 0; }
+  P.f = f; P.sh = sh; P.fo = fo; P.we = we; P.bl = d.mix && d.mix.bl || 0; P.old = d.old;
   P.W = 1 + .05 * r - .05 * l + .02 * a + g.faceW * .05 - f * .03; P.L = 1 - .045 * r + .075 * l + g.faceL * .05 - f * .03;
   P.jawW = 3.75 + .55 * r + 1.05 * a - .1 * l + g.jawW * .5 - f * .55; P.jawR = 2.15 + .5 * r - .35 * a; P.jawY = -5.6 - .3 * a + .3 * r;
   P.chinW = 1.15 + .55 * r + 1.0 * a + .1 * l + g.chinW * .5 - f * .55; P.chinZ = 6.7 + .35 * a - .2 * r + g.chinZ * .6 - f * .15; P.chinR = 1.75 + .1 * r - f * .1;
@@ -87,7 +88,7 @@ export function buildHead(d, q) {
   parts.push({ g: body, mat: [0, .56, 0, MODE.FACE], k: 'skin' });
   /* 눈 */
   const T_ = { almond: [1, .47, .43, .07, .16], round: [.98, .56, .50, .03, .2], mono: [1.02, .40, .38, .10, 0], deep: [.99, .46, .44, .03, .2], hooded: [1, .42, .44, .05, .05], downturned: [1, .48, .46, -.11, .14] }[d.eye], g = d.g, es = 1 + g.eyeS * .09 + P.f * .05;
-  const hu = (T_[1] * (1 + P.f * .10) + P.sh * .1 - P.fo * .11 - P.we * .17) * es, hl = (T_[2] - P.fo * .07 - P.sh * .06 + P.we * .02) * es, hw = 1.36 * T_[0] * (1 + g.eyeS * .05), tl = T_[3] + g.eyeT * .07, crease = T_[4];
+  const hu = (T_[1] * (1 + P.f * .10) + P.sh * .1 - P.fo * .11 - P.we * .17) * es * (1 - .94 * P.bl), hl = (T_[2] - P.fo * .07 - P.sh * .06 + P.we * .02) * es * (1 - .30 * P.bl), hw = 1.36 * T_[0] * (1 + g.eyeS * .05), tl = T_[3] + g.eyeT * .07, crease = T_[4];
   H.eye = { hu, hl, hw, tl };
   const skinAt = (p, a) => ({ uv: uvOf(p), c: a });
   for (const s of [1, -1]) {
@@ -121,7 +122,7 @@ export function buildHead(d, q) {
       const x = c * (mw + q0[0] * .22), y = yi + (up ? 1 : -1) * yo * clamp(q0[0], 0, 9) * (q0[0] > 1 ? 1 : 1) + (q0[0] > 1 ? (up ? 1 : -1) * (q0[0] - 1) * .35 * as : 0), X = cx + x, Y = cyM + op * .3 - op * .3 + y, F = H.front(X, Y), full = Math.pow(as, .5); let z = F[2] + q0[1] * (up ? .85 : 1.1) * (b < 2 ? 1 : full) + (b > 1 && b < nB ? .05 : 0) * full; if (b < 2) z -= .12 * (1 - full);
       const p = [X, Y, z], lip = q0[2], base = skinAt(p), col = b >= nB ? [1, 1, 1] : V.mul(V.lerp(sk, lipc, Math.min(1, lip * 1.15)), 1), ao = b === 0 ? .16 : b === 1 ? .42 : up ? .82 : 1; base.c = b >= nB ? [1, 1, 1] : [col[0] / sk[0] * ao, col[1] / sk[1] * ao, col[2] / sk[2] * ao]; base.p = skew(P, p.slice()); if (b === nB) base.n = grad(open, p[0], p[1], p[2], .05); return base;
     }, { wrap: true, flip: false }); parts.push({ g: lips, mat: [0, .43, 0, MODE.FACE], k: 'skin' });
-    if (op) { /* 이와 혀, 입안 */
+    if (op || d.mouth) { /* 이와 혀, 입안. d.mouth 면 다문 입에도 넣어 둔다: 함성으로 섞을 때 격자가 같아야 한다 */
       const ar = (y0, y1, z0, col, s) => grid(20, 2, (u, v) => { const x = (u * 2 - 1) * mw * .74, Z = H.front(0, H.my)[2] - .85 - x * x * .24 - z0, e = Math.abs((u * 20) % 2 - 1) * .0, gap = .84 + .16 * Math.abs(Math.sin(u * 10 * PI)); return { p: [x, mix(y0, y1, v) + e, Z + .1 * Math.sin(v * PI)], c: V.mul(col, gap * (v > .9 ? .8 : 1) * mix(.55, 1, 1 - Math.abs(u * 2 - 1))), uv: [0, 0] }; }, { flip: s });
       parts.push({ g: ar(H.my + op * .52, H.my + op * .12, 0, [.72, .67, .56], true), mat: [0, .18, 0, MODE.GLOSS], k: 'teeth' }, { g: ar(H.my - op * .95, H.my - op * .68, .25, [.55, .5, .42], false), mat: [0, .2, 0, MODE.GLOSS], k: 'teeth' });
       parts.push({ g: grid(14, 8, (u, v) => { const t = v * PI, h = u * TAU, n = [Math.sin(t) * Math.cos(h), Math.cos(t), Math.sin(t) * Math.sin(h)]; return { p: [n[0] * mw * .5, H.my - op * .78 + n[1] * .5, 5.1 + n[2] * 2.1], n, c: [.36, .1, .09], uv: [0, 0] }; }, { wrap: true, flip: true }), mat: [0, .25, 0, MODE.GLOSS], k: 'teeth' });
