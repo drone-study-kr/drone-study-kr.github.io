@@ -162,6 +162,20 @@ def strs(x):
 def alias(k, D=None): return [[x for x in c.split('|') if x] for c in (D or ALIAS)[k]] if k in (D or ALIAS) else [[], [], [], [], []]
 
 
+def start(y):
+    """때를 적은 한국어 글 → 시작하는 해(차례를 세우는 데만 쓴다)"""
+    m = re.search(r'(기원전|BC)?\s*(\d+)(?:\s*[~–-]\s*\d+)?(세기)?', y)
+    if not m: return 9999
+    n = int(m[2]); n = (n if m[1] else n - 1) * 100 if m[3] and n <= 30 else n
+    return -n if m[1] else n
+
+
+def bare(t, y):
+    """'1519~1522 마젤란-엘카노 함대': 곁에 적는 때와 같은 해로 시작하는 제목은 해를 되풀이하지 않는다"""
+    m = re.match(r'(\d{3,4})(?:\s*[~–-]\s*(\d{2,4}))?(?:년|年)?[,、，:：]?\s*(?=\D)(.+)$', t)
+    return m[3] if m and m[1] in y and (not m[2] or m[2] in y) and not t[m.end(1):].startswith(('.', '·')) else t
+
+
 def build():
     src, P, W = load('assets/portraits/512/sources.json')['portraits'], {}, {}
     for w, (page, film, _, _) in WORKS.items():
@@ -176,7 +190,9 @@ def build():
             if (s.get('quote') or {}).get('fig') and s['quote']['fig'] not in ids: ids.append(s['quote']['fig'])
             if not ids: continue
             L = [s] + [d['i18n'][l]['scenes'][i] for l in LANGS[1:]]
-            S.append(dict(s=s.get('no', i + 1), y=[x.get('tagYear') or s['tagYear'] for x in L], t=[x['title'] for x in L], f=ids))
+            Y = [x.get('tagYear') or s['tagYear'] for x in L]
+            S.append(dict(s=s.get('no', i + 1), y=Y, t=[bare(x['title'], y) for x, y in zip(L, Y)], f=ids))
+        S.sort(key=lambda x: start(x['y'][0]))                                # 연표는 연대순(지도의 장면 차례와 다른 편이 있다)
         W[w] = dict(p=page, **({'v': film} if film else {}), t=[d['title'][l] for l in LANGS], s=S, **({'x': CROSS[w]} if w in CROSS else {}))
     for k, e in P.items():
         a = alias(k)
