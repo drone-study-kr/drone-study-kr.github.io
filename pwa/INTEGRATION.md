@@ -38,7 +38,7 @@
 git fetch origin && git merge --no-ff --no-commit origin/feat/usannote-pwa
 git apply --3way pwa/patches/privacy.patch pwa/patches/main-merge.patch
 cp pwa/sw.js sw.js && cp pwa/manifest.webmanifest manifest.json
-git grep -lE 'usn-shell\.js\?v=' -- '*.html' ':(exclude)_backup/*' | xargs sed -i -E 's/usn-shell\.js\?v=[0-9.]+/usn-shell.js?v=4.9/g'
+git grep -lE 'usn-shell\.js\?v=' -- '*.html' ':(exclude)_backup/*' | xargs sed -i -E 's/usn-shell\.js\?v=[0-9.]+/usn-shell.js?v=5.0/g'
 python3 pwa/test_pwa.py && python3 scripts/usan_qa.py --local --spec
 ```
 

@@ -29,7 +29,8 @@
     if (W.__READY && W.__U3D_RELANG && W.__U3D_RELANG(l)) return;
     W.__U3D_TEXT(l).then(function () {
       if (cur !== l) return;
-      if (W.__READY && W.__U3D_RELANG) W.__U3D_RELANG(l); else setTimeout(function () { if (cur === l) words(l, left); }, 120);
+      if (W.__READY && W.__U3D_RELANG) { W.__U3D_RELANG(l); R.setAttribute('lang', R.getAttribute('lang')); }   /* 글이 늦게 왔으면 자막을 읽는 다른 부품(위인 이름표, AI로 더 묻기)에 다시 알린다 */
+      else setTimeout(function () { if (cur === l) words(l, left); }, 120);
     }, function () { if (left > 0) setTimeout(function () { if (cur === l) words(l, left - 1); }, 1200); });
   }
   function set(l) {
