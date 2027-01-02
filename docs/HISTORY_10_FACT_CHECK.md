@@ -17,6 +17,7 @@
 | 6. 페르시아 전쟁 — 사르디스에서 세스토스까지 | 8 | 29 | 4 | 29 | 4 |
 | 7. 임진왜란 7년 — 부산에서 노량까지 | 8 | 26 | 2 | 20 | 4 |
 | 8. 미국 남북전쟁 — 섬터 요새에서 애퍼매틱스까지 | 8 | 25 | 2 | 9 | 4 |
+| 9. 마르코 폴로와 정화 — 같은 바다, 다른 배 | 9 | 28 | 2 | 70 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -699,3 +700,131 @@
 5. U.S. National Archives, The Emancipation Proclamation; 13th Amendment <https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation> — 문헌
 6. Texas State Historical Association, Handbook of Texas: Palmito Ranch, Juneteenth <https://www.tshaonline.org> — 문헌
 7. Declarations of Causes of Secession(1860–1861) <https://avalon.law.yale.edu/subject_menus/csapage.asp> — 문헌
+
+## 9. 마르코 폴로와 정화 — 같은 바다, 다른 배 · Marco Polo and Zheng He — One Ocean, Two Voyages · マルコ・ポーロと鄭和 — 同じ海、違う船 · 馬可·波羅與鄭和 — 同一片海，不同的船 · 马可·波罗与郑和 — 同一片海，不同的船
+
+### 수정 · Corrections
+
+**9-1** [8]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 정화의 함대가 1421년에 아메리카를 발견했다. | 근거가 확인되지 않은 대중서의 주장이며 학계가 받아들이지 않는다. 기록으로 확인되는 가장 먼 곳은 동아프리카다. |
+| English | Zheng He’s fleet discovered America in 1421. | The claim comes from a popular book, lacks verified evidence and is rejected by historians. East Africa is the farthest point in the records. |
+| 日本語 | 鄭和の艦隊が1421年にアメリカを発見した。 | 一般書の主張で、確かな証拠はなく学界は認めていない。記録で確かめられる最も遠い地は東アフリカである。 |
+| 繁體中文 | 鄭和艦隊於1421年發現美洲。 | 此說出自通俗讀物，缺乏可信證據，學界並不接受。文獻可證的最遠處是東非。 |
+| 简体中文 | 郑和舰队于1421年发现美洲。 | 此说出自通俗读物，缺乏可信证据，学界并不接受。文献可证的最远处是东非。 |
+
+**9-2** [추정] [3] [4]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 보선은 길이 120m가 넘었던 것이 확실하다. | 『명사』의 44장은 나무배로는 무리라는 견해가 많고, 60~90m로 보는 연구가 있다. 지도에는 길이를 적지 않는다. |
+| English | The treasure ships were certainly more than 120 metres long. | The 44 zhang in the History of Ming is widely doubted for a wooden hull, and some studies suggest 60–90 metres. The map gives no length. |
+| 日本語 | 宝船の長さが120mを超えていたのは確かである。 | 『明史』の44丈は木造船には無理とする見方が多く、60〜90mとする研究がある。地図に長さは記さない。 |
+| 繁體中文 | 寶船長度超過120公尺是確定的事實。 | 《明史》所載44丈對木船而言多受質疑，有研究估為60~90公尺。本圖不標長度。 |
+| 简体中文 | 宝船长度超过120米是确定的事实。 | 《明史》所载44丈对木船而言多受质疑，有研究估为60~90米。本图不标长度。 |
+
+**9-3** [1]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 마르코 폴로가 중국에서 이탈리아로 국수를 들여왔다. | 12세기 시칠리아의 기록에 이미 마른 국수를 만들어 배로 내보냈다고 나온다. 20세기에 퍼진 이야기라 넣지 않는다. |
+| English | Marco Polo brought pasta from China to Italy. | A twelfth-century account of Sicily already describes dried pasta made for export. The tale spread in the twentieth century, so we omit it. |
+| 日本語 | マルコ・ポーロが中国からイタリアへ麺を伝えた。 | 十二世紀のシチリアの記録に、乾燥麺を作って輸出していたとすでにある。二十世紀に広まった話なので載せない。 |
+| 繁體中文 | 馬可·波羅把麵條從中國帶到義大利。 | 12世紀關於西西里的記載已提到製作乾麵並外銷。此說於20世紀流傳開來，故不收入。 |
+| 简体中文 | 马可·波罗把面条从中国带到意大利。 | 12世纪关于西西里的记载已提到制作干面并外销。此说于20世纪流传开来，故不收入。 |
+
+**9-4** [추정] [2]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 마르코 폴로는 중국에 가지 않았다. | 만리장성과 차를 적지 않았다는 의문이 있었다. 그러나 화폐와 소금, 코케친 일행의 기록이 원의 문서와 맞아 다녀왔다고 보는 쪽이 우세하다. ‘양저우를 다스렸다’는 말은 확인되지 않는다. |
+| English | Marco Polo never went to China. | Critics note he omits the Great Wall and tea. But his details on money, salt and Kököchin’s escort match Yuan documents, so most scholars accept the journey. His claim to have governed Yangzhou is unverified. |
+| 日本語 | マルコ・ポーロは中国に行っていない。 | 長城や茶に触れないことが疑われてきた。だが貨幣、塩、コケジン一行の記述は元の文書と合い、実際に行ったとする見方が有力である。「揚州を治めた」という話は確かめられていない。 |
+| 繁體中文 | 馬可·波羅根本沒去過中國。 | 質疑者指出他未提長城與茶。然而關於貨幣、鹽與闊闊真一行的記述與元代文書相符，多數學者認為他確曾前往。「治理揚州」之說則無從證實。 |
+| 简体中文 | 马可·波罗根本没去过中国。 | 质疑者指出他未提长城与茶。然而关于货币、盐与阔阔真一行的记述与元代文书相符，多数学者认为他确曾前往。“治理扬州”之说则无从证实。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 옛 호르무즈 / Old Hormuz / 旧ホルムズ / 舊忽魯謨斯 / 旧忽鲁谟斯 | 57.08, 27.13 | [1] |
+| 연대 | 타브리즈 / Tabriz / タブリーズ / 大不里士 / 大不里士 | AD 1272 | [1] |
+| 연대 | 케르만 / Kerman / ケルマーン / 克爾曼 / 克尔曼 | AD 1272 | [1] |
+| 연대 | 발흐 / Balkh / バルフ / 巴爾赫 / 巴尔赫 | AD 1273 | [1] |
+| 연대 | 카슈가르 / Kashgar / カシュガル / 喀什 / 喀什 | AD 1273 | [1] |
+| 연대 | 호탄 / Khotan / ホータン / 和田 / 和田 | AD 1274 | [1] |
+| 연대 | 둔황 / Dunhuang / 敦煌 / 敦煌 / 敦煌 | AD 1274 | [1] |
+| 연대 | 간저우 / Ganzhou / 甘州 / 甘州 / 甘州 | AD 1274 | [1] |
+| 연대 | 상도 / Shangdu / 上都 / 上都 / 上都 | AD 1275 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 베네치아 → 라이아초 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 라이아초 → 옛 호르무즈 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 옛 호르무즈 → 발흐 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 발흐 → 상도 | [1] |
+| 연대 | 대도 / Dadu / 大都 / 大都 / 大都 | AD 1275 | [2] |
+| 연대 | 운남(쿤밍) / Yunnan (Kunming) / 雲南(昆明) / 雲南（昆明） / 云南（昆明） | AD 1280 | [2] |
+| 연대 | 양저우 / Yangzhou / 揚州 / 揚州 / 扬州 | AD 1285 | [2] |
+| 연대 | 항저우 / Hangzhou / 杭州 / 杭州 / 杭州 | AD 1285 | [2] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 상도 → 대도 | [2] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 대도 → 운남(쿤밍) | [2] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 운남(쿤밍) → 대도 | [2] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 대도 → 취안저우 | [2] |
+| 연대 | 취안저우 / Quanzhou / 泉州 / 泉州 / 泉州 | AD 1292 | [1] |
+| 연대 | 사무드라 / Samudra / サムドラ / 蘇門答剌 / 苏门答剌 | AD 1292 | [1] |
+| 연대 | 실론 / Ceylon / セイロン / 錫蘭 / 锡兰 | AD 1293 | [1] |
+| 연대 | 쿠일론 / Quilon / クイロン / 俱蘭 / 俱兰 | AD 1293 | [1] |
+| 연대 | 옛 호르무즈 / Old Hormuz / 旧ホルムズ / 舊忽魯謨斯 / 旧忽鲁谟斯 | AD 1293 | [1] |
+| 연대 | 트라페준타 / Trebizond / トレビゾンド / 特拉比松 / 特拉比松 | AD 1295 | [1] |
+| 연대 | 콘스탄티노폴리스 / Constantinople / コンスタンティノープル / 君士坦丁堡 / 君士坦丁堡 | AD 1295 | [1] |
+| 수치 | 취안저우를 떠난 배 / Ships leaving Quanzhou / 泉州を出た船 / 自泉州出發的船隻 / 自泉州出发的船只 | 14척 | [1] |
+| 수치 | 배에 오른 사람(뱃사람 제외) / Passengers, not counting crew / 乗った人(船員を除く) / 乘客（不含船員） / 乘客（不含船员） | 600명 | [1] |
+| 경로 | 코케친 공주의 배 / Ships of Princess Kököchin / コケジン姫の船 / 闊闊真公主的船隊 / 阔阔真公主的船队 | 취안저우 → 사무드라 | [1] |
+| 경로 | 코케친 공주의 배 / Ships of Princess Kököchin / コケジン姫の船 / 闊闊真公主的船隊 / 阔阔真公主的船队 | 사무드라 → 옛 호르무즈 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 옛 호르무즈 → 트라페준타 | [1] |
+| 경로 | 폴로 일가의 길 / Journey of the Polos / ポーロ家の旅路 / 波羅一家的旅程 / 波罗一家的旅程 | 트라페준타 → 베네치아 | [1] |
+| 연대 | 창러 / Changle / 長楽 / 長樂 / 长乐 | AD 1405 | [5] |
+| 연대 | 수라바야 / Surabaya / スラバヤ / 蘇魯馬益（泗水） / 苏鲁马益（泗水） | AD 1406 | [5] |
+| 연대 | 말라카 / Malacca / マラッカ / 馬六甲 / 马六甲 | AD 1406 | [5] |
+| 연대 | 캘리컷 / Calicut / カリカット / 古里（卡利卡特） / 古里（卡利卡特） | AD 1407 | [5] |
+| 수치 | 큰 배(명사) / Great ships (History of Ming) / 大船(明史) / 大船（明史） / 大船（明史） | 62척 | [3] [4] |
+| 수치 | 함께 떠난 사람(명사) / Men aboard (History of Ming) / 乗り組んだ人(明史) / 隨行將士（明史） / 随行将士（明史） | 27,800명 | [3] [4] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 창장강 어귀 → 참파(꾸이년) | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 참파(꾸이년) → 수라바야 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 수라바야 → 캘리컷 | [5] |
+| 연대 | 갈레 / Galle / ゴール / 加勒 / 加勒 | AD 1409.2 | [6] |
+| 연대 | 실론 / Ceylon / セイロン / 錫蘭 / 锡兰 | AD 1411 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 캘리컷 → 말라카 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 말라카 → 갈레 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 갈레 → 캘리컷 | [5] |
+| 연대 | 캘리컷 / Calicut / カリカット / 古里（卡利卡特） / 古里（卡利卡特） | AD 1414 | [5] |
+| 연대 | 호르무즈 / Hormuz / ホルムズ / 忽魯謨斯 / 忽鲁谟斯 | AD 1414 | [5] |
+| 연대 | 아덴 / Aden / アデン / 阿丹 / 阿丹 | AD 1418 | [5] |
+| 연대 | 모가디슈 / Mogadishu / モガディシュ / 木骨都束 / 木骨都束 | AD 1418 | [5] |
+| 연대 | 말린디 / Malindi / マリンディ / 麻林 / 麻林 | AD 1418 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 캘리컷 → 호르무즈 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 호르무즈 → 아덴 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 아덴 → 말린디 | [5] |
+| 연대 | 캘리컷 / Calicut / カリカット / 古里（卡利卡特） / 古里（卡利卡特） | AD 1432.12 | [5] |
+| 연대 | 호르무즈 / Hormuz / ホルムズ / 忽魯謨斯 / 忽鲁谟斯 | AD 1433.1 | [5] |
+| 연대 | 제다 / Jeddah / ジッダ / 秩達（吉達） / 秩达（吉达） | AD 1433 | [7] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 창러 → 캘리컷 | [5] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 캘리컷 → 호르무즈 | [5] |
+| 경로 | 갈라진 분견대 / Detached squadron / 分遣隊 / 分遣船隊 / 分遣船队 | 캘리컷 → 제다 | [7] |
+| 연대 | 취안저우 / Quanzhou / 泉州 / 泉州 / 泉州 | AD 1292 | [1] |
+| 연대 | 사무드라 / Samudra / サムドラ / 蘇門答剌 / 苏门答剌 | AD 1292 | [1] |
+| 연대 | 캘리컷 / Calicut / カリカット / 古里（卡利卡特） / 古里（卡利卡特） | AD 1432.12 | [5] |
+| 연대 | 호르무즈 / Hormuz / ホルムズ / 忽魯謨斯 / 忽鲁谟斯 | AD 1433.1 | [5] |
+| 경로 | 코케친 공주의 배 / Ships of Princess Kököchin / コケジン姫の船 / 闊闊真公主的船隊 / 阔阔真公主的船队 | 취안저우 → 옛 호르무즈 | [1] |
+| 경로 | 정화의 본대 / Zheng He’s main fleet / 鄭和の本隊 / 鄭和的主力船隊 / 郑和的主力船队 | 창러 → 호르무즈 | [5] |
+
+### 출처 · Sources
+
+1. H. Yule & H. Cordier, The Book of Ser Marco Polo (1903); A. C. Moule & P. Pelliot, Marco Polo: The Description of the World (1938) — 문헌
+2. H. U. Vogel, Marco Polo Was in China (2013) — 문헌
+3. 『明史』 卷304 鄭和傳; 『明太宗實錄』 — 문헌
+4. Chinese treasure ship — 배의 수와 크기 기록 비교 <https://en.wikipedia.org/wiki/Chinese_treasure_ship> — 웹 확인
+5. E. L. Dreyer, Zheng He: China and the Oceans in the Early Ming Dynasty (2007) — 문헌
+6. 갈레 삼언어 비문(1409년, 콜롬보 국립박물관) — 문헌
+7. 馬歡, 『瀛涯勝覽』; J. V. G. Mills 옮김 (1970) — 문헌
+8. R. Finlay, How Not to (Re)Write World History: Gavin Menzies and the Chinese Discovery of America, Journal of World History 15(2) (2004) — 문헌
