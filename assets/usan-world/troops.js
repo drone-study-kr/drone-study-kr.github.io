@@ -80,9 +80,20 @@ function fit(l, r, half) { var z = cl((l + r) / (2 * half), .66, 1), h = half * 
 /* 물가의 병사: 뭍이면 1, 물에 닿기 전에 0. w 는 옅어지는 폭 */
 function shore(d, w) { return 1 - ss(-w, -w * .12, d); }
 
+/* ═ 길 위의 정확한 거리 ═ 행렬이 표본에 맞춰 덜컥거리지 않게 한다. pos(i) 는 길 표본 i(0~n-1, 소수 가능)의 [화면 x, 화면 y, 그 밖의 값…], hx 는 선두의 표본 자리, far 는 잴 길이(px)
+   돌려주는 on(d) 는 선두에서 d px 뒤의 같은 값들. 지나온 길이 모자라면 null */
+function trail(pos, hx, far, step) { var P = [], ac = 0, pv = null, n = Math.ceil(hx / step), x = hx, i; for (;;) { var q = pos(x); if (pv) ac += Math.hypot(q[0] - pv[0], q[1] - pv[1]); P.push([ac, q]); pv = q; if (x <= 0 || ac > far) break; n--; x = Math.max(0, n * step); }
+  return function (d) { if (P.length < 2 || d > ac) return null; i = 1; while (i < P.length - 1 && P[i][0] < d) i++; var A = P[i - 1], B = P[i], g = cl((d - A[0]) / ((B[0] - A[0]) || 1), 0, 1); return A[1].map(function (v, j) { return v + (B[1][j] - v) * g; }); }; }
+/* 표본 배열 T 를 소수 자리로 읽는다: f(T[i]) 는 숫자 배열 */
+function between(T, x, f) { x = cl(x, 0, T.length - 1); var i = Math.min(Math.floor(x), T.length - 2), g = x - i; if (T.length < 2) return f(T[0]); var A = f(T[i]), B = f(T[i + 1]); return A.map(function (v, j) { return Math.abs(B[j] - v) > 180 && j > 2 ? v : v + (B[j] - v) * g; }); }
+
+/* ═ 한 자리에 한 명 ═ 여러 부대가 한곳을 지나거나 모일 때 쓴다. 그 장에서 먼저 선 병사와 몸이 겹치는 만큼 뒤에 온 병사가 옅어진다(화면 좌표, z 키, 세로는 눌려 보이므로 .62)
+   장마다 var C = crowd() 를 새로 만들고, 병사마다 짙기에 C(x, y, z, 짙기) 를 곱한다 */
+function crowd() { var P = []; return function (x, y, z, a) { var f = 1, i; for (i = 0; i < P.length; i++) { var q = P[i], s = (z + q[2]) / 2, m = Math.max(Math.abs(x - q[0]) / (.64 * s), Math.abs(y - q[1]) / (.26 * s)); if (m < 1) f *= 1 - q[3] * (1 - ss(.64, 1, m)); } P.push([x, y, z, Math.min(1, (a == null ? 1 : a) * f * 1.4)]); return f; }; }
+
 /* ═ 검사용 ═ __TROOPS 가 배열이면 그리는 병사의 자리를 적는다 (scripts/usan_qa.py 의 M07) */
 function log(v) { if (root.__TROOPS) root.__TROOPS.push(v); }
 
-var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, log: log };
+var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, trail: trail, between: between, crowd: crowd, log: log };
 root.USAN_TROOPS = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);
