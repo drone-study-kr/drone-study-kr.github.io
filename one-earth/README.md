@@ -8,6 +8,8 @@
 - 조작: 끌기(모형 카드를 열면 모형을 가운데 두고 돈다), 두 손가락·휠 확대, 방향키와 `+` `-`, `Esc`·뒤로 가기로 창 닫기
 - 주소: `?lang=` · `?cat=battle` · `?country=IT` · `?item=colosseum` · `?gfx=ultra|std|eco` · `?clean=1` · `?perf=1`(그리는 횟수)
 
+- 지구본의 색: 기본은 다크 톤(`assets/core-v3.js`의 `DARK ATLAS`와 같은 먹빛 땅, 남색 바다)으로 고정이고, `⚙`의 `컬러 지구본` 스위치를 켜면 위성 컬러다. `localStorage`의 `usannote_oe_color_v1`(`1` 켜짐, `0` 꺼짐, 없으면 꺼짐)에 기억한다. 두 상태 모두 이름표 명암비 4.5 이상, 핀과 땅 3 이상을 `tools/qa.py`가 화소로 잰다
+
 | 파일 | 하는 일 |
 |---|---|
 | `SCHEMA.md` · `data/schema.json` | 좌표 메타 표준 `usannote.place/1` |
