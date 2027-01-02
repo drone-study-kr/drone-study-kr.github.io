@@ -283,7 +283,10 @@ def sync(quiet=False):
         if q.returncode: print(q.stdout, q.stderr); return 1
     done += [p for p, s in zip(K_, h0) if text(p) != s]
     done += put(last(d)); done += stamp(done, d); done = list(dict.fromkeys(done))
-    if any(p.startswith('episodes/') for p in done): subprocess.run([sys.executable, 'scripts/build_search.py'], cwd=ROOT, check=True, capture_output=True)
+    W = [p.split('/')[1] for p in done if p.startswith('episodes/')]
+    if W:
+        subprocess.run([sys.executable, 'scripts/build_search.py'], cwd=ROOT, check=True, capture_output=True)
+        if os.path.exists(P('scripts/build_webgl_maps.py')): subprocess.run([sys.executable, 'scripts/build_webgl_maps.py'] + W, cwd=ROOT, check=True, capture_output=True)   # 그 자료가 episode.json 의 지문을 갖고 있다
     if not quiet: print('허브 %d건 → ' % len(d['items']) + ('바뀐 파일 %d개\n  ' % len(done) + '\n  '.join(done) if done else '모든 출력이 이미 허브와 같다'))
     return 0
 
