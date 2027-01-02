@@ -14,17 +14,19 @@ export const TABLE = {
   skin: { tile: .16, mean: [.5369, .2693, .1720], range: 1.2, turn: 6.283, hex: 1 },
   water: { tile: 6.0, mean: [.0594, .1232, .1128], range: 1.6, turn: .5, hex: 1 },
 };
-/* size 그림 크기 · proj 한 점을 몇 방향에서 비추나(1 가장 가까운 면, 2 두 면, 3 세 면) · taps 조각 섞기(1 없음, 3 세 조각)
+/* size 그림 크기 · proj 한 점을 몇 방향에서 비추나(1 가장 가까운 면, 2 두 면, 3 세 면) · taps 조각 섞기(1 없음, 2 두 자리를 번갈아, 3 세 조각)
    aniso 비스듬한 면의 선명도 · detail 코앞의 잔결 · glint 먼 곳의 반짝임 누르기
    ⚙ 그래픽 이름과의 짝: 절전 LOW · 표준 MEDIUM · 울트라 HIGH · 영상 촬영 CINEMATIC */
 export const TIERS = {
-  LOW: { size: 512, proj: 1, taps: 1, aniso: 2, detail: 0, glint: 0 },
+  LOW: { size: 512, proj: 1, taps: 2, aniso: 2, detail: 0, glint: 0 },
   MEDIUM: { size: 1024, proj: 1, taps: 3, aniso: 4, detail: 0, glint: 1 },
   HIGH: { size: 1024, proj: 2, taps: 3, aniso: 8, detail: 0, glint: 1 },
   CINEMATIC: { size: 2048, proj: 3, taps: 3, aniso: 16, detail: 1, glint: 1 },
 };
 /* 한 점을 칠할 때 그림을 읽는 횟수(가장 많을 때). 재질 한 겹 기준이고 그림은 두 묶음이다 */
-export const reads = (t, hex = 1) => { const q = TIERS[t]; return q.proj * (hex ? q.taps : 1) * 2 + q.detail * 2 + (q.taps === 1 ? 1 : 0) + 2; };
+export const reads = (t, hex = 1) => { const q = TIERS[t]; return q.proj * (hex ? q.taps : 1) * 2 + q.detail * 2 + (q.taps < 3 ? 1 : 0) + 3; };
+/* 기후를 켜면 더해지는 횟수: 빗물 자국, 그리고 모래가 덮인 곳에서만 모래 그림 */
+export const weatherReads = t => TIERS[t].taps < 3 ? 1 + 2 : 2 + 6;
 /* 기기를 보고 고른다. CINEMATIC 은 영상 촬영용이라 스스로 고르지 않는다 */
 export function pickTier(force) {
   const q = force || (typeof location !== 'undefined' && new URLSearchParams(location.search).get('um')) || ''; if (TIERS[String(q).toUpperCase()]) return String(q).toUpperCase();

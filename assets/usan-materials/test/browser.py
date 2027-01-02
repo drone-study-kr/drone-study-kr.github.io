@@ -30,10 +30,15 @@ with sync_playwright() as p:
     g = page(640, 400, '&clean=1'); cnt = '() => { const i = LAB.renderer.info; return [i.memory.geometries, i.memory.textures, i.programs.length]; }'; seen = []
     if g.evaluate("getComputedStyle(document.getElementById('pan')).display") != 'none': bad.append('clean=1 에 조작이 보임')
     for k in range(4):
-        for v in ('roman', 'land', 'kinds'): g.evaluate('v => LAB.show(v)', v)
+        for v in ('roman', 'gate', 'arcade', 'pier', 'land', 'kinds'): g.evaluate('v => LAB.show(v)', v)
         seen.append(g.evaluate(cnt))
-    print('장면 세 곳을 네 바퀴(모형, 그림, 프로그램):', seen)
+    print('장면 여섯 곳을 네 바퀴(모형, 그림, 프로그램):', seen)
     if any(x > y for x, y in zip(seen[-1], seen[1])): bad.append(f'자원이 늘어남 {seen}')
+    for c in ('monsoon', 'coast', 'desert', 'none', 'temperate'): g.evaluate("c => LAB.show('roman', { climate: [c] })", c)
+    mid = g.evaluate(cnt); print('기후를 다섯 번 바꾼 뒤:', mid)
+    if mid[2] > seen[-1][2] + 1 or mid[1] > seen[-1][1]: bad.append(f'기후를 바꿀 때 자원이 쌓임 {mid}')
+    mem = g.evaluate('LAB.um.stats().textureMB'); print('LOW 그림 메모리(8종 + 얼룩):', mem, 'MB')
+    if mem > 25: bad.append(f'LOW 가 25MB 를 넘음 {mem}')
     for t in ('MEDIUM', 'LOW', 'MEDIUM', 'LOW'): g.evaluate('t => LAB.open(t)', t)
     end = g.evaluate(cnt); print('등급을 네 번 바꾼 뒤:', end)
     if end[1] > seen[-1][1] + 2: bad.append(f'등급을 바꿀 때 그림이 쌓임 {end}')

@@ -44,7 +44,7 @@ export class Shelf {
     await Promise.all(add.map(async k => this.raw.set(k, await run(['c', 'n', 'orm', 'h'].map(m => this.url(k, m)), S, TABLE[k].range, k === 'metal'))));
     if (!add.length && this.a.value) return this;
     const make = (k, srgb) => { const d = new Uint8Array(S * S * 4 * all.length); all.forEach((n, i) => d.set(this.raw.get(n)[k], i * S * S * 4)); const t = new T.DataArrayTexture(d, S, S, all.length); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = this.tier.aniso; t.colorSpace = srgb ? T.SRGBColorSpace : T.NoColorSpace; t.needsUpdate = true; return t; };
-    const old = [this.a.value, this.b.value]; this.a.value = make('A', true); this.b.value = make('B', false); this.kinds = all; old.forEach(t => t && t.dispose()); this.bytes = Math.round(S * S * 4 * 2 * all.length * 4 / 3); return this;
+    const old = [this.a.value, this.b.value]; this.a.value = make('A', true); this.b.value = make('B', false); this.kinds = all; old.forEach(t => t && t.dispose()); const n = this.noise.value.image; this.bytes = Math.round((S * S * 4 * 2 * all.length + n.width * n.height * 4) * 4 / 3); return this;   /* 얼룩 그림까지 더한 값 */
   }
   /* 다 올린 뒤 컴퓨터 메모리 쪽 사본을 비운다. 그 뒤에 load 로 재질을 더하면 다시 내려받는다 */
   trim() { this.raw.clear(); }

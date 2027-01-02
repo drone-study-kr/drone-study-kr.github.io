@@ -68,6 +68,7 @@ with sync_playwright() as p:
         score(pg, n, 'before')
         st = pg.evaluate("async([u,f,t])=>{const m=await import(u);return await m[f](t)}", ['/' + BR, s['bridge'], a.tier]); pg.evaluate('()=>{%s;%s}' % (s['go'], s['go'])); pg.wait_for_timeout(800); pg.screenshot(path=OUT / f'{n}-after.png', timeout=240000); score(pg, n, 'after')
         if s.get('zoom'): pg.evaluate('()=>{%s%s}' % (ZOOM, s['go'])); pg.wait_for_timeout(500); pg.screenshot(path=OUT / f'{n}-zoom-after.png', timeout=240000)
+        if pg.evaluate('!!window.__paint'): pg.evaluate('()=>{%s.clearViewOffset();__paint();%s}' % (s['cam'], s['go'])); pg.wait_for_timeout(500); pg.screenshot(path=OUT / f'{n}-slots.png', timeout=240000)
         print(n, round(time.time() - t, 1), json.dumps(st), err[:4], flush=True); pg.close()
     b.close()
 if a.score: (OUT / 'score.json').write_text(json.dumps(SCORE, ensure_ascii=False, indent=1)); print(json.dumps({k: {i: [v[i]['score'], v[i]['mat'], v[i]['rel'], v[i]['lap'], v[i]['mosaic']] for i in v} for k, v in SCORE.items()}, ensure_ascii=False))
