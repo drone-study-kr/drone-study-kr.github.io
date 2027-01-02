@@ -168,7 +168,7 @@ function create(canvas,labels,opt){
   var lamp=(function(){ var g=new T.BufferGeometry(); g.setAttribute('position',new T.BufferAttribute(new Float32Array(3),3)); var m=new T.ShaderMaterial({transparent:true,depthWrite:false,depthTest:false,uniforms:{s:{value:40},k:{value:0}},vertexShader:'uniform float s;void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);gl_PointSize=s;}',fragmentShader:'precision highp float;uniform float k;void main(){float d=length(gl_PointCoord-.5)*2.;float a=exp(-d*d*5.)*.55+(1.-smoothstep(.14,.2,d));a*=k*(1.-smoothstep(.8,1.,d));gl_FragColor=vec4(vec3(1.,.86,.55)*a,a*.75);}'}); m.blending=T.CustomBlending; m.blendSrc=T.OneFactor; m.blendDst=T.OneMinusSrcAlphaFactor; var e=new T.Points(g,m); e.frustumCulled=false; e.renderOrder=8; return e; })(); sc.add(lamp);
 
   /* ── 책 열기 · 장면 열기 ── */
-  function image(url){ return new Promise(function(ok,no){ var i=new Image(); i.crossOrigin='anonymous';   /* 미리보기 서비스가 그림을 다른 주소로 넘겨도 높이를 읽을 수 있게 */ i.onload=function(){ ok(i); }; i.onerror=function(){ no(new Error(url)); }; i.src=url; }); }
+  function image(url){ return new Promise(function(ok,no){ var i=new Image(); i.onload=function(){ ok(i); }; i.onerror=function(){ no(new Error(url)); }; i.src=url; }); }
   function drop(o){ o.traverse(function(e){ if(e.geometry) e.geometry.dispose(); if(e.material) e.material.dispose(); }); if(o.parent) o.parent.remove(o); }
   /* 상상의 섬은 안쪽 자리가 너무 촘촘해 한 점으로 보인다. 자료의 좌표는 그대로 두고 화면에서만 가운데(inset)에서 벌려 놓는다 */
   function spread(b){ var q=b.inset; if(!q||q.done) return; q.done=true; for(var k in b.places){ var p=b.places[k]; if(p.tier==='imagined'){ p.lon=q.lon+(p.lon-q.lon)*q.scale; p.lat=q.lat+(p.lat-q.lat)*q.scale; } } }
