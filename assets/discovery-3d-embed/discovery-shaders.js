@@ -35,7 +35,7 @@ var PATHU='uniform highp sampler2D uPath;\n'+
 
 /* mountain shading: a shaded-relief picture when geo.relief is given, the procedural ridges otherwise */
 var REL='uniform sampler2D uRel;uniform vec4 uRB;uniform float uRK;\n'+
-'vec2 relief(vec2 L,float gain){gain*=mix(.70,1.,smoothstep(.18,.60,length(uE)-1.))*mix(.22,1.,smoothstep(.04,.17,length(uE)-1.));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
+'vec2 relief(vec2 L,float gain){gain*=mix(.60,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));vec2 q=(L-uRB.xy)/uRB.zw;vec2 e=smoothstep(vec2(0),vec2(.05),q)*smoothstep(vec2(0),vec2(.05),1.-q);float m=e.x*e.y;'+
 'if(uRK>.5){float g=(texture(uRel,vec2(q.x,1.-q.y)).r-.502)*m;return vec2(clamp(1.+g*2.6*gain,.30,2.3),clamp(.16+max(g,0.)*2.2,0.,1.));}'+
 'vec4 r=mix(vec4(.5,.5,.18,0),texture(uRel,q),m);vec2 g=(r.xy-.5)*2.;return vec2(clamp(1.+dot(g,vec2(-.72,.70))*1.5*gain,.32,2.1),r.z);}\n';
 var SH={
