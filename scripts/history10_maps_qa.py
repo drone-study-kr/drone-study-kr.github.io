@@ -4,6 +4,7 @@
   python3 scripts/history10_maps_qa.py [<편> …] [--json 파일]      모든 장면을 초당 30장으로 처음부터 끝까지 걸어 본다
   python3 scripts/history10_maps_qa.py --capture [<편> …]          docs/history10-maps/ 에 대표 장면을 찍는다
   python3 scripts/history10_maps_qa.py --engine [<편> …]           WebGL 끊김 복구 · 누수 · 훅(유적과 거름을 꽂은 채로)
+  python3 scripts/history10_maps_qa.py --troops [<편> …]           병사 대열(M07)만. 두 화면에서 길마다 행군 가운데 · 닿기 직전 · 닿은 뒤를 3초씩
   python3 scripts/history10_maps_qa.py --selftest                  일부러 어긴 예가 걸리는지 본다
 
   자리   그려진 이동체의 행렬을 읽어 경도·위도로 바꾸고, 지도가 쓰는 칸이 아니라 Natural Earth 1:10m 해안선에 직접 대어 본다:
@@ -18,6 +19,7 @@ from pathlib import Path
 import webgl_maps_qa as Q
 import check_maps_next_10 as C
 import build_history10_maps as H
+import troop_qa as TROOP
 
 ROOT, LIMIT_MB = Q.ROOT, 35
 SHIPS = {'galley_1', 'ship1', 'longship', 'sail', 'trireme', 'trireme_b', 'ship3', 'galley'}; RIVER = {'longship_r'}
@@ -43,8 +45,20 @@ PROBE = """async () => { const m = __map; let ctx; const end = m.plug({ id: 'qa-
 # 소프트웨어 렌더러가 멎는 일이 있다(고치기 전 가지의 --engine 도 이 서버에서는 똑같이 멎음)
 _e = Q.ENGINE; _a, _b, _c, _d = (_e.index(x) for x in ('/* 훅 */', '/* 끊김', '/* 한 바퀴마다', '/* 열고 닫기 */'))
 ENGINE = [_e[:_a] + _e[i:j] + 'return o; }' for i, j in ((_a, _b), (_b, _c), (_c, _d))]
-REOPEN = """async k => { const { createMap } = await import('/assets/usan-world/webgl-map-core.js?v=2'), E = await import('/assets/usan-world/webgl-maps/h10/era-units.js?v=2'), M = await E.prepareEra(), box = document.createElement('div'), wait = ms => new Promise(r => setTimeout(r, ms)), H = []; box.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.append(box);
- for (let i = 0; i < 5; i++) { const q = await createMap(box, { key: k, mobile: true }); q.plug(E.shoreGuard(q)); q.plug(E.landmarks(q, await E.loadSites(q.pack, M))); for (let s = 0; s < q.scenes; s++) { q.show(s); q.update(50, { force: true }); } q.dispose(); await wait(80); gc(); await wait(150); gc(); H.push(+(performance.memory.usedJSHeapSize / 1048576).toFixed(1)); } box.remove(); return { heap: H, heapFlat: H[4] - H[1] < Math.max(4, H[1] * .05), left: document.querySelectorAll('.wm-root').length }; }"""
+REOPEN = """async k => { const { createMap } = await import('/assets/usan-world/webgl-map-core.js?v=3'), E = await import('/assets/usan-world/webgl-maps/h10/era-units.js?v=3'), M = await E.prepareEra(), box = document.createElement('div'), wait = ms => new Promise(r => setTimeout(r, ms)), H = []; box.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.append(box);
+ for (let i = 0; i < 5; i++) { const q = await createMap(box, { key: k, mobile: true }); q.plug(E.ranks(q)); q.plug(E.landmarks(q, await E.loadSites(q.pack, M))); for (let s = 0; s < q.scenes; s++) { q.show(s); q.update(50, { force: true }); } q.dispose(); await wait(80); gc(); await wait(150); gc(); H.push(+(performance.memory.usedJSHeapSize / 1048576).toFixed(1)); } box.remove(); return { heap: H, heapFlat: H[4] - H[1] < Math.max(4, H[1] * .05), left: document.querySelectorAll('.wm-root').length }; }"""
+
+# M07: 지도가 USAN_TROOPS.log 로 적는 병사의 자리를 1초에 30장씩 읽어 troop_qa.py 의 판정식(끼임 · 떨림 · 튐)에 그대로 넣는다
+TROOPS = """([s, a, n]) => { const m = __map, D = m.pack.scenes[s].dur, R = []; if (m.scene !== s) __go(s); for (let i = 0; i < n; i++) { window.__TROOPS = []; m.update(a + i / 30 * 100 / D, { dt: 1 / 30, playing: true, dry: true, force: true }); R.push(window.__TROOPS.map(q => q.map(v => typeof v === 'number' ? Math.round(v * 100) / 100 : v))); } window.__TROOPS = null; return R; }"""
+
+
+async def troops(g, key):
+    spec, bad, n, men = json.loads((H.OUT / f'{key}.json').read_text('utf-8'))['scenes'], [], 0, 0
+    for i, s in enumerate(spec):
+        for t in sorted({round(max(0, min(91, x)), 1) for r in s['routes'] for a, b in [(r['k'][0][0], r['k'][-1][0])] for x in (a + (b - a) * .5, b - 4, b + 2)}):
+            r = TROOP.judge(await g.evaluate(TROOPS, [i, t, 90])); n += 1; men += r['men']; f = TROOP.faults(r)
+            if f: bad.append((i + 1, t, f))
+    return n, men, bad
 
 
 @functools.lru_cache(None)
@@ -109,6 +123,10 @@ async def run(o):
                     await g.goto(base + f'map={key}&scene=1&t=40&dpr=1{keep}'); await g.wait_for_function('window.__READY', timeout=60000); r.update(await asyncio.wait_for(g.evaluate(part, arg), 90)); await e.close()
                 ok = not err and all(x is True for x in r.values() if isinstance(x, bool)) and r['redrawDiff'] < 1 and r['rebuiltDiff'] < 1 and r['left'] == 1
                 print('🟢' if ok else '🔴', 'engine', key, json.dumps(r, ensure_ascii=False), err, flush=True); bad += not ok; continue
+            if o.troops:
+                for view in Q.VIEW:
+                    c, g, err, _ = await page(view, f'map={key}&dpr=1&t=0'); n, men, t = await troops(g, key); print('🔴' if t or err or not men else '🟢', 'M07', key, view, f'{n}곳 · 병사 {men:,}명 · 위반 {len(t)}곳', t[:10], err[:2], flush=True); bad += bool(t or err or not men); await c.close()
+                continue
             spec = json.loads((H.SRC / f'{key}.json').read_text('utf-8')); years = [s['years'] for s in spec['scenes']]; river = list(json.loads((H.OUT / f'{key}.episode.json').read_text('utf-8'))['geo']['riverLines'].values())
             for view in Q.VIEW:
                 c, g, err, net = await page(view, f'map={key}&dpr={1.5 if view == "mobile" else 1}&t=0'); r = await g.evaluate(Q.WALK); r['lang'] = await g.evaluate(Q.LANGS) if view == 'pc' else []
@@ -136,4 +154,4 @@ def selftest():
 
 
 if __name__ == '__main__':
-    a = argparse.ArgumentParser(); a.add_argument('works', nargs='*'); a.add_argument('--capture', action='store_true'); a.add_argument('--engine', action='store_true'); a.add_argument('--selftest', action='store_true'); a.add_argument('--json'); a.add_argument('--chrome', default=''); o = a.parse_args(); sys.exit(selftest() if o.selftest else asyncio.run(run(o)))
+    a = argparse.ArgumentParser(); a.add_argument('works', nargs='*'); a.add_argument('--capture', action='store_true'); a.add_argument('--engine', action='store_true'); a.add_argument('--troops', action='store_true'); a.add_argument('--selftest', action='store_true'); a.add_argument('--json'); a.add_argument('--chrome', default=''); o = a.parse_args(); sys.exit(selftest() if o.selftest else asyncio.run(run(o)))

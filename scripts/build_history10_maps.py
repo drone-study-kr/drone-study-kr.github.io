@@ -42,7 +42,7 @@ def allowed(what, years):
 def u_hannibal(s, r):
     if r['mode'] == 'sea': return ['galley_1']
     # 코끼리: 론강(37마리) · 알프스 · 트레비아 · 자마(80마리). 트레비아 뒤에는 한 마리만 남았으므로 그 뒤의 길에는 그리지 않는다(facts 1-1)
-    return [allowed('elephant', s['years']), 'inf_w'] if r['id'] in ('r2-1', 'r3-1', 'r4-1', 'r8-3') else ['inf']
+    return [allowed('elephant', s['years']), 'inf_w'] if r['id'] in ('r2-1', 'r3-1', 'r4-1', 'r8-3') else ['foot']
 
 
 def u_napoleon(s, r):
@@ -53,7 +53,7 @@ def u_napoleon(s, r):
 
 
 def u_vikings(s, r):
-    if r['mode'] == 'land': return ['inf']
+    if r['mode'] == 'land': return ['foot']
     if r['mode'] == 'portage': return ['walk']                                # 배를 끄는 사람들. 땅 위에 배를 그리지 않는다
     ship = ['sail'] if r['unit'] == 'settle' else [allowed('longship', s['years'])]   # 이주민은 롱십이 아니라 짐배로 건넜다
     return ship + (['longship_r'] if r['mode'] == 'river' else [])
@@ -61,10 +61,10 @@ def u_vikings(s, r):
 
 def u_ottoman(s, r):
     if r['mode'] == 'sea': return ['galley_1']
-    if r['unit'] in ('timur', 'relief'): return ['cav']
-    if r['unit'] == 'crus': return ['inf']
+    if r['unit'] in ('timur', 'relief'): return ['horse']
+    if r['unit'] == 'crus': return ['foot']
     if r['mode'] == 'portage': return [allowed('janissary', s['years']) + '_s']  # 배를 끄는 사람들
-    if s['years'][1] < 1389: return ['cav']                                     # 예니체리 앞의 변경 기병
+    if s['years'][1] < 1389: return ['horse']                                     # 예니체리 앞의 변경 기병
     jan = allowed('janissary', s['years']) + ('_s' if s['years'][1] < 1500 else '_m')
     return [allowed('bombard', s['years']), jan + 'w'] if r['id'] == 'r4-1' else [jan]
 
@@ -72,7 +72,7 @@ def u_ottoman(s, r):
 def u_persian(s, r):
     if r['unit'] == 'runner': return ['runner']
     if r['mode'] in ('sea', 'canal'): return [allowed('trireme', s['years']) + ('_b' if s['no'] in (2, 5, 6) else '')]   # 싸우는 장면은 돛을 내리고 노로만
-    return ['inf']
+    return ['foot']
 
 
 M = {
@@ -81,7 +81,7 @@ M = {
                      sites=[(5, 'jupiter-temple', 'rome', 0), (6, 'jupiter-temple', 'rome', 30)]),
     'napoleon': dict(box=[-12, 28, 40, 60], bake=('assets/3d-lite/relief/crusades.e8b11a04.webp', [-14, 8, 70, 62]), mn=1.6, unit=u_napoleon, rivers=['nile'],
                      seas=[['Atlantic Ocean', '대서양', -9.6, 45.6, 14], ['North Sea', '북해', 3.4, 55.6, 12], ['Baltic Sea', '발트해', 18.6, 56.2, 11], ['Mediterranean Sea', '지중해', 19.0, 34.6, 14], ['Atlantic Ocean', '대서양', -24.0, 14.0, 14]],
-                     look={3: [(26, .8)]}, dur={3: 62}, cue={3: [0, 50], 6: [0, 86]},      # 트라팔가르: 다른 길이 멎은 사이에 바다로 다가간다
+                     look={3: [(26, .8), (62, 2.4)], 10: [(82, 6)]}, dur={3: 62}, cue={3: [0, 50], 6: [0, 86]},      # 트라팔가르: 다른 길이 멎은 사이에 바다로 다가간다
                      sites=[(2, 'giza-pyramids', [31.134, 29.979], 40), (4, 'brandenburg', 'berlin', 0)]),
     'vikings': dict(box=[-12, 40, 40, 66], bake=('assets/3d-lite/relief/roman.82f7e1bb.webp', [-27, 16, 66, 68]), mn=1.7, unit=u_vikings, rivers=[],
                     seas=[['Atlantic Ocean', '대서양', -14.5, 51.0, 14], ['North Sea', '북해', 3.2, 56.4, 13], ['Norwegian Sea', '노르웨이해', 0.5, 64.6, 13], ['Baltic Sea', '발트해', 19.3, 56.9, 12], ['Black Sea', '흑해', 34.4, 43.4, 13], ['Atlantic Ocean', '대서양', -38.0, 55.6, 14]],
@@ -188,7 +188,7 @@ def sea_words(names):
 
 
 # ───────── 길 ─────────
-def route(r, land_km):
+def route(r, wide):
     """주어진 점을 지나는 부드러운 길. 둥글리다가 바다(병사)나 땅(배)을 더 밟으면 원래 길을 쓴다. 원본의 점은 모두 남긴다"""
     raw = [list(map(float, p)) for p in r['path']]; mode = 'sea' if r['mode'] == 'sea' else 'land'
     def fill(P):
@@ -205,12 +205,29 @@ def route(r, land_km):
     S = B.smooth(raw); S[0], S[-1] = raw[0], raw[-1]
     if r['mode'] in ('sea', 'land') and C.off_coast(S, mode) > .001:
         S = next((Q for Q in (rounded(raw, .25), rounded(raw, .12), rounded(raw, .05)) if C.off_coast(Q, mode) <= .001), raw)
-    return [[round(x, 4), round(y, 4)] for x, y in fill(S)]
+    if r['mode'] != 'land': return [[round(x, 4), round(y, 4)] for x, y in fill(S)]
+    # 행군로: 고른 간격으로 촘촘히 다시 깔고 모퉁이를 대열의 폭에 맞춰 둥글린다. 꺾인 마디에서 옆줄 병사가 홱 돌지 않게 한다(M07). 양 끝은 핀 그대로
+    L = sum(B.gap(a, b) for a, b in zip(S, S[1:])); n = max(24, min(420, math.ceil(L / .05))); E, _ = B.even(S, n)
+    def blur(P, w):
+        h = max(1, round(w / (L / (n - 1))))
+        for _ in range(3): P = [[sum(q[j] for q in P[i - m:i + m + 1]) / (2 * m + 1) for j in (0, 1)] for i in range(n) for m in [min(h, i, n - 1 - i)]]
+        return P
+    from shapely.geometry import Point
+    polys, tree = C.coast(); ok = lambda p: any(polys[i].covers(Point(p)) for i in tree.query(Point(p), predicate='intersects'))
+    for w in (wide, wide * .6, wide * .35, wide * .2, wide * .1, 0):
+        Q = blur(E, w) if w else E; h = max(1, round(w / (L / (n - 1)))); near = [i for i, p in enumerate(Q) if not ok(p)]
+        if near:                                          # 바다로 나간 모퉁이만 원래 길 쪽으로 부드럽게 되돌린다
+            a = [max(0, 1 - min(abs(i - j) for j in near) / (2 * h)) for i in range(n)]; a = [x * x * (3 - 2 * x) for x in a]; Q = [[q[j] * (1 - k) + e[j] * k for j in (0, 1)] for q, e, k in zip(Q, E, a)]
+        if C.off_coast(Q, mode) <= .05: break
+    else: Q = S
+    Q = [list(p) for p in Q]; Q[0], Q[-1] = raw[0], raw[-1]; return [[round(x, 5), round(y, 5)] for x, y in Q]
 
 
 def ease(a, b):
     """떠날 때와 닿을 때 천천히. 시작과 끝의 시각은 원본 그대로다"""
-    return [[round(a + (b - a) * x, 2), y] for x, y in ((0, 0), (.06, .025), (.80, .875), (.90, .96), (1, 1))]
+    r = .22; v = lambda x: min(1, x / r, (1 - x) / r); g = lambda u: u * u * (3 - 2 * u); n = 400; s = [0.]      # 빠르기가 끊기지 않는 곡선. 한결같이 가는 가운데는 한 토막, 양 끝은 잘게
+    for i in range(n): s.append(s[-1] + g(v((i + .5) / n)))
+    m = int(r * n); return [[round(a + (b - a) * i / n, 4), round(s[i] / s[-1], 6)] for i in [*range(0, m + 1, 3), *range(n - m, n + 1, 3)] + ([n] if m % 3 else [])]
 
 
 def spot(L, f):
@@ -226,17 +243,20 @@ def build(key):
     theme = json.loads((ROOT / 'assets/theme-map.json').read_text('utf-8')); color = next(c['color'] for c in theme['categories'].values() if c['clip'] == d['theme'])
     est = lambda o: o.get('certainty') == 'estimated'
     scenes, ep_s, tr, steps, rivers = [], [], {l: [] for l in LANGS[1:]}, [], {}
-    roads = {}
+    roads = {}; span_ = {r['id']: sum(B.gap(a, b) for a, b in zip(r['path'], r['path'][1:])) for s in d['scenes'] for r in s['routes']}
     for s in d['scenes']:
         routes, arrows = [], []
         for i, r in enumerate(s['routes']):
-            L = route(r, 0); f = U[r['unit']]['faction']; u = W['unit'](s, r)
+            L = route(r, min(W['mn'] * .22, span_[r['id']] * .12)); f = U[r['unit']]['faction']; u = W['unit'](s, r)
             if r['mode'] == 'river': rivers[r['id']] = L
             if r['mode'] in ('sea', 'land'):
                 k = C.off_coast(L, r['mode'])
                 if k > .05: warn.append(f'{r["id"]}: 해안선을 넘는 거리 {k:.1f} km')
             routes.append({'i': i, 'c': f, 'll': L, 'k': ease(*r['t']), 'u': u, 'mode': r['mode'], 'id': r['id']})
             nm = U[r['unit']]['name']; roads[nm['ko']] = nm; arrows.append({'color': f, 'll': [L[0], L[-1]], 'label': nm['ko'], 'est': est(r)})
+        # 같은 핀에서 맞붙는 두 군대: 화면에서 핀을 전선으로 삼아 마주 세운다(M07)
+        for q, r in zip(routes, s['routes']):
+            if r['mode'] == 'land' and any(o['mode'] == 'land' and o['to'] == r['to'] and U[o['unit']]['faction'] != q['c'] and abs(o['t'][1] - r['t'][1]) <= 25 for o in s['routes']): q['foe'] = 1
         # 핀: 길이 떠나거나 닿는 때. 길 위에 있으면 지나는 때. 어느 쪽도 아니면 날짜 차례의 앞뒤 사이
         # 날짜가 뒤인 핀은 앞 핀보다 먼저 뜨지 않는다(같은 곳을 두 번 지나면 뒤의 것을 쓴다)
         at, day = [], lambda p: (p['date']['y'], p['date'].get('m', 0), p['date'].get('d', 0))
@@ -277,7 +297,8 @@ def build(key):
                 here = lambda x: all(abs(p[0] - fr[0]) < fr[2] * .9 and abs(p[1] - fr[1]) < fr[3] * 1.5 for q in routes if q['k'][0][0] < x < q['k'][-1][0] for p in [spot(q['ll'], B.interp(q['k'], x))])
                 early = 0 if t in more or j == 0 or beats[j - 1] in more else next((e for e in (6, 5, 4, 3, 2, 1) if here(t - e)), 0); keys.append([round(max(0, t - early), 1)] + fr)
         whole = [P[p['place']]['ll'] for p in s['pins']] + [p for q in routes for p in q['ll'][::4]]
-        if keys[-1][0] < 84: keys.append([91.0] + B.frame(whole, W['mn'], 1.2))
+        end = B.frame(whole, W['mn'], 1.2)
+        if keys[-1][0] < 84 and end[2] < keys[-1][3] * 3: keys.append([91.0] + end)      # 작은 전장을 보다가 끝에서 갑자기 멀어지지 않게
         dur = (W.get('dur') or {}).get(s['no']) or round(min(46, max(26, 9 + len(s['text']['ko']) / 5.2, 7.5 * len(routes) + 8)), 1)
         # 자막: 문장에 나오는 곳에 부대가 다가갈 때 그 문장을 띄운다(앞질러 결과를 말하지 않게). 읽을 시간은 늘 남긴다
         q = sentences(s['text']); need = [max(3.2, len(x[0]) / 7.5) / dur * 100 for x in q]; scale = min(1, 97 / sum(need)); need = [n * scale for n in need]; c, said = [0.0], set()

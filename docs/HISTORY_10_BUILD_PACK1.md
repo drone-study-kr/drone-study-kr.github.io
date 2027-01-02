@@ -1,6 +1,6 @@
 # 다음 지도 묶음 1 · WebGL 지도 5편 제작 기록
 
-가지 `feat/history-10-build-pack1`. `main`에는 올리지 않는다. 공개 화면이 아니며(시험 화면은 `noindex`, 사이트의 어느 쪽도 부르지 않음), 첫 공개는 사람이 승인한다.
+**주소로만 연다(2027-01-02, 사람의 요청).** `usannote.com/assets/usan-world/webgl-maps/index.html?map=` 뒤에 `hannibal` `napoleon` `vikings` `ottoman` `persian-wars`. 출처의 원문 대조가 끝나지 않아 홈 목록·검색·사이트맵·추천작에는 넣지 않았고 `noindex`이다. 홈 공개는 사람이 따로 승인한다. 같은 화면의 기존 11편 시험판은 승인을 받지 않았으므로 라이브에서 열리지 않고 `localhost`에서만 열린다.
 
 세 가지를 합쳐 만들었다: `feat/history-10-specs`(사실·좌표·글), `feat/history-10-asset-kit`(시대 모형), `feat/webgl-maps-batch`(공용 코어). **공용 코어 `webgl-map-core.js`는 한 글자도 고치지 않았다.**
 
@@ -8,13 +8,13 @@
 
 | 편 | 장면 · 길 | 땅 위의 배 | 바다 위의 병사 | 강 위의 배(표본) | 떨림 최대 | 그래픽 메모리 | 내려받기 | 삼각형 최대 | 캡처 |
 |---|---|---|---|---|---|---|---|---|---|
-| 한니발 전쟁 | 8 · 18 | 0 / 0 | 0 / 0 | 0 | 0.37 / 0.35px | 29.1 / 82.5 MB | 3.5 MB | 491,140 / 997,932 | [모바일](history10-maps/hannibal-mobile.webp) · [PC](history10-maps/hannibal-pc.webp) |
-| 나폴레옹 전쟁 | 10 · 36 | 0 / 0 | 0 / 0 | 0 | 0.37 / 0.14px | 33.4 / 90.2 MB | 3.7 MB | 552,852 / 1,031,402 | [모바일](history10-maps/napoleon-mobile.webp) · [PC](history10-maps/napoleon-pc.webp) |
-| 바이킹의 바닷길 | 8 · 28 | 0 / 0 | 0 / 0 | 1,043 | 0.46 / 0.00px | 30.8 / 85.5 MB | 3.5 MB | 526,346 / 1,009,982 | [모바일](history10-maps/vikings-mobile.webp) · [PC](history10-maps/vikings-pc.webp) |
-| 오스만 제국의 길 | 9 · 29 | 0 / 0 | 0 / 0 | 0 | 0.36 / 0.00px | 33.2 / 88.1 MB | 3.9 MB | 523,328 / 1,017,694 | [모바일](history10-maps/ottoman-mobile.webp) · [PC](history10-maps/ottoman-pc.webp) |
-| 페르시아 전쟁 | 8 · 29 | 0 / 0 | 0 / 0 | 0 | 0.36 / 0.05px | 31.6 / 86.2 MB | 3.4 MB | 503,264 / 1,023,488 | [모바일](history10-maps/persian-wars-mobile.webp) · [PC](history10-maps/persian-wars-pc.webp) |
+| 한니발 전쟁 | 8 · 18 | 0 / 0 | 0 / 0 | 0 | 0.37 / 0.35px | 29.1 / 82.5 MB | 3.5 MB | 490,560 / 997,206 | [모바일](history10-maps/hannibal-mobile.webp) · [PC](history10-maps/hannibal-pc.webp) |
+| 나폴레옹 전쟁 | 10 · 36 | 0 / 0 | 0 / 0 | 0 | 0.36 / 0.00px | 33.4 / 90.2 MB | 3.8 MB | 552,940 / 1,031,861 | [모바일](history10-maps/napoleon-mobile.webp) · [PC](history10-maps/napoleon-pc.webp) |
+| 바이킹의 바닷길 | 8 · 28 | 0 / 0 | 0 / 0 | 1,009 | 0.36 / 0.00px | 30.8 / 85.5 MB | 3.5 MB | 526,346 / 1,009,982 | [모바일](history10-maps/vikings-mobile.webp) · [PC](history10-maps/vikings-pc.webp) |
+| 오스만 제국의 길 | 9 · 29 | 0 / 0 | 0 / 0 | 0 | 0.36 / 0.00px | 33.2 / 88.1 MB | 4.0 MB | 523,632 / 1,017,998 | [모바일](history10-maps/ottoman-mobile.webp) · [PC](history10-maps/ottoman-pc.webp) |
+| 페르시아 전쟁 | 8 · 29 | 0 / 0 | 0 / 0 | 0 | 0.35 / 0.00px | 31.6 / 86.2 MB | 3.5 MB | 501,968 / 1,022,026 | [모바일](history10-maps/persian-wars-mobile.webp) · [PC](history10-maps/persian-wars-pc.webp) |
 
-모든 장면을 초당 30장으로 처음부터 끝까지 걸어 보며 쟀다. 배와 병사의 자리는 5장마다 그려진 행렬을 읽어 모두 212,144곳을 **Natural Earth 1:10m 해안선에 직접** 대어 보았다(지도가 쓰는 땅 칸으로 스스로를 검사하지 않는다).
+모든 장면을 초당 30장으로 처음부터 끝까지 걸어 보며 쟀다. 배와 병사의 자리는 5장마다 그려진 행렬을 읽어 모두 180,532곳을 **Natural Earth 1:10m 해안선에 직접** 대어 보았다(지도가 쓰는 땅 칸으로 스스로를 검사하지 않는다).
 
 - 그래픽 메모리는 WebGL 호출을 가로채 텍스처와 버퍼의 바이트를 센 값이다. 그림판(색·깊이·다중표본)과 브라우저 몫은 빠져 있다.
 - 떨림: 이름표는 `webgl_maps_qa.py`와 같은 기준. 이동체·핀·유적은 0.4초 안에 앞뒤로 되돌아 꺾이는 폭이다. 길의 모퉁이에서 한 번 꺾이는 것은 떨림으로 세지 않는다.
@@ -43,7 +43,16 @@
 - **배를 육지로 옮긴 두 장면**(로바티강~드니프로강, 1453년의 언덕)은 규격 M01의 예외이지만 `땅 위의 배 0`을 지켜 **끄는 사람들만** 그린다.
 - 강을 다니는 배(센강·드니프로강 등)는 M01의 예외다. 지도에 그린 강줄기 위에만 두고 따로 센다. 강줄기는 명세의 모식 경로다.
 - 배다리(헬레스폰토스)에서는 병사를, 아토스 운하에서는 배를 그리지 않고 화살촉만 지난다.
-- 마지막 거름 `shoreGuard`가 그리기 바로 앞에 해안선의 꼭짓점으로 한 번 더 거른다.
+- 마지막 거름(`era-units.js`의 `ranks`)이 그리기 바로 앞에 해안선의 꼭짓점으로 한 번 더 거른다.
+
+## 병사 대열(M07)
+
+이 편들을 만드는 동안 `main`에 새로 생긴 규격이다. 처음 재었을 때 395곳 가운데 81곳에서 병사의 몸이 겹쳤고, 합치기 전에 고쳤다.
+
+- 간격은 공용 모듈 `assets/usan-world/troops.js`의 `USAN_TROOPS.SPACE`를 쓰고, 선 자리는 `USAN_TROOPS.log`로 적는다.
+- 같은 핀에서 맞붙는 두 군대는 핀을 전선으로 삼아 저마다 온 쪽으로 물러서 마주 선다. 그래도 겹치는 병사는 `USAN_TROOPS.crowd`가 작아지게 한다.
+- 행군로를 촘촘히 깔고 모퉁이를 둥글렸다. 머리핀처럼 꺾이는 자리에서는 도는 동안만 옅어진다. 발밑 높이는 몸집만큼 둘러본 평균이다.
+- `python3 scripts/history10_maps_qa.py --troops`: `troop_qa.py`의 판정식 그대로, 두 화면 786곳에서 끼임·떨림·튐 0건. `troop_qa.py`는 `*-map.html`만 보므로 이 5편은 여기서 본다.
 
 ## 파일
 
@@ -63,4 +72,3 @@
 - 명세에서 `문헌`으로 적은 출처는 공개 전에 사람의 대조가 필요하다.
 - 녹음이 없어 장면 길이로 재생한다. 자막은 부대가 그곳에 다가갈 때 뜨도록 맞췄다.
 - 기존 `webgl_maps_qa.py --engine`은 이 서버에서 고치기 전 가지에서도 끝나지 않고 멎었다. 새 검사기는 토막마다 브라우저를 새로 띄워 통과했다.
-- 사이트 전체 `--spec`(약 30분)은 돌리지 않았다. 공개 중인 쪽과 공용 셸을 고치지 않았다.

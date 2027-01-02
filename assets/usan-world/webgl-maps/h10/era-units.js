@@ -1,7 +1,8 @@
-/* 우산노트 · 다음 지도 묶음 1의 이동체와 유적 v1.0 (2027-01-02)
+/* 우산노트 · 다음 지도 묶음 1의 이동체와 유적 v1.1 (2027-01-02)
    시대 키트(assets/era-kit)의 지도용 모형을 공용 코어의 이동체로 바꿔 끼운다. 공용 코어(webgl-map-core.js)는 고치지 않는다.
    · 이동체: 키트의 점 묶음을 코어가 쓰는 꼴(자리·방향·색·움직임)로 옮겨 units.js 의 KIND · EXTRA 에 더한다.
      배는 물 위에만, 사람은 땅 위에만 그리는 일과 그림자·물살은 코어가 그대로 맡는다
+   · 병사 대열(M07): 간격은 공용 모듈 ../../troops.js 의 USAN_TROOPS.SPACE 를 쓴다. 코어가 놓은 병사를 그리기 바로 앞에 ranks 가 다듬는다
    · 유적: 코어의 훅 map.plug 로 세운다. 실제 자리에서 화면 12px 안, 크기 84px 이하, 1.6초 안에 다 짓는다(M03·M04)
    · 재질판 그림은 부르지 않는다(지도 크기에서는 보이지 않는다). 재질마다의 평균 빛깔만 점 색에 곱해 메모리를 아낀다
    고증: 해의 범위는 scripts/build_history10_maps.py 의 ERA 가 자료를 만들 때 막고, 여기 GUARD 가 그릴 때 한 번 더 막는다 */
@@ -17,7 +18,7 @@ const foot = (px, o) => Object.assign({ px, cols: 3, rows: 4, gap: .74, lat: .62
 const NEW = {
   elephant: foot(46, { cols: 1, rows: 3, gap: 1.25, lat: 0, r: .36, step: .9 }), inf_w: foot(26, wide), cannon12: foot(44, { cols: 1, rows: 2, gap: 1.35, lat: 0, r: .36, step: 1 }),
   musk_b: foot(29), musk_s: foot(29), musk_w_b: foot(29, wide), musk_w_s: foot(29, wide), janissary_s: foot(33), janissary_m: foot(30), janissary_sw: foot(33, wide), bombard: foot(60, { cols: 1, rows: 1, lat: 0, r: .36, step: 1 }),
-  longship: ship(58, { r: .40 }), longship_r: ship(46, { at: 'river', rows: 3 }), trireme: ship(60, { rows: 4, r: .36 }), trireme_b: ship(60, { rows: 4, r: .36 }), ship3: ship(62, { rows: 3, r: .40 }), ship1: ship(62, { rows: 1, r: .40 }), galley_1: ship(56, { rows: 3, r: .36 }), runner: foot(34, { cols: 1, rows: 1, lat: 0 })
+  foot: foot(27), horse: foot(33, { cols: 2, rows: 5, r: .36, step: 1.3 }), longship: ship(58, { r: .40 }), longship_r: ship(46, { at: 'river', rows: 3 }), trireme: ship(60, { rows: 4, r: .36 }), trireme_b: ship(60, { rows: 4, r: .36 }), ship3: ship(62, { rows: 3, r: .40 }), ship1: ship(62, { rows: 1, r: .40 }), galley_1: ship(56, { rows: 3, r: .36 }), runner: foot(34, { cols: 1, rows: 1, lat: 0 })
 };
 
 /* ── 키트의 점 묶음 → 코어의 도형 ── */
@@ -61,7 +62,7 @@ function recipes(M) {
   const long = opt => T => shapeOf(T, M.longship, { size: 25.6, opt, oar: true });
   const tri = opt => T => shapeOf(T, M.trireme, { size: 36.5, opt, oar: true, tint: .55 });
   const recipes = {
-    elephant: T => shapeOf(T, M.elephant, { size: 3.3, opt: 0, stride: .55 }), inf_w: (T, h) => soldier(h), cannon12: T => shapeOf(T, M.cannon12, { size: 3.6, keep: c => !(Math.abs(c.z) > 1.02 && c.y < .45 && c.n < 260) }),
+    elephant: T => shapeOf(T, M.elephant, { size: 3.3, opt: 0, stride: .55 }), inf_w: (T, h) => soldier(h), foot: (T, h) => soldier(h), horse: (T, h) => h.make('cav'), cannon12: T => shapeOf(T, M.cannon12, { size: 3.6, keep: c => !(Math.abs(c.z) > 1.02 && c.y < .45 && c.n < 260) }),
     musk_b: twin('mb', musk(true)), musk_s: twin('ms', musk(false)), musk_w_b: twin('mb', musk(true)), musk_w_s: twin('ms', musk(false)), janissary_s: twin('js', jan(false)), janissary_m: jan(true), janissary_sw: twin('js', jan(false)),
     /* 옮기는 중인 거포: 포신과 통나무 썰매만. 흙바구니, 버팀목, 포탄, 뒤를 막는 들보는 뺀다 */
     bombard: T => shapeOf(T, M.bombard, { size: 6.2, keep: c => Math.abs(c.z) < .95 && c.x0 > -3.3 && c.x1 < 3.4 && c.x > -2.9 }),
@@ -78,15 +79,18 @@ function recipes(M) {
 
 /* ── 부르기 ── 지도를 만들기 전에 한 번. 키트의 코드와 모형은 쓰는 편에서만 받는다 */
 let got = null; const script = u => new Promise((ok, no) => { const s = document.createElement('script'); s.src = u; s.onload = ok; s.onerror = () => no(new Error('era-units: ' + u)); document.head.append(s); });
-const NEED = /elephant|cannon12|musk|janissary|bombard|longship|trireme/, SITE = { hagia: { kit: 'hagia', opt: 0, w: 76 }, theodosian: { kit: 'theodosian', opt: 0, w: 80 }, parthenon: { kit: 'parthenon', opt: 0, w: 70 }, 'jupiter-temple': { w: 58, yaw: .4 }, 'giza-pyramids': { w: 66 }, brandenburg: { w: 58, yaw: .5 }, 'baghdad-zumurrud': { w: 42 } };
+const MEN = /^(foot|horse|inf_w|musk|janissary|runner|walk)/, NEED = /elephant|cannon12|musk|janissary|bombard|longship|trireme/, SITE = { hagia: { kit: 'hagia', opt: 0, w: 76 }, theodosian: { kit: 'theodosian', opt: 0, w: 80 }, parthenon: { kit: 'parthenon', opt: 0, w: 70 }, 'jupiter-temple': { w: 58, yaw: .4 }, 'giza-pyramids': { w: 66 }, brandenburg: { w: 58, yaw: .5 }, 'baghdad-zumurrud': { w: 42 } };
 export function prepareEra() {
-  return got || (got = (async () => { if (!window.EraKit) await script(KIT + 'era-kit.js?v=1.0.0'); const M = await window.EraKit.map(), L = recipes(M); for (const k in NEW) { KIND[k] = NEW[k]; EXTRA[k] = L[k]; } return M; })().catch(e => { got = null; throw e; }));
+  return got || (got = (async () => { if (!window.EraKit) await script(KIT + 'era-kit.js?v=1.0.0'); if (!window.USAN_TROOPS) await script(new URL('../../troops.js?v=1.0', HERE).href); const S = window.USAN_TROOPS.SPACE; for (const k in NEW) { const q = NEW[k]; if (!MEN.test(k)) continue; const s = k === 'horse' ? S.horse : S.foot; q.gap = s.back + .06; if (q.lat && q.cols > 2 || k === 'horse') q.lat = s.side + .03; } const M = await window.EraKit.map(), L = recipes(M); for (const k in NEW) { KIND[k] = NEW[k]; EXTRA[k] = L[k]; } return M; })().catch(e => { got = null; throw e; }));
 }
 export const needsKit = pack => pack.scenes.some(s => s.sites.length || s.routes.some(r => r.u.some(k => NEED.test(k))));
 
-/* ── 마지막 거름(M01·M02) ── 코어는 땅 칸(한 칸 0.6~2km)으로 살핀다. 여기서는 그리기 바로 앞에 이동체의 자리를 해안선의 꼭짓점에 직접 대어
+/* ── 병사 대열(M07) 그리고 마지막 거름(M01·M02) ──
+   ① 같은 핀에서 맞붙는 두 군대(자료의 foe)는 핀을 전선으로 삼아 저마다 온 쪽으로 물러서 마주 선다 ② 해안선으로 거른다 ③ 그래도 몸이 겹치는 병사는
+   USAN_TROOPS.crowd 가 겹치는 만큼 작아지게 한다(뒤에 온 부대가 먼저 선다) ④ 선 자리를 USAN_TROOPS.log 로 적어 검사기가 읽게 한다. 자리는 시각만으로 셈한다
+   거름: 코어는 땅 칸(한 칸 0.6~2km)으로 살핀다. 여기서는 그리기 바로 앞에 이동체의 자리를 해안선의 꼭짓점에 직접 대어
    땅에 걸린 배와 물에 걸린 병사를 그림자·물살과 함께 지운다. 배는 모두 한 줄로 항로 위에만 서므로 여기서 지워지는 일은 드물다 */
-const RING = [[1, 0], [.7, .7], [0, 1], [-.7, .7], [-1, 0], [-.7, -.7], [0, -1], [.7, -.7], [.35, 0], [0, .35], [-.35, 0], [0, -.35]]; /* 둘레 여덟 곳과 안쪽 네 곳 */
+const RING = [[1, 0], [.7, .7], [0, 1], [-.7, .7], [-1, 0], [-.7, -.7], [0, -1], [.7, -.7], [.35, 0], [0, .35], [-.35, 0], [0, -.35]]; /* 둘레 여덟 곳과 안쪽 네 곳 */ const RING8 = RING.slice(0, 8);
 const A64 = '0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ-_', BAND = 20;
 function coastTest(str, sc, box) {
   const rows = new Map(), D = new Int8Array(128).fill(-1); for (let i = 0; i < 64; i++) D[A64.charCodeAt(i)] = i; let ring = [], v = 0, sh = 0, i = 0, x = 0, y = 0;
@@ -94,13 +98,34 @@ function coastTest(str, sc, box) {
   for (let n = 0; n <= str.length; n++) { const ch = n < str.length ? str.charCodeAt(n) : 124; if (ch === 59 || ch === 124) { end(); continue; } const d = D[ch]; v |= (d & 31) << sh; sh += 5; if (d & 32) continue; const z = (v >>> 1) ^ -(v & 1); v = sh = 0; if (i === 0) x = z; else if (i === 1) { y = z; ring.push(x * sc, y * sc); } else if (!(i & 1)) x += z; else { y += z; ring.push(x * sc, y * sc); } i++; }
   return (lo, la) => { const L = rows.get(Math.floor(la * BAND)); let c = false; if (L) for (let k = 0; k < L.length; k += 4) { const y0 = L[k + 1], y1 = L[k + 3]; if ((y0 > la) !== (y1 > la) && lo < L[k] + (la - y0) * (L[k + 2] - L[k]) / (y1 - y0)) c = !c; } return c; };
 }
-export function shoreGuard(map) {
-  return { id: 'h10-shore', attach({ scene }) {
-    const E = map.episode.geo, test = coastTest(E.land, E.scale, [-180, -60, 180, 80]), sea = k => KIND[k].at === 'sea', log = { ship: 0, man: 0 }, eps = .004; /* 해안선을 성기게 한 폭(0.0012°)보다 넓게 본다 */
-    return { log, update() {
-      let dec = null; const gone = []; scene.traverse(o => { const g = o.geometry; if (!g || !g.attributes.instanceMatrix || !o.visible) return; const kind = g.attributes.aCol && g.attributes.position.name; if (!kind) { if (g.attributes.iAn) dec = g; return; } const K = KIND[kind]; if (!K || K.at === 'air' || K.at === 'river') return;
-        const M = g.attributes.instanceMatrix.array; for (let i = 0; i < g.instanceCount; i++) { const e = i * 16, x = M[e + 12], y = M[e + 13], z = M[e + 14], r = Math.hypot(x, y, z), lo = Math.atan2(x, z) / RAD, la = Math.asin(y / r) / RAD, w = eps / Math.max(.3, Math.cos(la * RAD)), want = !sea(kind); if (test(lo, la) === want && RING.every(q => test(lo + q[0] * w, la + q[1] * eps) === want)) continue; gone.push([x, y, z, Math.hypot(M[e + 4], M[e + 5], M[e + 6])]); for (let k = 0; k < 12; k++) M[e + k] = 0; M[e + 12] = M[e + 13] = M[e + 14] = 0; log[want ? 'man' : 'ship']++; } });
-      if (!gone.length || !dec) return; const M = dec.attributes.instanceMatrix.array, A = dec.attributes.iAn.array; for (let i = 0; i < dec.instanceCount; i++) { const e = i * 16; if (A[i * 4] > .5 || !gone.some(q => Math.hypot(q[0] - M[e + 12], q[1] - M[e + 13], q[2] - M[e + 14]) < q[3] * .12)) continue; for (let k = 0; k < 12; k++) M[e + k] = 0; if (i + 1 < dec.instanceCount && A[i * 4 + 4] > .5) for (let k = 0; k < 12; k++) M[e + 16 + k] = 0; }
+export function ranks(map) {
+  return { id: 'h10-ranks', attach({ THREE: T, scene, camera }) {
+    const E = map.episode.geo, test = coastTest(E.land, E.scale, [-180, -60, 180, 80]), log = { ship: 0, man: 0, veil: 0 }, eps = .004, /* 해안선을 성기게 한 폭(0.0012°)보다 넓게 본다 */ TR = window.USAN_TROOPS, V = new T.Vector3();
+    const wet = (lo, la, want) => { const w = eps / Math.max(.3, Math.cos(la * RAD)); return !(test(lo, la) === want && RING.every(q => test(lo + q[0] * w, la + q[1] * eps) === want)); };
+    /* 맞붙는 길: 끝점, 온 쪽(가로 도, 세로 도의 단위 방향), 길의 길이, 편 색 */
+    const clash = map.pack.scenes.map(s => s.routes.filter(r => r.foe).map(r => { const L = r.ll, e = L[L.length - 1], c = Math.cos(e[1] * RAD); let i = L.length - 1, d = 0, len = 0; while (i > 0 && d < .5) { i--; d = Math.hypot((L[i][0] - e[0]) * c, L[i][1] - e[1]); } for (let k = 1; k < L.length; k++) len += Math.hypot((L[k][0] - L[k - 1][0]) * c, L[k][1] - L[k - 1][1]); return { e, c, v: [(L[i][0] - e[0]) * c / (d || 1), (L[i][1] - e[1]) / (d || 1)], len, k: r.k }; }));
+    const prog = (k, t) => { if (t <= k[0][0]) return 0; for (let i = 1; i < k.length; i++) if (t <= k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]); return 1; };
+    /* 코어가 놓은 병사가 어느 길의 몇째 줄 몇째 칸인지: 코어의 걸음 값(걸은 거리 + 줄 × 1.9 + 칸 × 2.7 + 길 번호)을 거꾸로 푼다. 병사마다 늘 같은 번호를 준다 */
+    const legs = map.pack.scenes.map(s => s.routes.map(r => { let len = 0; const ac = [0]; for (let j = 1; j < r.ll.length; j++) { const a = r.ll[j - 1], b = r.ll[j]; len += Math.hypot((b[0] - a[0]) * Math.cos((a[1] + b[1]) / 2 * RAD), b[1] - a[1]); ac.push(len); } return { r, ac, len: len || 1e-6, sh: r.foe ? clash[map.pack.scenes.indexOf(s)].find(j => j.e === r.ll[r.ll.length - 1]) : null }; }));
+    /* 길이 급히 꺾이는 자리(머리핀)에서는 옆줄이 홱 돌게 되므로 도는 동안만 옅어진다 */
+    const bend = (g, q, t, sd) => { const gap = Math.min(q.K.gap * sd / g.len, .9 / q.K.rows), s0 = (prog(g.r.k, t) - (q.id[1] + .25) * gap) * g.len, P = s => { s = cl(s, 0, g.len); let a = 0, b = g.ac.length - 1; while (b - a > 1) { const m = a + b >> 1; if (g.ac[m] <= s) a = m; else b = m; } const f = (s - g.ac[a]) / ((g.ac[b] - g.ac[a]) || 1), A = g.r.ll[a], B = g.r.ll[b], c = Math.cos(A[1] * RAD); return [(A[0] + (B[0] - A[0]) * f) * c, A[1] + (B[1] - A[1]) * f]; }, w = sd * 1.3, p = P(s0 - w), m = P(s0), n = P(s0 + w), u = [m[0] - p[0], m[1] - p[1]], v = [n[0] - m[0], n[1] - m[1]], l = Math.hypot(...u) * Math.hypot(...v); return l < 1e-10 ? 1 : ss(.15, .60, (u[0] * v[0] + u[1] * v[1]) / l); };
+    const who = (q, t, wpp, small) => { const sd = q.K.px * small * wpp / (R * RAD); let best = 1e-2, id = null; legs[map.scene].forEach(({ r, len }, n) => { if (!r.u.includes(q.kind) || t < r.k[0][0]) return; const w = prog(r.k, t) * len / (sd * q.K.step) * Math.PI * 2 + n; for (let a = 0; a < q.K.rows; a++) for (let b = 0; b < q.K.cols; b++) { const e = Math.abs(q.ph - w - a * 1.9 - b * 2.7); if (e < best) { best = e; id = [n, a, b]; } } }); return id; };
+    return { log, update(f) {
+      let dec = null; const L = []; scene.traverse(o => { const g = o.geometry; if (!g || !g.attributes.instanceMatrix || !o.visible) return; const kind = g.attributes.aCol && g.attributes.position.name; if (!kind) { if (g.attributes.iAn) dec = g; return; } const K = KIND[kind]; if (!K || K.at === 'air') return;
+        const M = g.attributes.instanceMatrix.array, C = g.attributes.iCol.array, A = g.attributes.iAn.array; let top = 0; const from = L.length; for (let i = 0; i < g.instanceCount; i++) { const e = i * 16, z = Math.hypot(M[e + 4], M[e + 5], M[e + 6]); top = Math.max(top, z); L.push({ M, e, i, kind, K, z, x: M[e + 12], y: M[e + 13], w: M[e + 14], ph: A[i * 4], c: [C[i * 4], C[i * 4 + 1], C[i * 4 + 2]], sc: 1, dec: [] }); } for (let i = from; i < L.length; i++) L[i].top = top; });
+      if (!L.length) return; const H = map.root.clientHeight, W = map.root.clientWidth, per = 2 * Math.tan(camera.fov * RAD / 2) / H, wpp = (camera.far - R * 9 - 900) * per, small = W < 640 ? .86 : 1, now = f.u * 100; for (const q of L) if (MEN.test(q.kind)) { q.id = who(q, now, wpp, small); q.top = q.K.px * small * wpp; }
+      if (dec) { const D = dec.attributes.instanceMatrix.array, A = dec.attributes.iAn.array; for (let i = 0; i < dec.instanceCount; i++) if (A[i * 4] < .5) { const e = i * 16, q = L.find(q => !q.dec.length && Math.hypot(q.x - D[e + 12], q.y - D[e + 13], q.w - D[e + 14]) < q.top * .12); if (q) { q.dec.push(e); if (i + 1 < dec.instanceCount && A[i * 4 + 4] > .5) q.dec.push(e + 16); } } }
+      const D = dec && dec.attributes.instanceMatrix.array;
+      for (const q of L) {
+        const sea = q.K.at === 'sea', r = Math.hypot(q.x, q.y, q.w); let lo = Math.atan2(q.x, q.w) / RAD, la = Math.asin(q.y / r) / RAD; if (q.K.at === 'river') continue;
+        const leg = q.id && legs[map.scene][q.id[0]], j = leg && leg.sh; if (j) { const left = (1 - prog(j.k, now)) * j.len, S = window.USAN_TROOPS.SPACE[q.kind === 'horse' ? 'horse' : 'foot'], sd = q.top / (R * RAD), back = (S.reach + S.deep * .5) * sd, k = back * (1 - ss(0, back * 4, left)); if (k > 0) {
+          lo += j.v[0] * k / j.c; la += j.v[1] * k; const e = map.anchorRegistry.matrixAt([lo, la], 0, 1).elements, sh = [e[12] - q.x, e[13] - q.y, e[14] - q.w]; q.x = e[12]; q.y = e[13]; q.w = e[14]; for (let n = 0; n < 3; n++) { q.M[q.e + 12 + n] += sh[n]; for (const d of q.dec) D[d + 12 + n] += sh[n]; } } }
+        /* 잔주름진 땅을 빠르게 지날 때 위아래로 떨지 않게, 발밑 높이를 몸집만큼 둘러본 평균으로 고른다(M07) */
+        if (q.id) { const sd = q.top / (R * RAD) * .9, cs = Math.max(.3, Math.cos(la * RAD)); let h = 0; for (const [a, b] of RING8) { const e = map.anchorRegistry.matrixAt([lo + a * sd / cs, la + b * sd], 0, 1).elements; h += Math.hypot(e[12], e[13], e[14]) / 8; } const g0 = Math.hypot(q.x, q.y, q.w), k = (h + q.top * .03) / g0 - 1, mv = [q.x * k, q.y * k, q.w * k]; q.x += mv[0]; q.y += mv[1]; q.w += mv[2]; for (let n = 0; n < 3; n++) { q.M[q.e + 12 + n] += mv[n]; for (const d of q.dec) D[d + 12 + n] += mv[n]; } }
+        if (wet(lo, la, !sea)) { q.sc = 0; log[sea ? 'ship' : 'man']++; }
+      }
+      const men = L.filter(q => q.sc && q.id), C = TR.crowd(); for (let n = men.length - 1; n >= 0; n--) { const q = men[n]; V.set(q.x, q.y, q.w); const d = V.distanceTo(camera.position); V.project(camera); const px = q.top / (d * per), turn = bend(legs[map.scene][q.id[0]], q, now, q.top / (R * RAD)), x = (V.x + 1) * W / 2, y = (1 - V.y) * H / 2, v = turn * C(x, y, px, ss(.05, .35, q.z / q.top) * turn); if (v < 1) { q.sc = v < .12 ? 0 : v; log.veil++; } q.at = [x, y, px]; if (q.sc && window.__TROOPS) if (q.id) TR.log([q.kind + ':' + q.id[0], q.id[1] * 10 + q.id[2], x, y, q.z * q.sc / (d * per), q.sc, 0, q.kind === 'horse' ? 1 : 0, 0, q.c.map(v => v.toFixed(3)).join()]); }
+      for (const q of L) { if (q.sc === 1) continue; const put = (A, e) => { for (let n = 0; n < 12; n++) A[e + n] *= q.sc; if (!q.sc) A[e + 12] = A[e + 13] = A[e + 14] = 0; }; put(q.M, q.e); for (const d of q.dec) put(D, d); }
     }, dispose() {} };
   } };
 }
