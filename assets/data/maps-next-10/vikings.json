@@ -168,7 +168,7 @@
    "kind": "port"
   },
   "kyiv": {
-   "name": {"ko": "키예프", "en": "Kyiv", "ja": "キーウ", "zh-TW": "基輔", "zh-CN": "基辅"},
+   "name": {"ko": "키예프", "en": "Kiev", "ja": "キエフ", "zh-TW": "基輔", "zh-CN": "基辅"},
    "ll": [30.523,50.450],
    "kind": "city"
   },
@@ -369,8 +369,8 @@
    "title": {"ko": "강을 따라 남쪽 제국으로", "en": "Down the Rivers to the Southern Empire", "ja": "川を下り南の帝国へ", "zh-TW": "順河而下，直抵南方帝國", "zh-CN": "顺河而下，直抵南方帝国"},
    "text": {
     "ko": "스웨덴에서 온 루스는 강과 강 사이에서 배를 끌며 노브고로드와 키예프를 이었다. 860년에는 콘스탄티노폴리스 앞바다에 나타났다.",
-    "en": "The Rus, coming from Sweden, hauled boats between rivers and linked Novgorod with Kyiv. In 860 they appeared off Constantinople.",
-    "ja": "スウェーデンから来たルーシは川と川の間で舟を引き、ノヴゴロドとキーウを結んだ。860年にはコンスタンティノープルの沖に現れた。",
+    "en": "The Rus, coming from Sweden, hauled boats between rivers and linked Novgorod with Kiev. In 860 they appeared off Constantinople.",
+    "ja": "スウェーデンから来たルーシは川と川の間で舟を引き、ノヴゴロドとキエフを結んだ。860年にはコンスタンティノープルの沖に現れた。",
     "zh-TW": "來自瑞典的羅斯人在河流之間拖船，連結諾夫哥羅德與基輔。860年，他們出現在君士坦丁堡外海。",
     "zh-CN": "来自瑞典的罗斯人在河流之间拖船，连接诺夫哥罗德与基辅。860年，他们出现在君士坦丁堡外海。"
    },
