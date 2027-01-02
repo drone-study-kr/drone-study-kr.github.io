@@ -1,4 +1,4 @@
-/* 한국사 지도 · 시대별 부대와 배 v1.0 (2026-12-31)
+/* 한국사 지도 · 시대별 부대와 배 v1.1 (2026-12-31)
    fx-field-battle.js · fx-naval.js 의 표준(2D) 그리기만 이 쪽에서 바꾼다. 행군·충돌·패주 일정(진행률)과 화살·포격은 원래 모듈 그대로다.
    · 병사 수만큼 점을 찍던 것을 부대 몇 명의 옆모습으로 바꾼다. 개마무사·삼국 중장보병·별무반·조선군·의병·독립군·상대 군대
    · 배는 3D 명작관 12대 해전의 판옥선·거북선·안택선 모형을 찍은 그림(ships.webp)을 쓴다
@@ -126,52 +126,92 @@ function sprite(kind, col, st) {
 function put(c, kind, col, st, x, y, H, dir, rot, al) { var s = sprite(kind, col, st), k = H / 100; c.save(); c.globalAlpha *= al; c.translate(x, y); if (rot) c.rotate(rot); c.scale(dir * k, k); c.drawImage(s.c, -s.ax, -s.ay); c.restore(); }
 function flag(c, x, y, H, col, T, dir) { var w = H * .46, h = H * .7, y0 = y - H * 1.95, j; line(c, '#0a111b', H * .11, [x, y, x, y0]); line(c, '#d9c08a', H * .055, [x, y, x, y0]); c.beginPath(); c.moveTo(x, y0); for (j = 0; j <= 5; j++) c.lineTo(x - dir * w * j / 5, y0 + Math.sin(T * 4 - j) * H * .035 * j / 5); for (j = 5; j >= 0; j--) c.lineTo(x - dir * w * j / 5, y0 + h + Math.sin(T * 4 - j) * H * .035 * j / 5 + (j % 2 ? H * .07 : 0)); c.closePath(); c.fillStyle = col; c.fill(); c.strokeStyle = '#0a111b'; c.lineWidth = Math.max(1, H * .04); c.stroke(); oval(c, 'rgba(255,248,226,.92)', x - dir * w * .5, y0 + h * .46, H * .1); }
 
-/* ═ 병사는 땅 위로만 ═  부대가 바다에 걸치면 먼저 부대를 통째로 가까운 땅으로 옮기고, 그래도 물에 선 병사는 한 명씩 뭍으로 올린다.
-   가까운 땅이 없는 바다 한가운데(배로 건너는 구간)에서는 그리지 않는다. 돌려주는 값은 진하기 0~1 */
-function ashore(o, E, B, G, H) {
-  if (!B.length || !root.HIST_SEA || !root.HIST_SEA.ready()) return 1; var st = E.st, a = st.ll(0, 0), P0 = E.at(0, 0), v = st.xz(a[0] + .2, a[1]), w = st.xz(a[0], a[1] + .2), g = st.xz(a[0], a[1]), P1 = E.at(v[0], v[1]), P2 = E.at(w[0], w[1]); P0 = E.at(g[0], g[1]);
-  var ax = (P1[0] - P0[0]) * 5, ay = (P1[1] - P0[1]) * 5, bx = (P2[0] - P0[0]) * 5, by = (P2[1] - P0[1]) * 5, D0 = ax * by - ay * bx; if (Math.abs(D0) < 1e-6) return 1;
-  function wet(x, y) { x -= P0[0]; y -= P0[1]; var d = depth(a[0] + (x * by - y * bx) / D0, a[1] + (y * ax - x * ay) / D0); return d === 9 ? -1 : d; /* 9 = 자료 바깥(만주·연해주 내륙) */ }
-  var ppd = Math.max(1, Math.hypot(bx, by)), need = -Math.min(.05, H * .16 / ppd), i, r, n, bad = function (dx, dy) { var z = 0; for (i = 0; i < B.length; i++) { var d = wet(B[i].x + dx, B[i].y + dy); if (d > need) z += Math.min(1, .35 + (d - need) * ppd / H); } return z / B.length; };
-  var best = [0, 0], b0 = bad(0, 0), bc = b0, jump = o._gp == null || Math.abs(E.pct - o._gp) > 1.2; if (b0 > .01) { var pv = o._go || [0, 0]; for (r = 1; r <= 15; r++) for (n = 0; n < 20; n++) { var x = Math.cos(n * .31416) * r * H * .3, y = Math.sin(n * .31416) * r * H * .3, c = bad(x, y) + r * .022 + (jump ? 0 : Math.hypot(x - pv[0], y - pv[1]) / H * .02); if (c < bc) { bc = c; best = [x, y]; } } }
-  var f = o._go, k = jump || !f ? 1 : .14; f = o._go = f ? [mix(f[0], best[0], k), mix(f[1], best[1], k)] : best; o._gp = E.pct; var out = 0;
-  B.forEach(function (b) { b.x += f[0]; b.y += f[1]; if (wet(b.x, b.y) <= need * .4) return; for (var R = H * .2; R < H * 2.6; R += H * .2) for (var j = 0; j < 16; j++) { var x = b.x + Math.cos(j * .3927) * R, y = b.y + Math.sin(j * .3927) * R; if (wet(x, y) <= need) { b.x = x; b.y = y; return; } } b.off = 1; out++; });
-  for (i = B.length; i--;) if (B[i].off) B.splice(i, 1); G[0] += f[0]; G[1] += f[1];
-  if (root.__SEALOG) root.__SEALOG.push({ k: 'army' + (o.id || o.i), n: B.length, sea: B.filter(function (b) { return wet(b.x, b.y) > .004; }).length, out: out });
-  return clamp(1.6 - out / (out + B.length) * 1.6);
+/* ═ 병사는 땅 위로만 ═  부대의 길을 처음에 한 번 땅 쪽으로 펴 두고(USAN_TROOPS.road) 그 길을 걷는다. 매 장 가까운 땅을 새로 찾지 않는다(규격 M07).
+   그래도 물에 걸리는 병사는 옮기지 않고 그 자리에서 옅어진다. 배로 건너는 먼바다에서는 부대 전체가 옅어진다 */
+var DRY = { d: function (x, y) { var d = depth(x, y); return d === 9 ? -1 : d; /* 9 = 자료 바깥(만주·연해주 내륙) */ } };
+function roadOf(o, E, half) {
+  var TR = root.USAN_TROOPS; if (!TR || !root.HIST_SEA || !root.HIST_SEA.ready()) return null; if (o._rd && o._rdw === E.W) return o._rd; var st = E.st, P = [], i, N = 41, a, b; for (i = 0; i < N; i++) { var q = o.path.k(i / (N - 1)); P.push(st.ll(q.x, q.z)); }
+  a = st.xz(P[0][0], P[0][1]); b = st.xz(P[0][0], P[0][1] + .2); a = E.at(a[0], a[1]); b = E.at(b[0], b[1]); var ppd = Math.max(1, Math.hypot(b[0] - a[0], b[1] - a[1]) * 5), R = TR.road(DRY, P, [1, 0], { r: clamp(half * .75 / ppd, .04, .4), max: 1.5, wide: 1, sea: [.8, 1.25] }); o._rdw = E.W;
+  R.off = P.map(function (p, i) { var t = R.T[i]; return [t[0] - p[0], t[1] - p[1], t[3]]; }); return o._rd = R;
+}
+/* 화면 좌표가 물 위인지(도, 바다 + · 땅 -) */
+function wetAt(E) { var st = E.st, a = st.ll(0, 0), v = st.xz(a[0] + .2, a[1]), w = st.xz(a[0], a[1] + .2), g = st.xz(a[0], a[1]), P1 = E.at(v[0], v[1]), P2 = E.at(w[0], w[1]), P0 = E.at(g[0], g[1]), ax = (P1[0] - P0[0]) * 5, ay = (P1[1] - P0[1]) * 5, bx = (P2[0] - P0[0]) * 5, by = (P2[1] - P0[1]) * 5, D0 = ax * by - ay * bx; if (Math.abs(D0) < 1e-6) return null; var f = function (x, y) { x -= P0[0]; y -= P0[1]; return DRY.d(a[0] + (x * by - y * bx) / D0, a[1] + (y * ax - x * ay) / D0); }; f.ppd = Math.max(1, Math.hypot(bx, by)); return f; }
+/* 물에 걸린 병사를 옅게 하고, 부대 전체의 진하기를 돌려준다 */
+function ashore(o, E, B, H) {
+  if (!B.length || !root.HIST_SEA || !root.HIST_SEA.ready()) return 1; var wet = wetAt(E), out = 0; if (!wet) return 1; var need = -Math.min(.06, H * .22 / wet.ppd);
+  B.forEach(function (b) { b.al = 1 - ss(need, need * .08, wet(b.x, b.y)); out += 1 - b.al; });
+  if (root.__SEALOG) root.__SEALOG.push({ k: 'army' + (o.id || o.i), n: B.length, sea: B.filter(function (b) { return b.al > .02 && wet(b.x, b.y) > .004; }).length, out: Math.round(out) });
+  return clamp(1.6 - out / B.length * 1.6);
+}
+/* 부대의 자리. 같은 시각에는 한 번만 셈한다: 맞붙는 상대도 이 값을 읽어 서로 비켜 선다 */
+function rank(o, E) {
+  if (o._rk && o._rk.t === E.T && o._rk.p === E.pct && o._rk.w === E.W) return o._rk; var R = o._rk = { t: E.T, p: E.pct, w: E.W, B: [], sunk: 0 };
+  var f = F.fieldFrame(o, E.pct), m = f.m, P = E.at(m.x, m.z), W = E.W, cav = o.unit === 'cavalry', small = o.size < .75 && o.size > .62 ? 1 : 1;
+  var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small;
+  var rd = roadOf(o, E, H * 2), sh = rd ? root.USAN_TROOPS.at(rd.off, f.k) : [0, 0, 0]; R.sunk = 1 - ss(.8, 1.25, sh[2]); if (rd) P = via(E, m.x, m.z, sh);
+  var n = cav ? clamp(Math.round(Math.sqrt(o.count) * .5), 4, 7) : clamp(Math.round(Math.sqrt(o.count) * .62), 5, 13);
+  var tx = o.face ? o.face[0] : m.tx, tz = o.face ? o.face[1] : m.tz, Q = E.at(m.x + tx * 3, m.z + tz * 3), dx = Q[0] - P[0], dir = Math.abs(dx) < .25 * Math.hypot(dx, Q[1] - P[1]) ? (o._dir || (dx < 0 ? -1 : 1)) : (dx > 0 ? 1 : -1); o._dir = dir;
+  var col = o.formation === 'column', run = o.breakPct != null && E.pct > o.breakPct && o.flee, kf = run ? ss(o.breakPct, o.breakPct + 24, E.pct) : 0, brk = o.breakPct == null ? o.clash + 40 : o.breakPct, fight = o.clash < 100 ? ss(o.clash, o.clash + 3, E.pct) * (1 - ss(brk - 3, brk, E.pct)) : 0;
+  R.H = H; R.cav = cav; R.f = f; R.run = run; R.kf = kf; R.fight = fight; R.G = [P[0], P[1]]; R.dir = dir; if (run && kf >= 1) return R;
+  var G = [P[0], P[1]]; if (run) { var go2 = E.at(o.flee[0], o.flee[1]); dir = go2[0] >= P[0] ? 1 : -1; G = [mix(P[0], go2[0], kf), mix(P[1], go2[1], kf)]; }
+  var losses = clamp(o.losses || 0), le = o.lossToPct != null ? o.lossToPct : o.breakPct != null ? o.breakPct + 10 : Math.min(100, o.endPct + 20), lk = losses ? clamp((E.pct - o.clash) / Math.max(1, le - o.clash)) * losses : 0;
+  var rows = n <= 5 ? 2 : 3, per = Math.ceil(n / rows), gx2 = H * (cav ? 1.28 : .66), gy = H * (cav ? .5 : .4), B = R.B, i, go = f.mv > .05 || run, TR = root.USAN_TROOPS; R.per = per; R.gx = gx2; R.half = ((per - 1) / 2 + .5) * gx2 + H * .2; R.tall = rows * gy;
+  for (i = 0; i < n; i++) {
+    var x, y, r = i % rows;
+    if (col) { var back = (Math.floor(i / 2) * H * .82 + H * .2) / E.s, a = o.path.at(clamp(f.k) * o.path.len - back), A = rd ? via(E, a.x, a.z, root.USAN_TROOPS.at(rd.off, clamp(f.k - back / Math.max(1e-6, o.path.len)))) : E.at(a.x, a.z); if (clamp(f.k) * o.path.len < back) continue; /* 두 줄은 길의 양옆으로 벌린다 */ var a2 = o.path.at(clamp(f.k) * o.path.len - back + H * .5 / E.s), A2 = rd ? via(E, a2.x, a2.z, root.USAN_TROOPS.at(rd.off, clamp(f.k - (back - H * .5 / E.s) / Math.max(1e-6, o.path.len)))) : E.at(a2.x, a2.z), vx = A2[0] - A[0], vy = A2[1] - A[1], vl = Math.hypot(vx, vy); if (vl < 1e-3) { vx = 1; vy = 0; vl = 1; } var sd = (i % 2 ? 1 : -1) * H * .27; x = A[0] - vy / vl * sd; y = A[1] + vx / vl * sd * .8; }
+    else { var k = Math.floor(i / rows) - (per - 1) / 2; x = G[0] + (k + (r % 2 ? .5 : 0) - .2) * gx2 + (hash(i, 3) - .5) * H * .1; y = G[1] + (r - (rows - 1) / 2) * gy + (hash(i, 4) - .5) * H * .06; }
+    /* 걸음은 줄마다 박자를 맞춘다. 싸울 때는 마주 선 두 편이 함께 밀리고 민다(USAN_TROOPS.push) */
+    var dead = hash(i, 71 + o.i) < lk, st = go ? Math.floor(E.T * (cav ? 7 : 5) + r * .5) % 2 : 2, bob = go ? Math.abs(Math.sin(E.T * (cav ? 11 : 7.85) + r * .5 * Math.PI)) * H * .022 : 0;
+    if (fight && TR) x += fight * TR.push(E.T, r * 1.2) * H * 1.3;
+    if (run) { x += (x - G[0]) * kf * .7; y += (y - G[1]) * kf * .9; }
+    B.push({ i: i, x: x, y: y, st: st, dead: dead, bob: bob, al: 1 });
+  }
+  R.dir = dir; R.G = G; return R;
+}
+/* 무대 좌표의 한 점을 땅 쪽으로 옮긴 만큼(도) 옮겨 화면 좌표로 */
+function via(E, x, z, sh) { var l = E.st.ll(x, z), v = E.st.xz(l[0] + sh[0], l[1] + sh[1]); return E.at(v[0], v[1]); }
+/* 함께 싸우는 부대의 묶음 {c 가운데에 선 부대, L 나머지}와 저마다의 자리 _sd(-1 왼쪽, 1 오른쪽). 한 번만 정한다
+   ① 맞붙는 때(clash)가 3% 안으로 같은 부대끼리 묶는다. 상대가 적혀 있지 않으면 그 자리를 지키던 다른 편과 묶는다 ② 셋 이상이면 가장 많이 잃은 쪽이 가운데에서 협공을 받는다 ③ 왼쪽·오른쪽은 떠난 자리로 정한다 */
+function num(v) { return typeof v === 'number' ? v : 0; }
+function bouts(o) {
+  if (o._bt !== undefined || !o.all) return; var L = o.all.filter(function (f) { return f.path && (f.type === 'army' || f.type === 'charge'); }), G = [], x0 = function (f) { return f.path.k(0).x; }, until = function (f) { return f.untilPct == null ? 999 : f.untilPct; };
+  L.forEach(function (f) { f._bt = null; f._sd = 0; }); L.filter(function (f) { return f.clash < 100; }).sort(function (a, b) { return a.clash - b.clash; }).forEach(function (f) { var g = G[G.length - 1]; if (g && f.clash - g[0].clash <= 3) g.push(f); else G.push([f]); });
+  G.forEach(function (g) { if (g.length === 1) { var f = g[0], e = f.path.k(1), best = null, bd = 1e9; L.forEach(function (h) { if (h.clash < 100 || h.color === f.color || h.startPct > f.clash || until(h) < f.clash) return; var q = h.path.k(1), d = Math.hypot(q.x - e.x, q.z - e.z); if (d < bd) { bd = d; best = h; } }); if (best) g.push(best); }
+    if (!g.some(function (f) { return f.color !== g[0].color; })) return; var C = g.length > 2 ? g.slice().sort(function (a, b) { return num(b.losses) - num(a.losses); })[0] : g[1], rest = g.filter(function (f) { return f !== C && f.color !== C.color; }); if (!rest.length) return; C._bt = { c: C, L: rest }; rest.forEach(function (f) { f._bt = C._bt; f._sd = x0(f) < x0(C) ? -1 : 1; }); if (rest.length === 1) C._sd = -rest[0]._sd; });
+}
+/* 다른 부대와 겹치지 않게 비켜설 양 [오른쪽, 아래](px). 맞붙은 적과는 좌우로 마주 서고, 제 편과는 앞뒤로 나누어 선다. 비켜설 쪽은 떠난 자리로 정해 두므로 도중에 바뀌지 않는다 */
+function others(o, E, R, f) { if (o.all && R.half && R.kf <= .5) o.all.forEach(function (A) { if (A === o || !A.path || (A.type !== 'army' && A.type !== 'charge')) return; var on = (A.startPct > 0 ? ss(A.startPct, A.startPct + 3, E.pct) : 1) * (A.untilPct == null ? 1 : 1 - ss(A.untilPct, A.untilPct + 3, E.pct)); if (on <= 0) return; var Q = rank(A, E); if (!Q.half || !Q.B.length || Q.kf > .5) return; var T = o._bt; f(A, Q, T && T === A._bt && (T.c === o || T.c === A), on * (1 - ss(.15, .5, Math.max(R.kf, Q.kf)))); }); }
+/* 좌우로 벌릴지 앞뒤로 벌릴지: 맞붙는 때의 자리에서 두 편이 모두 땅에 서는 쪽. 부대마다 한 번만 정한다. 옆이 바다면 앞뒤로 마주 선다 */
+function north(o, A) { var a = o.path.k(0), b = A.path.k(0); return Math.abs(a.z - b.z) > .05 ? (a.z < b.z ? -1 : 1) : o.i < A.i ? -1 : 1; }
+function wide(R, Q) { return R.half + Q.half + (R.cav || Q.cav ? .35 : .15) * R.H; }
+function high(R, Q) { return (R.tall + Q.tall) / 2 + (R.cav || Q.cav ? .7 : .5) * R.H; }
+function axis(f, C, E) {
+  if (f._ax && f._axw === E.W) return f._ax; var wet = root.HIST_SEA && root.HIST_SEA.ready() && wetAt(E); if (!wet) return 'x'; f._axw = E.W; var E2 = Object.create(E), h = f._bt.L.length === 1 ? .5 : 1, sd = f._sd, sg = north(f, C); E2.pct = Math.min(100, Math.max(f.clash < 100 ? f.clash : 0, C.clash < 100 ? C.clash : 0)); var R = rank(f, E2), Q = rank(C, E2); f._rk = C._rk = null;
+  function dry(G, U, x, y) { var n = 0, k = 0, i, j; for (i = -2; i <= 2; i++) for (j = -1; j <= 1; j++) { n++; if (wet(G[0] + x + i * U.half * .45, G[1] + y + j * U.tall * .4) < 0) k++; } return k / n; }
+  var nx = Math.max(0, wide(R, Q) - (R.G[0] - Q.G[0]) * sd), ny = Math.max(0, high(R, Q) - (R.G[1] - Q.G[1]) * sg), X = Math.min(dry(R.G, R, nx * h * sd, 0), dry(Q.G, Q, -nx * (1 - h) * sd, 0)), Y = Math.min(dry(R.G, R, 0, ny * h * sg), dry(Q.G, Q, 0, -ny * (1 - h) * sg)); return f._ax = X >= .85 || X >= Y ? 'x' : 'y';
+}
+function foeAxis(o, A, E) { return axis(o === o._bt.c ? A : o, o._bt.c, E); }
+function besides(o, E, R) { if (R.sx != null) return R.sx; bouts(o); var x = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (!foe || foeAxis(o, A, E) !== 'x') return; var sd = o._sd || -A._sd, near = 1 - ss(.75, 1.6, Math.abs(R.G[1] - Q.G[1]) / (high(R, Q) + .1 * R.H)), half = T.L.length === 1 ? .5 : o === T.c ? 0 : 1; x += Math.max(0, wide(R, Q) - (R.G[0] - Q.G[0]) * sd) * half * near * sd * w; }); return R.sx = x; }
+function apart(o, E, R) {
+  var x = besides(o, E, R), y = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (foe && foeAxis(o, A, E) === 'x') return; var sg = north(o, A), half = !foe || T.L.length === 1 ? .5 : o === T.c ? 0 : 1, dx = R.G[0] + x - Q.G[0] - besides(A, E, Q), side = 1 - ss(.95, 1.25, Math.abs(dx) / (R.half + Q.half)); y += Math.max(0, high(R, Q) - (R.G[1] - Q.G[1]) * sg) * half * side * sg * w; }); return [x, y];
 }
 function army(c, o, E) {
-  var f = F.fieldFrame(o, E.pct), m = f.m, P = E.at(m.x, m.z), W = E.W, cav = o.unit === 'cavalry', L = o._lk || (o._lk = looks(o)), small = o.size < .75 && o.size > .62 ? 1 : 1;
-  if (P[0] < -120 || P[1] < -120 || P[0] > W + 120 || P[1] > E.H + 120) return;
-  var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small;
-  var n = cav ? clamp(Math.round(Math.sqrt(o.count) * .5), 4, 7) : clamp(Math.round(Math.sqrt(o.count) * .62), 5, 13);
-  var tx = o.face ? o.face[0] : m.tx, tz = o.face ? o.face[1] : m.tz, Q = E.at(m.x + tx * 3, m.z + tz * 3), dx = Q[0] - P[0], dir = Math.abs(dx) < 1.5 ? (o._dir || 1) : (dx > 0 ? 1 : -1); o._dir = dir;
-  var col = o.formation === 'column' && f.mv > 0, clash = E.pct > o.clash && E.pct < (o.breakPct == null ? o.clash + 40 : o.breakPct), run = o.breakPct != null && E.pct > o.breakPct && o.flee, kf = run ? ss(o.breakPct, o.breakPct + 24, E.pct) : 0;
-  if (run && kf >= 1) return;
-  var G = run ? E.at(mix(m.x, o.flee[0], kf), mix(m.z, o.flee[1], kf)) : P; if (run) { var gx = E.at(o.flee[0], o.flee[1])[0] - P[0]; dir = gx >= 0 ? 1 : -1; }
-  var losses = clamp(o.losses || 0), le = o.lossToPct != null ? o.lossToPct : o.breakPct != null ? o.breakPct + 10 : Math.min(100, o.endPct + 20), lk = losses ? clamp((E.pct - o.clash) / Math.max(1, le - o.clash)) * losses : 0;
-  var rows = n <= 5 ? 2 : 3, per = Math.ceil(n / rows), gx2 = H * (cav ? 1.28 : .66), gy = H * (cav ? .5 : .4), B = [], i, q = {};
-  for (i = 0; i < n; i++) {
-    var x, y;
-    if (col) { var back = (Math.floor(i / 2) * H * .82 + H * .2) / E.s, a = o.path.at(clamp(f.k) * o.path.len - back), A = E.at(a.x, a.z); if (clamp(f.k) * o.path.len < back) continue; x = A[0] + (i % 2 ? 1 : -1) * H * .2; y = A[1] + (i % 2 ? 1 : -1) * H * .17; }
-    else { var r = i % rows, k = Math.floor(i / rows) - (per - 1) / 2; x = G[0] + (k + (r % 2 ? .5 : 0) - .2) * gx2 + (hash(i, 3) - .5) * H * .1; y = G[1] + (r - (rows - 1) / 2) * gy + (hash(i, 4) - .5) * H * .06; }
-    var dead = hash(i, 71 + o.i) < lk, st = f.mv > 0 || run ? Math.floor(E.T * (cav ? 7 : 5) + hash(i, 5) * 3) % 2 : 2, bob = f.mv > 0 || run ? Math.abs(Math.sin(E.T * (cav ? 11 : 8) + i)) * H * .05 : 0;
-    if (clash && !dead) x += dir * Math.sin(E.T * 5 + i * 1.7) * H * .07;
-    if (run) { x += (hash(i, 6) - .5) * H * 2.6 * kf; y += (hash(i, 7) - .5) * H * 1.5 * kf; }
-    B.push({ i: i, x: x, y: y, st: st, dead: dead, bob: bob });
-  }
-  var sunk = ashore(o, E, B, G, H); if (sunk <= .02) return;
-  B.sort(function (a, b) { return a.y - b.y; });
+  var R = rank(o, E), B = R.B, H = R.H, G = R.G, f = R.f, cav = R.cav, run = R.run, kf = R.kf, dir = R.dir, per = R.per, gx2 = R.gx, L = o._lk || (o._lk = looks(o)), sunk = R.sunk, i; if (!B.length || sunk <= .02) return;
+  if (G[0] < -160 || G[1] < -160 || G[0] > E.W + 160 || G[1] > E.H + 160) return;
+  var mvx = apart(o, E, R), sx = mvx[0], clash = R.fight > .01; if (sx || mvx[1] || clash) { if (!run && o._sd && o._bt && Math.abs(sx) + Math.abs(mvx[1]) > H * .1) dir = -o._sd; B = B.map(function (b) { var q = {}; for (var k in b) q[k] = b[k]; q.x += sx; q.y += mvx[1]; return q; }); G = [G[0] + sx, G[1] + mvx[1]]; } else B = B.slice();
+  sunk *= ashore(o, E, B, H); if (sunk <= .02) return;
+  B.sort(function (a, b) { return a.y - b.y || a.i - b.i; });
   var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, base = c.globalAlpha * sunk * (o.a == null ? 1 : o.a) * (run ? 1 - ss(.65, 1, kf) : 1), mid = Math.floor(B.length / 2); c.globalAlpha = base;
-  B.forEach(function (b) { c.fillStyle = 'rgba(4,8,14,.38)'; c.beginPath(); c.ellipse(b.x, b.y, H * (cav ? .55 : .27), H * .1, 0, 0, 7); c.fill(); });
-  if ((cav || run) && (f.mv > 0 || run)) for (i = 0; i < 14; i++) { var z = (E.T * .9 + hash(i, 9)) % 1, w = B[i % B.length]; if (!w) break; c.fillStyle = 'rgba(222,200,160,' + (.3 * (1 - z)).toFixed(3) + ')'; c.beginPath(); c.arc(w.x - dir * H * (.5 + z * .8), w.y - H * .05 - z * H * .16, H * (.08 + .2 * z), 0, 7); c.fill(); }
+  B.forEach(function (b) { if (b.al < .02) return; c.fillStyle = 'rgba(4,8,14,' + (.38 * b.al).toFixed(3) + ')'; c.beginPath(); c.ellipse(b.x, b.y, H * (cav ? .55 : .27), H * .1, 0, 0, 7); c.fill(); });
+  if ((cav || run) && (f.mv > 0 || run)) for (i = 0; i < 14; i++) { var z = (E.T * .9 + hash(i, 9)) % 1, w = B[i % B.length]; if (!w) break; if (w.al < .5) continue; c.fillStyle = 'rgba(222,200,160,' + (.3 * (1 - z)).toFixed(3) + ')'; c.beginPath(); c.arc(w.x - dir * H * (.5 + z * .8), w.y - H * .05 - z * H * .16, H * (.08 + .2 * z), 0, 7); c.fill(); }
   B.forEach(function (b, j) {
+    if (b.al < .02) return; if (root.__TROOPS) root.__TROOPS.push([o.i, b.i, b.x, b.y, H, base * b.al, dir > 0 ? 0 : Math.PI, cav ? 1 : 0, b.dead ? 1 : 0, o.color]);
     if (j === mid && !run) flag(c, b.x - dir * H * .3, b.y - 1, H, o.color, E.T, dir);
-    put(c, L[b.i % L.length], o.color, b.st, b.x, b.y - b.bob, H, dir, b.dead ? -dir * 1.35 : 0, b.dead ? .55 : 1);
+    put(c, L[b.i % L.length], o.color, b.st, b.x, b.y - b.bob, H, dir, b.dead ? -dir * 1.35 : 0, (b.dead ? .55 : 1) * b.al);
     x0 = Math.min(x0, b.x); x1 = Math.max(x1, b.x); y0 = Math.min(y0, b.y); y1 = Math.max(y1, b.y);
   });
   BOX.units = BOX.units.filter(function (b) { return b.o !== o; }); if (B.length) BOX.units.push({ o: o, p: E.pct, x: x0 - H * .45, y: y0 - H * 1.05, w: x1 - x0 + H * .9, h: y1 - y0 + H * 1.12 });
-  if (clash) for (i = 0; i < 6; i++) { var zz = (E.T * 1.7 + hash(i, 6)) % 1, R = H * .22 * (1 - zz), sx = G[0] + dir * per * gx2 * .5 + (hash(i, 12) - .5) * H * .7, sy = G[1] - H * .5 + (hash(i, 13) - .5) * H * 1.1; line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx - R, sy - R, sx + R, sy + R]); line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx + R, sy - R, sx - R, sy + R]); }
+  if (clash && !run) for (i = 0; i < 6; i++) { var zz = (E.T * 1.7 + hash(i, 6)) % 1, R = H * .22 * (1 - zz), sx = G[0] + dir * per * gx2 * .5 + (hash(i, 12) - .5) * H * .7, sy = G[1] - H * .5 + (hash(i, 13) - .5) * H * 1.1; line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx - R, sy - R, sx + R, sy + R]); line(c, 'rgba(255,236,180,' + (1 - zz) + ')', 1.6, [sx + R, sy - R, sx - R, sy + R]); }
 }
 
 /* ═ 바다 ═  배는 육지 위에 서지 않는다.
