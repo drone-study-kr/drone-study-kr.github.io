@@ -45,7 +45,7 @@ PROBE = """async () => { const m = __map; let ctx; const end = m.plug({ id: 'qa-
 # 소프트웨어 렌더러가 멎는 일이 있다(고치기 전 가지의 --engine 도 이 서버에서는 똑같이 멎음)
 _e = Q.ENGINE; _a, _b, _c, _d = (_e.index(x) for x in ('/* 훅 */', '/* 끊김', '/* 한 바퀴마다', '/* 열고 닫기 */'))
 ENGINE = [_e[:_a] + _e[i:j] + 'return o; }' for i, j in ((_a, _b), (_b, _c), (_c, _d))]
-REOPEN = """async k => { const { createMap } = await import('/assets/usan-world/webgl-map-core.js?v=3'), E = await import('/assets/usan-world/webgl-maps/h10/era-units.js?v=3'), M = await E.prepareEra(), box = document.createElement('div'), wait = ms => new Promise(r => setTimeout(r, ms)), H = []; box.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.append(box);
+REOPEN = """async k => { const { createMap } = await import('/assets/usan-world/webgl-map-core.js?v=4'), E = await import('/assets/usan-world/webgl-maps/h10/era-units.js?v=4'), M = await E.prepareEra(), box = document.createElement('div'), wait = ms => new Promise(r => setTimeout(r, ms)), H = []; box.style.cssText = 'position:fixed;left:0;top:0;width:320px;height:240px'; document.body.append(box);
  for (let i = 0; i < 5; i++) { const q = await createMap(box, { key: k, mobile: true }); q.plug(E.ranks(q)); q.plug(E.landmarks(q, await E.loadSites(q.pack, M))); for (let s = 0; s < q.scenes; s++) { q.show(s); q.update(50, { force: true }); } q.dispose(); await wait(80); gc(); await wait(150); gc(); H.push(+(performance.memory.usedJSHeapSize / 1048576).toFixed(1)); } box.remove(); return { heap: H, heapFlat: H[4] - H[1] < Math.max(4, H[1] * .05), left: document.querySelectorAll('.wm-root').length }; }"""
 
 # M07: 지도가 USAN_TROOPS.log 로 적는 병사의 자리를 1초에 30장씩 읽어 troop_qa.py 의 판정식(끼임 · 떨림 · 튐)에 그대로 넣는다

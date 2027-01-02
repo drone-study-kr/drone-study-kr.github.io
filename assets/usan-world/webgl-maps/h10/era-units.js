@@ -1,5 +1,5 @@
 /* 우산노트 · 다음 지도 묶음 1의 이동체와 유적 v1.1 (2027-01-02)
-   시대 키트(assets/era-kit)의 지도용 모형을 공용 코어의 이동체로 바꿔 끼운다. 공용 코어(webgl-map-core.js)는 고치지 않는다.
+   시대 키트(assets/era-kit)의 지도용 모형을 공용 코어의 이동체로 바꿔 끼운다. 빛과 이름표, 길은 마스터 엔진(webgl-map-core.js)의 것을 쓰고 여기서 따로 정하지 않는다.
    · 이동체: 키트의 점 묶음을 코어가 쓰는 꼴(자리·방향·색·움직임)로 옮겨 units.js 의 KIND · EXTRA 에 더한다.
      배는 물 위에만, 사람은 땅 위에만 그리는 일과 그림자·물살은 코어가 그대로 맡는다
    · 병사 대열(M07): 간격은 공용 모듈 ../../troops.js 의 USAN_TROOPS.SPACE 를 쓴다. 코어가 놓은 병사를 그리기 바로 앞에 ranks 가 다듬는다
@@ -137,18 +137,19 @@ export async function loadSites(pack, M) {
   return out;
 }
 const VS = `precision highp float;in vec3 position;in vec3 normal,aCol;uniform mat4 projectionMatrix,viewMatrix,modelMatrix;out vec3 vN,vC,vP;out float vY;void main(){vY=position.y;vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;vN=mat3(modelMatrix)*normal;vC=aCol;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const FS = `precision highp float;in vec3 vN,vC,vP;in float vY;uniform vec3 uSunW,uEye;uniform float uTop;out vec4 o;void main(){if(vY>uTop)discard;vec3 n=normalize(vN),v=normalize(uEye-vP),u=normalize(vP);if(!gl_FrontFacing)n=-n;float d=max(dot(n,uSunW),0.),h=dot(n,u)*.5+.5;vec3 c=vC*(vec3(1.25,1.14,.96)*d+mix(vec3(.10,.09,.08),vec3(.30,.35,.44),h))+vec3(1.,.62,.24)*exp(-max(uTop-vY,0.)*60.)*step(uTop,9.)*.5;o=vec4(mix(c*12.92,1.055*pow(max(c,1e-4),vec3(1./2.4))-.055,step(.0031308,c)),1.);}`;
+/* 빛은 마스터 엔진의 lit() 을 그대로 쓴다(시간대 · 보조광 · 윤곽빛이 이동체와 함께 바뀐다) */
+const FS = lit => `precision highp float;in vec3 vN,vC,vP;in float vY;${lit}uniform float uTop,uVeil;out vec4 o;void main(){if(vY>uTop)discard;vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;vec3 c=lit(vC,n,vP)*uVeil+vec3(1.,.62,.24)*exp(-max(uTop-vY,0.)*60.)*step(uTop,9.)*.5;o=vec4(mix(c*12.92,1.055*pow(max(c,1e-4),vec3(1./2.4))-.055,step(.0031308,c)),1.);}`;
 export function landmarks(map, models) {
-  return { id: 'h10-sites', attach({ THREE: T, scene, camera }) {
+  return { id: 'h10-sites', attach({ THREE: T, scene, camera, shade }) {
     const mesh = {}, lU = new T.Vector3(), lF = new T.Vector3(), lR = new T.Vector3(), lC = new T.Vector3(), M = new T.Matrix4(); let live = []; const log = { shown: 0, blocked: [], maxPx: 0, off: 0 };
-    const geo = id => { if (mesh[id]) return mesh[id]; const q = SITE[id], m = models[id], wide = Math.max(m.d.x[1] - m.d.x[0], (m.d.z[1] - m.d.z[0]) * .8, m.d.H), g = shapeOf(T, m, { site: true, size: wide, opt: q.opt || 0, y: Math.max(0, m.d.y0) }); let top = 0; const P = g.attributes.position.array; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i]); const U = { uSunW: { value: new T.Vector3() }, uEye: { value: camera.position }, uTop: { value: 0 } }, o = new T.Mesh(g, new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VS, fragmentShader: FS, uniforms: U, side: T.DoubleSide })); o.name = 'site:' + id; o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = 8; o.visible = false; scene.add(o); return mesh[id] = { o, U, top }; };
+    const geo = id => { if (mesh[id]) return mesh[id]; const q = SITE[id], m = models[id], wide = Math.max(m.d.x[1] - m.d.x[0], (m.d.z[1] - m.d.z[0]) * .8, m.d.H), g = shapeOf(T, m, { site: true, size: wide, opt: q.opt || 0, y: Math.max(0, m.d.y0) }); let top = 0; const P = g.attributes.position.array; for (let i = 1; i < P.length; i += 3) top = Math.max(top, P[i]); const U = Object.assign({}, shade.uniforms, { uTop: { value: 0 } }), o = new T.Mesh(g, new T.RawShaderMaterial({ glslVersion: T.GLSL3, vertexShader: VS, fragmentShader: FS(shade.glsl), uniforms: U, side: T.DoubleSide })); o.name = 'site:' + id; o.frustumCulled = false; o.matrixAutoUpdate = false; o.renderOrder = 8; o.visible = false; scene.add(o); return mesh[id] = { o, U, top }; };
     const enter = i => { for (const k in mesh) mesh[k].o.visible = false; live = []; map.pack.scenes[i].sites.forEach((q, n) => { if (!inEra(q.id, q.years)) { log.blocked.push(q.id + '@' + q.years.join('~')); console.warn('[h10] 시대가 맞지 않아 세우지 않습니다: ' + q.id); return; } geo(q.id); live.push({ q, a: map.anchorRegistry.register({ id: 'site:' + n, ll: q.ll, kind: 'unit', data: { site: q.id, box: null } }) }); }); };
     const off = map.on('onSceneChange', e => enter(e.scene)); if (map.scene >= 0) enter(map.scene);
     return { log, update(f) {
       const H = map.root.clientHeight, W = map.root.clientWidth, per = 2 * Math.tan(camera.fov * RAD / 2) / H;
       for (const { q, a } of live) {
         const s = SITE[q.id], g = geo(q.id), p = f.calm ? (f.u * 100 >= q.t ? 1 : 0) : cl((f.t - q.t / 100 * map.pack.scenes[map.scene].dur) / 1.6, 0, 1); g.o.visible = p > 0 && a.visible; if (!g.o.visible) { a.data.box = null; continue; }
-        const wpp = a.distance * per, px = s.w * (W < 640 ? .82 : 1), up = 11; /* 핀의 점에 밑동이 가리지 않게 북쪽으로 11px. M03 의 12px 안 */ M.copy(map.anchorRegistry.matrixAt([q.ll[0], q.ll[1] + up * wpp / (R * RAD)], 180 - (s.yaw || .35) / RAD, px * wpp)); g.U.uSunW.value.set(0, 0, 0); { const e = map.anchorRegistry.matrixAt(q.ll, 0, 1).elements; for (let i = 0; i < 3; i++) g.U.uSunW.value.setComponent(i, -.52 * e[i] + .72 * e[4 + i] + .46 * e[8 + i]); g.U.uSunW.value.normalize(); }
+        const wpp = a.distance * per, px = s.w * (W < 640 ? .82 : 1), up = 11; /* 핀의 점에 밑동이 가리지 않게 북쪽으로 11px. M03 의 12px 안 */ M.copy(map.anchorRegistry.matrixAt([q.ll[0], q.ll[1] + up * wpp / (R * RAD)], 180 - (s.yaw || .35) / RAD, px * wpp));
         const k = ss(60, 200, a.distance); if (k) { const e = M.elements, z = Math.hypot(e[4], e[5], e[6]); lU.set(e[4], e[5], e[6]).divideScalar(z); lF.set(e[8], e[9], e[10]).divideScalar(z); lC.setFromMatrixColumn(camera.matrixWorld, 1); lU.addScaledVector(lC, 1.5 * k).normalize(); lF.addScaledVector(lU, -lF.dot(lU)).normalize(); lR.crossVectors(lU, lF); for (let i = 0; i < 3; i++) { e[i] = lR.getComponent(i) * z; e[4 + i] = lU.getComponent(i) * z; e[8 + i] = lF.getComponent(i) * z; } }
         g.o.matrix.copy(M); g.o.matrixWorldNeedsUpdate = true; g.U.uTop.value = p < 1 ? g.top * p : 99; a.data.box = [-px * .5, -px * .62 - up, px * .5, 4]; log.shown++; log.maxPx = Math.max(log.maxPx, px); log.off = Math.max(log.off, up);
       }
