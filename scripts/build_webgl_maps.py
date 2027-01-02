@@ -27,7 +27,7 @@ WORKS = {
                       by={'ach': ['cav', 'galley'], '1.2': ['cav', None], '6.2': ['inf', None], '7.1': ['cav', None], '7.2': ['cav', None]}),
     'roman-empire': dict(box=[-15, 22, 60, 62], relief=('assets/3d-lite/relief/roman.82f7e1bb.webp', [-27, 16, 66, 68]), unit=['inf', 'galley'],
                          by={'9.0': ['cav', None], '9.4': ['cav', None]}),
-    'mongol-empire': dict(box=[9, 14.17, 146, 64.17], bake=('assets/3d-lite/relief/mongol.b383d681.webp', [9, 14.17, 146, 64.17]), unit=['cav', 'junk'],
+    'mongol-empire': dict(box=[9, 14, 146, 64], bake=('assets/3d-lite/relief/mongol.b383d681.webp', [9, 14, 146, 64]), unit=['cav', 'junk'],
                           by={'gold': ['camel', None], 'ming': ['inf', 'junk'], 'goryeo': ['inf', 'junk'], 'song': ['walk', 'junk'], 'yuan': ['cav', 'junk']}),
     'crusades': dict(box=[-14, 22, 62, 62], relief=('assets/3d-lite/relief/crusades.e8b11a04.webp', [-14, 8, 70, 62]), unit=['inf', 'galley'],
                      by={'islam': ['cav', 'galley'], 'gold': ['camel', 'cog'], '1.2': [None, None], '8.2': ['wagon', None]}),
@@ -253,6 +253,11 @@ def build(key):
     theme = json.loads((ROOT / 'assets/theme-map.json').read_text('utf-8')); land = Land(ep); mn = MINSPAN.get(key, 3.4)
     color = next((c['color'] for c in theme['categories'].values() if ep['slug'] in c['works']), theme['fallback'])
     scenes, warn = [], []
+    # 공개 지도가 같은 기복 그림을 쓰면 놓는 자리([서, 남, 폭, 높이])도 같아야 한다. 원본만 고치고 여기를 잊으면 만들지 않고 멈춘다
+    g = (ep.get('globe') or {}).get('relief'); mine = W.get('bake') or W.get('relief')
+    if g and mine[0].endswith(g['url']):
+        b = g['box']; want = [b[0], b[1], b[0] + b[2], b[1] + b[3]]
+        if any(abs(x - y) > .001 for x, y in zip(want, mine[1])): raise SystemExit(f'🔴 {key}: 기복 그림의 자리가 원본과 다릅니다. 원본 {want}, 여기 {mine[1]}')
     dur = ep['reveal'].get('durations') or []
     for si, s in enumerate(ep['scenes']):
         at, rt, base, ev, cam = timing(ep, si); wp, spoken = warp(ep, si, at)
@@ -311,8 +316,9 @@ def build(key):
         rd = round(spoken, 2) if spoken else dur[si] if si < len(dur) and dur[si] else r.get('dur') or ep['reveal'].get('DUR') or 36
         scenes.append({'dur': rd, 'pins': pins, 'routes': routes, 'terr': {'base': base, 'ev': ev}, 'cam': keys, 'lab': lab})
     nar = {k: v for k, v in (ep['audio'].get('narration') or {}).items() if all((ROOT / 'episodes' / key / v.replace('{nn}', f'{i + 1:02d}')).resolve().is_file() and (ROOT / 'episodes' / key / v.replace('{nn}', f'{i + 1:02d}')).resolve().stat().st_size for i in range(len(ep['scenes'])))}   # 0바이트 자리표시는 부르지 않는다
+    src = hashlib.md5((ROOT / f'episodes/{key}/episode.json').read_bytes()).hexdigest()[:12]   # 핀과 글은 원본에서 바로 읽으므로, 원본이 바뀌면 주소도 바뀌어야 옛 좌표가 남지 않는다
     out = {'_': 'scripts/build_webgl_maps.py 가 만든 파일. 손으로 고치지 않는다. 글과 사실의 원본은 episode 하나뿐이다.', 'v': 1, 'key': key, 'slug': ep['slug'],
-           'episode': f'{A}episodes/{key}/episode.json', 'src': hashlib.md5((ROOT / f'episodes/{key}/episode.json').read_bytes()).hexdigest()[:12], 'color': color, 'box': W['box'],
+           'episode': f'{A}episodes/{key}/episode.json?v={src}', 'src': src, 'color': color, 'box': W['box'],
            'relief': ([REL_BAKE(key), W['box']] if 'bake' in W else [A + W['relief'][0], W['relief'][1]]), 'world': WORLD_RELIEF,
            'audio': {k: f'{A}episodes/{key}/{v}' for k, v in nar.items()}, 'scenes': scenes}
     return out, warn

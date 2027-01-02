@@ -19,7 +19,8 @@ dialog{border:0;border-radius:12px;background:#0b1422;color:inherit;padding:12px
 #fail{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:16px}#fail[hidden]{display:none}
 @media (max-height:520px){html{--bar:72px}#bar{padding-bottom:6px}#line{max-width:none}#ctl{position:absolute;left:50%;bottom:4px;transform:translateX(-50%)}#bar{flex-direction:column-reverse;justify-content:flex-start}#line{margin-bottom:46px}#year{font-size:21px}#top{width:calc(100% - 120px);display:grid;grid-template-columns:max-content 1fr;align-items:baseline;column-gap:10px}#year{order:-1;margin:0}#ttl,#note{grid-column:1/-1}#ttl{margin-top:0;font-size:15px;max-width:46vw}#top #note{height:26px}#cap{font-size:15px;max-width:60%}}
 @media (max-width:640px){#ttl{font-size:17px}#cap{font-size:16px}}
-html:lang(ja) :is(#cap,#ttl,#pin p,#info p),html:lang(zh) :is(#cap,#ttl,#pin p,#info p){word-break:normal;line-break:strict;overflow-wrap:anywhere}
+/* 띄어쓰기가 없는 긴 낱말도 상자 밖으로 나가지 않는다 */
+#year,#ttl,#cap,#pin h2,#pin p,#pin small,#info p,dialog button{overflow-wrap:anywhere}html:lang(ja) :is(#cap,#ttl,#pin p,#info p),html:lang(zh) :is(#cap,#ttl,#pin p,#info p){word-break:normal;line-break:strict;overflow-wrap:anywhere}
 html.clean #right,html.clean #bar,html.clean #note{display:none}html.clean{--bar:44px}
 </style></head><body>
 <div id="map"></div>
@@ -29,5 +30,5 @@ html.clean #right,html.clean #bar,html.clean #note{display:none}html.clean{--bar
 <div id="bar"><div id="line" role="slider" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i><b></b></div><div id="ctl"><button id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M19 5v14L8.5 12zM5 5h2v14H5z"/></svg></button><button id="play" type="button"><svg viewBox="0 0 24 24"><path d="M7.5 4.5v15L20 12z"/></svg></button><button id="next" type="button"><svg viewBox="0 0 24 24"><path d="M5 5v14l10.5-7zM17 5h2v14h-2z"/></svg></button></div></div>
 <div id="wm"><span class="usn-umb"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 34a24 24 0 0 1 48 0q-6-5-12 0q-6-5-12 0q-6-5-12 0q-6-5-12 0z"/><path d="M32 10V6M32 32v18a5 5 0 0 1-10 0"/></svg></span><b>usannote.com</b></div>
 <dialog id="menu"><div id="info" hidden></div><div id="works"></div><hr><div id="langs"></div></dialog><dialog id="pin"><button class="x" type="button" data-usn-close>✕</button><small></small><h2></h2><p></p></dialog><div id="fail" hidden></div>
-<script src="../../shell/usn-back.js?v=1.1"></script><script src="../../shell/usn-note.js?v=1.3"></script><script src="../../usannote-audio-guard.js?v=1.2"></script><script src="../../usannote-logo-live.js?v=3.1"></script><script type="module" src="viewer.js?v=4"></script>
+<script src="../../shell/usn-back.js?v=1.1"></script><script src="../../shell/usn-note.js?v=1.3"></script><script src="../../usannote-audio-guard.js?v=1.2"></script><script src="../../usannote-logo-live.js?v=3.1"></script><script type="module" src="viewer.js?v=5"></script>
 </body></html>

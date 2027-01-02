@@ -1,9 +1,9 @@
-/* 우산노트 · WebGL 지도 공용 코어 v1.0 (2027-01-02) — 설명은 docs/WEBGL_MAPS_PROGRESS.md
+/* 우산노트 · WebGL 지도 공용 코어 v1.0.1 (2027-01-02) — 설명은 docs/WEBGL_MAPS_PROGRESS.md
    · 지구 위의 지형 메쉬·바다·해안선·국경·경로선·이동체는 WebGL(three.js r188, 저장소의 한 벌), 지명·핀·연표·자막은 그 위의 선명한 2D 글자
    · 글·사실·좌표의 원본은 episodes/<편>/episode.json 하나다. webgl-maps/<편>.json 은 거기서 만든 시각표일 뿐이다(scripts/build_webgl_maps.py)
    · 같은 시각이면 언제나 같은 그림이다. 이동체와 카메라는 앞 장을 기억하지 않는다(이름표의 자리만 기억한다)
 
-   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=1';
+   쓰기  import { createMap } from '/assets/usan-world/webgl-map-core.js?v=4';
          const map = await createMap(상자, { key: 'alexander', lang: 'ko' });
          map.show(0);  map.update(37.5, { dt, playing: true });     // 장면 번호, 장면의 몇 %
 
@@ -17,7 +17,7 @@
      map.plug({ id, attach(ctx) → { update(frame), dispose() } })   ctx = { THREE, scene, camera, renderer, map }, frame = { t, dt, u, year, calm, quality }
    단위: 지구 반지름 R = 100. 산 높이는 EX 배로 과장한다 */
 const HERE = new URL('.', import.meta.url), VER = new URL(import.meta.url).search, DATA = new URL('webgl-maps/', HERE).href;
-export const VERSION = '1.0.0', R = 100, EX = 9, LIMIT = { tris: 3e6, active: 4, mask: 9, labelStep: 25, labelTurn: 20, dpr: 1.5 };
+export const VERSION = '1.0.1', R = 100, EX = 9, LIMIT = { tris: 3e6, active: 4, mask: 9, labelStep: 25, labelTurn: 20, dpr: 1.5 };
 const LANG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], RAD = Math.PI / 180, TAU = Math.PI * 2, FOV = 28;
 const cl = (v, a, b) => v < a ? a : v > b ? b : v, ss = (a, b, x) => { x = cl((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }, mix = (a, b, k) => a + (b - a) * k, soft5 = x => { x = cl(x, 0, 1); return x * x * x * (x * (x * 6 - 15) + 10); };
 const rgb = h => { h = String(h || '#888').replace('#', ''); const n = parseInt(h, 16); return [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.pow(v / 255, 2.2)); };
@@ -69,7 +69,7 @@ class Labels {
       const it = l.it; if (!l.show) { it.px = null; continue; } if (it.px != null && dt > 0 && Math.hypot(l.x - it.px, l.y - it.py) / dt > 600) it.cool = .3; it.px = l.x; it.py = l.y; const own = it.dot ? used.findIndex(u => u[4] === it) : -1, dot = own >= 0 ? used.splice(own, 1)[0] : null; let o, r, ok;
       const first = it.dir < 0, moved = Math.hypot(l.x - it.rx, l.y - it.ry) > LIMIT.labelTurn; if (!first) { o = off(it, it.dir); r = rect(it, l.x, l.y, o); ok = !hit(r, it.on ? 1 : 7); it.bad = ok ? 0 : it.bad + dt; }
       if (first || (!ok && (moved || it.bad > .7))) {
-        const n = it.mid ? 1 : 8; for (let m = 0; m < n * 2; m++) { const d = m % n, soft_ = m < n && !it.mid; const q = off(it, d), z = rect(it, l.x, l.y, q); if (!hit(z, 4) && (!soft_ || !soft || !soft.some(u => z[0] < u[2] && z[2] > u[0] && z[1] < u[3] && z[3] > u[1]))) { if (!first && d !== it.dir) { this.log.turns++; if (it.on) it.cool = .36; } it.dir = d; o = q; r = z; ok = true; break; } }
+        const n = it.mid ? 1 : 8; for (let m = 0; m < n * 2; m++) { const d = m % n, soft_ = m < n && !it.mid; const q = off(it, d), z = rect(it, l.x, l.y, q); if (!hit(z, 4) && (!soft_ || !soft || !soft.some(u => z[0] < u[2] && z[2] > u[0] && z[1] < u[3] && z[3] > u[1]))) { if (!first && d !== it.dir) { this.log.turns++; if (it.on || it.was) it.cool = .36; /* 사라지는 중에 바뀌어도 다 꺼진 뒤에 나타난다. 아니면 옛 자리에서 미끄러져 들어온다 */ } it.dir = d; o = q; r = z; ok = true; break; } }
         it.rx = l.x; it.ry = l.y; it.bad = 0; if (it.dir < 0) { it.dir = 0; o = off(it, 0); r = rect(it, l.x, l.y, o); ok = false; }
       }
       if (dot) used.push(dot); it.ok = ok; if (ok) { used.push(r); if (it.cool > 0) it.cool -= dt; else now.add(it); } it.tx = o[0]; it.ty = o[1]; it.ax = l.x; it.ay = l.y;
