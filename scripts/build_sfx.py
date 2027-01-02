@@ -115,7 +115,9 @@ def problems(root=ROOT):
             bad.append('%s: 5개국어 이름 빈칸' % k)
         if not 20 <= e.get('highpassHz', 0) <= 45:
             bad.append('%s: highpassHz 가 20~45 밖' % k)
-        f, names = e.get('file'), have.get(k, [])
+        f, names, z = e.get('file'), have.get(k, []), e.get('loopRangeSec')
+        if z is not None and not (e.get('loop') and len(z) == 2 and 0 <= z[0] < z[1]):
+            bad.append('%s: loopRangeSec 는 루프에만 [시작, 끝](초)으로 적는다' % k)
         if len(names) > 1:
             bad.append('%s: 원본이 %d개 (%s)' % (k, len(names), ', '.join(names)))
         elif (f or {}) != (facts(root, names[0]) if names else {}):
@@ -124,8 +126,8 @@ def problems(root=ROOT):
             src = e.get('source') or {}
             if k in CC0 and (src.get('license') != 'CC0-1.0' or not src.get('url')):
                 bad.append('%s: CC0 녹음의 출처가 없음(source.license = "CC0-1.0", source.url)' % k)
-            elif not src:
-                warn.append('%s: 출처(source)가 비어 있음' % k)
+            elif not (src.get('origin') or src.get('license')):
+                warn.append('%s: 만든 방법이나 출처를 모름(source.origin)' % k)
             if not names[0].lower().endswith(LOSSLESS):
                 warn.append('%s: 손실 형식(%s). 무손실 원본으로 바꾸세요' % (k, names[0]))
     for k in sorted(set(have) - set(S)):

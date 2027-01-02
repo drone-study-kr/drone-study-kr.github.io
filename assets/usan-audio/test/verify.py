@@ -27,6 +27,7 @@ LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
 TAP = '''(() => { const c = AudioNode.prototype.connect; window.__tap = null;
 AudioNode.prototype.connect = function (to) { if (to instanceof AudioDestinationNode) { const a = to.context.createAnalyser(); a.fftSize = 4096; c.call(this, a); window.__tap = a; } return c.apply(this, arguments); };
 const C = window.AudioContext, d = C.prototype.decodeAudioData; window.__decoded = 0; C.prototype.decodeAudioData = function () { window.__decoded++; return d.apply(this, arguments); };
+const S = AudioBufferSourceNode.prototype.start; window.__src = []; AudioBufferSourceNode.prototype.start = function () { window.__src.push(this); return S.apply(this, arguments); };
 window.__rms = () => { if (!window.__tap) return 0; const x = new Float32Array(4096); __tap.getFloatTimeDomainData(x); return Math.sqrt(x.reduce((s, v) => s + v * v, 0) / 4096); };
 window.__rec = []; window.__start = () => { __rec.length = 0; clearInterval(window.__it); const t0 = performance.now(); window.__it = setInterval(() => __rec.push([(performance.now() - t0) / 1000, __rms()]), 20); }; })()'''
 
@@ -55,7 +56,11 @@ def main():
     base = 'http://127.0.0.1:%d' % srv.server_port
     wav = {k: sine(f) for k, f in TONES.items()}
     man = json.load(open(os.path.join(ROOT, 'assets/usan-audio/manifest.json'), encoding='utf-8'))
+    real = {k: e for k, e in man['sounds'].items() if e['file']}
+    empty = [k for k, e in man['sounds'].items() if not e['file']]
+    man = json.loads(json.dumps(man))
     for k in list(wav) + [LOST]:
+        man['sounds'][k].pop('loopRangeSec', None)
         man['sounds'][k]['file'] = dict(name=k + '.wav', sha256=hashlib.sha256(wav.get(k, b'')).hexdigest())
     fails, n = [], 0
 
@@ -92,7 +97,7 @@ def main():
             g.wait_for_selector('[data-id=bgm_literature]')
             return g
 
-        # 1. 파일이 하나도 없는 지금 상태
+        # 1. 화면, 그리고 파일이 없는 칸
         for v in VIEWS:
             g = page(v)
             bad = []
@@ -107,12 +112,31 @@ def main():
             if a.shots:
                 g.screenshot(path=os.path.join(a.shots, 'panel-%dx%d.png' % v))
             g.keyboard.press('Escape')
-            for b in g.query_selector_all('.g button'):
-                b.click()
+            for k in empty:
+                g.click('[data-id=%s]' % k)
             g.wait_for_timeout(120)
             over = g.evaluate('''() => { const m = document.querySelector('#msg').getBoundingClientRect(), w = document.querySelector('.usn-wm').getBoundingClientRect(); return (m.width > 0 && m.right > w.left && m.bottom > w.top) || document.querySelector('main').getBoundingClientRect().bottom > w.top + 1; }''')
-            ok('빈 칸 27개 누르기 %dx%d × 5개국어' % v, not bad and not g.errs and not g.reqs and not over and g.evaluate('USAN_AUDIO.state().context') is None, '콘솔·4xx 0, 요청 0, 겹침 0' if not (bad or g.errs or g.reqs or over) else str((bad[:4], g.errs[:3], g.reqs[:3], over)))
+            ok('빈 칸 %d개 누르기 %dx%d × 5개국어' % (len(empty), *v), not bad and not g.errs and not g.reqs and not over and g.evaluate('USAN_AUDIO.state().context') is None, '콘솔·4xx 0, 요청 0, 겹침 0' if not (bad or g.errs or g.reqs or over) else str((bad[:4], g.errs[:3], g.reqs[:3], over)))
             g.context.close()
+
+        # 1-1. 들어 있는 원본: 하나씩 눌러 모두 소리가 나는지, 루프의 이음매에서 꺼지지 않는지
+        g = page()
+        loud, dead = {}, []
+        for k, e in real.items():
+            g.evaluate('__start()'); g.click('[data-id=%s]' % k)
+            g.wait_for_timeout(2600 if e['loop'] else 1500)
+            loud[k] = max([v for _, v in g.evaluate('__rec')] or [0])
+            g.evaluate('USAN_AUDIO.stopAll(0.02)'); g.wait_for_timeout(250)
+            if loud[k] < 1e-6 or g.evaluate("k => USAN_AUDIO.status(k)", k) != 'ready':
+                dead.append(k)
+        ok('원본 %d개 모두 받아서 소리가 남' % len(real), not dead and not g.errs and len(set(g.reqs)) == len(real), str(dead or g.errs[:2] or ''))
+        print('   나가는 소리(RMS 최댓값 dBFS): ' + ', '.join('%s %.0f' % (k, dbr(v, 1)) for k, v in loud.items()))
+        seams = g.evaluate('''() => __src.filter(s => s.loop).map(s => { const x = s.buffer.getChannelData(0), r = s.buffer.sampleRate, a = Math.round(s.loopStart * r), b = Math.round(s.loopEnd * r), w = Math.round(r * .4), q = (f, n) => { let t = 0; for (let i = 0; i < n; i++) t += f(i) ** 2; return 20 * Math.log10(Math.sqrt(t / n) + 1e-9); };
+            const at = i => i < w / 2 ? x[b - w / 2 + i] : x[a + i - w / 2], all = []; for (let i = a; i + w <= b; i += w) all.push(q(j => x[i + j], w)); all.sort((m, n) => m - n); return [q(at, w & ~1), all[all.length >> 1], (b - a) / r]; })''')
+        names = [k for k, e in real.items() if e['loop']]
+        weak = ['%s %.0f dB' % (k, j - m) for k, (j, m, _) in zip(names, seams) if j - m < -12]
+        ok('루프 %d개의 이음매가 꺼지지 않음' % len(names), len(seams) == len(names) and not weak, str(weak) if weak else ', '.join('%s %+.0f dB/%.1f초' % (k, j - m, d) for k, (j, m, d) in zip(names, seams)))
+        g.context.close()
 
         # 2. 음량: 꽉 찬 사인파가 정확히 0.013 으로 나간다
         for guard in (True, False):

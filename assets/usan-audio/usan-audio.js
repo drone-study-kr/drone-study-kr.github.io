@@ -1,6 +1,6 @@
 /*!
- * USAN AUDIO ENGINE v1.0.0 · 우산노트 공용 효과음·배경 음악
- * 녹음 파일만 재생한다. 소리를 만들어 내는 코드는 없다.
+ * USAN AUDIO ENGINE v1.0.1 · 우산노트 공용 효과음·배경 음악
+ * 완성된 소리 파일만 재생한다. 브라우저에서 소리를 만들어 내는 코드는 없다.
  *
  *   USAN_AUDIO.play('war_horse_gallop');        // 반드시 누른 그 이벤트 안에서. 루프는 stop() 까지 이어진다
  *   USAN_AUDIO.stop('war_horse_gallop');
@@ -14,7 +14,7 @@
 (function () {
   'use strict';
   if (window.USAN_AUDIO) return;
-  var W = window, D = document, VERSION = '1.0.0', KEY = 'usannote_sfx_v1';
+  var W = window, D = document, VERSION = '1.0.1', KEY = 'usannote_sfx_v1';
   var HERE = new URL('.', (D.currentScript && D.currentScript.src) || location.href).href;
   var MAX_VOICES = 4, BGM_FADE = 1.5;
 
@@ -144,19 +144,20 @@
     var s = item(id), c = ctx;
     var raw = local[id] ? local[id].arrayBuffer() : fetch(url(s)).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); });
     var p = raw.then(function (b) { return new Promise(function (ok, no) { quiet(c.decodeAudioData(b, ok, no)); }); })
-      .then(function (b) { return s.loop ? seam(b, s.loopCrossfadeSec) : { b: b, end: b.duration }; });
+      .then(function (b) { return s.loop ? seam(b, local[id] ? null : s.loopRangeSec, s.loopCrossfadeSec) : { b: b, from: 0, end: b.duration }; });
     buffers[id] = p;
     p.catch(function () { if (buffers[id] === p) { delete buffers[id]; broken[id] = true; tell('change'); } });
     return p;
   }
-  /* 끝부분을 첫머리에 겹쳐 루프의 이음매를 없앤다. 메모리에 푼 사본에만 하고 원본 파일은 그대로다 */
-  function seam(b, sec) {
-    var n = Math.floor(Math.min(sec || 0, b.duration / 4) * b.sampleRate), keep = b.length - n, c, i, x, k;
+  /* 원본의 앞뒤가 서서히 사라지면 그 사이(range)만 되풀이하고, 끝부분을 첫머리에 겹쳐 이음매를 없앤다. 메모리에 푼 사본에만 하고 원본 파일은 그대로다 */
+  function seam(b, range, sec) {
+    var r = b.sampleRate, z = range && range[1] <= b.duration + 0.05 ? range : [0, b.duration], from = Math.floor(z[0] * r), last = Math.min(b.length, Math.floor(z[1] * r));
+    var n = Math.floor(Math.min(sec || 0, (last - from) / r / 4) * r), keep = last - n, c, i, x, k;
     for (c = 0; n > 1 && c < b.numberOfChannels; c++) {
       x = b.getChannelData(c);
-      for (i = 0; i < n; i++) { k = i / n; x[i] = x[i] * Math.sqrt(k) + x[keep + i] * Math.sqrt(1 - k); }
+      for (i = 0; i < n; i++) { k = i / n; x[from + i] = x[from + i] * Math.sqrt(k) + x[keep + i] * Math.sqrt(1 - k); }
     }
-    return { b: b, end: keep / b.sampleRate };
+    return { b: b, from: from / r, end: keep / r };
   }
 
   /* ───────── 효과음 ───────── */
@@ -176,13 +177,13 @@
     load(id).then(function (a) {
       if (v.dead) return;
       var src = ctx.createBufferSource(), g = ctx.createGain(), t = ctx.currentTime, top = lin((s.trimDb || 0) + (+opt.gainDb || 0)), rise = opt.fade == null ? (s.loop ? 0.6 : 0) : +opt.fade, tail;
-      src.buffer = a.b; src.loop = !!s.loop; if (s.loop) src.loopEnd = a.end;
+      src.buffer = a.b; src.loop = !!s.loop; if (s.loop) { src.loopStart = a.from; src.loopEnd = a.end; }
       if (rise > 0) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(top, t + rise); } else g.gain.value = top;
       src.connect(g); tail = highpass(g, s.highpassHz);
       if (opt.pan && ctx.createStereoPanner) { var p = ctx.createStereoPanner(); p.pan.value = clamp(opt.pan, -1, 1); tail.connect(p); tail = p; }
       tail.connect(bus.sfx);
       src.onended = function () { tail.disconnect(); drop(v); };
-      v.src = src; v.g = g; src.start();
+      v.src = src; v.g = g; src.start(0, a.from);
     }, function () { drop(v); });
     return v;
   }

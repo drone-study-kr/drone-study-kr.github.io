@@ -1,6 +1,6 @@
 # USAN AUDIO ENGINE v1.0
 
-효과음과 배경 음악을 **녹음 파일로만** 재생하는 독립 모듈이다. 소리를 만들어 내는 코드는 없다. 아직 어느 작품에도 연결하지 않았다. 확인은 `demo.html`에서 한다.
+효과음과 배경 음악을 **완성된 소리 파일로만** 재생하는 독립 모듈이다. 브라우저에서 소리를 만들어 내는 코드는 없다. 아직 어느 작품에도 연결하지 않았다. 확인은 `demo.html`에서 한다.
 
 | 파일 | 하는 일 |
 |---|---|
@@ -15,15 +15,24 @@
 
 1. `assets/sfx/<ID>.flac` 또는 `<ID>.wav`로 넣는다. 음량은 손대지 않는다.
 2. `manifest.json`의 그 칸 `source`에 출처를 적는다. 실녹음 대기 4칸은 `{"license": "CC0-1.0", "url": "…", "title": "…", "author": "…"}`가 없으면 검사가 막는다.
-3. `python3 scripts/build_sfx.py`를 돌리고 함께 커밋한다.
+3. 루프를 바꿨으면 `loopRangeSec`를 지우거나 새 파일에 맞게 다시 적는다.
+4. `python3 scripts/build_sfx.py`를 돌리고 함께 커밋한다.
 
 `file`이 `null`인 칸은 요청을 보내지 않으므로 404가 생기지 않는다. 음량 차이는 원본이 아니라 `trimDb`로 맞춘다.
+
+## 지금 들어 있는 원본 (2027-01-02)
+
+확정 17종이 들어 있고, CC0 대기 4칸과 배경 음악 6칸은 비어 있다.
+
+- 받은 파일을 이름만 바꿔 그대로 넣었다. 128 kbps MP3라 무손실이 아니다(`lossless: false`). FLAC으로 바꿔 저장해도 잃은 음질은 돌아오지 않으므로 바꾸지 않았다. 무손실 원본이 생기면 같은 ID의 `.flac`이나 `.wav`로 갈아 끼운다.
+- 녹음이 아니라 AI로 만든 소리다(`source.origin`). `siege_trebuchet`, `wall_collapse_stone`, `city_construction`은 만든 방법이 받은 목록에 없어 비워 두었다.
+- 파일끼리 평균 음량이 −16~−58 LUFS로 다르다. `trimDb`는 아직 모두 0이다.
 
 ## 쓰는 법
 
 ```html
 <script src="/assets/usannote-audio-guard.js?v=1.2"></script>   <!-- 언제나 먼저 -->
-<script src="/assets/usan-audio/usan-audio.js?v=1.0.0"></script>
+<script src="/assets/usan-audio/usan-audio.js?v=1.0.1"></script>
 <script>
 USAN_AUDIO.narration(audio);                                     // 해설 <audio>
 button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른 그 이벤트 안에서
@@ -55,7 +64,7 @@ button.onclick = function () { USAN_AUDIO.play('sea_shore_wave'); };   // 누른
 
 - 소리 문지기(`usannote-audio-guard.js`)는 WebAudio를 9 dB 낮춘다. 엔진이 그만큼 올려 보내므로 문지기가 있든 없든 0.013으로 나간다. 상한 −18 dBFS는 그대로 걸린다.
 - 배경 음악의 기본 음량은 효과음과 같은 값으로 시작한다. 아직 귀로 확인하지 않았다.
-- 루프는 끝부분을 첫머리에 겹쳐 잇는다(`loopCrossfadeSec`). 원본은 그대로이고 메모리의 사본에만 한다. 박자가 있는 말발굽과 행군은 0.02초다.
+- 루프는 끝부분을 첫머리에 겹쳐 잇는다(`loopCrossfadeSec`). 원본의 앞뒤가 서서히 사라지면 `loopRangeSec`의 구간만 되풀이한다. 원본은 그대로이고 메모리의 사본에만 한다. 박자가 있는 말발굽과 행군은 0.02초다.
 
 ## 작품에 연결할 때
 
