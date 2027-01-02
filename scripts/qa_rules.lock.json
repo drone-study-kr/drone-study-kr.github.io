@@ -8,16 +8,20 @@
      "5dbbc7d20de9c68d",
      "d6a25e5dc30a5ebe",
      "5fe41ff7671985f1",
-     "1af5862e746e8f35"
+     "1af5862e746e8f35",
+     "6bed70c0d2fcfa3f",
+     "8dff3f8bd4c79d1d"
     ],
     "previews": [
      "- **새 영구 규격이 확정되면 이 문서에 적고, 같은 푸시에서 반드시 `scripts/usan_qa.py`의 검사 규칙에도 추가한다.** 문서",
      "- 추가하는 순서: ① 아래 표에 번호와 규격 ② `usan_qa.py`의 `SPEC`에 같은 번호와 검사 코드 ③ `selftest`에 일부러",
      "- 규격을 바꾸거나 없앨 때도 두 곳을 함께 고친다. 번호는 다시 쓰지 않는다.",
-     "- 검사를 통과시키려고 기준을 느슨하게 고치지 않는다. 기준을 바꾸는 것은 사람이 정한다."
+     "- 검사를 통과시키려고 기준을 느슨하게 고치지 않는다. 기준을 바꾸는 것은 사람이 정한다.",
+     "- **기준 잠금(GUARD).** 이 장의 표와 규칙 문장, `usan_qa.py`의 `SPEC`·예외·기준값, `usan_engine_qa.",
+     "- 규격을 더하거나 사람이 승인한 기준을 바꾼 푸시에서는 `python3 scripts/usan_qa.py --guard-update --rea"
     ]
    },
-   "sha": "d4e85bf55bff01eca977421e0d8e6df8dc6efb4dd76cadf30448956d71cc272d"
+   "sha": "3f3fb02fecd23d0afbfc57aaf1ab46789d737dfe89edc25908a745b3d479e306"
   },
   "claude.spec": {
    "kind": "items",
@@ -27,36 +31,65 @@
     "A03": "e09c4eac7e1bf372",
     "A04": "e422b62d468a0199",
     "A05": "8ea5a2b4e52f40d0",
+    "A06": "b35fbbdedb94a090",
     "C01": "2ef0a5ed15948860",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
+    "F01": "6012d8a2b21b1723",
+    "F02": "34b805083a54aeff",
+    "F03": "27887906924b0313",
+    "F04": "729744a4a32f6654",
+    "F05": "f1d42c9dc76b8780",
+    "F06": "4aa0bea103374311",
+    "F07": "21aa305d7b350184",
+    "F08": "cb4492bae0a84dbf",
+    "F09": "05ac868f12dba19f",
+    "F10": "7b1e636d3df22ad8",
+    "G01": "351b27c57a6fad05",
+    "G02": "efcfedecdea347fa",
+    "G03": "addc560a15497c67",
+    "G04": "a78a2ba68aa44f51",
+    "G05": "f8e9e8c4c364fe1d",
+    "G06": "69e6b655dc1e9225",
+    "G07": "f631c2f96d017bac",
+    "G08": "050e64922f43babe",
+    "G09": "0c5459b26e4eb60e",
+    "G10": "50f8a4a7ed802aac",
+    "G11": "e11c88a693924cea",
+    "G12": "bffb8095f3657ce1",
+    "G13": "7c77db4dcf149a44",
+    "G14": "13adf1b707b42d64",
+    "G15": "6399ab966dcb3485",
     "H01": "e7f5230fad458cd2",
     "H02": "673adb5f3a1b18a3",
     "H03": "66f71ccf98a1ae79",
-    "H04": "d4fc9d84c6aac674",
+    "H04": "8901ef027c7571ee",
     "H05": "ab71e965c0ae4291",
     "H06": "49581b8e9fe767d8",
     "H07": "1212c11d1ab9b973",
-    "H08": "67af83231a171cf1",
+    "H08": "db11fec6349246e0",
     "H09": "f7d1856f4c134560",
+    "H10": "0e8a2462d98cece8",
     "M01": "a91c7f88f9d0f70f",
     "M02": "53656ab7c48cd40c",
     "M03": "61d02a1a57192c6c",
     "M04": "7e2cc6c132e0aba4",
+    "M05": "0d982774f0b3762d",
+    "M06": "5228e2c4c9ccc0dd",
     "P01": "0fb5dc714a556069",
     "P02": "0ccbd4b106315125",
     "P03": "cf62d61df67274ce",
     "P04": "e529ca77121fb364",
-    "S01": "f6890875e4b0615a",
+    "S01": "2c1c3a414692d018",
     "S02": "6dfef39c3a5047ed",
     "S03": "b9815218e8b10464",
     "S04": "033b600b4d406970",
     "S05": "a76be24662ee10b0",
     "S06": "3bcf04563d125e86",
     "S07": "1f9cc4062dc4be28",
-    "S08": "06ff32310ecd9bac",
-    "S09": "28fe7e13a88d9b1d",
-    "S10": "6fc7e094ce04d760",
+    "S08": "91b2034369008a77",
+    "S09": "66b48a70e5b32f11",
+    "S10": "e2cb3d18705c4955",
     "S11": "33411b2e8350c9fe",
     "S12": "e3243c48c55270c3",
     "S13": "8f8ea54bc814a758",
@@ -65,8 +98,8 @@
     "S16": "6e616f93e885d124",
     "S17": "2402da0c5f25e8aa",
     "S18": "29a478fe9077943b",
-    "S19": "cb29ce51711b0655",
-    "S20": "4575f35177f9d630",
+    "S19": "2cbace3a68d42a65",
+    "S20": "f795bb06c0c6b749",
     "S21": "cb52db85aa5fb563",
     "S22": "7b4109dddcbf60f3",
     "S23": "7dbebf1905eb6987",
@@ -76,9 +109,16 @@
     "S27": "e992e6d9ae8489bd",
     "S28": "8800b714941b3261",
     "S29": "6ab8c4bbb5f6bc13",
-    "S30": "a8a6227bb2d121e3",
+    "S30": "a3b9d691d8d2ae10",
     "S31": "b9df270e516b04b6",
     "S32": "8cb990050c5fb0a5",
+    "S33": "a1190e5db15ccc29",
+    "S34": "53960de275325c3a",
+    "S35": "b30b4df3f749fffb",
+    "S36": "9c8834492f43c519",
+    "S37": "e49e721a0bc98453",
+    "S38": "36ae5d0eb6cab728",
+    "S39": "5353bf13706a63a4",
     "T01": "23325487aebdea5b",
     "T02": "d476cb68278cde15",
     "T03": "4dbd271e5d363b1b",
@@ -88,10 +128,161 @@
     "T07": "b84bb62cfeaef7e7",
     "T08": "c1d934c7ce23f2f7",
     "T09": "b79cc4be1f426ac7",
-    "V02": "00539de7a8704b81",
+    "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "90b75bce37e0efd5eb56ae7fe1241e70f2ed7c0b52c3cd325b8bbc0fda675828"
+   "sha": "ef55c07924a057a106b345cc35e00de90696848ce12ca1c5b54a837cfb97813b"
+  },
+  "engine.consts": {
+   "kind": "consts",
+   "payload": {
+    "PERF.f01.fps.desktop": 60.0,
+    "PERF.f01.fps.mobile": 30.0,
+    "PERF.f01.pass_ratio": 0.95,
+    "PERF.f01.software_scale": 0.5,
+    "PERF.f01.warn_ratio": 0.75,
+    "PERF.f02.block_per_30s": 6,
+    "PERF.f02.stutter_ms": 100.0,
+    "PERF.f02.warn_per_30s": 2,
+    "PERF.f03.heap.block_pct": 15.0,
+    "PERF.f03.heap.warn_pct": 5.0,
+    "PERF.f03.renderer.block_delta": 3,
+    "PERF.f03.renderer.warn_delta": 1,
+    "PERF.f03.repeats_default": 5,
+    "PERF.f03.repeats_max": 10,
+    "PERF.f04.errors_max": 0,
+    "PERF.f04.redraw_wait_s": 60,
+    "PERF.f04.restore_wait_ms": 1500,
+    "PERF.f05.block_ratio": 1.5,
+    "PERF.f05.sec.desktop": 8.0,
+    "PERF.f05.sec.mobile": 12.0,
+    "PERF.f05.software_scale": 2.0,
+    "PERF.f05.warn_ratio": 1.0,
+    "PERF.f06.frames_max": 2,
+    "PERF.f06.window_s": 3.0,
+    "PERF.f07.block_ratio": 2.0,
+    "PERF.f07.map.calls": 1500,
+    "PERF.f07.map.textures": 140,
+    "PERF.f07.map.triangles": 1500000,
+    "PERF.f07.scene.calls": 2500,
+    "PERF.f07.scene.textures": 220,
+    "PERF.f07.scene.triangles": 3000000,
+    "PERF.f07.warn_ratio": 1.0,
+    "PERF.f08.errors_max": 0,
+    "PERF.f08.seconds": 1800,
+    "PERF.f09.block_delta": 2,
+    "PERF.f09.warn_delta": 0,
+    "PERF.f10.errors_max": 0,
+    "PHYS.map.g01_abs": 0.5,
+    "PHYS.map.g01_ratio": 0.5,
+    "PHYS.map.g02_abs": 0.5,
+    "PHYS.map.g02_ratio": 0.5,
+    "PHYS.map.g03_block": 0.95,
+    "PHYS.map.g03_warn": 0.75,
+    "PHYS.map.g04_block_deg": 45.0,
+    "PHYS.map.g04_enabled": false,
+    "PHYS.map.g04_min_speed": 0.5,
+    "PHYS.map.g04_warn_deg": 25.0,
+    "PHYS.map.g05_block": [
+     0.35,
+     2.5
+    ],
+    "PHYS.map.g05_enabled": false,
+    "PHYS.map.g05_warn": [
+     0.6,
+     1.6
+    ],
+    "PHYS.map.g06_block_deg": 60.0,
+    "PHYS.map.g06_enabled": false,
+    "PHYS.map.g06_tol_deg": 20.0,
+    "PHYS.map.g09_enabled": false,
+    "PHYS.map.g10_block": 3.0,
+    "PHYS.map.g10_enabled": false,
+    "PHYS.map.g10_warn": 2.0,
+    "PHYS.map.g11_age_factor": 1.1,
+    "PHYS.map.g12_block_deg": 45.0,
+    "PHYS.map.g12_buoy_ratio": 0.5,
+    "PHYS.map.g12_enabled": false,
+    "PHYS.map.g12_warn_deg": 25.0,
+    "PHYS.map.g13_dup_eps": 1e-06,
+    "PHYS.map.g13_gap_factor": 4.0,
+    "PHYS.map.g14_coord_limit": 100000.0,
+    "PHYS.map.g14_rot_limit": 3600.0,
+    "PHYS.map.g15_block": 0.8,
+    "PHYS.map.g15_enabled": false,
+    "PHYS.map.g15_min_units": 4,
+    "PHYS.map.g15_tol_deg": 10.0,
+    "PHYS.map.g15_warn": 0.5,
+    "PHYS.scene.g01_abs": 0.05,
+    "PHYS.scene.g01_ratio": 0.05,
+    "PHYS.scene.g02_abs": 0.05,
+    "PHYS.scene.g02_ratio": 0.08,
+    "PHYS.scene.g03_block": 0.65,
+    "PHYS.scene.g03_warn": 0.35,
+    "PHYS.scene.g04_block_deg": 45.0,
+    "PHYS.scene.g04_enabled": true,
+    "PHYS.scene.g04_min_speed": 0.5,
+    "PHYS.scene.g04_warn_deg": 25.0,
+    "PHYS.scene.g05_block": [
+     0.35,
+     2.5
+    ],
+    "PHYS.scene.g05_enabled": true,
+    "PHYS.scene.g05_warn": [
+     0.6,
+     1.6
+    ],
+    "PHYS.scene.g06_block_deg": 60.0,
+    "PHYS.scene.g06_enabled": true,
+    "PHYS.scene.g06_tol_deg": 20.0,
+    "PHYS.scene.g09_enabled": true,
+    "PHYS.scene.g10_block": 3.0,
+    "PHYS.scene.g10_enabled": true,
+    "PHYS.scene.g10_warn": 2.0,
+    "PHYS.scene.g11_age_factor": 1.1,
+    "PHYS.scene.g12_block_deg": 45.0,
+    "PHYS.scene.g12_buoy_ratio": 0.15,
+    "PHYS.scene.g12_enabled": true,
+    "PHYS.scene.g12_warn_deg": 25.0,
+    "PHYS.scene.g13_dup_eps": 1e-06,
+    "PHYS.scene.g13_gap_factor": 3.0,
+    "PHYS.scene.g14_coord_limit": 100000.0,
+    "PHYS.scene.g14_rot_limit": 3600.0,
+    "PHYS.scene.g15_block": 0.8,
+    "PHYS.scene.g15_enabled": true,
+    "PHYS.scene.g15_min_units": 4,
+    "PHYS.scene.g15_tol_deg": 10.0,
+    "PHYS.scene.g15_warn": 0.5,
+    "TIER_CHECKS.full": "['GUARD', 'SYNTAX', 'SCHEMA', 'F10', 'F01', 'F02', 'F05', 'F07'] + G_IDS",
+    "TIER_CHECKS.master": [
+     "GUARD",
+     "SYNTAX",
+     "SCHEMA",
+     "V02",
+     "MANIFEST",
+     "F10",
+     "F01",
+     "F02",
+     "F07",
+     "G14"
+    ],
+    "TIER_CHECKS.nightly": "['GUARD', 'SYNTAX', 'SCHEMA', 'F10', 'F01', 'F02', 'F05', 'F07'] + G_IDS + ['F03', 'F04', 'F06', 'F08', 'F09']",
+    "TIER_CHECKS.quick": [
+     "GUARD",
+     "SYNTAX",
+     "SCHEMA",
+     "F10"
+    ],
+    "TIER_CHECKS.standard": "['GUARD', 'SYNTAX', 'SCHEMA', 'F10', 'F01', 'F02', 'F05', 'F07'] + G_IDS",
+    "V02.black_luma": 8.0,
+    "V02.drop": 0.6,
+    "V02.master_fps": 60,
+    "V02.recover": 0.85,
+    "V02.sample_fps": 12,
+    "V02.scan_h": 18,
+    "V02.scan_w": 32
+   },
+   "sha": "8262bc89178174d23ddc991194e419cd6e193a0310b937aef4324d5fcfb538fa"
   },
   "qa.consts": {
    "kind": "consts",
@@ -124,7 +315,10 @@
     "DROP": 0.6,
     "EXPLORER": "https://usannote.com",
     "FILM_TOL": 1.5,
-    "LOADER_LOCK": "71aa7c558d40639d",
+    "LOADER_LOCK": {
+     "assets/usannote-loader.js": "3edc42d5e931fd16",
+     "index.html 의 usanSplash": "7cb352553aa8dacd"
+    },
     "LOAD_LIMIT": 180,
     "LUFS": -14.0,
     "LUFS_TOL": 1.0,
@@ -141,7 +335,7 @@
     "TP_MAX": -1.5,
     "TP_TOL": 0.1
    },
-   "sha": "0e5b13f24745c0c85bc411e4c1ea284cd414c3ca843ddb4bf1585859fcb07bd1"
+   "sha": "0bd5b96b1f76720ffb8b07fa4a7dea299b601f43d86c4c1b97266e34e9e9472e"
   },
   "qa.exempt": {
    "kind": "exempt",
@@ -169,7 +363,33 @@
     "A03": "249b5539f1746776",
     "A04": "5567ac98251d2da8",
     "A05": "4e8ee8f5291038c0",
+    "A06": "da8c9ac1d3a1405d",
     "C01": "eb0408306201e5e2",
+    "F01": "1baa5b9ff3c3c077",
+    "F02": "89044cbf4501f75a",
+    "F03": "23e9031e447ae4f3",
+    "F04": "f739258491594b37",
+    "F05": "bf156787da8cdfb2",
+    "F06": "3a6590e003d60e66",
+    "F07": "fd038428a8b4c433",
+    "F08": "91a0ff610e9ade13",
+    "F09": "f17cc752808500a7",
+    "F10": "18042120d4b9d16a",
+    "G01": "ab8a3b6d841f0f32",
+    "G02": "57e45f53caab94ad",
+    "G03": "a7381a8d75d2b2ba",
+    "G04": "a9a5787fc3288b3d",
+    "G05": "f3db20f1dddf14a5",
+    "G06": "b6ca2f1fb8178efd",
+    "G07": "5342df4c215d760a",
+    "G08": "f89cb3461a8480f0",
+    "G09": "fdb57b1d9a18279b",
+    "G10": "7422b6fe2fd1c572",
+    "G11": "571425e4656ede36",
+    "G12": "1b68251689fb1edc",
+    "G13": "84e3f557f13c4a3d",
+    "G14": "e2406ee9b9c9adbf",
+    "G15": "0b2c3667461cbef5",
     "H01": "fd52ad4983bc3398",
     "H02": "0b42a6aaaec0c499",
     "H03": "d710f1c35029cb05",
@@ -177,26 +397,29 @@
     "H05": "575c9baac1d573ab",
     "H06": "566d2d3fd7ddba0c",
     "H07": "d01368809a9d33f5",
-    "H08": "de85eca2e2735f77",
+    "H08": "25a0bdacbaececd6",
     "H09": "118c7c81080c5d43",
+    "H10": "f622b62e84616c70",
     "M01": "dcdc6f54f6640a6f",
     "M02": "8de59a48c225deac",
     "M03": "f689ff50bf6d1876",
     "M04": "bc32cd03a997c2ab",
+    "M05": "912beb565f444ae2",
+    "M06": "308e4616e7679289",
     "P01": "f0863bb45ed58f59",
     "P02": "c4783a182c232f40",
     "P03": "b3df76cd02f36cab",
     "P04": "2466ce69ccc9c71e",
-    "S01": "3bba793cb5533e4d",
+    "S01": "1d3fb2319fa42d46",
     "S02": "eb228a78269e82fe",
     "S03": "afb4d448fd115155",
     "S04": "a3343555d4d2117d",
     "S05": "6625c753b651fad2",
     "S06": "00604c2a5cd66764",
     "S07": "78c03b3757df6374",
-    "S08": "664bb87df65a9f10",
+    "S08": "a66a5ce56aeb9f87",
     "S09": "320b022b3e398831",
-    "S10": "d150f5fee8b75c91",
+    "S10": "7b9d044697a9345c",
     "S11": "b4462bd0defee1f9",
     "S12": "0c8ef2b7e2b1de44",
     "S13": "7bad7de6ebcf6fbf",
@@ -216,9 +439,16 @@
     "S27": "9c39c224daecca53",
     "S28": "dacdbb1eb4417e3e",
     "S29": "f0f98a0cbf2de7b3",
-    "S30": "eeb8b9997fa4166b",
+    "S30": "1e954b486143fdaf",
     "S31": "3e7e5c13d49a5d49",
     "S32": "8fc5ae1d4c06b79f",
+    "S33": "0cad6c7bb566cb64",
+    "S34": "02222b6a38e38749",
+    "S35": "f45eebdf62267ddc",
+    "S36": "3a56763184a89b87",
+    "S37": "a054ee59fdc95e82",
+    "S38": "7c2eab314c7567af",
+    "S39": "f15405ee9128e14f",
     "T01": "73746dfb9f4e642a",
     "T02": "ced31b8ccfd1092b",
     "T03": "b2329e827b2fc37a",
@@ -228,16 +458,16 @@
     "T07": "f0c449eb4ec4f37d",
     "T08": "7330c01c19dce16e",
     "T09": "3db3c45eae7a6ab6",
-    "V02": "6c4f9616d54e1d4b",
+    "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "28eaf6af43a65792745759f394a5e15e75cb832f32bbb28ce3ba9d86d9702ad9"
+   "sha": "bddbe02d5f0e5ab91f238be779eff0438938850b8e11a606c1cfa8ce000de0a5"
   }
  },
- "blocks_sha": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
+ "blocks_sha": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
  "files": {
-  "CLAUDE.md": "55d3b68f199a01dcb8ae64454504ae7116b831f644da7d9f1796d28da2e4f27c",
-  "scripts/usan_qa.py": "34a7b8bfd736eedf6454b9f56c5ff902bee92aa0d88c68795f84c0f21e4cbab2"
+  "CLAUDE.md": "4b2a8c31ba45213e41a839bc712e4c95d57d350d1d2c59d61a3049f167628109",
+  "scripts/usan_qa.py": "1ec16b26f21d408a21d596ff3e8ba845ce7db786a2dd113e7aa9767d5f716488"
  },
  "history": [
   {
@@ -247,8 +477,377 @@
    "new": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
    "prev": null,
    "reason": "초기 잠금: 2027-01-01 main(ca865a6) 기준"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 09:38:18 KST",
+   "changes": [
+    {
+     "block": "claude.rules",
+     "id": "",
+     "kind": "added",
+     "text": "규칙 문장 추가: - **기준 잠금(GUARD).** 이 장의 표와 규칙 문장, `usan_qa.py`의 `SPEC`·예외·기준값, `usan_"
+    },
+    {
+     "block": "claude.rules",
+     "id": "",
+     "kind": "added",
+     "text": "규칙 문장 추가: - 규격을 더하거나 사람이 승인한 기준을 바꾼 푸시에서는 `python3 scripts/usan_qa.py --guard-up"
+    },
+    {
+     "block": "claude.spec",
+     "id": "A06",
+     "kind": "added",
+     "text": "규칙 A06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F01",
+     "kind": "added",
+     "text": "규칙 F01 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F02",
+     "kind": "added",
+     "text": "규칙 F02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F03",
+     "kind": "added",
+     "text": "규칙 F03 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F04",
+     "kind": "added",
+     "text": "규칙 F04 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F05",
+     "kind": "added",
+     "text": "규칙 F05 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F06",
+     "kind": "added",
+     "text": "규칙 F06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F07",
+     "kind": "added",
+     "text": "규칙 F07 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F08",
+     "kind": "added",
+     "text": "규칙 F08 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F09",
+     "kind": "added",
+     "text": "규칙 F09 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F10",
+     "kind": "added",
+     "text": "규칙 F10 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G01",
+     "kind": "added",
+     "text": "규칙 G01 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G02",
+     "kind": "added",
+     "text": "규칙 G02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G03",
+     "kind": "added",
+     "text": "규칙 G03 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G04",
+     "kind": "added",
+     "text": "규칙 G04 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G05",
+     "kind": "added",
+     "text": "규칙 G05 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G06",
+     "kind": "added",
+     "text": "규칙 G06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G07",
+     "kind": "added",
+     "text": "규칙 G07 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G08",
+     "kind": "added",
+     "text": "규칙 G08 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G09",
+     "kind": "added",
+     "text": "규칙 G09 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G10",
+     "kind": "added",
+     "text": "규칙 G10 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G11",
+     "kind": "added",
+     "text": "규칙 G11 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G12",
+     "kind": "added",
+     "text": "규칙 G12 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G13",
+     "kind": "added",
+     "text": "규칙 G13 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G14",
+     "kind": "added",
+     "text": "규칙 G14 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "G15",
+     "kind": "added",
+     "text": "규칙 G15 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "H04",
+     "kind": "changed",
+     "text": "규칙 H04 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "H08",
+     "kind": "changed",
+     "text": "규칙 H08 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "H10",
+     "kind": "added",
+     "text": "규칙 H10 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "M05",
+     "kind": "added",
+     "text": "규칙 M05 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "M06",
+     "kind": "added",
+     "text": "규칙 M06 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S01",
+     "kind": "changed",
+     "text": "규칙 S01 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S08",
+     "kind": "changed",
+     "text": "규칙 S08 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S09",
+     "kind": "changed",
+     "text": "규칙 S09 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S10",
+     "kind": "changed",
+     "text": "규칙 S10 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S19",
+     "kind": "changed",
+     "text": "규칙 S19 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S20",
+     "kind": "changed",
+     "text": "규칙 S20 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S30",
+     "kind": "changed",
+     "text": "규칙 S30 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S33",
+     "kind": "added",
+     "text": "규칙 S33 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S34",
+     "kind": "added",
+     "text": "규칙 S34 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S35",
+     "kind": "added",
+     "text": "규칙 S35 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S36",
+     "kind": "added",
+     "text": "규칙 S36 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S37",
+     "kind": "added",
+     "text": "규칙 S37 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S38",
+     "kind": "added",
+     "text": "규칙 S38 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S39",
+     "kind": "added",
+     "text": "규칙 S39 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "V02",
+     "kind": "changed",
+     "text": "규칙 V02 문구·정규식 변경"
+    },
+    {
+     "block": "engine.consts",
+     "id": "",
+     "kind": "added",
+     "text": "규칙 블록 새로 생김"
+    },
+    {
+     "block": "qa.consts",
+     "id": "LOADER_LOCK",
+     "kind": "changed",
+     "text": "기준값 LOADER_LOCK: '71aa7c558d40639d' → {'assets/usannote-loader.js': '3edc42d5e931fd16', 'index.html 의 usanSplash': '7cb352553aa8dacd'} (changed)"
+    },
+    {
+     "block": "qa.spec",
+     "id": "A06",
+     "kind": "added",
+     "text": "규칙 A06 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F01",
+     "kind": "added",
+     "text": "규칙 F01 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F02",
+     "kind": "added",
+     "text": "규칙 F02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F03",
+     "kind": "added",
+     "text": "규칙 F03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F04",
+     "kind": "added",
+     "text": "규칙 F04 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F05",
+     "kind": "added",
+     "text": "규칙 F05 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F06",
+     "kind": "added",
+     "text": "규칙 F06 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F07",
+     "kind": "added",
+     "text": "규칙 F07 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F08",
+     "kind": "added",
+     "text": "규칙 F08 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "F09",
+     "kind": "added",
+     "text": "규칙 F09 추가"
+    }
+   ],
+   "new": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
+   "prev": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
+   "reason": "엔진 QA 편입"
   }
  ],
- "updated_at": "2027-01-01 23:57:19 KST",
+ "updated_at": "2027-01-02 09:38:18 KST",
  "version": 1
 }

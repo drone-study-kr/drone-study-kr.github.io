@@ -2100,6 +2100,10 @@ def check_syntax(root, extra=()):
             json.load(open(f, encoding='utf-8'))
         except Exception as e:
             bad.append('%s: JSON 오류 %s' % (os.path.basename(f), str(e)[:100]))
+    cl = os.path.join(root, 'CLAUDE.md')
+    if os.path.isfile(cl):                                        # 합치다 옛 줄이 남으면 잠금은 뒤의 것만 본다
+        n = Counter(re.findall(r'^\|\s*([A-Z]\d\d)\s*\|', open(cl, encoding='utf-8').read(), flags=re.M))
+        bad += ['CLAUDE.md: %s 규격이 %d줄' % (k, v) for k, v in sorted(n.items()) if v > 1]
     if len(checked) <= 1:
         return {'verdict': SKIP, 'title': '검사할 저장소 파일 없음(--root 확인)', 'detail': 'scripts/usan_qa.py·scripts/qa_rules/*.json 없음', 'items': []}
     if bad:
@@ -2449,6 +2453,10 @@ def self_test(verbose=False):
         v = verify_lock(repo, lock, reason='사람 승인')
         check('GUARD 완화+사유 → REVIEW(차단 아님)', v['verdict'] == REVIEW, v['verdict'])
         open(qa_p, 'w', encoding='utf-8').write(qa0)
+
+        open(cl_p, 'w', encoding='utf-8').write(cl0.replace('| H01 | 홈 워드마크 0건 |\n', '| H01 | 홈 워드마크 0건 |\n| H01 | 옛 문장 |\n'))
+        check('SYNTAX CLAUDE.md 규격 번호 중복 BLOCK', check_syntax(repo)['verdict'] == BLOCK, check_syntax(repo))
+        open(cl_p, 'w', encoding='utf-8').write(cl0)
 
         # 3a'. 엔진 QA 기준값도 잠긴다
         eq_p = os.path.join(repo, 'scripts', 'usan_engine_qa.py')
