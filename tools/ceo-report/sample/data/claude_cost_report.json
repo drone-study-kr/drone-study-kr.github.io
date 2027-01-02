@@ -1,0 +1,566 @@
+{
+ "data": [
+  {
+   "starting_at": "2026-11-02T00:00:00Z",
+   "ending_at": "2026-11-03T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "91.889"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-03T00:00:00Z",
+   "ending_at": "2026-11-04T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "119.827"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-04T00:00:00Z",
+   "ending_at": "2026-11-05T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "94.468"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-05T00:00:00Z",
+   "ending_at": "2026-11-06T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "84.666"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-06T00:00:00Z",
+   "ending_at": "2026-11-07T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "67.290"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-07T00:00:00Z",
+   "ending_at": "2026-11-08T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "69.406"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-08T00:00:00Z",
+   "ending_at": "2026-11-09T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "105.570"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-09T00:00:00Z",
+   "ending_at": "2026-11-10T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "66.399"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-10T00:00:00Z",
+   "ending_at": "2026-11-11T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "66.006"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-11T00:00:00Z",
+   "ending_at": "2026-11-12T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "70.232"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-12T00:00:00Z",
+   "ending_at": "2026-11-13T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "91.350"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-13T00:00:00Z",
+   "ending_at": "2026-11-14T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "109.388"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-14T00:00:00Z",
+   "ending_at": "2026-11-15T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "96.780"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-15T00:00:00Z",
+   "ending_at": "2026-11-16T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "108.396"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-16T00:00:00Z",
+   "ending_at": "2026-11-17T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "63.727"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-17T00:00:00Z",
+   "ending_at": "2026-11-18T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "60.749"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-18T00:00:00Z",
+   "ending_at": "2026-11-19T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "106.235"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-19T00:00:00Z",
+   "ending_at": "2026-11-20T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "79.369"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-20T00:00:00Z",
+   "ending_at": "2026-11-21T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "102.927"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-21T00:00:00Z",
+   "ending_at": "2026-11-22T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "81.231"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-22T00:00:00Z",
+   "ending_at": "2026-11-23T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "70.165"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-23T00:00:00Z",
+   "ending_at": "2026-11-24T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "75.997"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-24T00:00:00Z",
+   "ending_at": "2026-11-25T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "65.967"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-25T00:00:00Z",
+   "ending_at": "2026-11-26T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "114.231"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-26T00:00:00Z",
+   "ending_at": "2026-11-27T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "94.936"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-27T00:00:00Z",
+   "ending_at": "2026-11-28T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "80.934"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-28T00:00:00Z",
+   "ending_at": "2026-11-29T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "86.990"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-29T00:00:00Z",
+   "ending_at": "2026-11-30T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "83.139"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-11-30T00:00:00Z",
+   "ending_at": "2026-12-01T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "63.281"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-01T00:00:00Z",
+   "ending_at": "2026-12-02T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "113.432"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-02T00:00:00Z",
+   "ending_at": "2026-12-03T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "94.960"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-03T00:00:00Z",
+   "ending_at": "2026-12-04T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "117.577"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-04T00:00:00Z",
+   "ending_at": "2026-12-05T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "86.378"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-05T00:00:00Z",
+   "ending_at": "2026-12-06T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "97.211"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-06T00:00:00Z",
+   "ending_at": "2026-12-07T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "74.960"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-07T00:00:00Z",
+   "ending_at": "2026-12-08T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "62.639"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-08T00:00:00Z",
+   "ending_at": "2026-12-09T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "115.849"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-09T00:00:00Z",
+   "ending_at": "2026-12-10T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "111.283"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-10T00:00:00Z",
+   "ending_at": "2026-12-11T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "78.888"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-11T00:00:00Z",
+   "ending_at": "2026-12-12T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "113.932"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-12T00:00:00Z",
+   "ending_at": "2026-12-13T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "108.954"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-13T00:00:00Z",
+   "ending_at": "2026-12-14T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "78.221"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-14T00:00:00Z",
+   "ending_at": "2026-12-15T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "96.153"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-15T00:00:00Z",
+   "ending_at": "2026-12-16T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "117.602"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-16T00:00:00Z",
+   "ending_at": "2026-12-17T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "89.733"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-17T00:00:00Z",
+   "ending_at": "2026-12-18T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "116.983"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-18T00:00:00Z",
+   "ending_at": "2026-12-19T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "74.576"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-19T00:00:00Z",
+   "ending_at": "2026-12-20T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "83.388"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-20T00:00:00Z",
+   "ending_at": "2026-12-21T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "103.108"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-21T00:00:00Z",
+   "ending_at": "2026-12-22T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "109.926"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-22T00:00:00Z",
+   "ending_at": "2026-12-23T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "117.824"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-23T00:00:00Z",
+   "ending_at": "2026-12-24T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "168.778"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-24T00:00:00Z",
+   "ending_at": "2026-12-25T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "133.595"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-25T00:00:00Z",
+   "ending_at": "2026-12-26T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "161.348"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-26T00:00:00Z",
+   "ending_at": "2026-12-27T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "111.905"
+    }
+   ]
+  },
+  {
+   "starting_at": "2026-12-27T00:00:00Z",
+   "ending_at": "2026-12-28T00:00:00Z",
+   "results": [
+    {
+     "currency": "USD",
+     "amount": "105.612"
+    }
+   ]
+  }
+ ],
+ "has_more": false,
+ "next_page": null
+}
