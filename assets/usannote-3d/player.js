@@ -34,25 +34,34 @@
      · 단추 그림은 실제로 소리가 날 수 있을 때만 켜짐이다. 막혀 있으면 음소거 그림 + '탭하여 소리 켜기' 안내를 6초 동안 한 번 띄운다
      · 로마(window.__U3D_PAGE.audio)는 열자마자 한 번 시도하고, 브라우저가 막으면(NotAllowedError) 같은 상태가 된다
      · 페이지 언어가 English 이고 P.audioEn 이 있으면 영어 파일을 쓴다(없으면 P.audio 그대로)
+     · 그 밖의 언어(ja · zh-tw · zh-cn)는 P.audioLang[언어] 주소가 있으면 그 파일을 쓴다(없으면 P.audio 그대로)
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
-  try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && (W.U3DLang && W.U3DLang.cur) === 'en') audioSrc = P.audioEn; } catch (e) {}
+  var pageLang = ''; try { pageLang = String((W.U3DLang && W.U3DLang.cur) || '').toLowerCase(); } catch (e) {}
+  try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && pageLang === 'en') audioSrc = P.audioEn; } catch (e) {}
+  try { if (audioSrc && pageLang && pageLang !== 'ko' && pageLang !== 'en' && P.audioLang && typeof P.audioLang === 'object' && typeof P.audioLang[pageLang] === 'string' && P.audioLang[pageLang]) audioSrc = P.audioLang[pageLang]; } catch (e) {}
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
   var soundOn = true, audioBlocked = false, audioDead = false, audioFail = false, lastPlayTry = 0, loadTry = 0;
   /* pend = 파일이 있는지 아직 모른다. 그동안 눌러도 그 click 안에서 먼저 play() 를 부른다(나중에 부르면 휴대폰이 막는다) */
   var pend = false, hintT = 0, hinted = false, hintOn = false;
-  /* ── 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름] · 영어는 window.USAN_NARRATION_EN) ──
+  /* ── 나레이션 슬롯 (narration.js 의 window.USAN_NARRATION[페이지 이름] · 영어는 window.USAN_NARRATION_EN · 일본어·중국어는 window.USAN_NARRATION_LANG[페이지 이름][언어]) ──
      · 실제 mp3 가 있는 편에만 🔊 버튼이 보인다. 자리표시(0바이트) 파일이면 숨긴 채 두고 내려받지도 않는다
      · 첫 탭 전에는 소리 없이 시작하고 길이와 앞부분(약 10초)만 받아 둔다. 첫 ▶ 에서 엔진 시계에 맞춰 그 자리부터 나온다
-     · 페이지 언어가 English 이고 영어 주소가 있으면 영어 파일을 먼저 찾는다. 없거나 못 받으면 한국어 파일로 돌아간다 */
+     · 페이지 언어가 English 이고 영어 주소가 있으면 영어 파일을 먼저 찾는다. 없거나 못 받으면 한국어 파일로 돌아간다
+     · 페이지 언어가 ja · zh-tw · zh-cn 이고 그 언어 주소가 있으면 그 파일을 먼저 찾는다. 없거나 못 받으면 한국어 파일로 돌아간다 */
   var NARR = null, narrWait = false, narrLang = 'ko', narrFallback = null;
   if (!audioSrc) {
     var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     var slot = (W.USAN_NARRATION || {})[slug];
-    var pageCur = ''; try { pageCur = (W.U3DLang && W.U3DLang.cur) || ''; } catch (e) {}
+    var pageCur = ''; try { pageCur = String((W.U3DLang && W.U3DLang.cur) || '').toLowerCase(); } catch (e) {}
     if ((!slot || typeof slot !== 'string') && pageCur === 'en') {
       var enSlot = (W.USAN_NARRATION_EN || {})[slug];
       if (typeof enSlot === 'string' && enSlot) { slot = enSlot; narrLang = 'en'; narrFallback = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; }
+    }
+    if ((!slot || typeof slot !== 'string') && pageCur && pageCur !== 'ko' && pageCur !== 'en') {
+      var langSlots = (W.USAN_NARRATION_LANG || {})[slug];
+      var langSlot = (langSlots && typeof langSlots === 'object') ? langSlots[pageCur] : null;
+      if (typeof langSlot === 'string' && langSlot) { slot = langSlot; narrLang = pageCur; narrFallback = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; }
     }
     if (typeof slot === 'string') {
       /* 빈 칸이면 정해진 자리(audio/narration/<페이지 이름>-ko.mp3)를 본다. 실제 파일이 있을 때만 버튼이 나온다 */
@@ -69,8 +78,27 @@
     'zh-tw': ['開啟英語旁白', '關閉英語旁白', '無法載入語音，將以字幕繼續；點一下可重試'], 'zh-cn': ['开启英语旁白', '关闭英语旁白', '无法加载语音，将以字幕继续；点一下可重试']
   };
   var TAP = { ko: '탭하여 소리 켜기', en: 'Tap to turn on sound', ja: 'タップして音を出す', 'zh-tw': '點一下開啟聲音', 'zh-cn': '点一下打开声音' };
-  function tapText() { return TAP[(D.documentElement.lang || 'ko').toLowerCase()] || TAP.ko; }
-  function narrLabel() { var table = narrLang === 'en' ? NE : NT, t = table[(D.documentElement.lang || 'ko').toLowerCase()] || (narrLang === 'en' ? NE.ko : NT.ko); return audioFail ? t[2] : soundOn ? t[1] : t[0]; }
+  /* 일본어 · 번체 중국어 · 간체 중국어 나레이션 단추 문구 (UI 언어별). 깃발 언어는 documentElement.lang 이 zh-Hans · zh-Hant 다 */
+  var NL = {
+    ja: { ko: '일본어', en: 'Japanese', ja: '日本語', 'zh-tw': '日語', 'zh-cn': '日语' },
+    'zh-tw': { ko: '중국어(번체)', en: 'Traditional Chinese', ja: '繁体字中国語', 'zh-tw': '繁體中文', 'zh-cn': '繁体中文' },
+    'zh-cn': { ko: '중국어(간체)', en: 'Simplified Chinese', ja: '簡体字中国語', 'zh-tw': '簡體中文', 'zh-cn': '简体中文' }
+  };
+  var NF = {
+    ko: ['{n} 나레이션 켜기', '{n} 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'],
+    en: ['Turn on {n} narration', 'Turn off {n} narration', 'Narration could not be loaded. Captions continue; press to try again'],
+    ja: ['{n}ナレーションをオン', '{n}ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
+    'zh-tw': ['開啟{n}旁白', '關閉{n}旁白', '無法載入語音，將以字幕繼續；點一下可重試'],
+    'zh-cn': ['开启{n}旁白', '关闭{n}旁白', '无法加载语音，将以字幕继续；点一下可重试']
+  };
+  function uiKey() { var l = (D.documentElement.lang || 'ko').toLowerCase(); return l === 'zh-hant' ? 'zh-tw' : (l === 'zh-hans' ? 'zh-cn' : l); }
+  function tapText() { var k = uiKey(); return TAP[k] || TAP.ko; }
+  function narrLabel() {
+    var k = uiKey(), t;
+    if (NL[narrLang]) { var f = NF[k] || NF.ko, nm = NL[narrLang][k] || NL[narrLang].en; t = [f[0].replace('{n}', nm), f[1].replace('{n}', nm), f[2]]; }
+    else { var table = narrLang === 'en' ? NE : NT; t = table[k] || (narrLang === 'en' ? NE.ko : NT.ko); }
+    return audioFail ? t[2] : soundOn ? t[1] : t[0];
+  }
   if (NARR && !sndBtn) {
     sndBtn = D.createElement('button');
     sndBtn.type = 'button'; sndBtn.id = 'u3dSound'; sndBtn.className = 'u3d-btn u3d-sound';
