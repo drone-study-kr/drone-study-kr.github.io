@@ -581,7 +581,7 @@
   "ship": "galley",
   "scenes": [
    {"k": ["army", "army", "fleet"], "battle": ["s1b", "s1c", "s1d"]},
-   {"k": ["army", "army", "fleet"], "battle": ["s2a", "s2c", "s2d", "s2e"]},
+   {"k": ["army", "army", "fleet"], "est": [0], "battle": ["s2a", "s2c", "s2d", "s2e"]},
    {"k": ["army", "army", "fleet", "army"], "battle": ["s3a", "s3c", "s3d"]},
    {"k": ["fleet"], "battle": ["s4a", "s4d"]},
    {"k": ["army", "army", "army"], "battle": ["s5b", "s5d"]},
