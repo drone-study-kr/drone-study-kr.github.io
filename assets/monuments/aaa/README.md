@@ -11,6 +11,8 @@
 | `usn-aaa-sites-east.js` | `greatwall` `taihe` `geunjeong` `angkor` |
 | `usn-aaa-sites-world.js` | `machu` `petra` `notredame` |
 | `../gallery.html` | 쇼케이스. `?m=유적&light=golden\|noon\|night&view=front\|close\|spin&lod=auto\|0\|1\|2&lang=&perf=1&clean=1` |
+| `usn-aaa-pbr.js` | 공용 PBR 재질(`assets/usan-materials/`) 연결부. 시범으로 기자 1편에만 쓴다 |
+| `tools/pbr_pilot.py` · `tools/build_pilot_phone.py` | 시범의 점검·측정·전후 사진 / 폰에서 재는 쪽을 파일 하나로 묶기 |
 | `tools/capture.py` | 캡처 10장과 `captures/stats.json` |
 | `tools/build_standalone.py` | 갤러리를 파일 하나로 묶기 |
 

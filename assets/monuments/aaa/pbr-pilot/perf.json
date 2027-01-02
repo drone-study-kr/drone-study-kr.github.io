@@ -1,0 +1,129 @@
+{
+ "note": "그래픽카드가 없는 서버(SwiftShader). ms 는 전과 후를 견주는 데에만 쓴다",
+ "downloadKB": {
+  "LOW": 655,
+  "MEDIUM": 2612
+ },
+ "result": {
+  "폰 390×844 ×1.5": {
+   "front": {
+    "before": {
+     "tier": "없음",
+     "ms": 329.1,
+     "gpuMB": {
+      "tex": 50.2,
+      "buf": 2.0,
+      "rb": 19
+     },
+     "gpuTotalMB": 71.2,
+     "jsMB": 25.7,
+     "calls": 12,
+     "pbrMB": null
+    },
+    "after": {
+     "tier": "LOW",
+     "ms": 301.7,
+     "gpuMB": {
+      "tex": 51.6,
+      "buf": 2.0,
+      "rb": 19
+     },
+     "gpuTotalMB": 72.5,
+     "jsMB": 26.2,
+     "calls": 12,
+     "pbrMB": 8
+    },
+    "ratio": 0.92
+   },
+   "close": {
+    "before": {
+     "tier": "없음",
+     "ms": 861.8,
+     "gpuMB": {
+      "tex": 47.6,
+      "buf": 15.9,
+      "rb": 19
+     },
+     "gpuTotalMB": 82.5,
+     "jsMB": 25.8,
+     "calls": 11,
+     "pbrMB": null
+    },
+    "after": {
+     "tier": "LOW",
+     "ms": 835.8,
+     "gpuMB": {
+      "tex": 48.9,
+      "buf": 16.0,
+      "rb": 19
+     },
+     "gpuTotalMB": 83.9,
+     "jsMB": 26.2,
+     "calls": 11,
+     "pbrMB": 8
+    },
+    "ratio": 0.97
+   }
+  },
+  "컴퓨터 1440×900 ×1": {
+   "front": {
+    "before": {
+     "tier": "없음",
+     "ms": 1859.4,
+     "gpuMB": {
+      "tex": 50.2,
+      "buf": 15.9,
+      "rb": 19
+     },
+     "gpuTotalMB": 85.1,
+     "jsMB": 25.7,
+     "calls": 12,
+     "pbrMB": null
+    },
+    "after": {
+     "tier": "MEDIUM",
+     "ms": 1842.0,
+     "gpuMB": {
+      "tex": 75.6,
+      "buf": 16.0,
+      "rb": 19
+     },
+     "gpuTotalMB": 110.5,
+     "jsMB": 26.1,
+     "calls": 12,
+     "pbrMB": 32
+    },
+    "ratio": 0.99
+   },
+   "close": {
+    "before": {
+     "tier": "없음",
+     "ms": 1745.9,
+     "gpuMB": {
+      "tex": 47.6,
+      "buf": 15.9,
+      "rb": 19
+     },
+     "gpuTotalMB": 82.5,
+     "jsMB": 25.7,
+     "calls": 11,
+     "pbrMB": null
+    },
+    "after": {
+     "tier": "MEDIUM",
+     "ms": 1709.2,
+     "gpuMB": {
+      "tex": 72.9,
+      "buf": 16.0,
+      "rb": 19
+     },
+     "gpuTotalMB": 107.9,
+     "jsMB": 26.1,
+     "calls": 11,
+     "pbrMB": 32
+    },
+    "ratio": 0.98
+   }
+  }
+ }
+}
