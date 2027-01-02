@@ -4004,6 +4004,38 @@ html .astra-hero .hero-btn-ghost:not(.is-wait):hover{ background:rgba(24,40,66,.
   html .astra-hero .sc-txt, html .astra-hero .sc-txt.on, html .astra-hero .sc-gl, html .astra-hero .sc-ov{ transition:none; transform:none; }
 }
 </style>
+<style id="usan-daily-css">
+/* 2027-01-02 오늘의 한 장면: 지도 11편의 장면을 날마다 하나씩. 전체 탭의 히어로 바로 아래. 높이를 미리 잡아 두어 자료가 늦게 와도 목록이 밀리지 않는다 */
+html a.day1{
+  position:relative; display:grid; grid-template-columns:104px minmax(0,1fr); column-gap:12px; align-items:center; box-sizing:border-box; width:100%; max-width:760px; height:128px; margin:14px auto 0; padding:10px;
+  overflow:hidden; border:1px solid rgba(244,201,93,.24); border-radius:12px; background:#0C1B31; color:#FBF7EE; text-align:left; text-decoration:none; font-family:var(--sans); box-shadow:0 6px 16px rgba(14,30,54,.14);
+}
+html a.day1[hidden]{ display:none; }
+html a.day1:not([hidden]) + .plainbar{ margin-top:16px; }
+html .day1 .d1-img{ display:block; width:104px; height:106px; border-radius:8px; overflow:hidden; background:#12294a; }
+html .day1 .d1-img img{ display:block; width:100%; height:100%; object-fit:cover; border:0; }
+html .day1 .d1-t{ display:block; min-width:0; }
+html .day1 .d1-t > span{ display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html .day1 .d1-t > .d1-k{ white-space:normal; }
+html .day1 .d1-k{ font-size:11px; font-weight:700; line-height:1.4; color:#F6D787; }
+html .day1 .d1-t > .d1-h{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:4; white-space:normal; word-break:keep-all; overflow-wrap:anywhere; margin-top:2px; font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.02em; }   /* 제목은 자르지 않는다. 좁은 화면에서는 설명 대신 제목을 끝까지 보여 준다 */
+html:is([data-lang="ja"],[data-lang^="zh"]) .day1 .d1-t > .d1-h{ word-break:normal; }
+html .day1 .d1-t > .d1-p{ display:none; margin-top:2px; font-size:13.5px; line-height:1.4; color:rgba(240,245,252,.88); }
+html .day1 .d1-w{ margin-top:2px; font-size:11px; font-weight:600; line-height:1.4; color:#C3CDDB; }
+html[data-lang="en"] .day1 .d1-t > .d1-h{ font-size:14px; letter-spacing:-.01em; }
+@media (max-width:374px){ html .day1 .d1-t > .d1-h{ font-size:14.5px; } html[data-lang="en"] .day1 .d1-t > .d1-h{ font-size:13px; } }
+html a.day1:active{ opacity:.78; }
+html a.day1:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
+@media (hover:hover){ html a.day1:hover{ color:#FBF7EE; text-decoration:none; filter:brightness(1.06); } }
+@media (min-width:640px){
+  html a.day1{ grid-template-columns:148px minmax(0,1fr); column-gap:16px; height:124px; padding:12px; }
+  html .day1 .d1-img{ width:148px; height:98px; }
+  html .day1 .d1-k, html .day1 .d1-w{ font-size:12px; }
+  html .day1 .d1-t > .d1-h, html[data-lang="en"] .day1 .d1-t > .d1-h{ font-size:18px; -webkit-line-clamp:2; }
+  html .day1 .d1-t > .d1-p{ display:block; }
+}
+@media (min-width:900px){ html a.day1{ max-width:100%; } }
+</style>
 <style id="usan-cat-featured">
 /* 2026-12-31: 카테고리 탭(세계사·전쟁사·종교·문명·경제사·과학·우주) 전용 에디터 추천 슬림 카드 — 높이 180px(폰) · 190px(태블릿·PC) 고정
    추천작 바꾸기: 아래 usan-cat-featured-js 의 CATEGORY_FEATURED 한 곳 */
@@ -4464,6 +4496,8 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
   <section class="panel" id="panel-history" role="tabpanel" aria-labelledby="tab-history">
     <!-- ── 🗂️ 전체 소탭 (대표 로마 제국 + 연도순 7편 · BC 3500 → 1945) ── -->
     <div class="subpanel" id="subpanel-all" role="tabpanel" aria-labelledby="subtab-all">
+      <!-- 오늘의 한 장면: 글은 assets/search/daily-<언어>.json(scripts/build_search.py 가 지도 11편에서 뽑음), 고르기는 assets/search/daily-scene.js -->
+      <a class="day1" id="dailyScene" href="./exploration-map.html"><span class="d1-img" aria-hidden="true"></span><span class="d1-t"><span class="d1-k">오늘의 한 장면</span><span class="d1-h"></span><span class="d1-p"></span><span class="d1-w"></span></span></a>
       <div class="plainbar">
         <div class="pb-top">
           <div class="pb-main">
@@ -5476,6 +5510,7 @@ html body header.top{border-top:env(safe-area-inset-top,0px) solid transparent}
 }
 </style>
 
+<script defer src="assets/search/daily-scene.js?v=1.0"></script>
 <script id="usan-cat-featured-js">
 /* 2026-12-31: 카테고리 탭 전용 에디터 추천 슬림 카드
    ── 추천작은 여기 한 곳만 바꾸면 된다: map = 목록 카드의 data-bm, pos = (선택) 썸네일에서 보여 줄 위치 "가로% 세로%", hook = (선택) 한 줄 요약이 폰에서 잘리는 언어만 짧은 글
@@ -10959,7 +10994,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=4.9" defer></script>
+<script src="assets/shell/usn-shell.js?v=5.0" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>

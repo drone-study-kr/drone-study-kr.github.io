@@ -249,6 +249,43 @@ def quotes(ix):
             ix.text[l][-1] = [tidy(y[l]), tidy(' '.join(q['quote_5lang'][l])), tidy(q['source'][l])]
 
 
+# ── 오늘의 한 장면(홈) ── 지도 11편의 장면을 그대로 뽑는다. 제목 · 해 · 설명은 모두 episode.json 의 글이고 여기서 새로 쓰지 않는다
+DAILY = {'ko': 64, 'en': 120, 'ja': 62, 'zh-TW': 50, 'zh-CN': 50}
+
+
+def daily():
+    """차례: 편마다 첫 장면에서 끝 장면까지를 고르게 편 뒤 섞는다. 같은 편이 이틀 이어지지 않게 한다. 해가 없는 장면(비교 · 정리)은 뺀다"""
+    pool = []
+    for p in sorted(glob.glob(os.path.join(ROOT, 'episodes/*/episode.json'))):
+        slug = os.path.basename(os.path.dirname(p)) + '-map'
+        j = load(os.path.relpath(p, ROOT))
+        tr = [j['scenes']] + [j['i18n'][l]['scenes'] for l in LANGS[1:]]
+        n = len(j['scenes'])
+        for i, s in enumerate(j['scenes']):
+            if span(s.get('year')) or span(s.get('tagYear')):
+                pool.append(((i + .5) / n, slug, i, [t[i] for t in tr]))
+    pool.sort(key=lambda x: x[:2])
+    order, left = [], []
+    for x in pool:
+        (left if order and order[-1][1] == x[1] else order).append(x)
+    for x in left:                                               # 이웃과 겹친 것은 양옆이 다른 편인 가장 가까운 자리로 옮긴다
+        ok = [k for k in range(1, len(order)) if x[1] not in (order[k - 1][1], order[k][1])]
+        order.insert(min(ok, key=lambda k: abs(order[k][0] - x[0])), x)
+    if order[0][1] == order[-1][1]:                              # 한 바퀴를 돌아 처음으로 이어질 때도
+        order[-1], order[-2] = order[-2], order[-1]
+    out = {}
+    for a, l in enumerate(LANGS):
+        rows = []
+        for _, slug, i, S in order:
+            x = S[a]
+            row = [slug, i + 1, tidy(span(S[0].get('year')) and x.get('year') or x.get('tagYear') or x.get('year')), tidy(x.get('title')), cut(x.get('lede') or x.get('headline'), DAILY[l])]
+            if not all(row):
+                raise SystemExit('오늘의 한 장면에 빈칸: %s %s %s' % (slug, i + 1, l))
+            rows.append(row)
+        out['daily-%s.json' % l.lower()] = rows
+    return out
+
+
 def build():
     ix = Index()
     home(ix)
@@ -261,7 +298,9 @@ def build():
     for l in LANGS:
         body['search-%s.json' % l.lower()] = '"rows":%s}\n' % lines(ix.text[l])
     rev = hashlib.sha256(''.join(body[k] for k in sorted(body)).encode()).hexdigest()[:10]
-    return {k: '{"rev":"%s",%s' % (rev, v) for k, v in body.items()}, ix, rev
+    files = {k: '{"rev":"%s",%s' % (rev, v) for k, v in body.items()}
+    files.update({k: '{"rows":%s}\n' % lines(v) for k, v in daily().items()})
+    return files, ix, rev
 
 
 JS = OUT + '/search-engine.js'

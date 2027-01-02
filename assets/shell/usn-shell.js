@@ -1,4 +1,4 @@
-/* 우산노트 공용 셸 v4.9 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
+/* 우산노트 공용 셸 v5.0 (2027-01-02) — 지도 9 · museum 12 · specials 4 · 번외 1 · 앞으로 나올 모든 편
 
    영구 규칙 (새 편도 그대로 따른다)
    1. 서명(H04)은 화면 오른쪽 아래에 고정한다: position:fixed; right:max(12px,env(safe-area-inset-right)); bottom:max(10px,env(safe-area-inset-bottom))
@@ -12,7 +12,7 @@
         지도 9편: 연표 · 단어집 · 범례 · ⚙ / 공유 · 언어(반폭 두 칸)      명작관 · 스페셜: 다크 · 단어장 · 언어 · ⚙ / 전체화면 · 회전 · 소리 · 잠금
         지도의 [전체화면] · [화면 회전] 단추는 오른쪽 아래 서명 왼쪽(.usn-wz 안 .usn-wctl, 높이 40px)에 두고, 상단 바는 늘 1열 고정이라 접기 단추(.usn-tfold)와 ⚙ 패널의 '상단 바' 줄을 두지 않는다(S01·S10)
         줄: AI로 더 묻기(S29, assets/usannote-ask.js) · 그래픽 · (지도) 3D 지구본 회전 · (명작관) 카메라 고정 · 자막 · 자막 크기 · 화면 배율 · (명작관) 연표 · 범례 · 설명 창 · 하단 바 한 줄로 · 끝 퀴즈 · 화면 잠금
-      공유는 기기의 공유 창을 열고, 없으면 지금 해·장면·언어가 붙은 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
+      공유(지도)는 지금 장면의 주소·QR 창을 연다(assets/shell/usn-scene-share.js). 그 파일이 없으면 기기의 공유 창, 그것도 없으면 주소를 복사한다. 목록 카드에는 공유 버튼을 두지 않는다
       museum · specials = 1줄: 제목 + 🔍 와 ⚙(보이는 크기 28~32px, 누르는 자리 44px 이상). 필터·분류 줄은 제목 바로 아래(--ub-y)에 붙이고 남는 높이는 3D 화면에 준다(규격 S11)
       화면을 끌거나 돌리는 동안에는 접히고 ⚙ 도 물러났다가 손을 떼면 돌아온다. 자리와 크기는 assets/usannote-wordbook.css 의 '상단 압축'
    4. 화질(자동 권장 · 울트라 · 표준 · 절약)과 퀴즈 켜기/끄기는 ⚙ 패널 안에 둔다. 퀴즈는 편별로 기억한다
@@ -450,13 +450,14 @@ if(P.ttl&&$('header')&&$(P.ttl)) (function(){ var s=$(P.ttl), t=el('b','usn-ttl'
 function tap(e){ if(e) e.click(); }
 var toastT=0, ts=null; function toast(t){ if(!ts){ ts=el('div','usn-toast'); ts.setAttribute('role','status'); R.appendChild(ts); } ts.textContent=t; ts.style.top=Math.max(8,box(cap).b+10)+'px'; ts.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(function(){ ts.classList.remove('on'); },2600); }
 
-/* 공유(지도): 기기의 공유 창을 열고, 없거나 막히면 주소를 복사한다. 해·장면·언어는 assets/usannote-deeplink.js 가 읽는 값 그대로 */
+/* 공유(지도): 장면 공유 창(usn-scene-share.js)을 연다. 없으면 기기의 공유 창을 열고, 그것도 없거나 막히면 주소를 복사한다. 해·장면·언어는 assets/usannote-deeplink.js 가 읽는 값 그대로 */
 function shareUrl(){
   var o={}, q=[]; try{ o=w.USN_LINK&&USN_LINK.params()||{}; }catch(e){}
   if(!o.lang) o.lang=LI[li()]; for(var k in o) if(o[k]!=null&&o[k]!=='') q.push(k+'='+encodeURIComponent(o[k]));
   return location.origin+location.pathname+'?'+q.join('&');
 }
 function share(){
+  var X=w.USN_SCENE_SHARE; if(X&&X.open){ X.open(B.share); return; }
   var u=shareUrl(); if(!navigator.share){ copy(u); return; }
   try{ navigator.share({title:d.title,url:u}).catch(function(e){ if(!e||e.name!=='AbortError') copy(u); }); }catch(e){ copy(u); }
 }

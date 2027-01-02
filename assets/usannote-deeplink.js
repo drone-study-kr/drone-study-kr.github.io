@@ -1,6 +1,6 @@
-/*! usannote-deeplink.js v1.0 (2026-12-31) — 지도 9편 공용 주소 옵션
+/*! usannote-deeplink.js v1.1 (2027-01-02) — 지도 11편 공용 주소 옵션
    붙이는 법: 지도 html 의 <head> 맨 앞(언어를 읽는 첫 스크립트보다 먼저), defer 없이
-     <script src="assets/usannote-deeplink.js?v=1.0"></script>
+     <script src="assets/usannote-deeplink.js?v=1.1"></script>   (usn-back.js 뒤)
 
    ?year=117      그해가 들어 있는 장면. 기원전은 -44 또는 BC44. 딱 맞는 장면이 없으면 가장 가까운 장면
    ?scene=5       장면 번호(1부터). year 와 함께 오면 scene 이 먼저다
@@ -10,7 +10,9 @@
    · 연도표를 따로 두지 않는다. 각 지도의 장면 자료(year · tagYear · endYear)를 그 자리에서 읽는다
    · 링크의 언어는 이 화면에만 적용하고 방문자가 저장해 둔 언어는 바꾸지 않는다.
      저장된 언어가 없는 첫 방문이면 저장해서 다음 지도도 같은 언어로 열리게 한다
-   · 옵션이 붙은 주소로 들어왔을 때만, 장면·언어를 바꾸면 주소창도 따라 바뀐다(새로고침해도 보던 자리)
+   · 장면을 바꾸면 주소창이 늘 ?scene=번호&lang=언어 로 따라 바뀐다(v1.1). 새로고침해도, 주소를 복사해 보내도 보던 장면이다
+     처음 연 깨끗한 주소는 장면을 한 번 바꿀 때까지 그대로 둔다. year 로 들어온 주소는 그때 scene 으로 바뀐다. 다른 옵션(zen · q3d …)은 건드리지 않는다
+     방문 기록은 늘리지 않는다(replaceState). 촬영 화면(?clean=1) · 60초 미리보기 · 다른 쪽에 끼운 화면에서는 바꾸지 않는다
 
    API  USN_LINK.start(SCENES) → 시작 장면 번호(0부터) 또는 null · current() → {scene, year, lang} · params() → 공유 주소에 붙일 값 */
 (function (w, d) {
@@ -72,7 +74,9 @@ function find(y, list) {
 
 /* ───── 상태 ───── */
 var link = { year: normYear(q.get('year')), scene: normScene(q.get('scene')), lang: normLang(q.get('lang')) };
-var had = { year: link.year != null, scene: link.scene != null, lang: !!link.lang };
+/* 통계 도구가 history 를 덧씌우기 전의 것을 잡아 둔다. 장면을 넘길 때마다 새 페이지를 본 것으로 세지 않게 하려는 것이다 */
+var write = w.history && history.replaceState ? history.replaceState.bind(history) : null;
+var still = /[?&](clean=(1|true|yes)|preview=60)(&|$)/i.test(location.search); try { still = still || w.top !== w.self; } catch (e) { still = true; }
 var list = [], cur = -1, first = -1, forced = link.lang;
 
 /* 이 화면의 모든 스크립트가 localStorage 의 usan_lang 을 직접 읽는다. 방문자가 언어를 고를 때까지만 링크의 언어를 돌려준다 */
@@ -112,19 +116,17 @@ function params() {
   o.lang = c.lang; return o;
 }
 function sync() {
-  if (!(had.year || had.scene || had.lang) || !list.length) return;
+  if (still || !write || !list.length) return;
   try {
-    var u = new URL(location.href), c = current(), p = params(), s = u.searchParams;
-    if ((had.year || had.scene) && c.scene >= 0) {
-      if (had.scene) { s.set('scene', c.scene + 1); if (had.year) { if (p.year) s.set('year', p.year); else s.delete('year'); } }
-      else { if (p.year) s.set('year', p.year); else s.delete('year'); if (p.scene) s.set('scene', p.scene); else s.delete('scene'); }
-    }
-    if (had.lang && !forced) s.set('lang', c.lang);
-    if (u.href !== location.href) history.replaceState(history.state, '', u.href);
+    var u = new URL(location.href), c = current(), s = u.searchParams;
+    if (c.scene < 0) return;
+    s.delete('year'); s.set('scene', c.scene + 1); if (!forced) s.set('lang', c.lang);
+    if (u.href !== location.href) write(history.state, '', u.href);
   } catch (e) {}
 }
 d.addEventListener('exp:scene', function (e) { var i = e.detail && e.detail.i; if (typeof i !== 'number' || i === cur) return; var was = cur; cur = i; if (was >= 0) sync(); });
-if (had.lang) new MutationObserver(function () { setTimeout(sync, 0); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
+/* 언어만 바꿨을 때: 이미 장면·언어가 적힌 주소만 고친다(여는 동안 언어가 정해지는 것은 바꾼 것이 아니다) */
+new MutationObserver(function () { setTimeout(function () { if (/[?&](scene|lang|year)=/.test(location.search)) sync(); }, 0); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
-w.USN_LINK = { version: '1.0', link: link, start: start, current: current, params: params, years: years, find: function (y) { return find(y, list); } };
+w.USN_LINK = { version: '1.1', link: link, start: start, current: current, params: params, years: years, find: function (y) { return find(y, list); } };
 })(window, document);
