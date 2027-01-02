@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko" class="usn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>효과음과 배경 음악 | usannote.com</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<!-- 서명(우산 + usannote.com)의 모양과 자리는 공용 셸 한 곳에서 온다 -->
+<link rel="stylesheet" href="../shell/usn-shell.css?v=4.8">
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}
+:root{--bg:#0E1B2B;--pane:#15273B;--line:rgba(145,178,212,.24);--ink:#E6ECF4;--dim:#A3B5CA;--gold:#F2C95E;--blue:#8DB4DD;--usn-cat:#56779B;--ua-accent:var(--gold);color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}body{display:flex;flex-direction:column;margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','Segoe UI',Roboto,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header{flex:none;padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 12px max(16px,env(safe-area-inset-left))}main{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start;padding:4px max(16px,env(safe-area-inset-right)) 28px max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,1088px);justify-content:center;gap:28px}
+h1{max-width:1088px;margin:0 auto;font-size:24px;line-height:1.25;font-weight:800;letter-spacing:-.02em;padding-right:56px;min-height:44px;display:flex;align-items:center}
+h2{margin:0 0 10px;font-size:16px;font-weight:700}p{margin:0}.dim{color:var(--dim);font-size:14px}
+button,.pick{font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:active,.pick:active{opacity:.78}button:focus-visible,input:focus-visible,.pick:focus-within{outline:2px solid var(--gold);outline-offset:2px}
+#gear{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;padding:0;display:grid;place-items:center;background:var(--pane);border-color:var(--usn-cat)}
+#gear svg{width:22px;height:22px;transition:rotate .42s cubic-bezier(.22,1,.36,1)}#gear[aria-expanded=true] svg{rotate:-90deg}
+#panel{position:fixed;z-index:4;top:calc(max(12px,env(safe-area-inset-top)) + 52px);right:max(12px,env(safe-area-inset-right));width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 130px);overflow-y:auto;padding:12px 16px;background:#1A2F46;border:1px solid var(--usn-cat);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+#panel[hidden]{display:none}.langs{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;padding-top:12px;border-top:1px solid var(--line)}.langs button{padding:8px 10px;font-size:14px;border-color:transparent}.langs [aria-checked=true]{border-color:var(--gold);color:var(--gold)}
+.cols{display:grid;gap:28px}.stack{display:grid;gap:28px;align-content:start}
+.scope{background:var(--pane);border-radius:12px;padding:14px}
+.read{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:8px;font-size:14px}.read b{font-variant-numeric:tabular-nums}.read .a{color:var(--gold)}.read .e{color:var(--blue)}
+#cv{display:block;width:100%;height:132px}
+.say{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px}
+#nar{background:var(--gold);border-color:var(--gold);color:#10151E;font-weight:700;min-height:48px;min-width:138px}#nar[aria-pressed=true]{background:none;color:var(--gold)}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.g button{display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center;text-align:start;min-height:64px;background:var(--pane);border-inline-start:4px solid var(--c)}
+.g small{grid-column:1;font-size:13px;line-height:1.3;color:var(--dim)}.g b{font-weight:600;line-height:1.3}
+.g .st{grid-column:1;font-size:13px;color:var(--dim);white-space:nowrap}.g [data-st=ready] .st{grid-column:2;grid-row:1/3}.g .st svg{width:18px;height:18px;display:block;color:var(--gold)}
+.g [data-st=empty]{background:none;border-style:dashed;border-inline-start-style:solid}.g [aria-pressed=true]{border-color:var(--gold)}.g [aria-pressed=true] b{color:var(--gold)}
+.pick{display:inline-flex;align-items:center;margin-top:10px;position:relative}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+/* 서명은 이 띠 위에 고정되어 내용과 겹치지 않는다 */
+.dock{flex:none;display:flex;align-items:center;min-height:calc(48px + env(safe-area-inset-bottom));padding:6px 176px calc(6px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));border-top:1px solid var(--line)}#msg{font-size:14px;line-height:1.35}
+@media (hover:hover){button:hover,.pick:hover{border-color:var(--blue)}}
+@media (min-width:820px){.cols{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}.stick{position:sticky;top:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<!-- 사이트와 같은 조건으로 듣기 위해 소리 문지기를 먼저 부른다 -->
+<script src="../usannote-audio-guard.js?v=1.2"></script>
+<script src="usan-audio.js?v=1.0.0"></script>
+<script src="../usannote-logo-live.js?v=3.1.1" defer></script>
+</head>
+<body>
+<button type="button" id="gear" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8"/><circle cx="12" cy="12" r="6.6"/></svg></button>
+<div id="panel" hidden><div id="set"></div><div class="langs" id="langs" role="radiogroup" aria-label="Language"></div></div>
+<header><h1 data-t="title"></h1></header>
+<main>
+  <div class="cols">
+    <div class="stack"><div class="stick stack">
+      <section class="scope">
+        <h2 data-t="duck"></h2>
+        <div class="read"><span class="a"><span data-t="level"></span> <b id="rd">0.0 dB</b></span><span class="e">2–4 kHz <b id="re">0.0 dB</b></span></div>
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="say"><button type="button" id="nar" aria-pressed="false"></button><p class="dim" data-t="how"></p></div>
+      </section>
+      <section>
+        <h2 data-t="own"></h2><p class="dim" data-t="ownSub"></p>
+        <label class="pick"><span data-t="pick"></span><input type="file" id="file" multiple accept="audio/*,.flac,.wav"></label>
+      </section>
+    </div></div>
+    <div class="stack" id="groups"></div>
+  </div>
+</main>
+<div class="dock"><p id="msg" role="status"></p></div>
+<span class="usn-wm" aria-hidden="true"><span class="usn-umb" data-usan-logo-live='{"bare":true}'></span><b>usannote.com</b></span>
+<audio id="voice" preload="metadata" src="../../audio/exploration/scene-03.mp3"></audio>
+<script>
+(function () {
+  'use strict';
+  var A = USAN_AUDIO, $ = function (s) { return document.querySelector(s); }, voice = $('#voice');
+  var TEXT = {
+    ko: { title: '효과음과 배경 음악', duck: '해설이 나오면 낮아집니다', level: '음량', play: '해설 듣기', pause: '해설 멈춤', how: '0.4초 만에 내려가고, 멈추면 3초에 걸쳐 돌아옵니다.', own: '파일을 올리기 전에 들어 보기', ownSub: '파일 이름에 ID가 들어 있으면 그 칸에 연결됩니다. 이 화면에서만 쓰이고 저장되지 않습니다.', pick: '소리 파일 고르기', empty: '파일 대기', broken: '읽지 못함', skip: '아직 파일이 없어 조용히 건너뜁니다.', offmsg: '소리가 꺼져 있습니다. ⚙에서 켤 수 있습니다.', put: '{n}개를 연결했습니다.', miss: ' 이름에 맞는 ID가 없는 파일: ', gear: '설정' },
+    en: { title: 'Sound effects and music', duck: 'They dip under the narration', level: 'Level', play: 'Play narration', pause: 'Pause narration', how: 'Down in 0.4 seconds, back over 3 seconds when it stops. Korean recording.', own: 'Listen before you upload', ownSub: 'A file goes to the slot whose ID is in its name. It stays on this screen and is not saved.', pick: 'Choose sound files', empty: 'No file yet', broken: 'Unreadable', skip: 'No file yet, so this is skipped quietly.', offmsg: 'Sound is off. Turn it on in ⚙.', put: '{n} connected.', miss: ' No matching ID: ', gear: 'Settings' },
+    ja: { title: '効果音とBGM', duck: '解説が始まると下がります', level: '音量', play: '解説を聞く', pause: '解説を止める', how: '0.4秒で下がり、止まると3秒かけて戻ります。韓国語の録音です。', own: 'アップロード前に試聴', ownSub: 'ファイル名にIDが入っていれば、その枠につながります。この画面だけで使い、保存しません。', pick: '音声ファイルを選ぶ', empty: 'ファイル待ち', broken: '読み込み不可', skip: 'まだファイルがないため、静かに飛ばします。', offmsg: '音がオフです。⚙でオンにできます。', put: '{n}件をつなぎました。', miss: ' 合うIDがないファイル: ', gear: '設定' },
+    'zh-TW': { title: '音效與背景音樂', duck: '解說時自動降低', level: '音量', play: '播放解說', pause: '暫停解說', how: '0.4 秒內降低，停止後用 3 秒回升。解說為韓語錄音。', own: '上傳前先試聽', ownSub: '檔名含有 ID 就會接到那一格。只在這個畫面使用，不會儲存。', pick: '選擇聲音檔', empty: '等待檔案', broken: '無法讀取', skip: '還沒有檔案，靜靜略過。', offmsg: '聲音已關閉，可在 ⚙ 開啟。', put: '已連接 {n} 個。', miss: ' 找不到對應 ID 的檔案：', gear: '設定' },
+    'zh-CN': { title: '音效与背景音乐', duck: '解说时自动降低', level: '音量', play: '播放解说', pause: '暂停解说', how: '0.4 秒内降低，停止后用 3 秒回升。解说为韩语录音。', own: '上传前先试听', ownSub: '文件名含有 ID 就会接到那一格。只在这个画面使用，不会保存。', pick: '选择声音文件', empty: '等待文件', broken: '无法读取', skip: '还没有文件，静静跳过。', offmsg: '声音已关闭，可在 ⚙ 打开。', put: '已连接 {n} 个。', miss: ' 找不到对应 ID 的文件：', gear: '设置' }
+  };
+  var LABEL = { ko: '한국어', en: 'English', ja: '日本語', 'zh-TW': '繁體中文', 'zh-CN': '简体中文' };
+  var COLOR = { war: '#A3625A', sea: '#46858C', ww2: '#A3625A', misc: '#56779B', cc0: '#5C8468', bgm: '#A67C1A' };
+  var SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="', PLAY = SVG + 'M7 4.5v15l12-7.5z"/></svg>', STOP = SVG + 'M6 6h12v12H6z"/></svg>';
+  var lang = (/[?&]lang=([\w-]+)/.exec(location.search) || [])[1]; if (!TEXT[lang]) lang = 'ko';
+  var M = null, cells = {}, timer = 0;
+  window.USANNOTE_WORK = { playing: function () { return A.playing() || !voice.paused; }, pause: function () { A.hold(); voice.pause(); } };
+
+  function say(t) { clearTimeout(timer); $('#msg').textContent = t; if (t) timer = setTimeout(function () { say(''); }, 4200); }
+
+  function build() {
+    Object.keys(M.groups || {}).forEach(function (g) {
+      var s = document.createElement('section'), h = document.createElement('h2'), box = document.createElement('div');
+      h.dataset.g = g; box.className = 'g'; box.style.setProperty('--c', COLOR[g] || COLOR.misc); s.append(h, box);
+      Object.keys(M.sounds).filter(function (id) { return M.sounds[id].group === g; }).forEach(function (id) {
+        var b = document.createElement('button'), n = document.createElement('b'), k = document.createElement('small'), st = document.createElement('span');
+        b.type = 'button'; b.dataset.id = id; id.split('_').forEach(function (w, i) { if (i) k.append('_', document.createElement('wbr')); k.append(w); }); st.className = 'st'; b.append(n, k, st); box.append(b); cells[id] = { b: b, n: n, st: st };
+        b.addEventListener('click', function () { press(id); });
+      });
+      $('#groups').append(s);
+    });
+  }
+  function press(id) {
+    var s = M.sounds[id], L = TEXT[lang];
+    say(!A.enabled() ? L.offmsg : A.status(id) === 'ready' ? '' : A.status(id) === 'broken' ? L.broken : L.skip);
+    if (s.kind === 'bgm') A.bgm(A.playing(id) ? null : id);
+    else if (s.loop && A.playing(id)) A.stop(id);
+    else A.play(id);
+  }
+  function paint() {
+    var L = TEXT[lang];
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = L[e.dataset.t]; });
+    $('#gear').setAttribute('aria-label', L.gear);
+    $('#nar').textContent = voice.paused ? L.play : L.pause; $('#nar').setAttribute('aria-pressed', !voice.paused);
+    document.querySelectorAll('#langs button').forEach(function (b) { b.setAttribute('aria-checked', b.dataset.l === lang); });
+    if (!M) return;
+    document.querySelectorAll('[data-g]').forEach(function (e) { e.textContent = M.groups[e.dataset.g][lang]; });
+    Object.keys(cells).forEach(function (id) {
+      var c = cells[id], st = A.status(id), p = A.playing(id);
+      c.n.textContent = M.sounds[id].name[lang]; c.b.dataset.st = st; c.b.setAttribute('aria-pressed', p);
+      if (st === 'ready') c.st.innerHTML = p ? STOP : PLAY; else c.st.textContent = L[st] || '';
+    });
+  }
+
+  Object.keys(LABEL).forEach(function (l) {
+    var b = document.createElement('button'); b.type = 'button'; b.dataset.l = l; b.textContent = LABEL[l]; b.setAttribute('role', 'radio');
+    b.addEventListener('click', function () { lang = l; set.lang(l); paint(); }); $('#langs').append(b);
+  });
+  var set = A.settings($('#set'), { lang: lang });
+  function open(v) { $('#panel').hidden = !v; $('#gear').setAttribute('aria-expanded', v); }
+  $('#gear').addEventListener('click', function () { open($('#panel').hidden); });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#panel,#gear')) open(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') open(false); });
+
+  A.narration(voice);
+  $('#nar').addEventListener('click', function () { if (voice.paused) { var p = voice.play(); if (p) p.catch(function () {}); } else voice.pause(); });
+  ['play', 'pause', 'ended'].forEach(function (e) { voice.addEventListener(e, paint); });
+  $('#file').addEventListener('change', function () {
+    var n = 0, miss = [], ids = Object.keys(cells).sort(function (a, b) { return b.length - a.length; });
+    [].forEach.call(this.files, function (f) {
+      var k = f.name.toLowerCase().replace(/[\s-]+/g, '_'), id = ids.filter(function (x) { return k.indexOf(x) >= 0; })[0];
+      if (id && A.audition(id, f)) n++; else miss.push(f.name);
+    });
+    this.value = ''; say(TEXT[lang].put.replace('{n}', n) + (miss.length ? TEXT[lang].miss + miss.slice(0, 3).join(', ') : ''));
+  });
+
+  /* 최근 12초 동안 실제로 얼마나 낮췄는지 그린다 */
+  var cv = $('#cv'), g = cv.getContext('2d'), log = [], SPAN = 12, last = 0;
+  function db(v) { return (v > -0.05 ? '0.0' : '−' + Math.abs(v).toFixed(1)) + ' dB'; }
+  function draw(t) {
+    requestAnimationFrame(draw);
+    if (t - last < 33) return; last = t;
+    var s = A.state(), q = Math.min(1.5, devicePixelRatio || 1), w = cv.clientWidth, h = cv.clientHeight, L = 40, now = t / 1000;
+    log.push([now, s.duckDb, s.eqDb, s.voice]); while (log.length && log[0][0] < now - SPAN) log.shift();
+    $('#rd').textContent = db(s.duckDb); $('#re').textContent = db(s.eqDb);
+    if (cv.width !== Math.round(w * q)) cv.width = Math.round(w * q);
+    if (cv.height !== Math.round(h * q)) cv.height = Math.round(h * q);
+    g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, w, h); g.font = '13px sans-serif'; g.textBaseline = 'middle';
+    function x(a) { return L + (w - L) * (1 - (now - a) / SPAN); } function y(d) { return 10 + (h - 20) * -d / 12; }
+    g.fillStyle = 'rgba(242,201,94,.12)'; log.forEach(function (p, i) { if (p[3]) { var a = x(p[0]), b = i + 1 < log.length ? x(log[i + 1][0]) : w; g.fillRect(a, 4, b - a + .5, h - 8); } });
+    [0, -5, -10].forEach(function (d) { g.fillStyle = '#A3B5CA'; g.fillText(d ? '−' + -d : '0', 4, y(d)); g.fillStyle = 'rgba(145,178,212,.22)'; g.fillRect(L, y(d), w - L, 1); });
+    [[2, '#8DB4DD'], [1, '#F2C95E']].forEach(function (k) { g.beginPath(); log.forEach(function (p, i) { g[i ? 'lineTo' : 'moveTo'](x(p[0]), y(p[k[0]])); }); g.strokeStyle = k[1]; g.lineWidth = 2.5; g.stroke(); });
+  }
+  requestAnimationFrame(draw);
+  A.on(function (k) { if (k !== 'volume') paint(); });
+  paint(); A.ready.then(function (m) { M = m; build(); paint(); });
+})();
+</script>
+</body>
+</html>

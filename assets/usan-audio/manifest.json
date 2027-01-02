@@ -1,0 +1,548 @@
+{
+  "engine": "USAN AUDIO ENGINE",
+  "version": "1.0.0",
+  "schema": 1,
+  "_": "소리 목록은 이 파일 한 곳에만 있다. 작품은 ID 로만 부르고 파일 주소를 적지 않는다. file 은 손으로 적지 않는다: assets/sfx/ 에 <ID>.flac 또는 <ID>.wav 를 넣고 python3 scripts/build_sfx.py 를 돌리면 채워진다. file 이 null 인 칸은 요청을 보내지 않고 조용히 건너뛴다.",
+  "masters": "../sfx/",
+  "defaultGain": 0.013,
+  "volume": {
+    "rangeDb": 28,
+    "_": "슬라이더 50 = defaultGain, 1~100 = 기본에서 ±14 dB, 0 = 무음"
+  },
+  "duck": {
+    "db": -10,
+    "downSec": 0.4,
+    "upSec": 3,
+    "eq": {
+      "lowHz": 2000,
+      "highHz": 4000,
+      "minDb": -3,
+      "maxDb": -6
+    }
+  },
+  "highpassRangeHz": [
+    20,
+    45
+  ],
+  "groups": {
+    "war": {
+      "ko": "전쟁·고대",
+      "en": "War and antiquity",
+      "ja": "戦争・古代",
+      "zh-TW": "戰爭·古代",
+      "zh-CN": "战争·古代"
+    },
+    "sea": {
+      "ko": "해양·대항해",
+      "en": "Sea and voyages",
+      "ja": "海・大航海",
+      "zh-TW": "海洋·大航海",
+      "zh-CN": "海洋·大航海"
+    },
+    "ww2": {
+      "ko": "2차 대전",
+      "en": "World War II",
+      "ja": "第二次世界大戦",
+      "zh-TW": "二戰",
+      "zh-CN": "二战"
+    },
+    "misc": {
+      "ko": "과학·문학·화면",
+      "en": "Science, literature, interface",
+      "ja": "科学・文学・画面",
+      "zh-TW": "科學·文學·介面",
+      "zh-CN": "科学·文学·界面"
+    },
+    "cc0": {
+      "ko": "실녹음 대기",
+      "en": "Awaiting field recordings",
+      "ja": "実録音待ち",
+      "zh-TW": "等待實地錄音",
+      "zh-CN": "等待实地录音"
+    },
+    "bgm": {
+      "ko": "배경 음악",
+      "en": "Background music",
+      "ja": "BGM",
+      "zh-TW": "背景音樂",
+      "zh-CN": "背景音乐"
+    }
+  },
+  "sounds": {
+    "war_horse_gallop": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.02,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "말발굽 질주",
+        "en": "Galloping horses",
+        "ja": "馬の疾走",
+        "zh-TW": "戰馬奔馳",
+        "zh-CN": "战马奔驰"
+      },
+      "file": null,
+      "source": null
+    },
+    "war_armor_foley": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "갑옷 소리",
+        "en": "Armor movement",
+        "ja": "鎧の音",
+        "zh-TW": "鎧甲聲",
+        "zh-CN": "铠甲声"
+      },
+      "file": null,
+      "source": null
+    },
+    "war_army_march": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.02,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "군대 행군",
+        "en": "Marching army",
+        "ja": "軍隊の行進",
+        "zh-TW": "軍隊行軍",
+        "zh-CN": "军队行军"
+      },
+      "file": null,
+      "source": null
+    },
+    "war_distant_battle": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "먼 전투",
+        "en": "Distant battle",
+        "ja": "遠くの戦い",
+        "zh-TW": "遠方戰鬥",
+        "zh-CN": "远方战斗"
+      },
+      "file": null,
+      "source": null
+    },
+    "siege_trebuchet": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "트레뷰셋 발사",
+        "en": "Trebuchet launch",
+        "ja": "トレビュシェットの発射",
+        "zh-TW": "配重投石機發射",
+        "zh-CN": "配重投石机发射"
+      },
+      "file": null,
+      "source": null
+    },
+    "wall_collapse_stone": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "성벽 붕괴",
+        "en": "Stone wall collapse",
+        "ja": "城壁の崩落",
+        "zh-TW": "城牆崩塌",
+        "zh-CN": "城墙崩塌"
+      },
+      "file": null,
+      "source": null
+    },
+    "city_construction": {
+      "group": "war",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "도시 건설",
+        "en": "City construction",
+        "ja": "都市の建設",
+        "zh-TW": "城市營建",
+        "zh-CN": "城市营建"
+      },
+      "file": null,
+      "source": null
+    },
+    "sea_wooden_hull": {
+      "group": "sea",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "목선 선체",
+        "en": "Creaking wooden hull",
+        "ja": "木造船の船体",
+        "zh-TW": "木船船身",
+        "zh-CN": "木船船身"
+      },
+      "file": null,
+      "source": null
+    },
+    "sea_sail_rope": {
+      "group": "sea",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "돛과 밧줄",
+        "en": "Sails and ropes",
+        "ja": "帆とロープ",
+        "zh-TW": "船帆與繩索",
+        "zh-CN": "船帆与绳索"
+      },
+      "file": null,
+      "source": null
+    },
+    "sea_shore_wave": {
+      "group": "sea",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "해안 파도",
+        "en": "Waves on the shore",
+        "ja": "岸辺の波",
+        "zh-TW": "岸邊海浪",
+        "zh-CN": "岸边海浪"
+      },
+      "file": null,
+      "source": null
+    },
+    "ww2_distant_artillery": {
+      "group": "ww2",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "먼 포격",
+        "en": "Distant artillery",
+        "ja": "遠くの砲撃",
+        "zh-TW": "遠方砲擊",
+        "zh-CN": "远方炮击"
+      },
+      "file": null,
+      "source": null
+    },
+    "ww2_tracked_vehicle": {
+      "group": "ww2",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": true,
+      "loopCrossfadeSec": 0.1,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "궤도 차량",
+        "en": "Tracked vehicle",
+        "ja": "装軌車両",
+        "zh-TW": "履帶車輛",
+        "zh-CN": "履带车辆"
+      },
+      "file": null,
+      "source": null
+    },
+    "ww2_aircraft_pass": {
+      "group": "ww2",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "항공기 통과",
+        "en": "Aircraft pass",
+        "ja": "航空機の通過",
+        "zh-TW": "飛機掠過",
+        "zh-CN": "飞机掠过"
+      },
+      "file": null,
+      "source": null
+    },
+    "science_mechanical_motion": {
+      "group": "misc",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "기계 작동",
+        "en": "Mechanical motion",
+        "ja": "機械の動作",
+        "zh-TW": "機械運轉",
+        "zh-CN": "机械运转"
+      },
+      "file": null,
+      "source": null
+    },
+    "literature_page_turn": {
+      "group": "misc",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "책장 넘김",
+        "en": "Page turn",
+        "ja": "ページをめくる音",
+        "zh-TW": "翻書聲",
+        "zh-CN": "翻书声"
+      },
+      "file": null,
+      "source": null
+    },
+    "ui_scene_transition": {
+      "group": "misc",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "장면 전환",
+        "en": "Scene transition",
+        "ja": "場面の切り替え",
+        "zh-TW": "場景切換",
+        "zh-CN": "场景切换"
+      },
+      "file": null,
+      "source": null
+    },
+    "ui_map_pin": {
+      "group": "misc",
+      "kind": "sfx",
+      "status": "confirmed",
+      "loop": false,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "name": {
+        "ko": "지도 핀",
+        "en": "Map pin",
+        "ja": "地図のピン",
+        "zh-TW": "地圖圖釘",
+        "zh-CN": "地图图钉"
+      },
+      "file": null,
+      "source": null
+    },
+    "sea_ocean_swell": {
+      "group": "cc0",
+      "kind": "sfx",
+      "status": "awaiting_cc0",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "synthesis": "forbidden",
+      "name": {
+        "ko": "먼바다 너울",
+        "en": "Open-ocean swell",
+        "ja": "外洋のうねり",
+        "zh-TW": "外海湧浪",
+        "zh-CN": "外海涌浪"
+      },
+      "file": null,
+      "source": null
+    },
+    "desert_open_air": {
+      "group": "cc0",
+      "kind": "sfx",
+      "status": "awaiting_cc0",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "synthesis": "forbidden",
+      "name": {
+        "ko": "사막의 바람",
+        "en": "Open desert air",
+        "ja": "砂漠の風",
+        "zh-TW": "沙漠曠野風聲",
+        "zh-CN": "沙漠旷野风声"
+      },
+      "file": null,
+      "source": null
+    },
+    "science_deep_resonance": {
+      "group": "cc0",
+      "kind": "sfx",
+      "status": "awaiting_cc0",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 20,
+      "designed_audio": true,
+      "synthesis": "forbidden",
+      "name": {
+        "ko": "깊은 울림",
+        "en": "Deep resonance",
+        "ja": "深い響き",
+        "zh-TW": "低沉共鳴",
+        "zh-CN": "低沉共鸣"
+      },
+      "file": null,
+      "source": null
+    },
+    "literature_fireplace": {
+      "group": "cc0",
+      "kind": "sfx",
+      "status": "awaiting_cc0",
+      "loop": true,
+      "loopCrossfadeSec": 0.5,
+      "trimDb": 0,
+      "highpassHz": 45,
+      "synthesis": "forbidden",
+      "name": {
+        "ko": "벽난로",
+        "en": "Fireplace",
+        "ja": "暖炉",
+        "zh-TW": "壁爐",
+        "zh-CN": "壁炉"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_history": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "역사",
+        "en": "History",
+        "ja": "歴史",
+        "zh-TW": "歷史",
+        "zh-CN": "历史"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_civilization": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "문명",
+        "en": "Civilization",
+        "ja": "文明",
+        "zh-TW": "文明",
+        "zh-CN": "文明"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_exploration": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "탐험",
+        "en": "Exploration",
+        "ja": "探検",
+        "zh-TW": "探險",
+        "zh-CN": "探险"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_economy": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "경제",
+        "en": "Economy",
+        "ja": "経済",
+        "zh-TW": "經濟",
+        "zh-CN": "经济"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_science": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "과학",
+        "en": "Science",
+        "ja": "科学",
+        "zh-TW": "科學",
+        "zh-CN": "科学"
+      },
+      "file": null,
+      "source": null
+    },
+    "bgm_literature": {
+      "group": "bgm",
+      "kind": "bgm",
+      "status": "planned",
+      "loop": true,
+      "trimDb": 0,
+      "highpassHz": 30,
+      "name": {
+        "ko": "문학",
+        "en": "Literature",
+        "ja": "文学",
+        "zh-TW": "文學",
+        "zh-CN": "文学"
+      },
+      "file": null,
+      "source": null
+    }
+  }
+}
