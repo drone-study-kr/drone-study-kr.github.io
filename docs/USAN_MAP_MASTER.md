@@ -4,6 +4,8 @@
 
 `core-v3.js`를 쓰는 공개 지도(`*-map.html`) 11편은 다른 엔진이라 이 문서의 범위가 아니다.
 
+전후 비교: [휴대폰](usan-map-master/compare-mobile.jpg) · [PC](usan-map-master/compare-pc.jpg)
+
 ## 무엇을 어디서 바꾸나
 
 | 바꿀 것 | 자리 |
