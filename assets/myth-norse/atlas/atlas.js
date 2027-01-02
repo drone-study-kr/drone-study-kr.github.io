@@ -41,7 +41,7 @@ function tags() {
   nx.clear(); WHO.length = 0;
   for (const w of N.worlds) { const top = w.kind === 'world', b = el('button', 'tg ' + (top ? 'world' : 'place'), ''), n = el('span', '', v(w.name)); b.type = 'button'; b.append(n); if (w.disputed) { b.append(el('small')); b.lastChild.append(el('span', 'dsp', t('disp'))); } b.onclick = () => choose(w.id); nx.tag({ id: w.id, el: b, ll: A.seats[w.id], h: w.id === 'yggdrasil' ? 7.2 : w.id === 'valhalla' ? 1.3 : .5, mid: top, up: !top, min: w.id === 'valhalla' ? 24 : w.id === 'yggdrasil' ? 7 : 0, max: top ? 190 : 1e9, pr: top ? 2 : w.id === 'valhalla' ? 3 : 2.5 }); }
   for (const p of A.places) { const b = el('button', 'tg place'); b.type = 'button'; b.append(el('span', '', v(p.name))); b.onclick = () => choose(p.id); nx.tag({ id: p.id, el: b, ll: p.ll, h: p.h, up: true, min: [0, 11, 21, 46][p.level], pr: 3 + p.level }); }
-  for (let i = 0; i < 7; i++) { const e = el('span', 'tg who'); WHO.push(nx.tag({ el: e, up: true, show: false, pr: 1 })); } reserve();
+  for (let i = 0; i < 7; i++) { const e = el('span', 'tg who'); WHO.push(nx.tag({ el: e, up: true, hop: true, show: false, pr: 1 })); } reserve();
 }
 function who() { const H = nx.heads(); WHO.forEach((w, i) => { const h = H[i]; w.show = !!h && h.on && !!A.moverNames[h.id]; if (!w.show) return; const s = v(A.moverNames[h.id]); if (w.el.textContent !== s) { w.el.textContent = s; w.w = 0; } w.at.copy(nx.pos(h.p, h.h)); }); }
 function reserve() { const r = e => { const b = e.getBoundingClientRect(); return b.width ? [b.left - 4, b.top - 4, b.right + 4, b.bottom + 4] : null; }; nx.reserve([$('panel'), $('h1'), $('sleep'), $('about'), $('lang'), document.querySelector('.usn-wm'), $('cap')].map(r).filter(Boolean)); }
