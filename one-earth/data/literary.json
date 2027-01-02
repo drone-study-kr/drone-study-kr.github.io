@@ -1,0 +1,2630 @@
+{
+ "_": "one-earth/tools/pull_literary.py 가 origin/feat/literary-atlas 에서 옮긴다. 손으로 고치지 않는다",
+ "items": [
+  {
+   "id": "lit-odyssey-ithaca",
+   "lat": 38.4,
+   "lon": 20.68,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/ithaca",
+   "certainty": "approx",
+   "t": [
+    "오디세이아 — 이타카",
+    "The Odyssey — Ithaca",
+    "オデュッセイア — イタカ",
+    "奧德賽 — 伊薩卡",
+    "奥德赛 — 伊萨卡"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "지금의 그리스 이타키섬으로 보는 견해가 가장 널리 받아들여집니다.",
+    "Most widely identified with the modern Greek island of Ithaki.",
+    "現在のギリシャ・イタキ島とする見方が最も広く受け入れられています。",
+    "最普遍的看法是今天希臘的伊薩基島。",
+    "最普遍的看法是今天希腊的伊萨基岛。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-pylos",
+   "lat": 37.03,
+   "lon": 21.69,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/pylos",
+   "certainty": "approx",
+   "t": [
+    "오디세이아 — 필로스",
+    "The Odyssey — Pylos",
+    "オデュッセイア — ピュロス",
+    "奧德賽 — 皮洛斯",
+    "奥德赛 — 皮洛斯"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "그리스 남서쪽의 실제 지역입니다. 호라 근처에서 미케네 시대 궁전 터가 나왔습니다.",
+    "A real region in southwestern Greece. A Mycenaean palace was excavated near Chora.",
+    "ギリシャ南西部に実在する地域です。ホラ近郊でミケーネ時代の宮殿跡が見つかりました。",
+    "希臘西南部的真實地區。在霍拉附近發掘出了邁錫尼時代的宮殿遺址。",
+    "希腊西南部的真实地区。在霍拉附近发掘出了迈锡尼时代的宫殿遗址。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-sparta",
+   "lat": 37.08,
+   "lon": 22.43,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/sparta",
+   "certainty": "approx",
+   "t": [
+    "오디세이아 — 스파르타",
+    "The Odyssey — Sparta",
+    "オデュッセイア — スパルタ",
+    "奧德賽 — 斯巴達",
+    "奥德赛 — 斯巴达"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "펠로폰네소스 남쪽, 에우로타스강 가의 실제 도시입니다.",
+    "A real city on the Eurotas River in the southern Peloponnese.",
+    "ペロポネソス半島南部、エウロタス川沿いに実在する都市です。",
+    "伯羅奔尼撒半島南部、歐羅塔斯河畔的真實城市。",
+    "伯罗奔尼撒半岛南部、欧罗塔斯河畔的真实城市。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-ogygia",
+   "lat": 36.05,
+   "lon": 14.25,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/ogygia",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 오기기아",
+    "The Odyssey — Ogygia",
+    "オデュッセイア — オギュギア",
+    "奧德賽 — 俄古癸亞",
+    "奥德赛 — 俄古癸亚"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "몰타의 고조섬이라는 오랜 전승을 따랐습니다. 고대에도 반론이 있었습니다.",
+    "Placed by the old tradition of Gozo, Malta. Ancient writers already disputed it.",
+    "マルタのゴゾ島とする古い伝承に従いました。古代から異論がありました。",
+    "依照馬耳他戈佐島的古老傳說。古代就已有人反對。",
+    "依照马耳他戈佐岛的古老传说。古代就已有人反对。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-scheria",
+   "lat": 39.62,
+   "lon": 19.75,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/scheria",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 스케리아",
+    "The Odyssey — Scheria",
+    "オデュッセイア — スケリア",
+    "奧德賽 — 斯刻里亞",
+    "奥德赛 — 斯刻里亚"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "고대부터 코르푸섬으로 여겨 왔지만 증거는 없습니다.",
+    "Linked to Corfu since antiquity, though without proof.",
+    "古代からコルフ島とされてきましたが、証拠はありません。",
+    "自古被認為是科孚島，但沒有證據。",
+    "自古被认为是科孚岛，但没有证据。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-troy",
+   "lat": 39.96,
+   "lon": 26.24,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/troy",
+   "certainty": "approx",
+   "t": [
+    "오디세이아 — 트로이",
+    "The Odyssey — Troy",
+    "オデュッセイア — トロイア",
+    "奧德賽 — 特洛伊",
+    "奥德赛 — 特洛伊"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "튀르키예 히사를리크 언덕의 유적이 트로이로 인정됩니다.",
+    "The ruins on Hisarlik hill in Türkiye are accepted as Troy.",
+    "トルコのヒサルルクの丘の遺跡がトロイアと認められています。",
+    "土耳其希薩利克山丘的遺址被公認為特洛伊。",
+    "土耳其希萨利克山丘的遗址被公认为特洛伊。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-ismaros",
+   "lat": 40.88,
+   "lon": 25.53,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/ismaros",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 이스마로스",
+    "The Odyssey — Ismaros",
+    "オデュッセイア — イスマロス",
+    "奧德賽 — 伊斯馬洛斯",
+    "奥德赛 — 伊斯马洛斯"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "트라키아 해안의 마로네이아 근처로 봅니다. 정확한 자리는 정해지지 않았습니다.",
+    "Thought to lie near Maroneia on the Thracian coast. The exact site is unsettled.",
+    "トラキア沿岸のマロネイア付近とされます。正確な位置は決まっていません。",
+    "一般認為在色雷斯海岸的馬羅尼亞附近，確切位置尚無定論。",
+    "一般认为在色雷斯海岸的马罗尼亚附近，确切位置尚无定论。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-malea",
+   "lat": 36.43,
+   "lon": 23.2,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/malea",
+   "certainty": "approx",
+   "t": [
+    "오디세이아 — 말레아곶",
+    "The Odyssey — Cape Malea",
+    "オデュッセイア — マレア岬",
+    "奧德賽 — 馬勒亞角",
+    "奥德赛 — 马勒亚角"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "펠로폰네소스 남동쪽 끝의 실제 곶입니다. 이곳에서 바람에 밀린 뒤로는 길을 지도에서 확인할 수 없습니다.",
+    "A real cape at the southeastern tip of the Peloponnese. Once the wind drives the ships off course here, the route can no longer be checked on a map.",
+    "ペロポネソス半島南東端の実在する岬です。ここで風に流されてからの道のりは、地図で確かめられません。",
+    "伯羅奔尼撒半島東南端的真實海角。船隊在這裡被風吹離航線，此後的路線無法在地圖上核實。",
+    "伯罗奔尼撒半岛东南端的真实海角。船队在这里被风吹离航线，此后的路线无法在地图上核实。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-lotus",
+   "lat": 33.8,
+   "lon": 10.9,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/lotus",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 로토스 먹는 이들의 땅",
+    "The Odyssey — Land of the Lotus-Eaters",
+    "オデュッセイア — ロートス食いの地",
+    "奧德賽 — 食蓮人之地",
+    "奥德赛 — 食莲人之地"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "고대부터 튀니지의 제르바섬이 후보로 꼽혔습니다.",
+    "Djerba, in Tunisia, has been the usual candidate since antiquity.",
+    "古代からチュニジアのジェルバ島が候補とされてきました。",
+    "自古以來，突尼西亞的傑爾巴島就是主要候選地。",
+    "自古以来，突尼斯的杰尔巴岛就是主要候选地。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-cyclops",
+   "lat": 37.62,
+   "lon": 15.05,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/cyclops",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 키클롭스의 동굴",
+    "The Odyssey — Cave of the Cyclops",
+    "オデュッセイア — キュクロプスの洞窟",
+    "奧德賽 — 獨眼巨人的洞穴",
+    "奥德赛 — 独眼巨人的洞穴"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "기원전 5세기 작가들부터 시칠리아로 보아 왔습니다. 시에는 섬 이름이 나오지 않습니다.",
+    "Writers have placed it in Sicily since the fifth century BC. The poem never names the land.",
+    "紀元前5世紀の作家たちから、シチリアとされてきました。詩には地名が出てきません。",
+    "從西元前5世紀的作家起，就有人認為在西西里。詩中並未寫出地名。",
+    "从公元前5世纪的作家起，就有人认为在西西里。诗中并未写出地名。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-aeaea",
+   "lat": 41.24,
+   "lon": 13.05,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/aeaea",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 아이아이에",
+    "The Odyssey — Aeaea",
+    "オデュッセイア — アイアイエ",
+    "奧德賽 — 埃埃亞",
+    "奥德赛 — 埃埃亚"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "로마 시대부터 이탈리아의 치르체오곶으로 여겨 왔습니다.",
+    "Identified with Monte Circeo, Italy, since Roman times.",
+    "ローマ時代からイタリアのチルチェオ岬とされてきました。",
+    "自羅馬時代起被認為是義大利的奇爾切奧山。",
+    "自罗马时代起被认为是意大利的奇尔切奥山。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-sirens",
+   "lat": 40.58,
+   "lon": 14.43,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/sirens",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 세이렌의 바위",
+    "The Odyssey — Rocks of the Sirens",
+    "オデュッセイア — セイレンの岩",
+    "奧德賽 — 塞壬的岩島",
+    "奥德赛 — 塞壬的岩岛"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "아말피 해안 앞 리 갈리 제도라는 전승을 따랐습니다.",
+    "Follows the tradition of the Li Galli islets off the Amalfi Coast.",
+    "アマルフィ海岸沖のリ・ガッリ諸島とする伝承に従いました。",
+    "依照阿馬爾菲海岸外利加利群島的傳說。",
+    "依照阿马尔菲海岸外利加利群岛的传说。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-scylla",
+   "lat": 38.26,
+   "lon": 15.66,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/scylla",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 스킬라와 카리브디스",
+    "The Odyssey — Scylla and Charybdis",
+    "オデュッセイア — スキュラとカリュブディス",
+    "奧德賽 — 斯庫拉與卡律布狄斯",
+    "奥德赛 — 斯库拉与卡律布狄斯"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "메시나 해협으로 보는 견해가 고대부터 이어집니다. 실제로 물살이 센 곳입니다.",
+    "Placed in the Strait of Messina since antiquity, where the currents really are strong.",
+    "古代からメッシーナ海峡とされてきました。実際に潮の流れが強い場所です。",
+    "自古被認為是墨西拿海峽，那裡的海流確實很急。",
+    "自古被认为是墨西拿海峡，那里的海流确实很急。"
+   ]
+  },
+  {
+   "id": "lit-odyssey-thrin",
+   "lat": 37.95,
+   "lon": 15.32,
+   "year": -750,
+   "source": "usn:literary-atlas#odyssey/thrin",
+   "certainty": "inferred",
+   "t": [
+    "오디세이아 — 트리나키아",
+    "The Odyssey — Thrinacia",
+    "オデュッセイア — トリナキア",
+    "奧德賽 — 特里那喀亞",
+    "奥德赛 — 特里那喀亚"
+   ],
+   "y": [
+    "기원전 8세기 무렵",
+    "c. 8th century BC",
+    "紀元前8世紀頃",
+    "約西元前8世紀",
+    "约公元前8世纪"
+   ],
+   "p": [
+    "호메로스",
+    "Homer",
+    "ホメロス",
+    "荷馬",
+    "荷马"
+   ],
+   "d": [
+    "세 모서리 섬이라는 이름 때문에 시칠리아와 이어져 왔습니다.",
+    "Tied to Sicily because the name suggests a three-cornered island.",
+    "三つの岬の島を思わせる名から、シチリアと結び付けられてきました。",
+    "因名字讓人聯想到三角之島，一直與西西里有關聯。",
+    "因名字让人联想到三角之岛，一直与西西里相联系。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-london",
+   "lat": 51.51,
+   "lon": -0.13,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/london",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 런던",
+    "Around the World in Eighty Days — London",
+    "八十日間世界一周 — ロンドン",
+    "環遊世界八十天 — 倫敦",
+    "八十天环游地球 — 伦敦"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "내기가 벌어진 리폼 클럽은 지금도 폴몰 거리에 있습니다.",
+    "The Reform Club, where the wager is made, still stands on Pall Mall.",
+    "賭けが行われたリフォーム・クラブは、今もペルメル街にあります。",
+    "打賭所在的改良俱樂部，如今仍在蓓爾美爾街。",
+    "打赌所在的改良俱乐部，如今仍在蓓尔美尔街。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-brindisi",
+   "lat": 40.64,
+   "lon": 17.94,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/brindisi",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 브린디시",
+    "Around the World in Eighty Days — Brindisi",
+    "八十日間世界一周 — ブリンディジ",
+    "環遊世界八十天 — 布林底希",
+    "八十天环游地球 — 布林迪西"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "인도로 가는 우편선이 떠나던 이탈리아 남쪽의 실제 항구입니다.",
+    "A real port in southern Italy from which the India mail steamers sailed.",
+    "インド行きの郵便船が出ていた、南イタリアの実在する港です。",
+    "義大利南部的真實港口，當年開往印度的郵船由此出發。",
+    "意大利南部的真实港口，当年开往印度的邮轮由此出发。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-suez",
+   "lat": 29.97,
+   "lon": 32.55,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/suez",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 수에즈",
+    "Around the World in Eighty Days — Suez",
+    "八十日間世界一周 — スエズ",
+    "環遊世界八十天 — 蘇伊士",
+    "八十天环游地球 — 苏伊士"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "소설보다 3년 앞선 1869년에 운하가 열린 실제 항구입니다.",
+    "A real port. The canal had opened in 1869, three years before the story.",
+    "実在する港です。運河は物語の3年前、1869年に開通しました。",
+    "真實的港口。運河於1869年開通，比故事早三年。",
+    "真实的港口。运河于1869年开通，比故事早三年。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-aden",
+   "lat": 12.79,
+   "lon": 45.03,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/aden",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 아덴",
+    "Around the World in Eighty Days — Aden",
+    "八十日間世界一周 — アデン",
+    "環遊世界八十天 — 亞丁",
+    "八十天环游地球 — 亚丁"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "증기선이 석탄을 싣던 실제 항구입니다.",
+    "A real port where steamers took on coal.",
+    "蒸気船が石炭を積んだ実在の港です。",
+    "汽船加煤的真實港口。",
+    "汽船加煤的真实港口。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-bombay",
+   "lat": 18.94,
+   "lon": 72.84,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/bombay",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 봄베이",
+    "Around the World in Eighty Days — Bombay",
+    "八十日間世界一周 — ボンベイ",
+    "環遊世界八十天 — 孟買",
+    "八十天环游地球 — 孟买"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "지금의 뭄바이입니다.",
+    "Today’s Mumbai.",
+    "現在のムンバイです。",
+    "即今天的孟買。",
+    "即今天的孟买。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-calcutta",
+   "lat": 22.57,
+   "lon": 88.36,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/calcutta",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 캘커타",
+    "Around the World in Eighty Days — Calcutta",
+    "八十日間世界一周 — カルカッタ",
+    "環遊世界八十天 — 加爾各答",
+    "八十天环游地球 — 加尔各答"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "지금의 콜카타입니다.",
+    "Today’s Kolkata.",
+    "現在のコルカタです。",
+    "即今天的加爾各答。",
+    "即今天的加尔各答。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-singapore",
+   "lat": 1.27,
+   "lon": 103.85,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/singapore",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 싱가포르",
+    "Around the World in Eighty Days — Singapore",
+    "八十日間世界一周 — シンガポール",
+    "環遊世界八十天 — 新加坡",
+    "八十天环游地球 — 新加坡"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "배가 석탄을 싣느라 몇 시간 머문 실제 항구입니다.",
+    "A real port, where the steamer stops a few hours for coal.",
+    "船が石炭を積むため数時間寄った、実在の港です。",
+    "真實的港口，輪船在此停靠數小時加煤。",
+    "真实的港口，轮船在此停靠数小时加煤。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-hongkong",
+   "lat": 22.28,
+   "lon": 114.16,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/hongkong",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 홍콩",
+    "Around the World in Eighty Days — Hong Kong",
+    "八十日間世界一周 — 香港",
+    "環遊世界八十天 — 香港",
+    "八十天环游地球 — 香港"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "당시 영국이 다스리던 실제 항구입니다.",
+    "A real port, then under British rule.",
+    "当時イギリスが統治していた実在の港です。",
+    "真實的港口，當時由英國統治。",
+    "真实的港口，当时由英国统治。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-shanghai",
+   "lat": 31.15,
+   "lon": 122.1,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/shanghai",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 상하이 앞바다",
+    "Around the World in Eighty Days — Off Shanghai",
+    "八十日間世界一周 — 上海沖",
+    "環遊世界八十天 — 上海外海",
+    "八十天环游地球 — 上海外海"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "양쯔강 어귀 바깥의 실제 바다입니다. 배가 만난 정확한 지점은 적혀 있지 않습니다.",
+    "The real waters off the Yangtze mouth. The novel does not fix the exact meeting point.",
+    "長江河口の外の実在する海です。船が出会った正確な地点は書かれていません。",
+    "長江口外的真實海域。兩船相遇的確切地點書中沒有寫明。",
+    "长江口外的真实海域。两船相遇的确切地点书中没有写明。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-yokohama",
+   "lat": 35.45,
+   "lon": 139.65,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/yokohama",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 요코하마",
+    "Around the World in Eighty Days — Yokohama",
+    "八十日間世界一周 — 横浜",
+    "環遊世界八十天 — 橫濱",
+    "八十天环游地球 — 横滨"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "1859년에 열린 실제 항구입니다.",
+    "A real port, opened in 1859.",
+    "1859年に開かれた実在の港です。",
+    "1859年開港的真實港口。",
+    "1859年开港的真实港口。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-sf",
+   "lat": 37.79,
+   "lon": -122.41,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/sf",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 샌프란시스코",
+    "Around the World in Eighty Days — San Francisco",
+    "八十日間世界一周 — サンフランシスコ",
+    "環遊世界八十天 — 舊金山",
+    "八十天环游地球 — 旧金山"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "태평양을 건넌 배가 닿는 실제 항구입니다. 대륙을 건너는 기차는 만 건너편 오클랜드에서 떠납니다.",
+    "A real port where ships arrive from across the Pacific. The train across the continent leaves from Oakland, on the other side of the bay.",
+    "太平洋を渡った船が着く実在の港です。大陸を横断する列車は、湾の対岸のオークランドから出ます。",
+    "橫渡太平洋的船隻抵達的真實港口。橫貫大陸的火車從海灣對岸的奧克蘭出發。",
+    "横渡太平洋的船只抵达的真实港口。横贯大陆的火车从海湾对岸的奥克兰出发。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-medicine",
+   "lat": 41.9,
+   "lon": -106.2,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/medicine",
+   "certainty": "inferred",
+   "t": [
+    "80일간의 세계일주 — 메디신보의 다리",
+    "Around the World in Eighty Days — Bridge at Medicine Bow",
+    "八十日間世界一周 — メディシンボウの橋",
+    "環遊世界八十天 — 梅迪辛博的橋",
+    "八十天环游地球 — 梅迪辛博的桥"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "메디신보는 와이오밍의 실제 지명이지만, 무너진 현수교는 소설의 장면입니다.",
+    "Medicine Bow is a real place in Wyoming, but the collapsing suspension bridge belongs to the novel.",
+    "メディシンボウはワイオミングの実在する地名ですが、崩れるつり橋は小説の場面です。",
+    "梅迪辛博是懷俄明的真實地名，但坍塌的吊橋是小說裡的情節。",
+    "梅迪辛博是怀俄明的真实地名，但坍塌的吊桥是小说里的情节。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-kearney",
+   "lat": 40.65,
+   "lon": -99.0,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/kearney",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 커니 요새",
+    "Around the World in Eighty Days — Fort Kearny",
+    "八十日間世界一周 — カーニー砦",
+    "環遊世界八十天 — 卡尼堡",
+    "八十天环游地球 — 卡尼堡"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "네브래스카에 있던 실제 요새입니다. 육군은 1871년에 이곳을 떠났습니다.",
+    "A real fort in Nebraska. The army had left it in 1871.",
+    "ネブラスカに実在した砦です。陸軍は1871年に引き揚げました。",
+    "內布拉斯加的真實要塞。軍隊已於1871年撤離。",
+    "内布拉斯加的真实要塞。军队已于1871年撤离。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-ny",
+   "lat": 40.72,
+   "lon": -74.03,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/ny",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 뉴욕",
+    "Around the World in Eighty Days — New York",
+    "八十日間世界一周 — ニューヨーク",
+    "環遊世界八十天 — 紐約",
+    "八十天环游地球 — 纽约"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "대서양 여객선이 떠나던 허드슨강 부두입니다.",
+    "The Hudson River piers, where the Atlantic liners sailed.",
+    "大西洋航路の客船が出ていたハドソン川の埠頭です。",
+    "大西洋客輪出發的哈德遜河碼頭。",
+    "大西洋客轮出发的哈德逊河码头。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-queenstown",
+   "lat": 51.85,
+   "lon": -8.29,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/queenstown",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 퀸스타운",
+    "Around the World in Eighty Days — Queenstown",
+    "八十日間世界一周 — クイーンズタウン",
+    "環遊世界八十天 — 昆士敦",
+    "八十天环游地球 — 昆斯敦"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "지금의 아일랜드 코브입니다. 우편물을 먼저 내리던 항구였습니다.",
+    "Today’s Cobh, Ireland, where the mail was landed first.",
+    "現在のアイルランドのコーヴです。郵便物を先に降ろす港でした。",
+    "即今天愛爾蘭的科夫，當年郵件在此先行卸下。",
+    "即今天爱尔兰的科夫，当年邮件在此先行卸下。"
+   ]
+  },
+  {
+   "id": "lit-eighty-days-liverpool",
+   "lat": 53.41,
+   "lon": -3.0,
+   "year": 1872,
+   "source": "usn:literary-atlas#eighty-days/liverpool",
+   "certainty": "approx",
+   "t": [
+    "80일간의 세계일주 — 리버풀",
+    "Around the World in Eighty Days — Liverpool",
+    "八十日間世界一周 — リヴァプール",
+    "環遊世界八十天 — 利物浦",
+    "八十天环游地球 — 利物浦"
+   ],
+   "y": [
+    "1872년",
+    "1872",
+    "1872年",
+    "1872年",
+    "1872年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "런던까지 기차로 여섯 시간이 걸린다고 소설에 적혀 있습니다.",
+    "The novel puts it six hours from London by rail.",
+    "ロンドンまで列車で6時間と小説に書かれています。",
+    "小說寫道，從這裡乘火車到倫敦要六個小時。",
+    "小说写道，从这里乘火车到伦敦要六个小时。"
+   ]
+  },
+  {
+   "id": "lit-sanguo-xinye",
+   "lat": 32.52,
+   "lon": 112.36,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/xinye",
+   "certainty": "approx",
+   "t": [
+    "삼국지연의 — 신야",
+    "Romance of the Three Kingdoms — Xinye",
+    "三国志演義 — 新野",
+    "三國演義 — 新野",
+    "三国演义 — 新野"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "지금의 허난성 신예현입니다. 유비가 머문 것은 정사에 있고, 성을 태운 싸움은 소설의 이야기입니다.",
+    "Today’s Xinye County, Henan. Liu Bei’s stay is in the histories; the burning of the town is from the novel.",
+    "現在の河南省新野県です。劉備の駐屯は正史にあり、城を焼く戦いは小説の話です。",
+    "即今河南省新野縣。劉備駐紮見於正史，火燒新野是小說情節。",
+    "即今河南省新野县。刘备驻扎见于正史，火烧新野是小说情节。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-xiangyang",
+   "lat": 31.99,
+   "lon": 112.15,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/xiangyang",
+   "certainty": "approx",
+   "t": [
+    "삼국지연의 — 양양",
+    "Romance of the Three Kingdoms — Xiangyang",
+    "三国志演義 — 襄陽",
+    "三國演義 — 襄陽",
+    "三国演义 — 襄阳"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "한수 남쪽의 실제 성입니다. 강 건너 북쪽이 번성입니다.",
+    "A real walled city south of the Han River, facing Fancheng on the north bank.",
+    "漢水の南にある実在の城です。対岸の北側が樊城です。",
+    "漢水南岸的真實城池，對岸北側是樊城。",
+    "汉水南岸的真实城池，对岸北侧是樊城。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-changban",
+   "lat": 30.84,
+   "lon": 111.82,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/changban",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 장판파",
+    "Romance of the Three Kingdoms — Changban Slope",
+    "三国志演義 — 長坂坡",
+    "三國演義 — 長坂坡",
+    "三国演义 — 长坂坡"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "당양의 장판에서 따라잡혔다고 정사에 적혀 있습니다. 비탈의 정확한 자리는 전승입니다.",
+    "The histories say Liu Bei was overtaken at Changban in Dangyang. The exact slope rests on tradition.",
+    "当陽の長坂で追いつかれたと正史にあります。坂の正確な場所は伝承です。",
+    "正史記載劉備在當陽長坂被追上。坡地的確切位置出自傳說。",
+    "正史记载刘备在当阳长坂被追上。坡地的确切位置出自传说。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-bridge",
+   "lat": 30.86,
+   "lon": 111.8,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/bridge",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 장판교",
+    "Romance of the Three Kingdoms — Changban Bridge",
+    "三国志演義 — 長坂橋",
+    "三國演義 — 長坂橋",
+    "三国演义 — 长坂桥"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "장비가 물을 끼고 다리를 끊었다는 기록은 정사에 있습니다. 당양 북쪽 강가라는 전승이 있지만 다리의 자리는 확인되지 않았습니다.",
+    "The histories record Zhang Fei holding the river and breaking the bridge. Tradition puts it on a riverbank north of Dangyang, but the site is unconfirmed.",
+    "張飛が川を盾に橋を断ったことは正史にあります。当陽の北の川辺と伝わりますが、橋の位置は確かめられていません。",
+    "張飛據水斷橋見於正史。相傳橋在當陽城北的河邊，但位置尚未得到證實。",
+    "张飞据水断桥见于正史。相传桥在当阳城北的河边，但位置尚未得到证实。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-hanjin",
+   "lat": 30.84,
+   "lon": 112.56,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/hanjin",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 한진",
+    "Romance of the Three Kingdoms — Hanjin",
+    "三国志演義 — 漢津",
+    "三國演義 — 漢津",
+    "三国演义 — 汉津"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "한수의 나루입니다. 지금의 사양 부근으로 보지만 여러 설이 있습니다.",
+    "A ferry crossing on the Han River. Often placed near today’s Shayang, though accounts vary.",
+    "漢水の渡し場です。現在の沙洋付近とされますが、諸説あります。",
+    "漢水上的渡口。一般認為在今沙洋附近，說法不一。",
+    "汉水上的渡口。一般认为在今沙洋附近，说法不一。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-xiakou",
+   "lat": 30.53,
+   "lon": 114.3,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/xiakou",
+   "certainty": "approx",
+   "t": [
+    "삼국지연의 — 하구",
+    "Romance of the Three Kingdoms — Xiakou",
+    "三国志演義 — 夏口",
+    "三國演義 — 夏口",
+    "三国演义 — 夏口"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "한수가 장강과 만나는 곳, 지금의 우한입니다.",
+    "Where the Han meets the Yangtze, in today’s Wuhan.",
+    "漢水が長江に注ぐ所、現在の武漢です。",
+    "漢水匯入長江之處，即今武漢。",
+    "汉水汇入长江之处，即今武汉。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-chaisang",
+   "lat": 29.68,
+   "lon": 115.93,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/chaisang",
+   "certainty": "approx",
+   "t": [
+    "삼국지연의 — 시상",
+    "Romance of the Three Kingdoms — Chaisang",
+    "三国志演義 — 柴桑",
+    "三國演義 — 柴桑",
+    "三国演义 — 柴桑"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "지금의 장시성 주장 부근입니다.",
+    "Near today’s Jiujiang, Jiangxi.",
+    "現在の江西省九江の付近です。",
+    "在今江西省九江附近。",
+    "在今江西省九江附近。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-chibi",
+   "lat": 29.87,
+   "lon": 113.62,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/chibi",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 적벽",
+    "Romance of the Three Kingdoms — Red Cliffs",
+    "三国志演義 — 赤壁",
+    "三國演義 — 赤壁",
+    "三国演义 — 赤壁"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "지금의 후베이성 츠비시로 보는 견해가 많습니다. 다른 후보지도 여러 곳입니다.",
+    "Most often placed at today’s Chibi, Hubei. Several other sites have been proposed.",
+    "現在の湖北省赤壁市とする見方が有力です。ほかにも候補地があります。",
+    "多認為在今湖北省赤壁市，另有數處候選地。",
+    "多认为在今湖北省赤壁市，另有数处候选地。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-wulin",
+   "lat": 29.97,
+   "lon": 113.52,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/wulin",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 오림",
+    "Romance of the Three Kingdoms — Wulin",
+    "三国志演義 — 烏林",
+    "三國演義 — 烏林",
+    "三国演义 — 乌林"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "적벽 맞은편 북쪽 기슭입니다. 조조의 배가 모여 있던 곳으로 전합니다.",
+    "The north bank facing Red Cliffs, where Cao Cao’s fleet is said to have gathered.",
+    "赤壁の対岸、北側の岸です。曹操の船団が集まっていた所と伝わります。",
+    "赤壁對面的北岸，相傳是曹操戰船集結之處。",
+    "赤壁对面的北岸，相传是曹操战船集结之处。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-huarong",
+   "lat": 29.95,
+   "lon": 112.95,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/huarong",
+   "certainty": "inferred",
+   "t": [
+    "삼국지연의 — 화용도",
+    "Romance of the Three Kingdoms — Huarong Trail",
+    "三国志演義 — 華容道",
+    "三國演義 — 華容道",
+    "三国演义 — 华容道"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "조조가 이 길로 물러난 것은 기록에 있습니다. 길의 자리는 여러 곳이 주장합니다. 관우가 막았다가 놓아준 일은 소설의 이야기입니다.",
+    "Cao Cao’s retreat by this road is recorded, but several places claim to be the site. Guan Yu blocking the way and letting him pass is from the novel.",
+    "曹操がこの道で退いたことは記録にあります。道の場所は複数の地が名乗りを上げています。関羽が道をふさぎ、見逃す話は小説のものです。",
+    "曹操由此路撤退見於記載。道路的位置有多個地方各執一說。關羽攔路又放行，是小說情節。",
+    "曹操由此路撤退见于记载。道路的位置有多个地方各执一说。关羽拦路又放行，是小说情节。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-sanguo-jiangling",
+   "lat": 30.36,
+   "lon": 112.19,
+   "year": 1350,
+   "source": "usn:literary-atlas#sanguo/jiangling",
+   "certainty": "approx",
+   "t": [
+    "삼국지연의 — 강릉",
+    "Romance of the Three Kingdoms — Jiangling",
+    "三国志演義 — 江陵",
+    "三國演義 — 江陵",
+    "三国演义 — 江陵"
+   ],
+   "y": [
+    "14세기",
+    "14th century",
+    "14世紀",
+    "14世紀",
+    "14世纪"
+   ],
+   "p": [
+    "나관중",
+    "Luo Guanzhong",
+    "羅貫中",
+    "羅貫中",
+    "罗贯中"
+   ],
+   "d": [
+    "지금의 후베이성 징저우입니다.",
+    "Today’s Jingzhou, Hubei.",
+    "現在の湖北省荊州です。",
+    "即今湖北省荊州。",
+    "即今湖北省荆州。"
+   ],
+   "h": "specials/chibi-battle-3d.html"
+  },
+  {
+   "id": "lit-moby-dick-bedford",
+   "lat": 41.63,
+   "lon": -70.92,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/bedford",
+   "certainty": "approx",
+   "t": [
+    "모비 딕 — 뉴베드퍼드",
+    "Moby-Dick — New Bedford",
+    "白鯨 — ニューベッドフォード",
+    "白鯨記 — 新貝德福",
+    "白鲸 — 新贝德福德"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "지금의 미국 매사추세츠주 항구입니다. 이스마엘은 1장에서 맨해튼을 떠나 2장에서 이곳에 닿습니다.",
+    "A port in Massachusetts. Ishmael sets out from Manhattan in Chapter 1 and arrives here in Chapter 2.",
+    "現在の米国マサチューセッツ州の港です。イシュメールは1章でマンハッタンを発ち、2章でここに着きます。",
+    "今日美國麻薩諸塞州的港口。以實瑪利在第1章離開曼哈頓，第2章抵達這裡。",
+    "今日美国马萨诸塞州的港口。以实玛利在第1章离开曼哈顿，第2章抵达这里。"
+   ]
+  },
+  {
+   "id": "lit-moby-dick-nantucket",
+   "lat": 41.28,
+   "lon": -70.1,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/nantucket",
+   "certainty": "approx",
+   "t": [
+    "모비 딕 — 낸터킷",
+    "Moby-Dick — Nantucket",
+    "白鯨 — ナンタケット",
+    "白鯨記 — 楠塔基特",
+    "白鲸 — 南塔基特"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "한때 고래잡이의 중심이던 매사추세츠주의 실제 섬입니다.",
+    "A real island in Massachusetts, once the center of American whaling.",
+    "かつて捕鯨の中心だった、マサチューセッツ州の実在の島です。",
+    "麻薩諸塞州的真實島嶼，曾是捕鯨業的中心。",
+    "马萨诸塞州的真实岛屿，曾是捕鲸业的中心。"
+   ]
+  },
+  {
+   "id": "lit-moby-dick-offing",
+   "lat": 40.5,
+   "lon": -69.5,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/offing",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 낸터킷 남쪽 바다",
+    "Moby-Dick — Sea South of Nantucket",
+    "白鯨 — ナンタケットの南の海",
+    "白鯨記 — 楠塔基特以南的海面",
+    "白鲸 — 南塔基特以南的海面"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "책은 추운 바다를 벗어나 남쪽으로 간다고만 적습니다. 섬을 막 떠난 바다에 놓았습니다.",
+    "The book says only that the ship runs south out of the cold. Placed just beyond the island.",
+    "作中では寒い海を離れて南へ進むとだけあります。島を出たばかりの海に置きました。",
+    "書中只說船離開寒冷海域向南航行，因此放在剛離島的海面上。",
+    "书中只说船离开寒冷海域向南航行，因此放在刚离岛的海面上。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-moby-dick-midatl",
+   "lat": 35,
+   "lon": -45,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/midatl",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 대서양 한가운데",
+    "Moby-Dick — Mid-Atlantic",
+    "白鯨 — 大西洋のただ中",
+    "白鯨記 — 大西洋中央",
+    "白鲸 — 大西洋中央"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "다음에 지나는 바다가 아조레스 앞바다라고 적혀 있어 그 길목에 놓았습니다.",
+    "The next grounds named are off the Azores, so this is placed on the way there.",
+    "次に通る海がアゾレス沖と書かれているため、その途中に置きました。",
+    "書中寫明接著經過亞速群島海域，因此放在途中。",
+    "书中写明接着经过亚速尔群岛海域，因此放在途中。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-moby-dick-verde",
+   "lat": 20,
+   "lon": -30,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/verde",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 카보베르데 북서쪽 바다",
+    "Moby-Dick — Northwest of Cape Verde",
+    "白鯨 — カーボベルデ北西の海",
+    "白鯨記 — 維德角西北方的海",
+    "白鲸 — 佛得角西北方的海"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "아조레스와 카보베르데 앞바다를 차례로 지난다는 대목에서 어림했습니다.",
+    "Estimated from the passage in which the ship crosses the grounds off the Azores and then Cape Verde.",
+    "アゾレス沖、カーボベルデ沖を順に過ぎるという記述から推定しました。",
+    "依書中先後經過亞速群島與維德角海域的段落推估。",
+    "依书中先后经过亚速尔群岛与佛得角海域的段落推估。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-moby-dick-sunda",
+   "lat": -5.9,
+   "lon": 105.8,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/sunda",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 순다 해협",
+    "Moby-Dick — Sunda Strait",
+    "白鯨 — スンダ海峡",
+    "白鯨記 — 巽他海峽",
+    "白鲸 — 巽他海峡"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "자바와 수마트라 사이의 실제 해협입니다. 고래 떼를 만난 지점은 해협을 막 지난 곳으로만 적혀 있습니다.",
+    "A real strait between Java and Sumatra. The book says only that the herd is met around the passage.",
+    "ジャワとスマトラの間の実在の海峡です。群れに出会う地点は、海峡のあたりとしか書かれていません。",
+    "爪哇與蘇門答臘之間的真實海峽。遇見鯨群的地點，書中只說在海峽一帶。",
+    "爪哇与苏门答腊之间的真实海峡。遇见鲸群的地点，书中只说在海峡一带。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-moby-dick-japan",
+   "lat": 30,
+   "lon": 140,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/japan",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 일본 남쪽 바다",
+    "Moby-Dick — Seas South of Japan",
+    "白鯨 — 日本の南の海",
+    "白鯨記 — 日本以南的海",
+    "白鲸 — 日本以南的海"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "책은 일본 바다의 태풍이라고만 적습니다. 그 남쪽 먼바다에 놓았습니다.",
+    "The book speaks only of a typhoon in Japanese seas. Placed in the open water to the south.",
+    "作中では日本の海の台風とだけあります。その南の沖合に置きました。",
+    "書中只說是日本海域的颱風，因此放在其南方外海。",
+    "书中只说是日本海域的台风，因此放在其南方外海。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "moby-dick",
+   "lat": 0.5,
+   "lon": 165,
+   "year": 1851,
+   "source": "usn:literary-atlas#moby-dick/day1",
+   "certainty": "inferred",
+   "t": [
+    "모비 딕 — 첫째 날의 바다",
+    "Moby-Dick — Waters of the First Day",
+    "白鯨 — 一日目の海",
+    "白鯨記 — 第一天的海",
+    "白鲸 — 第一天的海"
+   ],
+   "y": [
+    "1851년",
+    "1851",
+    "1851年",
+    "1851年",
+    "1851年"
+   ],
+   "p": [
+    "허먼 멜빌",
+    "Herman Melville",
+    "ハーマン・メルヴィル",
+    "赫爾曼·梅爾維爾",
+    "赫尔曼·梅尔维尔"
+   ],
+   "d": [
+    "책은 적도 부근의 태평양이라고만 알려 줍니다.",
+    "The book tells us only that this is the Pacific near the equator.",
+    "作中から分かるのは、赤道に近い太平洋ということだけです。",
+    "書中只透露這裡是赤道附近的太平洋。",
+    "书中只透露这里是赤道附近的太平洋。"
+   ],
+   "country": "XZ",
+   "m": "moby-dick"
+  },
+  {
+   "id": "lit-treasure-island-inn",
+   "lat": 50.2,
+   "lon": -4.97,
+   "year": 1883,
+   "source": "usn:literary-atlas#treasure-island/inn",
+   "certainty": "inferred",
+   "t": [
+    "보물섬 — 애드미럴 벤보 여관",
+    "Treasure Island — The Admiral Benbow Inn",
+    "宝島 — アドミラル・ベンボウ亭",
+    "金銀島 — 本寶上將旅店",
+    "金银岛 — 本宝海军上将旅店"
+   ],
+   "y": [
+    "1883년",
+    "1883",
+    "1883年",
+    "1883年",
+    "1883年"
+   ],
+   "p": [
+    "로버트 루이스 스티븐슨",
+    "Robert Louis Stevenson",
+    "ロバート・ルイス・スティーヴンソン",
+    "羅伯特·路易斯·史蒂文森",
+    "罗伯特·路易斯·史蒂文森"
+   ],
+   "d": [
+    "책은 외딴 만에 있다고만 적습니다. 잉글랜드 남서쪽 콘월 해안으로 어림했습니다.",
+    "The book says only that it stands on a lonely cove. Placed on the Cornish coast, in southwest England, as a guess.",
+    "作中では人里離れた入り江とだけあります。イングランド南西部コーンウォールの海岸と推定しました。",
+    "書中只說它在一處偏僻海灣。推估在英格蘭西南部的康瓦爾海岸。",
+    "书中只说它在一处偏僻海湾。推估在英格兰西南部的康沃尔海岸。"
+   ]
+  },
+  {
+   "id": "lit-treasure-island-hall",
+   "lat": 50.34,
+   "lon": -5.05,
+   "year": 1883,
+   "source": "usn:literary-atlas#treasure-island/hall",
+   "certainty": "inferred",
+   "t": [
+    "보물섬 — 지주의 저택",
+    "Treasure Island — The Squire’s Hall",
+    "宝島 — 地主の屋敷",
+    "金銀島 — 鄉紳的宅邸",
+    "金银岛 — 乡绅的宅邸"
+   ],
+   "y": [
+    "1883년",
+    "1883",
+    "1883年",
+    "1883年",
+    "1883年"
+   ],
+   "p": [
+    "로버트 루이스 스티븐슨",
+    "Robert Louis Stevenson",
+    "ロバート・ルイス・スティーヴンソン",
+    "羅伯特·路易斯·史蒂文森",
+    "罗伯特·路易斯·史蒂文森"
+   ],
+   "d": [
+    "여관에서 말을 타고 가는 거리라고만 알 수 있습니다. 서류는 이 집의 서재에서 펼쳐집니다.",
+    "Known only to be a ride from the inn. The papers are opened in its library.",
+    "宿から馬で行ける距離としか分かりません。書類はこの屋敷の書斎で開かれます。",
+    "只知道從旅店騎馬可到。文件就在這座宅邸的書房裡打開。",
+    "只知道从旅店骑马可到。文件就在这座宅邸的书房里打开。"
+   ]
+  },
+  {
+   "id": "lit-treasure-island-bristol",
+   "lat": 51.45,
+   "lon": -2.59,
+   "year": 1883,
+   "source": "usn:literary-atlas#treasure-island/bristol",
+   "certainty": "approx",
+   "t": [
+    "보물섬 — 브리스틀",
+    "Treasure Island — Bristol",
+    "宝島 — ブリストル",
+    "金銀島 — 布里斯托",
+    "金银岛 — 布里斯托尔"
+   ],
+   "y": [
+    "1883년",
+    "1883",
+    "1883年",
+    "1883年",
+    "1883年"
+   ],
+   "p": [
+    "로버트 루이스 스티븐슨",
+    "Robert Louis Stevenson",
+    "ロバート・ルイス・スティーヴンソン",
+    "羅伯特·路易斯·史蒂文森",
+    "罗伯特·路易斯·史蒂文森"
+   ],
+   "d": [
+    "18세기 대서양 무역으로 붐비던 영국의 실제 항구 도시입니다.",
+    "A real English port city, busy with Atlantic trade in the 18th century.",
+    "18世紀に大西洋貿易でにぎわった、英国の実在の港町です。",
+    "18世紀因大西洋貿易而繁忙的英國真實港市。",
+    "18世纪因大西洋贸易而繁忙的英国真实港口城市。"
+   ]
+  },
+  {
+   "id": "lit-treasure-island-atlantic",
+   "lat": 35,
+   "lon": -30,
+   "year": 1883,
+   "source": "usn:literary-atlas#treasure-island/atlantic",
+   "certainty": "inferred",
+   "t": [
+    "보물섬 — 히스파니올라호의 항로",
+    "Treasure Island — Course of the Hispaniola",
+    "宝島 — ヒスパニオラ号の航路",
+    "金銀島 — 伊斯帕尼奧拉號的航線",
+    "金银岛 — 伊斯帕尼奥拉号的航线"
+   ],
+   "y": [
+    "1883년",
+    "1883",
+    "1883年",
+    "1883年",
+    "1883年"
+   ],
+   "p": [
+    "로버트 루이스 스티븐슨",
+    "Robert Louis Stevenson",
+    "ロバート・ルイス・スティーヴンソン",
+    "羅伯特·路易斯·史蒂文森",
+    "罗伯特·路易斯·史蒂文森"
+   ],
+   "d": [
+    "책은 항해의 자세한 사정을 적지 않겠다고 합니다. 대서양의 중간쯤에 놓았습니다.",
+    "The narrator declines to describe the passage in detail. Placed about halfway across the Atlantic.",
+    "語り手は航海の詳細を語らないと述べます。大西洋の中ほどに置きました。",
+    "敘述者表示不細說這段航程，因此放在大西洋中途。",
+    "叙述者表示不细说这段航程，因此放在大西洋中途。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-treasure-island-home",
+   "lat": 40,
+   "lon": -35,
+   "year": 1883,
+   "source": "usn:literary-atlas#treasure-island/home",
+   "certainty": "inferred",
+   "t": [
+    "보물섬 — 돌아오는 대서양",
+    "Treasure Island — The Atlantic, Homeward",
+    "宝島 — 帰りの大西洋",
+    "金銀島 — 歸途的大西洋",
+    "金银岛 — 归途的大西洋"
+   ],
+   "y": [
+    "1883년",
+    "1883",
+    "1883年",
+    "1883年",
+    "1883年"
+   ],
+   "p": [
+    "로버트 루이스 스티븐슨",
+    "Robert Louis Stevenson",
+    "ロバート・ルイス・スティーヴンソン",
+    "羅伯特·路易斯·史蒂文森",
+    "罗伯特·路易斯·史蒂文森"
+   ],
+   "d": [
+    "에스파냐령 아메리카의 항구에 들렀다가 브리스틀로 돌아왔다는 대목에서 어림했습니다.",
+    "Estimated from the passage home by way of a port in Spanish America.",
+    "スペイン領アメリカの港に寄ってブリストルへ戻ったという記述から推定しました。",
+    "依書中先停靠西屬美洲港口、再回布里斯托的段落推估。",
+    "依书中先停靠西属美洲港口、再回布里斯托尔的段落推估。"
+   ],
+   "country": "XZ"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-ny",
+   "lat": 40.7,
+   "lon": -74.0,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/ny",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 뉴욕",
+    "20,000 Leagues Under the Seas — New York",
+    "海底二万里 — ニューヨーク",
+    "海底兩萬里 — 紐約",
+    "海底两万里 — 纽约"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "에이브러햄 링컨호는 이스트강 건너 브루클린의 부두에서 떠납니다.",
+    "The Abraham Lincoln sails from a pier in Brooklyn, across the East River.",
+    "エイブラハム・リンカーン号は、イースト川対岸のブルックリンの埠頭から出航します。",
+    "「亞伯拉罕·林肯號」從東河對岸布魯克林的碼頭出航。",
+    "“亚伯拉罕·林肯号”从东河对岸布鲁克林的码头出航。"
+   ],
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "nautilus",
+   "lat": 31.25,
+   "lon": 136.7,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/glow",
+   "certainty": "inferred",
+   "t": [
+    "해저 2만 리 — 일본 남쪽의 먼바다",
+    "20,000 Leagues Under the Seas — Open Sea South of Japan",
+    "海底二万里 — 日本の南の沖合",
+    "海底兩萬里 — 日本以南的外海",
+    "海底两万里 — 日本以南的外海"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "소설에 적힌 북위 31도 15분, 동경 136도 42분입니다. 바다는 실제이고 만남은 지어낸 것입니다.",
+    "The novel gives 31° 15′ N, 136° 42′ E. The sea is real, the encounter invented.",
+    "小説に書かれた北緯31度15分、東経136度42分です。海は実在し、出会いは創作です。",
+    "小說寫明為北緯31度15分、東經136度42分。海域真實，相遇則是虛構。",
+    "小说写明为北纬31度15分、东经136度42分。海域真实，相遇则是虚构。"
+   ],
+   "country": "XZ",
+   "h": "specials/20000-leagues-3d.html",
+   "m": "nautilus"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-vanikoro",
+   "lat": -11.65,
+   "lon": 166.9,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/vanikoro",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 바니코로섬",
+    "20,000 Leagues Under the Seas — Vanikoro",
+    "海底二万里 — バニコロ島",
+    "海底兩萬里 — 瓦尼科羅島",
+    "海底两万里 — 瓦尼科罗岛"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "솔로몬 제도의 실제 섬입니다. 1788년에 사라진 라페루즈 탐험대의 배가 이 산호초에서 발견되었습니다.",
+    "A real island in the Solomons. The ships of La Pérouse, lost in 1788, were found on its reefs.",
+    "ソロモン諸島の実在の島です。1788年に消息を絶ったラペルーズ隊の船が、この珊瑚礁で見つかりました。",
+    "所羅門群島的真實島嶼。1788年失蹤的拉彼魯茲探險隊船隻，就在這片珊瑚礁被發現。",
+    "所罗门群岛的真实岛屿。1788年失踪的拉彼鲁兹探险队船只，就在这片珊瑚礁被发现。"
+   ],
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-torres",
+   "lat": -10.5,
+   "lon": 142.2,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/torres",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 토러스 해협",
+    "20,000 Leagues Under the Seas — Torres Strait",
+    "海底二万里 — トレス海峡",
+    "海底兩萬里 — 托雷斯海峽",
+    "海底两万里 — 托雷斯海峡"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "오스트레일리아와 뉴기니 사이의 실제 해협입니다. 얕은 암초가 많아 지금도 항해가 까다롭습니다.",
+    "The real strait between Australia and New Guinea. Its shallow reefs still make for difficult sailing.",
+    "オーストラリアとニューギニアの間の実在の海峡です。浅い岩礁が多く、今も航海の難所です。",
+    "澳洲與新幾內亞之間的真實海峽。淺礁密布，至今仍不易航行。",
+    "澳大利亚与新几内亚之间的真实海峡。浅礁密布，至今仍不易航行。"
+   ],
+   "country": "XZ",
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-coral",
+   "lat": -15,
+   "lon": 105,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/coral",
+   "certainty": "inferred",
+   "t": [
+    "해저 2만 리 — 산호의 왕국",
+    "20,000 Leagues Under the Seas — The Coral Realm",
+    "海底二万里 — 珊瑚の王国",
+    "海底兩萬里 — 珊瑚王國",
+    "海底两万里 — 珊瑚王国"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "소설이 하루 전날의 위치로 적은 남위 15도, 동경 105도입니다. 산호 숲 자체는 지어낸 것입니다.",
+    "The novel gives 15° S, 105° E for the day before. The coral forest itself is invented.",
+    "小説が前日の位置として記す南緯15度、東経105度です。珊瑚の森そのものは創作です。",
+    "小說記載前一天的位置為南緯15度、東經105度。珊瑚森林本身則是虛構。",
+    "小说记载前一天的位置为南纬15度、东经105度。珊瑚森林本身则是虚构。"
+   ],
+   "country": "XZ",
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-mannar",
+   "lat": 9.0,
+   "lon": 79.5,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/mannar",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 마나르만",
+    "20,000 Leagues Under the Seas — Gulf of Mannar",
+    "海底二万里 — マンナール湾",
+    "海底兩萬里 — 馬納爾灣",
+    "海底两万里 — 马纳尔湾"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "인도와 스리랑카 사이의 실제 만입니다. 오랫동안 진주잡이로 이름났습니다.",
+    "A real gulf between India and Sri Lanka, long known for its pearl fisheries.",
+    "インドとスリランカの間の実在の湾です。長く真珠採りで知られました。",
+    "印度與斯里蘭卡之間的真實海灣，長久以採珠聞名。",
+    "印度与斯里兰卡之间的真实海湾，长久以采珠闻名。"
+   ],
+   "country": "XZ",
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-vigo",
+   "lat": 42.26,
+   "lon": -8.7,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/vigo",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 비고만",
+    "20,000 Leagues Under the Seas — Vigo Bay",
+    "海底二万里 — ビーゴ湾",
+    "海底兩萬里 — 維哥灣",
+    "海底两万里 — 维哥湾"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "에스파냐 북서쪽의 실제 만입니다. 1702년 이곳에서 벌어진 해전으로 보물 선단이 가라앉았습니다.",
+    "A real bay in northwestern Spain. A treasure fleet went down here in a battle of 1702.",
+    "スペイン北西部の実在の湾です。1702年の海戦で財宝船団がここに沈みました。",
+    "西班牙西北部的真實海灣。1702年的海戰中，運寶船隊沉沒於此。",
+    "西班牙西北部的真实海湾。1702年的海战中，运宝船队沉没于此。"
+   ],
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-twenty-thousand-leagues-pole",
+   "lat": -90,
+   "lon": -50,
+   "year": 1869,
+   "source": "usn:literary-atlas#twenty-thousand-leagues/pole",
+   "certainty": "approx",
+   "t": [
+    "해저 2만 리 — 남극점",
+    "20,000 Leagues Under the Seas — The South Pole",
+    "海底二万里 — 南極点",
+    "海底兩萬里 — 南極點",
+    "海底两万里 — 南极点"
+   ],
+   "y": [
+    "1869년",
+    "1869",
+    "1869年",
+    "1869年",
+    "1869年"
+   ],
+   "p": [
+    "쥘 베른",
+    "Jules Verne",
+    "ジュール・ヴェルヌ",
+    "儒勒·凡爾納",
+    "儒勒·凡尔纳"
+   ],
+   "d": [
+    "실제로 있는 지점입니다. 다만 이곳은 두꺼운 얼음에 덮인 땅이라, 배로 다가가는 길은 소설의 상상입니다.",
+    "A real point, but it lies on land under thick ice. Reaching it by ship is the novel’s invention.",
+    "実在の地点です。ただし厚い氷に覆われた陸地なので、船で近づく道は小説の想像です。",
+    "真實存在的地點，但它位於厚冰覆蓋的陸地上，乘船抵達只是小說的想像。",
+    "真实存在的地点，但它位于厚冰覆盖的陆地上，乘船抵达只是小说的想象。"
+   ],
+   "h": "specials/20000-leagues-3d.html"
+  },
+  {
+   "id": "lit-monte-cristo-port",
+   "lat": 43.295,
+   "lon": 5.37,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/port",
+   "certainty": "approx",
+   "t": [
+    "몬테크리스토 백작 — 마르세유 구항",
+    "The Count of Monte Cristo — Old Port of Marseille",
+    "モンテ・クリスト伯 — マルセイユ旧港",
+    "基督山恩仇記 — 馬賽舊港",
+    "基督山伯爵 — 马赛旧港"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "지금도 배가 드나드는 마르세유의 옛 항구입니다.",
+    "Marseille’s old harbor, still in use today.",
+    "今も船が出入りする、マルセイユの古い港です。",
+    "至今仍有船隻進出的馬賽老港。",
+    "至今仍有船只进出的马赛老港。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-catalans",
+   "lat": 43.29,
+   "lon": 5.359,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/catalans",
+   "certainty": "approx",
+   "t": [
+    "몬테크리스토 백작 — 카탈랑 마을",
+    "The Count of Monte Cristo — Les Catalans",
+    "モンテ・クリスト伯 — カタラン村",
+    "基督山恩仇記 — 加泰隆村",
+    "基督山伯爵 — 加泰隆村"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "마르세유 바닷가의 실제 동네입니다. 지금은 카탈랑 해변으로 이름이 남았습니다.",
+    "A real quarter on the Marseille shore. The name survives in the Catalans beach.",
+    "マルセイユの海辺に実在する地区です。今もカタラン海岸に名が残ります。",
+    "馬賽海邊的真實地區，如今名稱仍留在加泰隆海灘。",
+    "马赛海边的真实地区，如今名称仍留在加泰隆海滩。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-chateau",
+   "lat": 43.2797,
+   "lon": 5.3256,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/chateau",
+   "certainty": "approx",
+   "t": [
+    "몬테크리스토 백작 — 샤토 디프",
+    "The Count of Monte Cristo — Château d’If",
+    "モンテ・クリスト伯 — シャトー・ディフ",
+    "基督山恩仇記 — 伊夫堡",
+    "基督山伯爵 — 伊夫堡"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "마르세유 앞바다의 작은 섬에 선 실제 요새입니다. 감옥으로 쓰였고 지금은 누구나 찾아갈 수 있습니다.",
+    "A real fortress on an islet off Marseille. Once a prison, it is open to visitors today.",
+    "マルセイユ沖の小島に立つ実在の要塞です。かつては監獄で、今は見学できます。",
+    "馬賽外海小島上的真實要塞。曾是監獄，如今開放參觀。",
+    "马赛外海小岛上的真实要塞。曾是监狱，如今开放参观。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-cave",
+   "lat": 42.333,
+   "lon": 10.31,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/cave",
+   "certainty": "inferred",
+   "t": [
+    "몬테크리스토 백작 — 몬테크리스토섬의 동굴",
+    "The Count of Monte Cristo — Cave on Monte Cristo",
+    "モンテ・クリスト伯 — モンテクリスト島の洞窟",
+    "基督山恩仇記 — 基督山島的洞窟",
+    "基督山伯爵 — 基督山岛的洞窟"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "섬은 엘바섬 남쪽에 실제로 있습니다. 동굴은 소설이 지어낸 곳이라 섬 안의 자리를 어림했습니다.",
+    "The island is real and lies south of Elba. The cave is invented, so its spot on the island is a guess.",
+    "島はエルバ島の南に実在します。洞窟は小説の創作なので、島の中の位置は推定です。",
+    "島嶼真實存在，位於厄爾巴島以南。洞窟出自小說虛構，島上的位置為推估。",
+    "岛屿真实存在，位于厄尔巴岛以南。洞窟出自小说虚构，岛上的位置为推估。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-popolo",
+   "lat": 41.9109,
+   "lon": 12.4763,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/popolo",
+   "certainty": "approx",
+   "t": [
+    "몬테크리스토 백작 — 로마 포폴로 광장",
+    "The Count of Monte Cristo — Piazza del Popolo, Rome",
+    "モンテ・クリスト伯 — ローマのポポロ広場",
+    "基督山恩仇記 — 羅馬人民廣場",
+    "基督山伯爵 — 罗马人民广场"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "로마 북쪽 문 안의 실제 광장입니다. 카니발 행렬이 지나는 코르소 거리가 여기서 시작됩니다.",
+    "A real square inside Rome’s northern gate, where the Corso, the carnival street, begins.",
+    "ローマの北門の内側にある実在の広場です。カーニバルの行列が通るコルソ通りはここから始まります。",
+    "羅馬北門內的真實廣場，狂歡節隊伍行經的科爾索大道由此開始。",
+    "罗马北门内的真实广场，狂欢节队伍行经的科尔索大道由此开始。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-catacomb",
+   "lat": 41.8558,
+   "lon": 12.5158,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/catacomb",
+   "certainty": "approx",
+   "t": [
+    "몬테크리스토 백작 — 성 세바스티아노 카타콤",
+    "The Count of Monte Cristo — Catacombs of San Sebastiano",
+    "モンテ・クリスト伯 — アッピア街道のカタコンベ",
+    "基督山恩仇記 — 聖塞巴斯蒂亞諾地下墓穴",
+    "基督山伯爵 — 圣塞巴斯蒂亚诺地下墓穴"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "아피아 가도 옆의 실제 지하 묘지입니다.",
+    "Real catacombs beside the Appian Way.",
+    "サン・セバスティアーノのカタコンベです。アッピア街道沿いに実在します。",
+    "亞壁古道旁的真實地下墓地。",
+    "亚壁古道旁的真实地下墓地。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-helder",
+   "lat": 48.8718,
+   "lon": 2.3345,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/helder",
+   "certainty": "inferred",
+   "t": [
+    "몬테크리스토 백작 — 엘데르 거리의 집",
+    "The Count of Monte Cristo — House in the Rue du Helder",
+    "モンテ・クリスト伯 — エルデール通りの家",
+    "基督山恩仇記 — 埃爾代路的宅邸",
+    "基督山伯爵 — 埃尔代路的宅邸"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "거리는 파리에 실제로 있습니다. 27번지의 집은 소설이 지어낸 곳입니다.",
+    "The street is real and still in Paris. The house at No. 27 belongs to the novel.",
+    "通りはパリに実在します。27番地の家は小説の創作です。",
+    "這條街真實存在於巴黎，27號的宅邸則出自小說。",
+    "这条街真实存在于巴黎，27号的宅邸则出自小说。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-auteuil",
+   "lat": 48.847,
+   "lon": 2.267,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/auteuil",
+   "certainty": "inferred",
+   "t": [
+    "몬테크리스토 백작 — 오퇴유의 집",
+    "The Count of Monte Cristo — The House at Auteuil",
+    "モンテ・クリスト伯 — オートゥイユの家",
+    "基督山恩仇記 — 奧特伊的房屋",
+    "基督山伯爵 — 奥特伊的房屋"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "당시 파리 바깥의 마을이던 실제 지역입니다. 집의 자리는 어림했습니다.",
+    "A real district, then a village outside Paris. The site of the house is a guess.",
+    "当時はパリの外の村だった実在の地区です。家の位置は推定です。",
+    "當時是巴黎城外的村莊，地區真實存在，房屋位置則為推估。",
+    "当时是巴黎城外的村庄，地区真实存在，房屋位置则为推估。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-opera",
+   "lat": 48.8727,
+   "lon": 2.3397,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/opera",
+   "certainty": "inferred",
+   "t": [
+    "몬테크리스토 백작 — 르 펠르티에 거리의 오페라 극장",
+    "The Count of Monte Cristo — Opera, Rue Le Peletier",
+    "モンテ・クリスト伯 — ル・ペルティエのオペラ座",
+    "基督山恩仇記 — 勒佩勒捷路的歌劇院",
+    "基督山伯爵 — 勒佩勒捷路的歌剧院"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "이야기의 무렵 오페라 극장은 이 거리에 있었고 1873년에 불탔습니다. 지금의 오페라 가르니에는 그 뒤에 문을 열었습니다.",
+    "In those years the Opera stood in this street; it burned in 1873. Today’s Palais Garnier opened later.",
+    "物語の頃のオペラ座はこの通りにあり、1873年に焼失しました。今のガルニエ宮はその後の建物です。",
+    "故事的年代，歌劇院位於這條街上，1873年焚毀。今日的加尼葉歌劇院是後來才啟用的。",
+    "故事的年代，歌剧院位于这条街上，1873年焚毁。今日的加尼叶歌剧院是后来才启用的。"
+   ]
+  },
+  {
+   "id": "lit-monte-cristo-tower",
+   "lat": 48.64,
+   "lon": 2.272,
+   "year": 1844,
+   "source": "usn:literary-atlas#monte-cristo/tower",
+   "certainty": "inferred",
+   "t": [
+    "몬테크리스토 백작 — 몽레리 탑의 전신소",
+    "The Count of Monte Cristo — Telegraph at Montlhéry",
+    "モンテ・クリスト伯 — モンレリ塔の信号所",
+    "基督山恩仇記 — 蒙萊里塔的信號站",
+    "基督山伯爵 — 蒙莱里塔的信号站"
+   ],
+   "y": [
+    "1844년",
+    "1844",
+    "1844年",
+    "1844年",
+    "1844年"
+   ],
+   "p": [
+    "알렉상드르 뒤마",
+    "Alexandre Dumas",
+    "アレクサンドル・デュマ",
+    "大仲馬",
+    "大仲马"
+   ],
+   "d": [
+    "몽레리 탑은 파리 남쪽 언덕에 지금도 서 있습니다. 탑지기와 정원은 소설의 장면입니다.",
+    "The tower of Montlhéry still stands on its hill south of Paris. Its keeper and garden belong to the novel.",
+    "モンレリの塔はパリ南方の丘に今も立っています。塔の番人と庭は小説の場面です。",
+    "蒙萊里塔至今仍矗立在巴黎以南的山丘上。看守人與花園則是小說的場景。",
+    "蒙莱里塔至今仍矗立在巴黎以南的山丘上。看守人与花园则是小说的场景。"
+   ]
+  }
+ ]
+}
