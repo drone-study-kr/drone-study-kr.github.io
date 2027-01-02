@@ -2650,90 +2650,6 @@ html:is([data-lang="zh-TW"],[data-lang="zh-CN"]) nav.gnav.subtabs{ --gnav-fs:12.
   html:is([data-lang="zh-TW"],[data-lang="zh-CN"]) nav.gnav.subtabs{ --gnav-fs:14.4px; }
 }
 
-/* ② 대항해시대 히어로 스포트라이트 (354px 모바일 · 760px 데스크톱) */
-html section.astra-hero{
-  position:relative; width:100%; max-width:760px; margin:14px auto 0; border-radius:22px; overflow:hidden;
-  background:#0C1B31; border:1px solid rgba(244,201,93,.22);
-  box-shadow:0 18px 36px rgba(14,30,54,.22), 0 2px 6px rgba(14,30,54,.10);
-  isolation:isolate; text-align:left;
-}
-html section.astra-hero[hidden]{ display:none !important; }
-html .astra-hero .hero-media{ position:relative; height:186px; background:#07101E; overflow:hidden; }
-html .astra-hero .hero-media img,
-html .astra-hero .hero-media video{
-  display:block; position:absolute; inset:0; width:100%; height:100%;
-  object-fit:cover; object-position:center 20%; border:0;
-  filter:brightness(1.18) contrast(1.06) saturate(1.14);
-}
-html .astra-hero .hero-media img{ z-index:0; }
-html .astra-hero .hero-media video{ z-index:1; }
-html .astra-hero .hero-media.hero-vid-fail video{ display:none !important; }
-html .astra-hero .hero-media::after{
-  content:""; position:absolute; inset:0; z-index:2; pointer-events:none;
-  background:linear-gradient(180deg, rgba(12,27,49,0) 0%, rgba(12,27,49,0) 58%, rgba(12,27,49,.14) 69%, rgba(12,27,49,.46) 81%, rgba(12,27,49,.86) 93%, #0C1B31 100%);
-}
-@media (prefers-reduced-motion: reduce){
-  html .astra-hero .hero-media video{ display:none !important; }
-}
-/* 2026-12-29 2차: 히어로 전용 1600 황금 뱃길 클립은 글자 0개(연도·자막·도시명·워터마크 없음) → 자막 밴드를 잘라내던
-   확대 크롭(scale 1.5 / 1.12) 제거, 자연스러운 object-fit:cover · object-position:center 20% 그대로 사용 */
-@media (max-width:600px){
-  html .astra-hero .hero-media::after{
-    background:linear-gradient(180deg, rgba(12,27,49,0) 0%, rgba(12,27,49,0) 54%, rgba(12,27,49,.20) 66%, rgba(12,27,49,.60) 78%, rgba(12,27,49,.93) 90%, #0C1B31 100%);
-  }
-}
-html .astra-hero .hero-badge{
-  position:absolute; top:13px; left:13px; z-index:3; display:inline-flex; align-items:center; gap:6px;
-  padding:5px 10px 5px 9px; border-radius:999px; border:1px solid rgba(244,201,93,.58);
-  background:rgba(7,18,34,.66); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
-  color:#F6D787; font-family:var(--sans); font-size:10px; font-weight:700; line-height:1.2; letter-spacing:.005em; white-space:nowrap;
-}
-html .astra-hero .hero-badge i{ flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#F4C95D; box-shadow:0 0 0 2.5px rgba(244,201,93,.22); }
-html .astra-hero .hero-body{ position:relative; z-index:2; margin-top:-26px; padding:0 16px 16px; }
-html .astra-hero .sc-h{
-  margin:0; font-family:var(--serif); font-weight:600; font-size:21.5px; line-height:1.43; letter-spacing:-.028em;
-  color:#FBF7EE; word-break:keep-all; text-wrap:balance; text-shadow:0 2px 12px rgba(4,10,20,.55);
-}
-html[data-lang="en"] .astra-hero .sc-h{ letter-spacing:-.01em; }
-html[data-lang="ja"] .astra-hero .sc-h{ letter-spacing:-.01em; word-break:normal; line-break:strict; overflow-wrap:anywhere; font-size:20px; }
-html[data-lang="zh-TW"] .astra-hero h1, html[data-lang="zh-CN"] .astra-hero .sc-h{ letter-spacing:-.01em; word-break:normal; overflow-wrap:anywhere; }
-html .astra-hero .hero-meta{
-  margin:8px 0 0; font-family:var(--sans); font-size:10.5px; font-weight:600; line-height:1.4;
-  letter-spacing:-.005em; color:rgba(228,236,247,.68); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
-}
-html .astra-hero .hero-meta b{ color:#EFD48C; font-weight:800; }
-html[data-lang="en"] .astra-hero .hero-meta{ font-size:9.8px; letter-spacing:-.015em; }
-html .astra-hero .hero-cta{ display:flex; gap:8px; margin-top:14px; }
-html .astra-hero .hero-btn{
-  height:44px; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:7px;
-  text-decoration:none; white-space:nowrap; letter-spacing:-.02em; font-family:var(--sans); cursor:pointer;
-  padding:0 10px; margin:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent;
-}
-html .astra-hero .hero-btn-primary{
-  flex:1.22; background:#F4C95D; color:#132340; font-size:13.5px; font-weight:900;
-  border:1px solid rgba(255,255,255,.30);
-  box-shadow:0 8px 20px rgba(244,201,93,.22), inset 0 1px 0 rgba(255,255,255,.5);
-}
-html .astra-hero .hero-btn-primary:active{ color:#132340; opacity:.78; }
-@media (hover:hover){ html .astra-hero .hero-btn-primary:hover{ color:#132340; text-decoration:none; filter:brightness(1.04); } }
-html .astra-hero .hero-btn-primary svg{ display:block; flex:0 0 auto; width:11px; height:13px; }
-html .astra-hero .hero-btn-ghost{
-  flex:1; border:1px solid rgba(255,255,255,.26); background:rgba(255,255,255,.045);
-  color:#F1F5FB; font-size:12.5px; font-weight:700;
-}
-html .astra-hero .hero-btn-ghost:hover{ background:rgba(255,255,255,.09); color:#FFFFFF; }
-html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
-@media (min-width:640px){
-  html .astra-hero .hero-media{ height:clamp(220px, 26vw, 300px); }
-  html .astra-hero .hero-media img{ height:100%; }
-  html .astra-hero .hero-body{ margin-top:-34px; padding:0 26px 22px; }
-  html .astra-hero .sc-h{ font-size:clamp(24px, 2.6vw, 34px); line-height:1.35; }
-  html .astra-hero .hero-meta{ font-size:12.5px; margin-top:10px; }
-  html .astra-hero .hero-badge{ top:16px; left:16px; font-size:11px; padding:6px 12px 6px 11px; }
-  html .astra-hero .hero-cta{ max-width:460px; margin-top:18px; }
-  html .astra-hero .hero-btn{ height:46px; }
-}
-
 /* ③ 라이브러리 헤더 (plainbar → mockup lib-head: LIBRARY eyebrow + 제목 + 편수 칩) */
 html .plainbar{ display:block; margin-top:20px; padding:0 0 9px; border-bottom:0; }
 html .plainbar .pb-top{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
@@ -3115,12 +3031,10 @@ html[data-theme="dark"] body .card.acc.c34[data-bm="bible-map"] .c34-thumb > img
   html body #panel-economy .cards.acc{
     grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:14px; row-gap:8px; max-width:100%;
   }
-  html body section.astra-hero{ max-width:100%; }
   html body .subpanel > .plainbar, html body .panel > .plainbar,
   html body .panel > .sech, html body .subpanel > .sech{ max-width:100%; }
   html body .fempty{ max-width:100%; }
   html body .subtabs{ max-width:100%; }
-  html body .astra-hero .hero-media{ height:clamp(220px, 24vw, 300px); }
   html body .cards.acc > .ad-slot{ grid-column:1 / -1; }
   /* 연표를 펼친 카드가 있으면 옆 카드를 늘리지 않고, 다음 카드들이 옆 빈칸을 채운다 (줄 수는 맨 아래 스크립트가 계산) */
   html body .cards.acc:has(> .card.acc.c34 > .card-detail:not([hidden])){ align-items:start !important; grid-auto-flow:row dense; }
@@ -3258,21 +3172,6 @@ html[data-lang="ko"]:not([data-theme="navy"]) body .card.acc.c34 .c34-sub{ margi
 html .plainbar .pb-actions{ margin-right:6px; }
 /* 하단 바는 정확히 repeat(3, 1fr) = 1:1:1 정삼등분 유지 */
 html[data-lang="ko"] body .card.acc.c34 .c34-sub{ grid-template-columns:minmax(0,1fr) repeat(3, var(--rc-ko-u))!important; }
-
-/* ② 히어로 CTA 두 버튼 1:1 (반반) · radius 12px */
-html .astra-hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-html .astra-hero .hero-btn{ border-radius:8px; min-width:0; padding:0 8px; gap:6px; }
-html .astra-hero .hero-btn-primary, html .astra-hero .hero-btn-ghost{ flex:none; width:100%; min-width:0; }
-html .astra-hero .hero-btn > span{ min-width:0; }
-html[data-lang="en"] .astra-hero .hero-btn-primary{ font-size:12.5px; letter-spacing:-.025em; }
-html[data-lang="en"] .astra-hero .hero-btn-ghost{ font-size:12px; }
-@media (max-width:380px){
-  html .astra-hero .hero-btn{ padding:0 6px; gap:5px; }
-  html .astra-hero .hero-btn-primary{ font-size:12.5px; }
-  html .astra-hero .hero-btn-ghost{ font-size:11.5px; }
-  html[data-lang="en"] .astra-hero .hero-btn-primary{ font-size:11.5px; letter-spacing:-.03em; }
-  html[data-lang="en"] .astra-hero .hero-btn-ghost{ font-size:11px; }
-}
 
 /* ③ 대항해시대 --clean 60초 미리보기 · 5개국어 실시간 자막 오버레이 (딥네이비 반투명 필 · 최대 2줄 · pointer-events:none) */
 .usn-vsub{
@@ -3915,94 +3814,66 @@ html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock .vid-play{ opa
 @media (prefers-reduced-motion:reduce){ .yt-tip{ transition:none; } }
 </style>
 <style id="usan-hero-show">
-/* 2026-12-31: 메인 히어로 추천 쇼케이스 — 5편 · 6초마다 전환 · 실시간 3D 지구본 1개가 편마다 중심을 옮긴다 */
-html section.astra-hero{ touch-action:pan-y; -webkit-user-select:none; user-select:none; }
-html .astra-hero .hero-media canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none; }
-html .astra-hero .sc-gl{ z-index:0; opacity:0; transition:opacity .6s ease; }
-html .astra-hero .sc-ov{ z-index:1; opacity:0; transition:opacity .6s ease; }
-html .astra-hero.sc-ready .sc-gl, html .astra-hero.sc-ready .sc-ov{ opacity:1; }
-html .astra-hero.sc-flat .sc-gl, html .astra-hero.sc-flat .sc-ov{ display:none; }
-html .astra-hero .hero-media img.sc-flatimg{ z-index:0; opacity:0; transition:opacity .7s ease; object-position:center; }
-html .astra-hero .hero-media img.sc-flatimg.on{ opacity:1; }
+/* 2027-01-02: 홈 히어로 = One Earth 한 장. 지구본이 카드 전체의 배경이고 글과 단추는 맨 아래에 붙는다.
+   히어로의 모양은 이 블록 한 곳에서만 정한다(움직임과 글은 usan-hero-show-js).
+   높이 --sc-h 는 One Earth 이전 홈 히어로와 같다: 폰 315 · 640px부터 360 · 1024 에서 388 · 1440 에서 461 · 눕힌 휴대폰 236px. 지구본은 스크립트가 이 높이에 맞춰 줄인다
+   모서리: 네 귀퉁이 모두 --sc-r 하나. 테두리는 border 가 아니라 맨 위에 얹는 안쪽 선(::after)이라 어느 변도 두께가 다르지 않고, 아래에 붙는 띠나 게이지를 두지 않는다 */
+html section.astra-hero{
+  --sc-r:22px; --sc-h:315px;
+  position:relative; width:100%; max-width:760px; height:var(--sc-h); margin:14px auto 0; box-sizing:border-box; border:0; border-radius:var(--sc-r); overflow:hidden; isolation:isolate;
+  background:#040811; box-shadow:0 18px 36px rgba(14,30,54,.22), 0 2px 6px rgba(14,30,54,.10);
+  text-align:left; touch-action:pan-y; -webkit-user-select:none; user-select:none;
+}
+html section.astra-hero[hidden]{ display:none !important; }
+html section.astra-hero::after{ content:""; position:absolute; inset:0; z-index:5; border-radius:inherit; box-shadow:inset 0 0 0 1px rgba(226,205,160,.26); pointer-events:none; }
+html .astra-hero .hero-media{ position:absolute; inset:0; overflow:hidden; border-radius:inherit; background:#0B0E18; }
+html .astra-hero .hero-media canvas{ position:absolute; inset:0; width:100%; height:100%; display:block; opacity:0; transition:opacity .7s ease; pointer-events:none; }
+html .astra-hero.sc-ready .hero-media canvas{ opacity:1; }
+/* 3D 를 쓸 수 없는 기기: 같은 지구의 멈춘 그림. 자리와 크기는 스크립트가 지구본과 같게 맞춘다 */
+html .astra-hero .hero-media img{ position:absolute; left:50%; top:0; width:min(100%,520px); height:auto; transform:translateX(-50%); border:0; display:block; -webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent); mask-image:radial-gradient(closest-side,#000 86%,transparent); }
+html .astra-hero .hero-media::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(4,8,17,0) 60%, rgba(4,8,17,.46) 73%, rgba(4,8,17,.66) 82%, rgba(4,8,17,.88) 100%); }
 html .astra-hero .sc-hit{ position:absolute; inset:0; z-index:3; display:block; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-drag:none; }
-html .astra-hero .hero-badge{ z-index:4; pointer-events:none; }
-html .astra-hero .hero-badge.is-new i{ display:none; }
-html .astra-hero .hero-badge b{ display:none; margin:-1px 1px -1px -3px; padding:2px 6px; border-radius:6px; background:#F4C95D; color:#132340; font-size:.96em; font-weight:900; letter-spacing:.04em; }
-html .astra-hero .hero-badge.is-new b{ display:inline-block; }
-html .astra-hero .hero-body{ z-index:4; pointer-events:none; }
-html .astra-hero .hero-body .hero-cta{ pointer-events:auto; }
-/* 다섯 편의 글을 한 칸에 겹쳐 두어 전환할 때 높이가 변하지 않는다 */
-html .astra-hero .sc-txts{ display:grid; }
-html .astra-hero .sc-txt{ grid-area:1 / 1; align-self:end; min-width:0; opacity:0; visibility:hidden; transform:translateY(6px); transition:opacity .16s linear, transform .16s linear, visibility 0s linear .16s; }
-/* 앞 제목이 .16s 안에 완전히 사라진 뒤에만 다음 제목이 나온다(지연 = 앞 제목이 사라지는 시간). 두 값을 다르게 두면 제목이 겹쳐 보인다 */
-html .astra-hero .sc-txt.on{ opacity:1; visibility:visible; transform:none; transition:opacity .45s ease .16s, transform .45s ease .16s, visibility 0s linear .16s; }
-html .astra-hero .sc-h, html .astra-hero .sc-k{ display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
-html .astra-hero .sc-h{ font-family:var(--sans); font-weight:800; font-size:25px; line-height:1.3; }
-html[data-lang="ja"] .astra-hero .sc-h{ font-size:24px; }
-html .astra-hero .sc-k{ margin:5px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.42; letter-spacing:-.015em; color:rgba(240,245,252,.90); word-break:keep-all; text-wrap:balance; text-shadow:0 1px 8px rgba(4,10,20,.6); }
-html[data-lang="ja"] .astra-hero .sc-k, html[data-lang^="zh"] .astra-hero .sc-k{ word-break:normal; overflow-wrap:anywhere; letter-spacing:0; }
-html[data-lang="en"] .astra-hero .sc-k{ font-size:13.5px; }
-@media (min-width:640px){
-  html .astra-hero .sc-h, html[data-lang="ja"] .astra-hero .sc-h{ font-size:clamp(26px, 2.7vw, 38px); }
-  html .astra-hero .sc-k, html[data-lang="en"] .astra-hero .sc-k{ font-size:clamp(15px, 1.35vw, 19px); margin-top:6px; }
+html .astra-hero .hero-body{ position:absolute; left:0; right:0; bottom:0; z-index:4; padding:0 16px 14px; box-sizing:border-box; pointer-events:none; }
+html .astra-hero .sc-h{ margin:0; font-family:var(--sans); font-weight:800; font-size:27px; line-height:1.15; letter-spacing:-.015em; color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.85), 0 2px 14px rgba(3,8,17,.8); }
+html .astra-hero .sc-k{ margin:3px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.4; letter-spacing:-.02em; color:#F1E6CB; word-break:keep-all; text-wrap:balance; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 9px rgba(3,8,17,.85); }
+html:is([data-lang="ja"],[data-lang^="zh"]) .astra-hero .sc-k{ word-break:normal; line-break:strict; letter-spacing:0; }
+html .astra-hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; pointer-events:auto; }
+html .astra-hero .hero-btn{
+  height:44px; min-width:0; margin:0; padding:0 10px; box-sizing:border-box; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:7px;
+  font-family:var(--sans); font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
 }
-html .astra-hero .hero-btn-primary svg{ width:15px; height:15px; }
-html .astra-hero .hero-btn-ghost svg{ display:none; flex:0 0 auto; width:17px; height:17px; margin-right:-2px; }
-html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); color:#F6D787; font-weight:800; }
-html .astra-hero .hero-btn-ghost.is-video svg{ display:block; }
-html .astra-hero .hero-btn-ghost.is-wait{ cursor:default; border-color:rgba(255,255,255,.13); background:transparent; color:rgba(228,236,247,.62); }
-/* 카드 안쪽 자르기 상자: 지구본·글·버튼·게이지가 모두 이 안에 있다. clip-path 를 카드(section)에 직접 걸면 카드 그림자까지 잘리므로 한 겹 안에 둔다.
-   반경 = 카드 반경 − 테두리 1px (아래 테두리는 0 이라 세로 반경은 그대로) */
-html section.astra-hero{ --sc-r:22px; border-radius:var(--sc-r);
-  --sc-ri:calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) / calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) var(--sc-r) var(--sc-r); }
-html .astra-hero .sc-card{ position:relative; overflow:hidden; isolation:isolate; border-radius:var(--sc-ri); clip-path:inset(0 round var(--sc-ri)); }
-/* 6초 게이지: 채움(#heroBar)은 transform:scaleX 로만 늘어난다.
-   왼쪽 모서리 곡선은 따로 둔 조각(.sc-cap)이 불투명도로만 나타나고, 채움은 곡선이 끝나는 지점부터 시작한다
-   → scaleX 로 눌려도, 일부 안드로이드 크롬에서 부모의 모서리 자르기가 풀려도 카드 곡선 밖으로 나올 수 없다. 채움을 left:0 부터 시작시키지 말 것 */
-html .astra-hero .sc-bar, html .astra-hero .sc-bar i{ position:absolute; left:0; right:0; bottom:0; height:var(--sc-r); border-radius:0 0 calc(var(--sc-r) - 1px) calc(var(--sc-r) - 1px) / 0 0 var(--sc-r) var(--sc-r); background-position:0 100%; background-size:100% 3px; background-repeat:no-repeat; pointer-events:none; }
-html .astra-hero .sc-bar{ z-index:5; background-image:linear-gradient(rgba(244,201,93,.16),rgba(244,201,93,.16)); }
-html .astra-hero .sc-bar i{ display:block; opacity:0; }
-html .astra-hero .sc-bar .sc-cap{ right:auto; width:calc(var(--sc-r) + 1px); border-bottom-right-radius:0; background-image:linear-gradient(#C9973A,#C9973A); will-change:opacity; }
-html .astra-hero .sc-bar #heroBar{ left:var(--sc-r); border-bottom-left-radius:0; background-image:linear-gradient(90deg,#C9973A,#F4C95D 70%,#FFE7A6); transform:scaleX(0); transform-origin:0 50%; will-change:transform,opacity; }
-/* 6초 게이지는 카드 맨 아래에 붙인다(아래 테두리 1px 대신 게이지가 바닥선) · 버튼 아래는 좁게 */
-html section.astra-hero{ border-bottom-width:0; }
-html .astra-hero .hero-body{ padding-bottom:16px; }
-@media (min-width:640px){
-  html .astra-hero .hero-body{ padding-bottom:20px; }
+html .astra-hero .hero-btn-primary{ background:#F4C95D; color:#132340; border:1px solid rgba(255,255,255,.30); box-shadow:inset 0 1px 0 rgba(255,255,255,.5); }
+html .astra-hero .hero-btn-ghost{ background:rgba(11,21,37,.55); color:#F6F1E4; border:1px solid rgba(255,255,255,.30); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+html .astra-hero .hero-btn svg{ display:block; flex:0 0 auto; width:16px; height:16px; }
+/* 금색 단추 위에서는 샴페인 선이 묻히므로 네이비 원형 배지에 담는다(assets/usn-globe.js) */
+html .astra-hero .hero-btn-primary svg.ug-badge{ width:26px; height:26px; margin-left:-3px; padding:2px; box-sizing:border-box; border-radius:50%; background-color:#132340; }
+html .astra-hero .hero-btn:active{ opacity:.78; }
+html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-offset:2px; }
+@media (hover:hover){
+  html .astra-hero .hero-btn-primary:hover{ color:#132340; text-decoration:none; filter:brightness(1.04); }
+  html .astra-hero .hero-btn-ghost:hover{ background:rgba(24,40,66,.66); }
 }
-/* 2026-12-31: 지구본 전체 노출 — 캔버스를 카드 전체에 깔고 글·버튼은 그 위에 반투명으로 얹는다.
-   --sc-top = 예전 그림 높이 − 겹침(26 / 34px) → 카드 높이는 그대로 */
-html section.astra-hero{ --sc-top:160px; }
-html body .astra-hero .hero-media{ position:absolute; inset:0; height:100%; border-radius:inherit; }
-html .astra-hero .hero-body{ margin-top:var(--sc-top); }
-@media (min-width:640px){ html section.astra-hero{ --sc-top:calc(clamp(220px, 26vw, 300px) - 34px); } }
-@media (min-width:900px){ html section.astra-hero{ --sc-top:calc(clamp(220px, 24vw, 300px) - 34px); } }
-/* 불투명 네이비 그라데이션은 3D 를 못 쓰는 기기(평면 그림)에만 남기고, 지구본 위에는 아주 옅은 막만 */
-html .astra-hero .hero-media::after{ background:linear-gradient(180deg, rgba(12,27,49,0) 30%, rgba(12,27,49,.55) 52%, rgba(12,27,49,.86) 74%, #0C1B31 100%); }
-html body .astra-hero.sc-ready:not(.sc-flat) .hero-media::after{ background:linear-gradient(180deg, rgba(7,16,30,0) 42%, rgba(7,16,30,.26) 60%, rgba(7,16,30,.26) 76%, rgba(7,16,30,0) 90%); }
-html .astra-hero .sc-h{ color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.85), 0 2px 12px rgba(3,8,17,.75); }
-html .astra-hero .sc-k{ color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 9px rgba(3,8,17,.85); }
-html .astra-hero .hero-meta{ color:rgba(240,245,252,.94); text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 8px rgba(3,8,17,.9); }
-html .astra-hero .hero-meta b{ color:#FFDC82; }
-html .astra-hero .hero-btn-ghost, html .astra-hero .hero-btn-ghost.is-wait{ background:rgba(11,21,37,.45); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); border-color:rgba(255,255,255,.28); }
-html .astra-hero .hero-btn-ghost.is-wait{ color:rgba(240,245,252,.88); }
-html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); }
-html .astra-hero .hero-btn-ghost:not(.is-wait):hover{ background:rgba(24,40,66,.55); }
-/* 가로로 눕힌 휴대폰: 글은 왼쪽, 지구본은 오른쪽 — 버튼까지 한 화면에 들어온다 */
+/* 넓은 화면: 글은 왼쪽 아래, 지구본은 오른쪽에 통째로 */
+@media (min-width:640px){
+  html section.astra-hero{ --sc-h:360px; }
+  html .astra-hero .hero-media::after{ background:linear-gradient(90deg, rgba(4,8,17,.72) 0%, rgba(4,8,17,.40) 30%, rgba(4,8,17,0) 52%); }
+  html .astra-hero .hero-media img{ left:64%; height:100%; width:auto; }
+  html .astra-hero .hero-body{ padding:0 26px 26px; }
+  html .astra-hero .sc-h{ font-size:clamp(34px,3.4vw,48px); }
+  html .astra-hero .sc-k{ font-size:clamp(15px,1.35vw,19px); margin-top:7px; max-width:42%; }
+  html .astra-hero .hero-cta{ width:292px; margin-top:18px; }
+}
+@media (min-width:900px){ html section.astra-hero{ max-width:100%; --sc-h:clamp(360px,calc(24.4vw + 138px),461px); } }
+/* 가로로 눕힌 휴대폰: 카드 전체가 한 화면에 들어온다 */
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px){
-  html body section.astra-hero{ margin-top:10px; display:flex; min-height:236px; }
-  html body .astra-hero .sc-card{ flex:1 1 auto; min-width:0; display:flex; align-items:flex-end; }
-  html body .astra-hero .hero-media::after{ background:linear-gradient(90deg,#0C1B31 0%,rgba(12,27,49,.94) 26%,rgba(12,27,49,.40) 48%,rgba(12,27,49,0) 64%); }
-  html body .astra-hero .hero-body{ width:54%; margin-top:0; padding:48px 0 14px 22px; box-sizing:border-box; }
-  html body .astra-hero .sc-h{ font-size:24px; }
-  html body .astra-hero .sc-k{ font-size:14px; margin-top:3px; }
-  html body .astra-hero .hero-meta{ margin-top:6px; }
-  html body .astra-hero .hero-cta{ margin-top:12px; }
-  html body .astra-hero .hero-btn{ height:42px; }
+  html section.astra-hero{ --sc-h:236px; margin-top:10px; }
+  html .astra-hero .hero-media img{ left:74%; }
+  html .astra-hero .hero-body{ padding:0 22px 18px; }
+  html .astra-hero .sc-h{ font-size:30px; }
+  html .astra-hero .sc-k{ font-size:14px; margin-top:4px; }
+  html .astra-hero .hero-cta{ width:264px; margin-top:14px; }
 }
-@media (prefers-reduced-motion:reduce){
-  html .astra-hero .sc-txt, html .astra-hero .sc-txt.on, html .astra-hero .sc-gl, html .astra-hero .sc-ov{ transition:none; transform:none; }
-}
+@media (prefers-reduced-motion:reduce){ html .astra-hero .hero-media canvas{ transition:none; } }
 </style>
 <style id="usan-cat-featured">
 /* 2026-12-31: 카테고리 탭(세계사·전쟁사·종교·문명·경제사·과학·우주) 전용 에디터 추천 슬림 카드 — 높이 180px(폰) · 190px(태블릿·PC) 고정
@@ -4164,7 +4035,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 }
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
-<link rel="preload" as="image" href="./assets/hero-globe.webp?v=1" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero-one-earth-map.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=26">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-row-0101">
@@ -4437,26 +4308,20 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
 
 <main class="wrap">
 
-  <!-- ══════════ 2026-12-31 메인 히어로 추천 쇼케이스: 5편 · 6초 무한 반복 (글은 아래 usan-hero-show-js 가 언어별로 채움) ══════════ -->
-  <section class="astra-hero" id="astraHero" aria-label="에디터 추천">
-    <div class="sc-card">
+  <!-- ══════════ 2027-01-02 메인 히어로: One Earth 지구본 한 장 (글은 아래 usan-hero-show-js 가 언어별로 채움) ══════════ -->
+  <section class="astra-hero" id="astraHero" aria-label="One Earth">
     <div class="hero-media" id="heroMedia">
-      <noscript><img src="./assets/hero-discovery.jpg" width="890" height="500" alt="대항해시대 3D 지구본"></noscript>
-      <canvas class="sc-gl" id="heroGl" aria-hidden="true"></canvas>
-      <canvas class="sc-ov" id="heroOv" aria-hidden="true"></canvas>
+      <noscript><img src="./assets/hero-one-earth-still.webp?v=1" width="1000" height="1000" alt="One Earth 지구본"></noscript>
+      <canvas id="heroGl" aria-hidden="true"></canvas>
     </div>
-    <a class="sc-hit" id="heroHit" href="./exploration-map.html" tabindex="-1" aria-hidden="true" draggable="false"></a>
-    <span class="hero-badge" id="heroBadge"><i aria-hidden="true"></i><b>NEW</b><span>에디터 추천</span></span>
+    <a class="sc-hit" id="heroHit" href="./one-earth/" tabindex="-1" aria-hidden="true" draggable="false"></a>
     <div class="hero-body">
-      <div class="sc-txts" id="heroTxts">
-        <div class="sc-txt on"><h1 class="sc-h">대항해시대</h1><p class="sc-k">바다는 어떻게 세계를 하나로 묶었는가</p><p class="hero-meta"><b>1453 ~ 17세기</b> <span>· 5개국어 3D 지도</span></p></div>
-      </div>
+      <h1 class="sc-h">One Earth</h1>
+      <p class="sc-k" id="heroSub">하나의 지구, 한 번으로 끝내는 역사·문화</p>
       <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./exploration-map.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><span>3D 지도 열기</span></a>
-        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>60초 미리보기</span></button>
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./one-earth/"><svg class="ug-badge" data-usn-globe="s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>열기</span></a>
+        <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>미리보기</span></button>
       </div>
-    </div>
-    <div class="sc-bar" aria-hidden="true"><i class="sc-cap" id="heroCap"></i><i id="heroBar"></i></div>
     </div>
   </section>
 
@@ -10133,8 +9998,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── ④ 실제 지도 미니 썸네일 (4:3 · assets/thumbs/*.webp) ── */
   var THUMB_BM = { 'exploration-map':1,'roman-empire-map':1,'world-civ-map':1,'history-map':1,'bible-map':1,'alexander-map':1,'crusades-map':1,'ww1-map':1,'ww2-map':1,'money-power-map':1,'mongol-empire-map':1 };
-  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/) */
-  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'cine1231', 'roman-empire-map':'cine1231', 'ww2-map':'20261231-1612', 'ww1-map':'cine1231', 'world-civ-map':'20270101-cut', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
+  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/). 2027-01-02: 2차 대전(노르망디 역광)·대항해(노을 수면)·로마(도시)·4대 문명(피라미드)을 새로 그린 장면으로(이전 그림: _backup/thumbs-2027-01-02-before-cine2/) */
+  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'20270102-cine2', 'roman-empire-map':'20270102-cine2', 'ww2-map':'20270102-cine2', 'ww1-map':'cine1231', 'world-civ-map':'20270102-cine2', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
   function addThumbs(){
     var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
     for (var i=0;i<cards.length;i++){
@@ -10219,86 +10084,59 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 })();
 </script>
 <script id="usan-hero-show-js">
-/* 2026-12-31: 메인 히어로 추천 쇼케이스
-   ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 최신순으로 맨 앞에 오고 NEW 배지와 영상 보기가 켜진다
-      { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00",
-        "titles":{ "ko":"", "en":"", "ja":"", "zh-TW":"", "zh-CN":"" }, "hooks":{ "ko":"", "en":"", "ja":"", "zh-TW":"", "zh-CN":"" } }
-      titles(큰 제목) · hooks(훅 카피)는 영상 항목 → 같은 파일의 slides → 아래 M 순서로, 언어마다 따로 찾는다(빈 언어는 다음 순서의 같은 언어 글)
+/* 2027-01-02: 메인 히어로 = One Earth 지구본 한 장(편을 6초마다 넘기던 쇼케이스와 게이지는 없앴다)
+   ── 지구본: One Earth 박물관(da008c8c)의 '세계사' 색. 그림은 scripts/bake_hero_earth.py 가 굽고, 빛 · 대기 · 별은 아래 셰이더가 그린다
+   ── [열기] 와 지구본은 One Earth 박물관(OPEN)을 연다. main 에 먼저 올라간 소개 배너(정지 그림, '박물관 바로가기')를 이 한 장이 대신한다. 홈의 One Earth 입구는 여기 하나다
+   ── [미리보기] 는 대항해시대 미리보기 창(PREVIEW)을 연다
+   ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 그 편 카드의 영상 보기가 켜진다
+      { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00", "titles":{…5개국어}, "hooks":{…5개국어} }
       (선택) "status":"private" 또는 앞으로의 published → 공개 전까지 표시 안 함 · "bili" · "voice" · "audio" · "subs" 는 VM_YT 와 같은 뜻
-   ── 파일이 없거나 비어 있으면 아래 DEFAULTS 5편으로 채운다 */
+   ── M: 편마다의 제목 · 훅 카피 · 시대. 카테고리 탭 추천 카드(usan-cat-featured-js)가 W.__heroCopy 로 읽는다 */
 (function(){
   'use strict';
-  var D = document, W = window, PI = Math.PI, RAD = PI / 180;
+  var D = document, W = window, RAD = Math.PI / 180;
   var hero = D.getElementById('astraHero'), media = D.getElementById('heroMedia');
   if (!hero || !media) return;
   var $ = function(id){ return D.getElementById(id); };
-  var glc = $('heroGl'), ovc = $('heroOv'), hit = $('heroHit'), badge = $('heroBadge'), txts = $('heroTxts'),
-      start = $('heroStart'), video = $('heroPreview'), bar = $('heroBar'), cap = $('heroCap');
+  var glc = $('heroGl'), hit = $('heroHit'), sub = $('heroSub'), start = $('heroStart'), video = $('heroPreview');
   var LANGS = ['ko','en','ja','zh-TW','zh-CN'];
   function li(){ var i = LANGS.indexOf(D.documentElement.getAttribute('data-lang')); return i < 0 ? 0 : i; }
 
-  var HOLD = 6, MAX = 5, FADE = .7, TURN = 1.7, NEW_DAYS = 30;
-  var DEFAULTS = ['exploration-map','roman-empire-map','ww2-map','world-civ-map','money-power-map'];
+  var OPEN = './one-earth/', PREVIEW = 'exploration-map';
   var UI = {
-    open:  ['3D 지도 열기','Open 3D Map','3D地図を開く','開啟 3D 地圖','打开 3D 地图'],
-    video: ['영상 보기','Watch Video','動画を見る','觀看影片','观看视频'],
-    pre:   ['60초 미리보기','60s Preview','60秒プレビュー','60秒預覽','60秒预览'],
-    wait:  ['영상 준비 중','Video coming soon','動画準備中','影片準備中','视频准备中'],
-    pick:  ['에디터 추천','Editor’s Pick','編集者おすすめ','編輯推薦','编辑推荐'],
-    fresh: ['새 영상','New video','新着動画','最新影片','最新视频'],
-    meta:  ['5개국어 3D 지도','3D map in 5 languages','5言語の3D地図','5種語言 3D 地圖','5种语言 3D 地图']
+    sub:  ['하나의 지구, 한 번으로 끝내는 역사·문화','One planet, all its history and culture in one go','ひとつの地球、これひとつで歴史と文化','一個地球，一次看懂歷史與文化','一个地球，一次看懂历史与文化'],
+    open: ['열기','Open','開く','開啟','打开'],
+    pre:  ['미리보기','Preview','プレビュー','預覽','预览']
   };
-  var ROME = [[346,357,338,353,329,354,323,348,329,346,341,350],[236,356,236,352,248,349,263,352],[412,412,422,413,438,407,428,416,416,416],[95,430,86,424,86,419,92,412,86,408,82,410,83,390,96,392,98,406,92,412,96,422],[-92,431,-88,425,-89,399,-95,388,-88,383,-90,370,-69,372,-58,358,-67,342,-92,326,-98,314,-97,301,-110,288,-110,240,117,240,113,244,102,246,94,261,99,267,98,292,94,302,102,308,102,315,115,324,115,332,110,338,104,337,101,340,111,352,105,360,112,368,111,371,103,368,96,373,86,369,63,371,62,368,55,367,28,368,-8,358,-18,351,-30,354,-47,352,-53,357,-53,362,-43,368,-21,368,-17,374,-8,376,-6,382,2,387,-3,393,-2,398,10,411,31,418,31,430,41,436,62,431,88,444,102,438,105,429,101,428,107,429,130,412,138,412,138,407,148,406,149,402,157,400,161,392,158,383,144,380,127,382,124,378,151,367,152,378,161,379,166,388,172,390,165,398,172,405,183,398,185,402,172,411,162,413,162,419,152,419,142,424,136,436,123,443,122,448,125,450,122,454,132,458,138,448,148,447,150,440,163,435,167,429,180,428,194,418,193,403,197,401,199,394,207,391,203,382,208,377,214,377,216,371,225,364,228,368,229,362,232,364,229,372,235,374,232,379,242,377,245,371,241,379,247,380,249,374,253,374,251,370,253,363,255,364,255,375,243,382,242,387,236,388,240,392,233,392,226,400,228,404,236,399,243,402,239,407,248,406,250,410,262,405,262,402,254,405,257,401,262,401,261,393,258,392,268,388,258,385,269,381,266,378,273,373,269,368,278,366,278,359,283,368,290,367,293,362,304,362,307,368,313,368,328,360,347,368,360,367,359,345,348,320,339,312,326,311,320,315,308,316,290,308,270,315,253,315,224,327,202,321,201,310,195,304,198,298,231,293,249,296,250,240,358,240,352,245,336,275,337,280,342,278,345,281,351,281,366,260,365,256,372,252,373,245,382,240,500,240,500,268,488,278,481,292,482,300,472,301,465,291,448,292,422,310,391,324,388,333,410,344,413,364,428,373,442,370,448,372,442,381,402,392,395,402,395,407,399,410,382,409,362,413,359,418,352,418,351,421,332,420,312,411,288,412,282,416,277,426,279,432,286,435,289,447,296,448,297,452,286,453,285,457,291,464,302,464,292,475,292,480,277,485,249,478,228,480,213,486,178,478,171,480,167,488,150,490,146,486,135,486,128,481,128,477,122,478,114,474,88,478,77,476,76,482,82,490,65,494,58,512,50,515,40,512,35,514,17,509,16,502,2,497,0,493,-18,497,-17,487,-48,485,-47,480,-26,475,-14,463,-13,439,-17,434,-78,438],[272,405,275,410,291,409,287,404],[18,527,4,530,-1,541,-12,547,-20,558,-30,549,-52,550,-49,547,-37,548,-31,541,-31,535,-46,534,-47,528,-42,529,-41,524,-52,517,-44,518,-38,516,-38,513,-57,501,-37,502,-32,508,-12,506,10,509,14,513,10,513,9,517,17,522]];
-  var RIVERS = [[332,4,328,14,321,16,323,22,313,22,314,30,320,36,315,42,318,56,305,75,302,90,305,95,315,93,323,101,321,105,326,110,328,130,322,146,326,162,336,168,340,180,336,192,331,195,314,180,308,182,305,189,303,208,314,222,329,233,329,247,325,256,328,261,320,262,308,275,307,283,313,298,304,315],[414,402,402,399,401,396,384,394,388,389,384,385,392,382,389,376,378,373,383,365,381,360,398,357,411,344,423,344,429,335,441,331,447,315,465,309,474,310,485,300],[392,384,400,384,402,378,418,378,433,361,433,354,439,341,444,340,445,332,455,325,467,325,475,309,485,300],[797,324,763,347,758,353,747,358,744,354,733,355,729,350,728,342,720,337,709,317,707,290,689,277,684,276,679,270,684,251,675,241],[962,351,973,348,980,351,985,344,990,344,993,337,1002,336,1008,339,1024,334,1022,339,1003,348,1003,358,1008,361,1031,358,1034,362,1040,361,1047,366,1043,372,1059,376,1068,390,1067,400,1078,408,1102,405,1114,400,1114,395,1105,382,1108,376,1104,370,1106,356,1102,349,1104,346,1119,351,1128,348,1147,349,1172,370,1190,378]];
-  /* n: 큰 제목 · h: 훅 카피 · y: 시대 */
-  /* c: 지구본 중심 [경도, 위도] · z: 확대 · p: 표시점 · r: 이어지는 길(경유지) · s: 1 이면 대권 곡선(육지·바다 위를 떠서) */
+  /* n: 제목 · y: 시대 · h: 훅 카피 */
   var M = {
-    'exploration-map': { c:[-34,14], z:1, p:[[-9.2,38.7],[-74.5,24],[75.5,11.2],[-6.3,36.7],[-96.1,19.2],[18.4,-34.4]],
-      r:[{w:[-7,37,-17,28,-45,25,-74.5,24]},{w:[-9.4,38.6,-24,15,-27,-8,-17,-30,18,-37,37,-25,42,-3,60,7,75,11.2]},{w:[-6.6,36.6,-19,22,-30,2,-34,-10,-41,-24,-56,-38,-66,-52.5,-76,-52,-84,-38,-110,-20,-150,-6]},{w:[-96,19.4,-88,24,-79,27,-55,37,-28,39,-8,36.6]}],
-      n:['대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'], y:['1453 ~ 17세기','1453 – 17th century','1453 ~ 17世紀','1453 ~ 17世紀','1453 ~ 17世纪'],
+    'exploration-map': { n:['대항해시대','Age of Exploration','大航海時代','大航海時代','大航海时代'], y:['1453 ~ 17세기','1453 – 17th century','1453 ~ 17世紀','1453 ~ 17世紀','1453 ~ 17世纪'],
       h:['바다는 어떻게 세계를 하나로 묶었는가','How the Seas Connected the World','海はどのように世界を一つに結んだのか','海洋如何將世界連成一片？','海洋如何将世界连成一体？'] },
-    'roman-empire-map': { c:[16,41], z:1.72, area:1, p:[[12.5,41.9],[28.98,41.01],[10.3,36.85],[29.9,31.2],[-.1,51.5],[36.2,36.2]],
-      n:['로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'], y:['BC 509 ~ 476','BC 509 – AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476'],
+    'roman-empire-map': { n:['로마 제국','Roman Empire','ローマ帝国','羅馬帝國','罗马帝国'], y:['BC 509 ~ 476','BC 509 – AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476','BC 509 ~ AD 476'],
       h:['작은 도시 로마는 어떻게 지중해를 품었는가','How One City Came to Rule the Mediterranean','小さな都市ローマはいかに地中海を制したのか','小城羅馬如何擁有整片地中海？','小城罗马如何拥有整片地中海？'] },
-    'ww2-map': { c:[72,34], z:1.04, p:[[13.4,52.5],[21,52.2],[44.5,48.7],[-.6,49.35],[28.95,30.83],[103.8,1.35],[132.45,34.4],[-.1,51.5]],
-      r:[{s:1,w:[13.4,52.5,44.5,48.7]},{s:1,w:[139.7,35.6,103.8,1.35]}],
-      n:['2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战'], y:['1939 ~ 1945','1939 – 1945','1939 ~ 1945','1939 ~ 1945','1939 ~ 1945'],
+    'ww2-map': { n:['2차 세계대전','World War II','第二次世界大戦','第二次世界大戰','第二次世界大战'], y:['1939 ~ 1945','1939 – 1945','1939 ~ 1945','1939 ~ 1945','1939 ~ 1945'],
       h:['전쟁은 어떻게 온 세계로 번졌는가','How One War Engulfed the World','戦争はいかに全世界へ広がったのか','戰火如何蔓延到全世界？','战火如何蔓延到全世界？'] },
-    'world-civ-map': { c:[73,29], z:1.06, water:1, p:[[46.1,30.96],[31.13,29.98],[68.14,27.33],[114.3,36.1]],
-      n:['세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'], y:['BC 3500 ~ 1200','BC 3500 – BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200'],
+    'world-civ-map': { n:['세계 4대 문명','Four Great Civilizations','世界四大文明','世界四大文明','世界四大文明'], y:['BC 3500 ~ 1200','BC 3500 – BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200','BC 3500 ~ BC 1200'],
       h:['문명은 왜 큰 강가에서 태어났는가','Why Civilizations Rose Beside Great Rivers','文明はなぜ大河のほとりで生まれたのか','文明為何誕生在大河之畔？','文明为何诞生在大河之畔？'] },
-    'money-power-map': { c:[-28,42], z:1.06, p:[[28.04,38.49],[11.25,43.77],[4.9,52.37],[-.13,51.51],[-74,40.71]],
-      r:[{s:1,w:[28.04,38.49,11.25,43.77]},{s:1,w:[11.25,43.77,4.9,52.37]},{s:1,w:[4.9,52.37,-.13,51.51]},{s:1,w:[-.13,51.51,-74,40.71]}],
-      n:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'], y:['BC 600 ~ 2026','BC 600 – 2026','BC 600 ~ 2026','BC 600 ~ 2026','BC 600 ~ 2026'],
+    'money-power-map': { n:['돈의 권력','Money & Power','お金の権力','金錢與權力','金钱与权力'], y:['BC 600 ~ 2026','BC 600 – 2026','BC 600 ~ 2026','BC 600 ~ 2026','BC 600 ~ 2026'],
       h:['돈은 어떻게 세계의 권력을 옮겼는가','How Money Moved the Centers of World Power','お金はいかに世界の権力を動かしたのか','金錢如何轉移世界的權力？','金钱如何转移世界的权力？'] },
-    'ww1-map': { c:[16,46], z:1.8, p:[[18.4,43.86],[5.4,49.2],[2.7,50],[26.4,40.2],[20.1,53.5]],
-      n:['1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'], y:['1914 ~ 1919','1914 – 1919','1914 ~ 1919','1914 ~ 1919','1914 ~ 1919'],
+    'ww1-map': { n:['1차 세계대전','World War I','第一次世界大戦','第一次世界大戰','第一次世界大战'], y:['1914 ~ 1919','1914 – 1919','1914 ~ 1919','1914 ~ 1919','1914 ~ 1919'],
       h:['사라예보의 총성은 왜 세계대전이 되었는가','How Shots in Sarajevo Became a World War','サラエボの銃声はなぜ世界大戦になったのか','塞拉耶佛的槍聲為何引爆世界大戰？','萨拉热窝的枪声为何引爆世界大战？'] },
-    'alexander-map': { c:[48,34], z:1.6, p:[[22.32,40.48],[36.17,36.84],[29.9,31.2],[43.35,36.5],[52.89,29.93],[73.64,32.83]],
-      r:[{s:1,w:[22.32,40.48,36.17,36.84]},{s:1,w:[36.17,36.84,43.35,36.5]},{s:1,w:[43.35,36.5,52.89,29.93]},{s:1,w:[52.89,29.93,73.64,32.83]}],
-      n:['알렉산드로스 대왕 원정', 'Alexander’s Campaigns', 'アレクサンドロス大王の遠征', '亞歷山大大帝遠征', '亚历山大大帝远征'], y:['BC 336 ~ 323', '336 – 323 BC', 'BC 336 ~ BC 323', 'BC 336 ~ BC 323', 'BC 336 ~ BC 323'],
+    'alexander-map': { n:['알렉산드로스 대왕 원정', 'Alexander’s Campaigns', 'アレクサンドロス大王の遠征', '亞歷山大大帝遠征', '亚历山大大帝远征'], y:['BC 336 ~ 323', '336 – 323 BC', 'BC 336 ~ BC 323', 'BC 336 ~ BC 323', 'BC 336 ~ BC 323'],
       h:['스무 살의 왕은 어떻게 인더스강까지 갔는가', 'How a Twenty-Year-Old King Reached the Indus', '二十歳の王はいかにしてインダス川まで進んだのか', '二十歲的國王如何一路打到印度河？', '二十岁的国王如何一路打到印度河？'] },
-    'mongol-empire-map': { c:[72,44], z:1.04, p:[[110.3,49],[102.83,47.2],[116.4,39.93],[66.99,39.67],[44.4,33.33],[20.95,47.98]],
-      r:[{s:1,w:[102.83,47.2,116.4,39.93]},{s:1,w:[102.83,47.2,66.99,39.67]},{s:1,w:[66.99,39.67,44.4,33.33]},{s:1,w:[66.99,39.67,20.95,47.98]}],
-      n:['몽골 제국','Mongol Empire','モンゴル帝国','蒙古帝國','蒙古帝国'], y:['1206 ~ 1368','1206 – 1368','1206 ~ 1368','1206 ~ 1368','1206 ~ 1368'],
+    'mongol-empire-map': { n:['몽골 제국','Mongol Empire','モンゴル帝国','蒙古帝國','蒙古帝国'], y:['1206 ~ 1368','1206 – 1368','1206 ~ 1368','1206 ~ 1368','1206 ~ 1368'],
       h:['초원의 기마군은 어디까지 달렸는가','How Far Did the Horsemen of the Steppe Ride?','草原の騎馬軍はどこまで駆けたのか','草原騎兵究竟奔馳到何方？','草原骑兵究竟奔驰到何方？'] },
-    'crusades-map': { c:[22,40], z:1.8, p:[[3.08,45.78],[28.98,41.01],[36.16,36.2],[35.23,31.78]],
-      r:[{s:1,w:[3.08,45.78,28.98,41.01]},{s:1,w:[28.98,41.01,36.16,36.2]},{s:1,w:[36.16,36.2,35.23,31.78]}],
-      n:['십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'], y:['1095 ~ 1291','1095 – 1291','1095 ~ 1291','1095 ~ 1291','1095 ~ 1291'],
+    'crusades-map': { n:['십자군 전쟁','The Crusades','十字軍遠征','十字軍東征','十字军东征'], y:['1095 ~ 1291','1095 – 1291','1095 ~ 1291','1095 ~ 1291','1095 ~ 1291'],
       h:['십자군은 왜 200년 가까이 동쪽으로 향했는가','Why Crusaders Marched East for Nearly 200 Years','十字軍はなぜ200年近く東へ向かったのか','十字軍為何近兩百年不斷東征？','十字军为何近两百年不断东征？'] },
-    'bible-map': { c:[35,33], z:1.9, p:[[46.1,30.96],[39.03,36.87],[35.23,31.78],[31.25,29.85],[44.42,32.54]],
-      r:[{s:1,w:[46.1,30.96,39.03,36.87]},{s:1,w:[39.03,36.87,35.23,31.78]},{s:1,w:[35.23,31.78,31.25,29.85]}],
-      n:['성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史'], y:['BC 2000 ~ 60','BC 2000 – AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60'],
+    'bible-map': { n:['성경의 역사','History of the Bible','聖書の歴史','聖經的歷史','圣经的历史'], y:['BC 2000 ~ 60','BC 2000 – AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60','BC 2000 ~ AD 60'],
       h:['성경의 이야기는 어떤 땅을 지나왔는가','The Lands Behind the Story of the Bible','聖書の物語はどの地を旅したのか','聖經的故事走過哪些土地？','圣经的故事走过哪些土地？'] },
-    'history-map': { c:[127.5,37], z:2.3, p:[[125.75,39.03],[126.98,37.57],[129.21,35.84],[126.9,36.28],[126.55,37.97]],
-      n:['한국사','Korean History','韓国史','韓國史','韩国史'], y:['전승 BC 2333 ~ 1953','Trad. BC 2333 – 1953','伝承 BC 2333 ~ 1953','傳說 BC 2333 ~ 1953','传说 BC 2333 ~ 1953'],
+    'history-map': { n:['한국사','Korean History','韓国史','韓國史','韩国史'], y:['전승 BC 2333 ~ 1953','Trad. BC 2333 – 1953','伝承 BC 2333 ~ 1953','傳說 BC 2333 ~ 1953','传说 BC 2333 ~ 1953'],
       h:['한반도의 역사는 어떻게 이어져 왔는가','How Korea’s History Unfolded','韓国の歴史はどう受け継がれてきたのか','韓國的歷史如何一路延續至今？','韩国的历史如何一路延续至今？'] }
   };
 
-  /* ── 목록: 공개된 새 영상(최신순) → 모자라면 대표작 ── */
+  /* ── 편마다의 글 ── */
   function cardOf(bm){ return D.querySelector('.card.acc.c34[data-bm="' + bm + '"]'); }
   function hrefOf(bm){ var c = cardOf(bm); return (c && ((li() === 0 && c.getAttribute('data-href-ko')) || c.getAttribute('data-href'))) || './' + bm + '.html'; }
-  function hasVideo(bm){ var c = cardOf(bm); return !!(c && W.__vmHasVideo && W.__vmHasVideo(c)); }
   function parse(j){
     var a = Array.isArray(j) ? j : (j && Array.isArray(j.videos)) ? j.videos : [], now = Date.now(), seen = {}, out = [];
     a.forEach(function(v, i){
@@ -10313,110 +10151,53 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     return out.filter(function(o){ if (seen[o.bm]) return false; seen[o.bm] = 1; return true; });
   }
   /* 언어별 글: 다른 언어로 새지 않도록 같은 언어 안에서만 다음 순서로 넘어간다 */
-  var COPY = {}, CUT = null;
+  var COPY = {}, NEWV = {}, CUT = null;
   try { CUT = new RegExp('[\\p{Extended_Pictographic}\\u{1F1E6}-\\u{1F1FF}\\uFE0F\\u200D]', 'gu'); } catch(e){}
   function clean(x){ x = typeof x === 'string' ? x.replace(/@\w+/g, '') : ''; if (CUT) x = x.replace(CUT, ''); return x.replace(/\s+/g, ' ').trim(); }
-  function say(s, key){
-    var l = li(), src = [s.v, COPY[s.bm]], i, x;
-    for (i = 0; i < 2; i++){ x = src[i] && src[i][key]; x = x && clean(x[LANGS[l]]); if (x) return x; }
-    return s.m[key === 'titles' ? 'n' : 'h'][l];
+  function say(bm, key){
+    var src = [NEWV[bm], COPY[bm]], i, x;                      /* 영상 항목 → slides → M */
+    for (i = 0; i < 2; i++){ x = src[i] && src[i][key]; x = x && clean(x[LANGS[li()]]); if (x) return x; }
+    return M[bm][key === 'titles' ? 'n' : 'h'][li()];
   }
-  function build(vids){
-    var L = vids.slice(0, MAX).map(function(o, i){ return { bm:o.bm, v:o.v, fresh:i === 0 || Date.now() - o.t < NEW_DAYS * 864e5 }; });
-    DEFAULTS.forEach(function(bm){ if (L.length < MAX && !L.some(function(s){ return s.bm === bm; })) L.push({ bm:bm, fresh:false }); });
-    return L.map(function(s){ s.m = M[s.bm]; s.a = 0; s.o = 0; return s; });
-  }
-
-  /* ── 화면 글 ── */
-  var S = build([]), cur = 0, el = 0, barOut = null, barV = 0, barA = 0, CAP = 22;
-  function mk(tag, cls, text){ var e = D.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  function render(){
-    var l = li();
-    txts.textContent = '';
-    S.forEach(function(s, i){
-      var t = mk('div', 'sc-txt'), p = mk('p', 'hero-meta');
-      t.appendChild(mk(i ? 'h2' : 'h1', 'sc-h', say(s, 'titles')));
-      t.appendChild(mk('p', 'sc-k', say(s, 'hooks')));
-      p.appendChild(mk('b', '', s.m.y[l])); p.appendChild(D.createTextNode(' ')); p.appendChild(mk('span', '', '· ' + UI.meta[l]));
-      t.appendChild(p); txts.appendChild(t);
-    });
-    start.lastElementChild.textContent = UI.open[l];
-    mark();
-    if (W.__catFeatured) W.__catFeatured();
-  }
-  /* 카테고리 탭 추천 카드(usan-cat-featured-js)가 같은 글을 쓰도록 공유 */
   W.__heroCopy = function(bm){
     if (!Object.prototype.hasOwnProperty.call(M, bm)) return null;
-    var s = { bm:bm, m:M[bm] };
-    return { title:say(s, 'titles'), hook:say(s, 'hooks'), year:s.m.y[li()], href:hrefOf(bm) };
+    return { title:say(bm, 'titles'), hook:say(bm, 'hooks'), year:M[bm].y[li()], href:hrefOf(bm) };
   };
-  function mark(){
-    var l = li(), s = S[cur], i, on, h = hrefOf(s.bm), v = hasVideo(s.bm), pre = !v && s.bm === 'exploration-map';
-    for (i = 0; i < S.length; i++){
-      on = i === cur;
-      txts.children[i].classList.toggle('on', on); txts.children[i].setAttribute('aria-hidden', on ? 'false' : 'true');
-    }
-    start.setAttribute('href', h); hit.setAttribute('href', h);
-    start.setAttribute('aria-label', UI.open[l] + ' — ' + say(s, 'titles'));
-    video.classList.toggle('is-video', v); video.classList.toggle('is-wait', !v && !pre);
-    if (v || pre) video.removeAttribute('aria-disabled'); else video.setAttribute('aria-disabled', 'true');
-    video.lastElementChild.textContent = v ? UI.video[l] : pre ? UI.pre[l] : UI.wait[l];
-    badge.classList.toggle('is-new', s.fresh && v);
-    badge.lastElementChild.textContent = s.fresh && v ? UI.fresh[l] : UI.pick[l];
-    hero.setAttribute('aria-label', UI.pick[l]);
-    if (flat) flatShow();
+  function render(){
+    var l = li();
+    sub.textContent = UI.sub[l];
+    start.lastElementChild.textContent = UI.open[l]; start.setAttribute('aria-label', UI.open[l] + ' — One Earth');
+    video.lastElementChild.textContent = UI.pre[l];
+    var to = OPEN + '?lang=' + LANGS[l];             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
+    start.setAttribute('href', to); hit.setAttribute('href', to);
+    if (W.__catFeatured) W.__catFeatured();
   }
-  video.addEventListener('click', function(){
-    if (video.getAttribute('aria-disabled') === 'true') return;
-    var c = cardOf(S[cur].bm); if (c && typeof W.__vmOpenCard === 'function') W.__vmOpenCard(c);
-  });
+  video.addEventListener('click', function(){ var c = cardOf(PREVIEW); if (c && typeof W.__vmOpenCard === 'function') W.__vmOpenCard(c); });
 
-  /* ── 카메라 ── */
+  /* ── 지구본 ── 처음에는 아시아가 보이고 서쪽에서 동쪽으로 천천히 돈다 */
   var RM = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
   var SIDE = W.matchMedia ? W.matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)') : { matches:false };
-  var LIFT = 14, cam = { lon:0, lat:0, z:1 }, from = null, turn = TURN, drag = 0;
-  function ease(x){ x = x < 0 ? 0 : x > 1 ? 1 : x; return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
-  function clamp(x){ return x < 0 ? 0 : x > 1 ? 1 : x; }
-  function aim(){
-    /* 2026-12-31: 어느 편이든 지구본 전체가 보이도록 확대(m.z)는 쓰지 않는다 · 휴대폰은 중심을 조금 남쪽으로 두어 표시점이 글 위쪽에 온다 */
-    var m = S[cur].m, d = RM.matches ? 0 : (el - HOLD / 2) * 1.3, T = { lon:m.c[0] + d, lat:m.c[1] - (!SIDE.matches && VW < 600 ? LIFT : 0), z:1 };
-    if (from && turn < TURN){
-      var e = ease(turn / TURN), dl = ((T.lon - from.lon + 540) % 360 + 360) % 360 - 180;
-      cam.lon = from.lon + dl * e; cam.lat = from.lat + (T.lat - from.lat) * e;
-      cam.z = (from.z + (T.z - from.z) * e) * (1 - .17 * Math.sin(PI * e));
-    } else { cam.lon = T.lon; cam.lat = T.lat; cam.z = T.z; }
-    cam.lon -= drag;
-  }
-  function go(i, keep){
-    i = (i % S.length + S.length) % S.length;
-    if (i === cur && !keep){ el = 0; dirty = true; wake(); return; }
-    aim(); from = { lon:cam.lon, lat:cam.lat, z:cam.z }; drag = 0;
-    if (!barOut && barV > 0) barOut = { v:barV, a:barA };       /* 차 있던 게이지는 그 자리에서 옅어진 뒤 새로 시작 */
-    turn = RM.matches ? TURN : 0; cur = i; el = 0;
-    if (S[i].a <= 0) S[i].o = 0;                                /* 아직 옅게 보이는 편으로 되돌아오면 선을 0 으로 튕기지 않고 이어 간다 */
-    mark(); dirty = true; wake();
-  }
-
-  /* ── 지구본 ── */
-  var gl = null, U = {}, flat = false, texOk = false, img = null, g2 = ovc.getContext('2d'), VW = 0, VH = 0, d1 = 1, d2 = 1;
+  var WIDE = W.matchMedia ? W.matchMedia('(min-width:640px)') : { matches:false };
+  var LON0 = 100, LAT0 = 22, SPIN = 2.6, cam = { lon:LON0, lat:LAT0 }, vel = 0;
+  var gl = null, U = {}, flat = false, texOk = false, img = null, VW = 0, VH = 0, d1 = 1, G = { x:0, y:0, r:1 };
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
   var FS = 'precision highp float;uniform vec2 uC;uniform float uR,uD;uniform vec3 uE,uN,uF;uniform sampler2D uT;'
     + 'float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}'
-    + 'void main(){vec2 q=(gl_FragCoord.xy-uC)/uR;float r=length(q);vec3 bg=vec3(.012,.028,.060);'
-    + 'vec2 g=gl_FragCoord.xy/uD/13.,ig=floor(g);float h=hs(ig);if(h>.86){vec2 c=vec2(hs(ig+3.1),hs(ig+7.7))*.8+.1;bg+=vec3(.75,.82,1.)*(.15+.75*fract(h*57.))*smoothstep(.10,.0,length(fract(g)-c));}'
-    + 'bg+=vec3(.16,.34,.62)*.55*exp(-max(r-1.,0.)*11.)*mix(.5,1.,smoothstep(-1.1,.9,q.y-q.x*.4));'
-    + 'if(r>=1.){gl_FragColor=vec4(bg,1.);return;}'
-    + 'float z=sqrt(1.-r*r);vec3 w=normalize(uE*q.x+uN*q.y+uF*z);'
-    + 'vec2 uv=vec2(atan(w.y,w.x)/6.2831853+.5,clamp(.5-asin(clamp(w.z,-1.,1.))/3.14159265,.002,.998)*.5);'
-    + 'float s=texture2D(uT,uv).r*2.-1.,sh=texture2D(uT,uv+vec2(0.,.5)).r-.5;'
-    + 'float d=sign(s)*s*s*24.*(6.2831853*uR/2048.)/uD;'
-    + 'float ld=smoothstep(-.55,.55,d);float nr=exp(-max(-d,0.)/ (uR/uD*.10));'
-    + 'vec3 sea=mix(vec3(.018,.050,.110),vec3(.050,.155,.270),nr*.85);'
-    + 'vec3 lnd=mix(vec3(.215,.195,.160),vec3(.330,.285,.205),smoothstep(0.,uR/uD*.16,d))*(1.+sh*3.1);'
-    + 'vec3 c=mix(sea,lnd,ld);c+=vec3(.95,.76,.36)*.50*exp(-d*d*1.1);'
-    + 'float lt=.42+.80*max(dot(vec3(q,z),normalize(vec3(-.42,.50,.76))),0.);c*=lt;'
-    + 'c+=vec3(.22,.46,.80)*.62*pow(1.-z,3.2);'
-    + 'float aa=smoothstep(1.,1.-1.6/uR,r);gl_FragColor=vec4(mix(bg,c,aa),1.);}';
+    + 'void main(){vec2 q=(gl_FragCoord.xy-uC)/uR;float r=length(q);'
+    + 'vec3 sun=normalize(vec3(-.58,.52,.72)),air=vec3(.15,.38,.90);'                       /* 해는 늘 보는 사람의 왼쪽 위 */
+    + 'vec2 e=q/max(r,1e-4);float lit=smoothstep(-.35,.75,dot(vec3(e,0.),sun));'
+    + 'vec3 c=vec3(.0035,.0055,.0115);'
+    + 'vec2 g=gl_FragCoord.xy/uD/15.,ig=floor(g);float h=hs(ig);if(h>.88){vec2 k=vec2(hs(ig+3.1),hs(ig+7.7))*.8+.1;c+=vec3(.60,.70,.90)*(.04+.50*fract(h*57.)*fract(h*57.))*smoothstep(.085,.0,length(fract(g)-k));}'
+    + 'float m=max(r-1.,0.);c+=air*(exp(-m*42.)*.46+exp(-m*11.)*.07)*(.18+.82*lit)*.72;'
+    + 'if(r<1.){float z=sqrt(1.-r*r);vec3 n=vec3(q,z),w=normalize(uE*q.x+uN*q.y+uF*z);'
+    + 'vec2 uv=vec2(atan(w.y,w.x)/6.2831853+.5,clamp(.5-asin(clamp(w.z,-1.,1.))/3.14159265,.001,.999));'
+    + 'vec3 al=pow(texture2D(uT,uv).rgb,vec3(2.2))*.42;'
+    + 'float df=mix(.34,1.,smoothstep(-.25,.95,dot(n,sun)));vec3 s=al*df*1.85;'
+    + 's+=vec3(.62,.78,1.)*pow(max(dot(n,normalize(sun+vec3(0.,0.,1.))),0.),70.)*.020;'
+    + 'float li=smoothstep(-.35,.75,dot(n,sun));s=mix(s,vec3(.10,.27,.62)*(.25+.95*li),clamp(pow(1.-z,3.2)*.72+(1.-z)*.05,0.,.85)*.62);'
+    + 'c=mix(c,s,smoothstep(1.,1.-1.6/uR,r));}'
+    + 'c=c*(2.51*c+.03)/(c*(2.43*c+.59)+.14);c=pow(clamp(c,0.,1.),vec3(1./2.2));'
+    + 'gl_FragColor=vec4(c+(hs(gl_FragCoord.xy)-.5)/255.,1.);}';
   function initGl(){
     try { gl = glc.getContext('webgl', { alpha:false, antialias:false, depth:false, stencil:false, powerPreference:'low-power' }); } catch(e){ gl = null; }
     if (!gl) return false;
@@ -10428,8 +10209,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)){ gl = null; return false; }
     gl.useProgram(p);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
-    gl.enableVertexAttribArray(0); gl.bindAttribLocation(p, 0, 'a'); var loc = gl.getAttribLocation(p, 'a');
-    gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    var loc = gl.getAttribLocation(p, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     ['uC','uR','uD','uE','uN','uF'].forEach(function(k){ U[k] = gl.getUniformLocation(p, k); });
     return true;
   }
@@ -10437,217 +10217,106 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!gl || !img) return;
     try {
       gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, gl.LUMINANCE, gl.UNSIGNED_BYTE, img);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      texOk = true; flat = false; hero.classList.remove('sc-flat'); hero.classList.add('sc-ready'); dirty = true; wake();
+      texOk = true; flat = false; var o = media.querySelector('.sc-still'); if (o) o.remove();
+      draw(); hero.classList.add('sc-ready'); wake();
     } catch(e){ goFlat(); }
   }
-  /* 3D 를 쓸 수 없는 기기: 편마다 준비된 지도 그림으로 부드럽게 바꾼다 */
-  function goFlat(){ flat = true; texOk = false; hero.classList.add('sc-flat'); flatShow(); }
-  function flatShow(){
-    var bm = S[cur].bm, L = media.querySelectorAll('.sc-flatimg'), hitImg = null, i;
-    for (i = 0; i < L.length; i++){ if (L[i].getAttribute('data-bm') === bm) hitImg = L[i]; }
-    if (!hitImg){ hitImg = mk('img', 'sc-flatimg'); hitImg.alt = ''; hitImg.decoding = 'async'; hitImg.setAttribute('data-bm', bm); hitImg.src = './assets/thumbs/' + bm + '.webp?v=' + ((window.__thumbV || {})[bm] || 'cine1231'); media.insertBefore(hitImg, glc); void hitImg.offsetWidth; }
-    L = media.querySelectorAll('.sc-flatimg');
-    for (i = 0; i < L.length; i++) L[i].classList.toggle('on', L[i] === hitImg);
+  /* 3D 를 쓸 수 없는 기기: 같은 지구의 멈춘 그림 */
+  function goFlat(){
+    flat = true; texOk = false; hero.classList.remove('sc-ready');
+    if (!media.querySelector('.sc-still')){ var i = D.createElement('img'); i.className = 'sc-still'; i.alt = ''; i.decoding = 'async'; i.src = './assets/hero-one-earth-still.webp?v=1'; media.insertBefore(i, glc); }
+    still();
   }
+  /* 멈춘 그림에서 지구의 반지름은 그림 폭의 40% */
+  function still(){ var i = media.querySelector('.sc-still'); if (!i || !VW) return; var w = G.r / .4; i.style.cssText = 'left:' + (G.x - w / 2).toFixed(1) + 'px;top:' + (G.y - w / 2).toFixed(1) + 'px;width:' + w.toFixed(1) + 'px;height:' + w.toFixed(1) + 'px;transform:none;max-width:none'; }
   glc.addEventListener('webglcontextlost', function(e){ e.preventDefault(); gl = null; goFlat(); });
   glc.addEventListener('webglcontextrestored', function(){ if (initGl()){ size(); upload(); } });
 
+  /* 지구는 언제나 통째로 보인다. 세로 화면은 카드 높이에 맞춰 위로 붙이고, 넓은 화면은 높이에 맞춰 글의 오른쪽에 둔다 */
   function size(){
     var w = media.clientWidth, h = media.clientHeight; if (!w || !h) return;
-    CAP = Math.max(1, cap.offsetWidth - 1);
-    var dp = W.devicePixelRatio || 1; d1 = Math.min(dp, 1.5); d2 = Math.min(dp, 2); VW = w; VH = h;
-    glc.width = Math.round(w * d1); glc.height = Math.round(h * d1); ovc.width = Math.round(w * d2); ovc.height = Math.round(h * d2);
-    dirty = true; wake();
-  }
-  var G = { x:0, y:0, r:1, e:[0,0,0], n:[0,0,0], f:[0,0,0] };
-  function geom(){
-    var side = SIDE.matches, wide = !side && VW >= 600;
-    G.r = Math.min(VH, VW) * .465 * cam.z;                                   /* 카드 안에 위·아래 윤곽이 모두 들어오는 크기 */
-    G.x = VW * (side ? .75 : wide ? .64 : .5); G.y = VH * .5;
-    var a = cam.lon * RAD, b = cam.lat * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-    G.f = [cb*ca, cb*sa, sb]; G.e = [-sa, ca, 0]; G.n = [-sb*ca, -sb*sa, cb];
-  }
-  function vec(lon, lat){ var a = lon * RAD, b = lat * RAD, c = Math.cos(b); return [c*Math.cos(a), c*Math.sin(a), Math.sin(b)]; }
-  function dot3(a, b){ return a[0]*b[0] + a[1]*b[1] + a[2]*b[2]; }
-  function pj(v, up){ var x = dot3(v, G.e), y = dot3(v, G.n), z = dot3(v, G.f), k = up || 1; return [G.x + x*k*G.r, G.y - y*k*G.r, z, (x*x + y*y)*k*k]; }
-  /* 길: 경유지를 촘촘한 점으로 (바닷길은 부드러운 곡선, s=1 은 지구 위로 떠오르는 곡선) */
-  function path(r){
-    if (r.v) return r.v;
-    var P = [], w = r.w, i, j, n, t;
-    if (r.s){
-      var a = vec(w[0], w[1]), b = vec(w[2], w[3]), o = Math.acos(Math.max(-1, Math.min(1, dot3(a, b)))), so = Math.sin(o) || 1;
-      n = Math.max(14, Math.round(o * 46));
-      for (i = 0; i <= n; i++){ t = i / n; var x = Math.sin((1-t)*o)/so, y = Math.sin(t*o)/so; P.push([[a[0]*x+b[0]*y, a[1]*x+b[1]*y, a[2]*x+b[2]*y], 1 + Math.min(.11, o*.16) * Math.sin(PI*t)]); }
-    } else {
-      var q = []; for (i = 0; i < w.length; i += 2) q.push([w[i], w[i+1]]);
-      for (i = 0; i < q.length - 1; i++){
-        var A = q[Math.max(0, i-1)], B = q[i], C = q[i+1], E = q[Math.min(q.length-1, i+2)];
-        for (j = i ? 1 : 0; j <= 14; j++){ t = j / 14; var c = [0, 1].map(function(k){ return .5*((2*B[k]) + (-A[k]+C[k])*t + (2*A[k]-5*B[k]+4*C[k]-E[k])*t*t + (-A[k]+3*B[k]-3*C[k]+E[k])*t*t*t); }); P.push([vec(c[0], c[1]), 1.004]); }
-      }
-    }
-    /* 누적 거리: 빛이 점 간격과 상관없이 같은 속도로 흐르게 한다 */
-    r.l = [0];
-    for (i = 1; i < P.length; i++){ var u = P[i-1], v = P[i], s = 0; for (j = 0; j < 3; j++) s += Math.pow(v[0][j]*v[1] - u[0][j]*u[1], 2); r.l.push(r.l[i-1] + Math.sqrt(s)); }
-    return (r.v = P);
-  }
-  /* 길의 k(0~1) 지점 — 점과 점 사이까지 이어서 계산 */
-  function at(r, k){
-    var P = path(r), L = r.l, n = P.length - 1, d = clamp(k) * L[n], a = 0, b = n, m;
-    while (b - a > 1){ m = (a + b) >> 1; if (L[m] <= d) a = m; else b = m; }
-    var f = (d - L[a]) / (L[b] - L[a] || 1), A = P[a], B = P[b];
-    return { i:a, p:[[0,1,2].map(function(j){ return A[0][j] + (B[0][j] - A[0][j]) * f; }), A[1] + (B[1] - A[1]) * f] };
-  }
-  function line(P, end, w, col){
-    var n = end.i + 1, up = false; g2.beginPath();
-    for (var i = 0; i <= n; i++){ var q = i < n ? P[i] : end.p, p = pj(q[0], q[1]); if (p[2] < 0 && p[3] < 1){ up = false; continue; } if (up) g2.lineTo(p[0], p[1]); else g2.moveTo(p[0], p[1]); up = true; }
-    g2.lineWidth = w; g2.strokeStyle = col; g2.stroke();
-  }
-  function glow(x, y, r, a, c){ var g = g2.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(' + c + ',' + a + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); g2.fillStyle = g; g2.beginPath(); g2.arc(x, y, r, 0, 7); g2.fill(); }
-  function poly(flatPts, close){
-    var up = false; for (var i = 0; i < flatPts.length; i += 2){ var p = pj(vec(flatPts[i] / 10, flatPts[i+1] / 10)); if (p[2] < 0){ if (!close) up = false; continue; } if (up) g2.lineTo(p[0], p[1]); else g2.moveTo(p[0], p[1]); up = true; }
-    if (close) g2.closePath();
-  }
-  function spark(q, al, u){
-    var p = pj(q[0], q[1]); al *= Math.max(clamp(p[2] * 8), clamp((p[3] - 1) * 20));      /* 지구 뒤로 넘어갈 때도 서서히 */
-    if (al <= .004) return;
-    g2.globalAlpha = al; glow(p[0], p[1], 9 * u, .75, '255,232,170'); g2.fillStyle = '#FFF8E4'; g2.beginPath(); g2.arc(p[0], p[1], 1.9 * u, 0, 7); g2.fill();
-  }
-  function overlay(s){
-    var m = s.m, a = s.a, u = Math.max(1, Math.min(1.5, G.r / 140)), t = RM.matches ? 9 : s.o, i;
-    if (a <= .01) return;
-    g2.globalAlpha = a; g2.lineCap = g2.lineJoin = 'round';
-    if (m.area){
-      /* 사하라 쪽은 경계가 또렷하지 않으므로 남쪽으로 갈수록 옅게 */
-      var n0 = pj(vec(16, 33.5))[1], n1 = pj(vec(16, 27))[1], gr = function(al, c){ var g = g2.createLinearGradient(0, n0, 0, Math.max(n1, n0 + 1)); g.addColorStop(0, 'rgba(' + c + ',' + al + ')'); g.addColorStop(1, 'rgba(' + c + ',0)'); return g; };
-      g2.beginPath(); ROME.forEach(function(r){ poly(r, true); });
-      g2.fillStyle = gr(.42 + .05 * Math.sin(t * 1.6), '232,170,58'); g2.fill();
-      g2.lineWidth = 3.4 * u; g2.strokeStyle = gr(.16, '244,201,93'); g2.stroke(); g2.lineWidth = 1 * u; g2.strokeStyle = gr(.88, '255,224,150'); g2.stroke();
-    }
-    if (m.water) RIVERS.forEach(function(r){ [[4.6,.16],[1.7,.92]].forEach(function(w){ g2.beginPath(); poly(r); g2.lineWidth = w[0] * u; g2.strokeStyle = 'rgba(120,205,240,' + w[1] + ')'; g2.stroke(); }); });
-    (m.r || []).forEach(function(r, j){
-      var P = path(r), t1 = 2.65 + j * .22, k = clamp((t - t1 + 2.1) / 2.1), gold = j % 2 === 0; if (k <= 0) return;
-      k = 1 - Math.pow(1 - k, 2); var e = at(r, k);
-      line(P, e, 4.6 * u, gold ? 'rgba(244,201,93,.17)' : 'rgba(214,230,255,.15)'); line(P, e, 1.45 * u, gold ? 'rgba(250,212,116,.95)' : 'rgba(232,240,255,.90)');
-      /* 선을 그리던 빛은 끝에서 옅어지고, 흐르는 빛은 길 양 끝에서 옅어졌다가 처음부터 다시 나타난다(위치가 튀는 순간의 밝기는 항상 0) */
-      var ph = (t * .16 + j * .31) % 1;
-      spark(e.p, a * clamp((t - t1 + 2.1) / .2) * (1 - clamp((t - t1) / .4)), u);
-      spark(at(r, ph).p, a * clamp((t - t1 - .4) / .5) * clamp(ph / .07) * clamp((1 - ph) / .07), u);
-      g2.globalAlpha = a;
-    });
-    for (i = 0; i < m.p.length; i++){
-      var q = pj(vec(m.p[i][0], m.p[i][1])), f = clamp(q[2] * 6) * clamp((t - .25 - i * .13) / .45); if (f <= 0) continue;
-      g2.globalAlpha = a * f; glow(q[0], q[1], 11 * u, .62, '244,201,93');
-      var z = (t * .42 + i * .27) % 1; g2.globalAlpha = a * f * (1 - z) * clamp(z / .12) * .8; g2.lineWidth = 1.1 * u; g2.strokeStyle = '#F4C95D'; g2.beginPath(); g2.arc(q[0], q[1], (3 + 9 * z) * u, 0, 7); g2.stroke();
-      g2.globalAlpha = a * f; g2.fillStyle = '#FFF6DC'; g2.beginPath(); g2.arc(q[0], q[1], 2.3 * u, 0, 7); g2.fill(); g2.lineWidth = 1.1 * u; g2.strokeStyle = '#B9822A'; g2.stroke();
-    }
-    g2.globalAlpha = 1;
+    VW = w; VH = h; d1 = Math.min(W.devicePixelRatio || 1, 1.5);
+    if (SIDE.matches){ G.r = h * .455; G.x = w * .74; G.y = h * .5; }
+    else if (WIDE.matches){ G.r = Math.min(h * .462, w * .33); G.x = w - Math.max(G.r + 26, w * .36); G.y = h * .5; }
+    else { G.r = Math.min(w * .44, h * .4); G.x = w * .5; G.y = G.r + 9; }
+    glc.width = Math.round(w * d1); glc.height = Math.round(h * d1);
+    still(); draw(); wake();
   }
   function draw(){
     if (!texOk || !gl || !VW) return;
-    aim(); geom();
+    var a = cam.lon * RAD, b = cam.lat * RAD, ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
     gl.viewport(0, 0, glc.width, glc.height);
     gl.uniform2f(U.uC, G.x * d1, glc.height - G.y * d1); gl.uniform1f(U.uR, G.r * d1); gl.uniform1f(U.uD, d1);
-    gl.uniform3fv(U.uE, G.e); gl.uniform3fv(U.uN, G.n); gl.uniform3fv(U.uF, G.f);
+    gl.uniform3f(U.uE, -sa, ca, 0); gl.uniform3f(U.uN, -sb*ca, -sb*sa, cb); gl.uniform3f(U.uF, cb*ca, cb*sa, sb);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    g2.setTransform(d2, 0, 0, d2, 0, 0); g2.clearRect(0, 0, VW, VH);
-    S.forEach(overlay);
   }
 
-  /* ── 시간: 6초 게이지 · 누르거나 마우스를 올리면 넘김만 멈춤(선은 계속 흐름) · 화면 밖/창/다른 탭이면 쉼
-     지구본 · 선 · 게이지 모두 아래 frame() 한 곳의 dt 로만 움직인다. setInterval 이나 다른 rAF 를 더하지 말 것 ── */
-  function gauge(dt){
-    if (barOut){ barOut.a -= dt / .22; if (barOut.a <= 0){ barOut = null; barA = 0; } }
-    else barA = clamp(barA + dt / .25);
-    var a = barOut ? barOut.a : barA, x; barV = barOut ? barOut.v : RM.matches ? 0 : clamp(el / HOLD); if (barOut) barA = a;
-    x = barV * VW;
-    bar.style.transform = 'scaleX(' + clamp((x - CAP) / Math.max(1, VW - CAP)).toFixed(5) + ')'; bar.style.opacity = a.toFixed(3);
-    cap.style.opacity = (a * clamp(x / CAP)).toFixed(3);
-  }
+  /* ── 시간: 저절로 돌 때는 초당 30장, 손으로 돌리는 동안은 60장. 화면 밖 · 창이 떠 있을 때 · 다른 탭이면 쉰다. 다른 rAF 를 더하지 말 것 ── */
   var BLOCK = ['videoModal','mapPreviewModal','aboutModal','noticeModal','guideModal','pwaGuide','ambientOverlay','tourOv','astraSrcModal','usanSplash'];
-  var inView = true, hover = false, press = false, focus = false, dirty = true, raf = 0, last = 0, laps = 0, blockT = 0, blocked = true;
+  var inView = true, raf = 0, last = 0, blockT = 0, blocked = true, P0 = null;
   function isBlocked(){
     for (var i = 0; i < BLOCK.length; i++){ var o = $(BLOCK[i]); if (o && !o.hidden && getComputedStyle(o).display !== 'none') return true; }
     return false;
   }
-  function asleep(){ return D.hidden || hero.hidden || !inView || !VW; }
-  function held(){ return hover || press || focus; }
+  function asleep(){ return D.hidden || hero.hidden || !inView || !VW || flat || !texOk || (RM.matches && !P0 && Math.abs(vel) < .5); }
   function wake(){ if (!raf && !asleep()){ last = 0; raf = requestAnimationFrame(frame); } }
   function frame(now){
     raf = 0; if (asleep()) return;
     raf = requestAnimationFrame(frame);
     if (!last){ last = now; return; }
-    if (now - last < 10) return;                       /* 60Hz 는 매 화면, 120Hz 는 한 번 걸러 60장 */
+    if (now - last < (P0 || Math.abs(vel) > 4 ? 10 : 30)) return;
     var dt = Math.min(.1, (now - last) / 1000); last = now;
     if (now - blockT > 250){ blockT = now; blocked = isBlocked(); }
     if (blocked) return;
-    var run = !held(), i, s, fade = false;
-    if (run && !RM.matches){
-      el += dt;
-      if (el >= HOLD){ if (cur === S.length - 1) laps++; go(cur + 1); }
-    }
-    if (turn < TURN){ turn += dt; dirty = true; }
-    if (drag && !press){ drag = Math.abs(drag) < .05 ? 0 : drag * Math.pow(.004, dt); dirty = true; }
-    for (i = 0; i < S.length; i++){
-      s = S[i]; var g = i === cur ? 1 : 0;
-      if (s.a !== g){ s.a = RM.matches ? g : clamp(s.a + (g ? 1 : -1) * dt / FADE); fade = true; }
-      if (s.a > 0) s.o += dt;
-    }
-    gauge(dt);
-    if (!RM.matches || dirty || fade){ dirty = false; draw(); }
+    if (!P0){ cam.lon += vel * dt + (RM.matches ? 0 : -SPIN * dt); vel *= Math.pow(.05, dt); if (Math.abs(vel) < .5) vel = 0; }
+    cam.lon = ((cam.lon + 180) % 360 + 360) % 360 - 180;
+    draw();
   }
 
-  /* ── 손가락 · 마우스 · 키보드 ── */
-  var P0 = null, eat = false, eatT = 0;
-  hero.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse') hover = true; });
-  hero.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') hover = false; });
+  /* ── 손가락 · 마우스: 옆으로 끌면 지구가 돈다(위아래는 화면 넘기기). 그냥 누르면 One Earth 를 연다 ── */
+  var eat = false, eatT = 0;
   hero.addEventListener('pointerdown', function(e){
-    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button)) return;
-    P0 = { id:e.pointerId, x:e.clientX, y:e.clientY, t:Date.now(), mv:false }; press = true; eat = false; clearTimeout(eatT);
+    if (!e.isPrimary || (e.pointerType === 'mouse' && e.button) || (e.target.closest && e.target.closest('.hero-cta'))) return;
+    P0 = { id:e.pointerId, x:e.clientX, y:e.clientY, px:e.clientX, pt:Date.now(), t:Date.now(), mv:false }; vel = 0; eat = false; clearTimeout(eatT); wake();
   });
   W.addEventListener('pointermove', function(e){
     if (!P0 || e.pointerId !== P0.id) return;
     var dx = e.clientX - P0.x, dy = e.clientY - P0.y;
-    if (!P0.mv && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy)) P0.mv = true;
-    if (P0.mv && !RM.matches){ drag = Math.max(-26, Math.min(26, dx / (G.r || 200) * 34)); dirty = true; }
+    if (!P0.mv && Math.abs(dx) > 9 && Math.abs(dx) > Math.abs(dy)){ P0.mv = true; P0.px = e.clientX; }
+    if (P0.mv){ var t = Date.now(), k = (e.clientX - P0.px) / (G.r || 200) / RAD; cam.lon -= k; vel = Math.max(-160, Math.min(160, -k / Math.max(.008, (t - P0.pt) / 1000))) * .6; P0.px = e.clientX; P0.pt = t; }
   }, { passive:true });
   function up(e){
     if (!P0 || (e.pointerId != null && e.pointerId !== P0.id)) return;
-    var p = P0, dx = e.clientX - p.x, dy = e.clientY - p.y; P0 = null; press = false;
-    if (e.type === 'pointerup' && Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2){ eat = true; go(cur + (dx < 0 ? 1 : -1)); }
-    else if (p.mv || (e.pointerType !== 'mouse' && Date.now() - p.t > 450)) eat = true;   /* 길게 눌러 멈춘 뒤 떼면 지도를 열지 않는다 */
+    var p = P0; P0 = null; if (!p.mv || Date.now() - p.pt > 90) vel = 0;
+    if (p.mv || (e.pointerType !== 'mouse' && Date.now() - p.t > 450)) eat = true;      /* 지구를 돌린 손을 떼거나 길게 누른 뒤에는 열지 않는다 */
     clearTimeout(eatT); if (eat) eatT = setTimeout(function(){ eat = false; }, 350);
   }
   W.addEventListener('pointerup', up); W.addEventListener('pointercancel', up);
-  W.addEventListener('blur', function(){ P0 = null; press = false; hover = false; });
+  W.addEventListener('blur', function(){ P0 = null; });
   hero.addEventListener('click', function(e){ if (eat){ eat = false; e.preventDefault(); e.stopPropagation(); } }, true);
   hero.addEventListener('dragstart', function(e){ e.preventDefault(); });
-  hit.addEventListener('contextmenu', function(e){ if (press) e.preventDefault(); });
-  hero.addEventListener('focusin', function(e){ var k = false; try { k = e.target.matches(':focus-visible'); } catch(x){} focus = k; });
-  hero.addEventListener('focusout', function(){ focus = false; });
-  hero.addEventListener('keydown', function(e){ if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){ e.preventDefault(); go(cur + (e.key === 'ArrowRight' ? 1 : -1)); } });
+  hit.addEventListener('contextmenu', function(e){ if (P0) e.preventDefault(); });
 
   /* ── 시작 ── */
-  render(); S[0].a = RM.matches ? 1 : 0; aim();
-  size();
+  render(); size();
   if (W.ResizeObserver) new ResizeObserver(size).observe(media); else W.addEventListener('resize', size);
-  if (W.IntersectionObserver) new IntersectionObserver(function(en){ inView = en[en.length - 1].isIntersecting; wake(); }, { threshold:.15 }).observe(hero);
+  if (W.IntersectionObserver) new IntersectionObserver(function(en){ inView = en[en.length - 1].isIntersecting; wake(); }, { threshold:.1 }).observe(hero);
   D.addEventListener('visibilitychange', wake);
-  new MutationObserver(function(){ wake(); }).observe(hero, { attributes:true, attributeFilter:['hidden'] });
+  new MutationObserver(wake).observe(hero, { attributes:true, attributeFilter:['hidden'] });
   new MutationObserver(render).observe(D.documentElement, { attributes:true, attributeFilter:['data-lang'] });
-  if (RM.addEventListener) RM.addEventListener('change', function(){ dirty = true; });
+  if (RM.addEventListener) RM.addEventListener('change', wake);
   if (initGl()){
-    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-globe.webp?v=1';
+    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-one-earth-map.webp?v=1';
   } else goFlat();
   if (W.fetch) fetch('./assets/yt-links.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.slides && typeof j.slides === 'object') COPY = j.slides;
-    var v = parse(j); if (!v.length){ render(); return; }
-    v.forEach(function(o){ if (W.__vmYtSet) W.__vmYtSet(o.bm, { yt:o.id, bili:o.v.bili, voice:o.v.voice, audio:o.v.audio, subs:o.v.subs }); });
-    S = build(v); cur = 0; render(); go(0, true);
+    parse(j).forEach(function(o){ NEWV[o.bm] = o.v; if (W.__vmYtSet) W.__vmYtSet(o.bm, { yt:o.id, bili:o.v.bili, voice:o.v.voice, audio:o.v.audio, subs:o.v.subs }); });
+    render();
   }).catch(function(){});
-  W.__heroShow = { state:function(){ return { cur:cur, el:+el.toFixed(2), laps:laps, held:held(), blocked:blocked, awake:!!raf, flat:flat, ready:texOk, list:S.map(function(s){ return s.bm + (s.fresh ? '*' : ''); }), cam:[+cam.lon.toFixed(2), +cam.lat.toFixed(2), +cam.z.toFixed(2)] }; }, go:go };
+  W.__heroShow = { state:function(){ return { lon:+cam.lon.toFixed(2), awake:!!raf, blocked:blocked, flat:flat, ready:texOk, globe:[G.x, G.y, G.r].map(Math.round) }; } };
 })();
 </script>
 <script id="usan-6fix-1229-fallback">
@@ -10961,7 +10630,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=4.9" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+<script src="assets/usn-globe.js?v=1.0" defer></script><link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>

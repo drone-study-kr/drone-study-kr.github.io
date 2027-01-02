@@ -1,0 +1,57 @@
+{
+ "batch": {
+  "draws": 2,
+  "tris": 178225,
+  "models": 12
+ },
+ "near": {
+  "colosseum": {
+   "draws": 2,
+   "tris": 219222
+  },
+  "giza": {
+   "draws": 1,
+   "tris": 217142
+  },
+  "geunjeong": {
+   "draws": 2,
+   "tris": 178874
+  },
+  "moby-dick": {
+   "draws": 2,
+   "tris": 178224
+  },
+  "angkor": {
+   "draws": 2,
+   "tris": 59040
+  },
+  "machu": {
+   "draws": 2,
+   "tris": 20074
+  },
+  "taihe": {
+   "draws": 1,
+   "tris": 71004
+  },
+  "notredame": {
+   "draws": 2,
+   "tris": 85354
+  },
+  "nautilus": {
+   "draws": 2,
+   "tris": 46849
+  },
+  "petra": {
+   "draws": 1,
+   "tris": 34514
+  },
+  "parthenon": {
+   "draws": 2,
+   "tris": 52074
+  },
+  "greatwall": {
+   "draws": 2,
+   "tris": 21706
+  }
+ }
+}
