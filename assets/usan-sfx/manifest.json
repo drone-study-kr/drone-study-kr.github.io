@@ -1,0 +1,437 @@
+{
+ "_": "장면 태그 → CC0 실녹음 목록. 소리 파일과 수치는 이 한 곳에만 둔다. file 칸은 scripts/build_usan_sfx.py --import 가 채우고, 비어 있는 칸은 요청도 오류도 없이 건너뛴다",
+ "engine": "USAN AUDIO ENGINE",
+ "schema": 1,
+ "version": "1.0.0",
+ "masters": "masters/",
+ "defaultOn": false,
+ "defaultGain": 0.2,
+ "defaultGainBgm": 0.013,
+ "volume": {
+  "downDb": 24,
+  "maxGain": 0.5
+ },
+ "duck": {
+  "db": -10,
+  "downSec": 0.4,
+  "upSec": 3,
+  "eq": {
+   "lowHz": 2000,
+   "highHz": 4000,
+   "minDb": -3,
+   "maxDb": -6
+  }
+ },
+ "highpassRangeHz": [
+  20,
+  45
+ ],
+ "trimTargetLufs": -19.5,
+ "targetLufs": [
+  -36,
+  -30
+ ],
+ "groups": {
+  "cc0": {
+   "ko": "CC0 실녹음",
+   "en": "CC0 recordings",
+   "ja": "CC0の実録音",
+   "zh-TW": "CC0 實錄",
+   "zh-CN": "CC0 实录"
+  }
+ },
+ "sounds": {
+  "sea_waves": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "바다 파도",
+    "en": "Sea waves",
+    "ja": "海の波",
+    "zh-TW": "海浪",
+    "zh-CN": "海浪"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Sea Waves (#0698)",
+    "author": "Joseph SARDIN",
+    "url": "https://bigsoundbank.com/sea-waves-s0698.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/0698.mp3",
+    "match": "(?<!\\d)0?698(?!\\d)|sea[-_ ]waves"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "rope_creak": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "밧줄 삐걱임",
+    "en": "Creaking rope",
+    "ja": "ロープのきしみ",
+    "zh-TW": "繩索吱嘎聲",
+    "zh-CN": "绳索吱嘎声"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Rope (#3417)",
+    "author": "Joseph SARDIN & Axeline T.",
+    "url": "https://bigsoundbank.com/rope-s3417.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/3417.mp3",
+    "match": "(?<!\\d)3417(?!\\d)"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "horse_gallop": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "말 달리는 소리",
+    "en": "Galloping horse",
+    "ja": "馬の駆ける音",
+    "zh-TW": "馬匹奔馳",
+    "zh-CN": "马匹奔驰"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Horse gallop, tall grass (#1850)",
+    "author": "Joseph SARDIN",
+    "url": "https://bigsoundbank.com/horse-gallop-tall-grass-s1850.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/1850.mp3",
+    "match": "(?<!\\d)1850(?!\\d)"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "falling_rock": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "돌무더기 낙하",
+    "en": "Falling rocks",
+    "ja": "石の崩れる音",
+    "zh-TW": "石塊崩落",
+    "zh-CN": "石块崩落"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Falling rock (#1022)",
+    "author": "Joseph SARDIN",
+    "url": "https://bigsoundbank.com/detail-1022-fall-of-stone.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/1022.mp3",
+    "match": "(?<!\\d)1022(?!\\d)"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "mountain_evening": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "산의 저녁",
+    "en": "Mountain evening",
+    "ja": "山の夕べ",
+    "zh-TW": "山間傍晚",
+    "zh-CN": "山间傍晚"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Mountain, Evening #1 (#3203)",
+    "author": "Joseph SARDIN & Axeline T.",
+    "url": "https://bigsoundbank.com/montagne-soir-1-s3203.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/3203.mp3",
+    "match": "(?<!\\d)3203(?!\\d)"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "night_crickets": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "밤 들판의 귀뚜라미",
+    "en": "Night crickets",
+    "ja": "夜の野のコオロギ",
+    "zh-TW": "夜間田野蟋蟀",
+    "zh-CN": "夜间田野蟋蟀"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "Campaign at Night #4 (#1880)",
+    "author": "Joseph SARDIN",
+    "url": "https://bigsoundbank.com/campagne-la-nuit-4-s1880.html",
+    "file": "https://bigsoundbank.com/UPLOAD/mp3/1880.mp3",
+    "match": "(?<!\\d)1880(?!\\d)"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "group_marching": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "대규모 행군",
+    "en": "Large group marching",
+    "ja": "大部隊の行軍",
+    "zh-TW": "大隊行軍",
+    "zh-CN": "大队行军"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "MOVECrwd_Large group marching_CS_USC",
+    "author": "USC Cinema / Sunset Editorial Collection (Craig Smith)",
+    "url": "https://archive.org/details/SSE_Library_MOVEMENT",
+    "file": "https://archive.org/details/SSE_Library_MOVEMENT",
+    "match": "large[-_ ]group[-_ ]marching"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  },
+  "musket_volley": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": false,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "머스킷 일제 사격",
+    "en": "Musket volley",
+    "ja": "マスケット銃の一斉射撃",
+    "zh-TW": "火槍齊射",
+    "zh-CN": "火枪齐射"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "GUNAntq_Musket volley_CS_USC",
+    "author": "USC Cinema / Sunset Editorial Collection (Craig Smith)",
+    "url": "https://archive.org/details/SSE_Library_GUNS",
+    "file": "https://archive.org/details/SSE_Library_GUNS",
+    "match": "musket[-_ ]volley"
+   },
+   "file": null,
+   "lite": null
+  },
+  "tank_m4": {
+   "kind": "sfx",
+   "group": "cc0",
+   "status": "awaiting_file",
+   "loop": true,
+   "highpassHz": 45,
+   "trimDb": 0,
+   "name": {
+    "ko": "M-4 전차",
+    "en": "M4 tank",
+    "ja": "M4戦車",
+    "zh-TW": "M4 戰車",
+    "zh-CN": "M4 坦克"
+   },
+   "source": {
+    "license": "CC0-1.0",
+    "recording": true,
+    "title": "G15-22-M-4 Tank",
+    "author": "USC Cinema / Sunset Editorial Collection (Craig Smith)",
+    "url": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+    "file": "https://archive.org/details/GOLD_TAPE_15_Tanks_Bulldozers",
+    "match": "G15-22"
+   },
+   "file": null,
+   "lite": null,
+   "loopCrossfadeSec": 1.5
+  }
+ },
+ "tags": {
+  "sea": {
+   "play": [
+    {
+     "use": [
+      {
+       "id": "sea_waves"
+      }
+     ]
+    }
+   ]
+  },
+  "naval": {
+   "play": [
+    {
+     "use": [
+      {
+       "id": "sea_waves"
+      },
+      {
+       "id": "rope_creak",
+       "gainDb": -6
+      }
+     ]
+    }
+   ]
+  },
+  "battle": {
+   "play": [
+    {
+     "to": 1499,
+     "use": [
+      {
+       "id": "group_marching",
+       "gainDb": -1
+      },
+      {
+       "id": "horse_gallop",
+       "gainDb": -5
+      }
+     ]
+    },
+    {
+     "from": 1500,
+     "to": 1899,
+     "use": [
+      {
+       "id": "musket_volley",
+       "everySec": [
+        12,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "from": 1939,
+     "to": 1945,
+     "use": [
+      {
+       "id": "tank_m4"
+      }
+     ]
+    }
+   ]
+  },
+  "siege": {
+   "play": [
+    {
+     "to": 1899,
+     "use": [
+      {
+       "id": "falling_rock"
+      }
+     ]
+    }
+   ]
+  },
+  "mountain": {
+   "play": [
+    {
+     "use": [
+      {
+       "id": "mountain_evening"
+      }
+     ]
+    }
+   ]
+  },
+  "night": {
+   "play": [
+    {
+     "use": [
+      {
+       "id": "night_crickets"
+      }
+     ]
+    }
+   ]
+  },
+  "city": {
+   "silent": "voices"
+  },
+  "snow": {
+   "silent": "no_recording"
+  },
+  "desert": {
+   "silent": "no_recording"
+  },
+  "temple": {
+   "silent": "no_recording"
+  }
+ },
+ "silent": {
+  "voices": {
+   "ko": "현대 시장의 말소리가 들려 뺌",
+   "en": "Left silent: the recording has modern voices",
+   "ja": "現代の市場の話し声が入るため無音",
+   "zh-TW": "錄音含現代市集人聲，故靜音",
+   "zh-CN": "录音含现代市集人声，故静音"
+  },
+  "no_recording": {
+   "ko": "맞는 녹음 없음",
+   "en": "No suitable recording",
+   "ja": "合う録音なし",
+   "zh-TW": "沒有合適的錄音",
+   "zh-CN": "没有合适的录音"
+  },
+  "no_period": {
+   "ko": "그 시대에 맞는 녹음 없음",
+   "en": "No recording for this period",
+   "ja": "この時代に合う録音なし",
+   "zh-TW": "沒有符合該時代的錄音",
+   "zh-CN": "没有符合该时代的录音"
+  },
+  "no_tag": {
+   "ko": "장면 태그 없음",
+   "en": "No scene tag",
+   "ja": "場面タグなし",
+   "zh-TW": "沒有場景標籤",
+   "zh-CN": "没有场景标签"
+  },
+  "waiting": {
+   "ko": "음원 준비 중",
+   "en": "Recording coming soon",
+   "ja": "音源準備中",
+   "zh-TW": "音源準備中",
+   "zh-CN": "音源准备中"
+  }
+ }
+}

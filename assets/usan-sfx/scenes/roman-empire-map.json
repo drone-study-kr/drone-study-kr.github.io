@@ -1,0 +1,424 @@
+{
+ "_": "scripts/build_usan_sfx.py --scenes 가 만든다. 손으로 고치지 않는다. 바꿀 것은 overrides.json 에",
+ "work": "roman-empire-map",
+ "scenes": [
+  [
+   {
+    "id": "s1a",
+    "tags": [
+     "city"
+    ],
+    "year": -509,
+    "by": "공화정"
+   },
+   {
+    "id": "s1b",
+    "tags": [
+     "siege"
+    ],
+    "year": -396,
+    "by": "함락"
+   },
+   {
+    "id": "s1c",
+    "tags": [
+     "siege"
+    ],
+    "year": -390,
+    "by": "약탈"
+   },
+   {
+    "id": "s1d",
+    "tags": [
+     "battle"
+    ],
+    "year": -295,
+    "by": "제3차 삼니움 전쟁"
+   },
+   {
+    "id": "s1e",
+    "tags": [
+     "battle"
+    ],
+    "year": -272,
+    "by": "사람이 정함: 피로스 전쟁과 타렌툼 점령"
+   }
+  ],
+  [
+   {
+    "id": "s2a",
+    "tags": [
+     "naval"
+    ],
+    "year": -264,
+    "by": "사람이 정함: 설명이 가리키는 결말이 아이가테스 제도 해전"
+   },
+   {
+    "id": "s2b",
+    "tags": [
+     "mountain"
+    ],
+    "year": -218,
+    "by": "알프스"
+   },
+   {
+    "id": "s2c",
+    "tags": [
+     "battle"
+    ],
+    "year": -216,
+    "by": "대패"
+   },
+   {
+    "id": "s2d",
+    "tags": [
+     "battle"
+    ],
+    "year": -202,
+    "by": "승리"
+   },
+   {
+    "id": "s2e",
+    "tags": [
+     "siege"
+    ],
+    "year": -146,
+    "by": "사람이 정함: 카르타고 함락과 파괴"
+   }
+  ],
+  [
+   {
+    "id": "s3a",
+    "tags": [
+     "siege"
+    ],
+    "year": -52,
+    "by": "사람이 정함: 알레시아 포위전"
+   },
+   {
+    "id": "s3b",
+    "tags": [
+     "battle"
+    ],
+    "year": -49,
+    "by": "내전"
+   },
+   {
+    "id": "s3c",
+    "tags": [
+     "battle"
+    ],
+    "year": -48,
+    "by": "격파"
+   },
+   {
+    "id": "s3d",
+    "tags": [
+     "battle"
+    ],
+    "year": -47,
+    "by": "를 꺾"
+   },
+   {
+    "id": "s3e",
+    "tags": [
+     "city"
+    ],
+    "year": -44,
+    "by": "독재관"
+   }
+  ],
+  [
+   {
+    "id": "s4a",
+    "tags": [
+     "naval"
+    ],
+    "year": -31,
+    "by": "해전"
+   },
+   {
+    "id": "s4b",
+    "tags": [
+     "city"
+    ],
+    "year": -30,
+    "by": "사람이 정함: 도시의 합병. 전투 장면이 아님"
+   },
+   {
+    "id": "s4c",
+    "tags": [
+     "city"
+    ],
+    "year": -27,
+    "by": "원수정"
+   },
+   {
+    "id": "s4d",
+    "tags": [
+     "battle"
+    ],
+    "year": 9,
+    "by": "전멸"
+   },
+   {
+    "id": "s4e",
+    "tags": [
+     "city"
+    ],
+    "year": 14,
+    "by": "사망"
+   }
+  ],
+  [
+   {
+    "id": "s5a",
+    "tags": [
+     "city"
+    ],
+    "year": 98,
+    "by": "즉위"
+   },
+   {
+    "id": "s5b",
+    "tags": [
+     "battle"
+    ],
+    "year": 106,
+    "by": "사람이 정함: 두 차례 다키아 전쟁"
+   },
+   {
+    "id": "s5c",
+    "tags": [
+     "desert"
+    ],
+    "year": 106,
+    "by": "페트라"
+   },
+   {
+    "id": "s5d",
+    "tags": [
+     "siege"
+    ],
+    "year": 116,
+    "by": "함락"
+   },
+   {
+    "id": "s5e",
+    "tags": [
+     "sea"
+    ],
+    "year": 116,
+    "by": "페르시아만"
+   }
+  ],
+  [
+   {
+    "id": "s6a",
+    "tags": [
+     "city"
+    ],
+    "year": 212,
+    "by": "칙령"
+   },
+   {
+    "id": "s6b",
+    "tags": [
+     "battle"
+    ],
+    "year": 251,
+    "by": "전사"
+   },
+   {
+    "id": "s6c",
+    "tags": [
+     "battle"
+    ],
+    "year": 260,
+    "by": "포로로 잡"
+   },
+   {
+    "id": "s6d",
+    "tags": [
+     "battle"
+    ],
+    "year": 273,
+    "by": "정벌"
+   },
+   {
+    "id": "s6e",
+    "tags": [
+     "city"
+    ],
+    "year": 284,
+    "by": "사두정치"
+   }
+  ],
+  [
+   {
+    "id": "s7a",
+    "tags": [
+     "battle"
+    ],
+    "year": 312,
+    "by": "격파"
+   },
+   {
+    "id": "s7b",
+    "tags": [
+     "temple"
+    ],
+    "year": 313,
+    "by": "종교"
+   },
+   {
+    "id": "s7c",
+    "tags": [
+     "temple"
+    ],
+    "year": 325,
+    "by": "공의회"
+   },
+   {
+    "id": "s7d",
+    "tags": [
+     "city"
+    ],
+    "year": 330,
+    "by": "수도"
+   },
+   {
+    "id": "s7e",
+    "tags": [
+     "city"
+    ],
+    "year": 337,
+    "by": "사망"
+   }
+  ],
+  [
+   {
+    "id": "s8a",
+    "tags": [
+     "temple"
+    ],
+    "year": 380,
+    "by": "신앙"
+   },
+   {
+    "id": "s8b",
+    "tags": [
+     "battle"
+    ],
+    "year": 394,
+    "by": "내전"
+   },
+   {
+    "id": "s8c",
+    "tags": [
+     "city"
+    ],
+    "year": 395,
+    "by": "사망"
+   },
+   {
+    "id": "s8d",
+    "tags": [
+     "city"
+    ],
+    "year": 395,
+    "by": "사람이 정함: 궁정이 있는 도시"
+   },
+   {
+    "id": "s8e",
+    "tags": [
+     "city"
+    ],
+    "year": 395,
+    "by": "사람이 정함: 궁정이 있는 도시"
+   }
+  ],
+  [
+   {
+    "id": "s9a",
+    "tags": [
+     "battle"
+    ],
+    "year": 406,
+    "by": "사람이 정함: 무장한 무리의 대이동"
+   },
+   {
+    "id": "s9b",
+    "tags": [
+     "siege"
+    ],
+    "year": 410,
+    "by": "약탈"
+   },
+   {
+    "id": "s9c",
+    "tags": [
+     "siege"
+    ],
+    "year": 439,
+    "by": "를 점령"
+   },
+   {
+    "id": "s9d",
+    "tags": [
+     "battle"
+    ],
+    "year": 451,
+    "by": "격퇴"
+   },
+   {
+    "id": "s9e",
+    "tags": [
+     "siege"
+    ],
+    "year": 455,
+    "by": "약탈"
+   }
+  ],
+  [
+   {
+    "id": "s10a",
+    "tags": [
+     "city"
+    ],
+    "year": 476,
+    "by": "황제"
+   },
+   {
+    "id": "s10b",
+    "tags": [
+     "city"
+    ],
+    "year": 476,
+    "by": "제권"
+   },
+   {
+    "id": "s10c",
+    "tags": [
+     "battle"
+    ],
+    "year": 493,
+    "by": "사람이 정함: 반달·동고트 왕국 정복전"
+   },
+   {
+    "id": "s10d",
+    "tags": [],
+    "year": 401,
+    "by": ""
+   },
+   {
+    "id": "s10e",
+    "tags": [
+     "siege"
+    ],
+    "year": 1453,
+    "by": "함락"
+   }
+  ]
+ ]
+}
