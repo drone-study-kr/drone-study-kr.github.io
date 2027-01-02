@@ -335,3 +335,10 @@ python3 perf/tools/summarize.py <원자료 폴더> perf/data/summary.json && pyt
 ```
 
 쪽별 전체 값은 `data/summary.json`, 병목 순위는 `data/rank.json`에 있다.
+
+## 9. 반영 기록 (2027-01-02)
+
+- **P1 반영.** `perf/patches/split_fonts.py`로 명작관 12편의 글꼴 123개를 `museum/px/`로 뺐다. 글꼴 바이트는 그대로이고, 다시 넣으면 원래 HTML과 바이트까지 같다. 한국어 첫 방문의 전송량(gzip)은 12편 합계 7.9 MB 줄었다.
+- **P13은 JSON으로 굽지 않고 계산을 줄였다.** 해안 거리 지도(`assets/usannote-3d/film-sea.js`의 `field()`)에서 실제로 묻는 줄만 셈한다. 값이 비트까지 같아 길을 다시 굽거나 연표와 맞출 일이 없다(`perf/tools/sea_same.py`). 그래픽 장치로 보내는 부대와 길 자료도 9편 모두 같다.
+- 시작할 때 멎는 시간의 합(CPU 4배 감속, `perf/tools/freeze.py`, 이 컴퓨터에서 1회): 2차 세계대전 52.6 → 20.9초, 대항해시대 77.8 → 34.8초, 한국사 42.8 → 23.4초, 십자군 35.3 → 29.8초. **없어진 것은 아니다.** 남은 몫은 길 안정화(`steady.js`), 이름표 그림, 셰이더 준비다.
+- P2~P12, P14는 반영하지 않았다.
