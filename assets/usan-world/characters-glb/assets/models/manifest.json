@@ -1,0 +1,43 @@
+{
+  "schema": "usan-characters-glb/1",
+  "slots": ["idle", "walk", "run", "disembark", "spear_thrust", "sword_slash", "hit_recoil", "cavalry_gallop_slash"],
+  "characters": {
+    "ancient-infantry": {
+      "title": "고대 보병", "eras": ["고대"], "file": "ancient-infantry.glb", "v": 1,
+      "height": 1.75, "arm": "spear", "fallback": "ancient", "mount": "horse", "clips": {},
+      "license": "", "source": "", "author": "", "redistributable": null, "changes": ""
+    },
+    "medieval-infantry": {
+      "title": "중세 보병", "eras": ["중세"], "file": "medieval-infantry.glb", "v": 1,
+      "height": 1.75, "arm": "spear", "fallback": "medieval", "mount": "horse", "clips": {},
+      "license": "", "source": "", "author": "", "redistributable": null, "changes": ""
+    },
+    "steppe-cavalry": {
+      "title": "초원 기병", "eras": ["중세"], "file": "steppe-cavalry.glb", "v": 1,
+      "height": 1.72, "arm": "sword", "fallback": "steppe", "mount": "horse", "mounted": true, "clips": {},
+      "license": "", "source": "", "author": "", "redistributable": null, "changes": ""
+    },
+    "modern-infantry": {
+      "title": "근현대 보병", "eras": ["근현대"], "file": "modern-infantry.glb", "v": 1,
+      "height": 1.76, "arm": "rifle", "fallback": "modern", "mount": "horse", "clips": {},
+      "license": "", "source": "", "author": "", "redistributable": null, "changes": ""
+    },
+    "sample-person": {
+      "title": "CC0 표본", "eras": [], "file": "sample-person.glb", "v": 1,
+      "height": 1.75, "arm": "spear", "fallback": "ancient", "mount": "sample-horse", "clips": {},
+      "license": "CC0-1.0", "source": "https://github.com/Mesh2Motion/mesh2motion-app", "author": "Mesh2Motion", "redistributable": true,
+      "changes": "동작 9개를 한 파일로 모음. 기마 베기는 mount-idle 하체와 one-hand-slash-combo 상체를 합침. Meshopt 압축. 모션캡처로 확인된 자료가 아님"
+    }
+  },
+  "mounts": {
+    "horse": {
+      "title": "말", "file": "horse.glb", "v": 1, "height": 2.0, "seat": null, "clips": {},
+      "license": "", "source": "", "author": "", "redistributable": null, "changes": ""
+    },
+    "sample-horse": {
+      "title": "CC0 표본 말", "file": "sample-horse.glb", "v": 1, "height": 2.05, "seat": null, "clips": {},
+      "license": "CC0-1.0", "source": "https://github.com/Mesh2Motion/mesh2motion-app", "author": "Mesh2Motion", "redistributable": true,
+      "changes": "동작 3개(idle, walk, run → gallop)를 한 파일로 모음. Meshopt 압축"
+    }
+  }
+}

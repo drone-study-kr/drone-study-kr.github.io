@@ -1,0 +1,12 @@
+/* characters-glb · 상륙 장면의 뼈대: 들썩이며 다가와 경사판을 내리는 상륙정, 모래톱, 태우고 내보내기. 모형은 부르는 쪽이 object 와 ramp 에 붙인다
+   상륙정은 앞(+Z)으로 온다. 갑판은 폭 3 m, 길이 7.8 m 이고 한 척에 30명까지 탄다 */
+import { Platform } from './platform.js';
+export const HINGE = 3.2, RAMP = 2.6, SEATS = 30;
+export function craft(T, seed, o) {
+  o = o || {}; const hang = o.hang, ground = o.ground || beach, x0 = o.x === undefined ? seed * 9 : o.x, object = new T.Group(), ramp = new T.Group(), hinge = HINGE, len = RAMP, st = { a: -1.1, t: seed * 7 }, p = new Platform(T, object, { reach: 9, deck: (x, z) => { if (Math.abs(x) > 1.5 || z < -4.6) return null; if (z <= hinge) return .5; const c = Math.cos(st.a), s = z - hinge; return st.a > .02 && s <= c * len ? .5 - Math.tan(st.a) * s : null; } }); 
+  /* 들썩임은 끝까지 멎지 않는다: 내리는 동안에도 상륙정은 움직인다 */
+  const move = (d) => { st.t += d; const t = st.t, run = Math.min(1, Math.max(0, (t - seed * 7) / 3.5)), e = 1 - (1 - run) * (1 - run); if (!st.down) { st.a += (((run >= 1 ? .24 : -1.1) - st.a)) * Math.min(1, d * 3); if (run >= 1 && st.a > .2) st.down = true; } object.position.set(x0 + .05 * Math.sin(t * .9), .08 * Math.sin(t * 1.3) + .05, -14 + 14 * e + .12 * Math.sin(t * .7)); object.rotation.set(-.03 + .035 * Math.sin(t * 1.1), .04 * Math.sin(t * .5), .04 * Math.sin(t * 1.7), 'YXZ'); p.update(d);
+    /* 내려진 경사판은 제 무게로 모래에 얹힌다. 배가 들썩이면 그만큼 더 눕거나 선다. hang 이면 줄에 매달려 끝이 떠 있다 */ if (!hang && st.down) for (let i = 0; i < 3; i++) { const w = p.world(0, .5 - Math.sin(st.a) * len, hinge + Math.cos(st.a) * len); st.a = Math.max(.03, Math.min(.5, st.a + (w.y - ground(w.x, w.z) - .01) / len)); } ramp.rotation.x = st.a; }; ramp.position.set(0, .5, hinge); object.add(ramp); move(0); return { object, ramp, platform: p, move, state: st };
+}
+export const beach = (x, z) => Math.max(-.6, (z - 4.6) * .07 + .04 * Math.sin(x * 1.1) * Math.sin(z * .9));
+export function storm(crowd, crafts, n, o) { o = Object.assign({ gap: .34, speed: 3.2 }, o); const per = Math.ceil(n / crafts.length); crowd.clear(); for (let i = 0; i < n; i++) { const [A, M] = crowd.sets[i % crowd.sets.length], c = crafts[i % crafts.length], k = Math.floor(i / crafts.length), row = Math.floor(k / 3), col = k % 3 - 1, u = crowd.add(A, { slot: 'idle', size: .97 + (i * .618 % 1) * .06, mount: null }); crowd.board(u, c.platform, col * .8 + ((i * .37) % 1 - .5) * .14, 2.6 - row * .72, 0); u.wait = 4.1 + row * o.gap + (i * .618 % 1) * .3; u.go = o.speed * (.95 + (i * .754 % 1) * .1); u.steer = (q, d) => { q.wait -= d; if (q.wait <= 0 && q.speed === 0 && !q.done) q.speed = q.go; }; } return per; }
