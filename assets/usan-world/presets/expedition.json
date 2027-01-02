@@ -1,0 +1,50 @@
+{
+  "$about": "USAN_WORLD 공용 프리셋. 읽는 곳은 assets/usan-world/camera.js 의 preset(). 작품 이름과 장면 번호는 적지 않는다. cameras 의 limits 는 camera.js 의 한도를 좁힐 수만 있다. 색은 assets/theme-map.json 에서만 정한다.",
+  "id": "expedition",
+  "version": "1.0",
+  "name": {
+    "ko": "탐험",
+    "en": "Expedition",
+    "ja": "探検",
+    "zh-TW": "探險",
+    "zh-CN": "探险"
+  },
+  "packs": {
+    "use": ["ocean"],
+    "planned": ["alpine"]
+  },
+  "camera": "documentary",
+  "cameras": {
+    "documentary": {
+      "limits": {}
+    },
+    "fpv": {
+      "limits": {
+        "turn": 14,
+        "roll": 3
+      },
+      "use": "등반로와 항로를 사람의 걸음과 배의 빠르기로 따라간다"
+    },
+    "explore": {
+      "limits": {}
+    },
+    "literary-atlas": {
+      "limits": {},
+      "use": "탐험 일지에 적힌 자리를 차례로 짚는다"
+    },
+    "webxr": {
+      "limits": {
+        "step": [0.5, 1]
+      },
+      "use": "낭떠러지 끝에는 서지 않는다"
+    }
+  },
+  "light": {
+    "sky": "dawn",
+    "fog": 0.4
+  },
+  "pace": {
+    "shot": [8, 18]
+  },
+  "rules": ["M01", "T03"]
+}
