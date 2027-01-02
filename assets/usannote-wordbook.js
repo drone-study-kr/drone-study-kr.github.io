@@ -700,7 +700,7 @@ function sceneNow(){
  r=a.filter(function(z){return z.indexOf(l.s)<0&&z.length>8})[0];
  return{work:f.title[i],no:n,total:f.items.length,title:l.t,year:cY.textContent||l.y,lines:[l.s,r],url:SITE+rel({path:f.dir+'/'+SLUG+'.html',scene:n,item:n?'':cur.id})}}
 /* 설명 카드 머리줄의 [AI로 더 묻기]. 작품은 이 파일이 먼저 실행되므로 단추 스크립트가 온 뒤에 넣는다 */
-if(!A.list)addEventListener('load',function(){var K=W.USANNOTE_ASK;if(!K||!K.pill||K.off)return;var b=K.pill(null,'mini');b.style.flex='none';b.style.margin='0 6px';cH.insertBefore(b,cX)});
+if(!A.list)addEventListener('load',function(){var K=W.USANNOTE_ASK;if(!K||!K.pill||K.off)return;var b=K.pill();b.style.flex='none';b.style.margin='0 6px';cH.insertBefore(b,cX)});
 W.USANNOTE_WORDBOOK={scene:sceneNow,open:function(){open(cur)},current:function(){return cur},size:function(){return book.length+extra().length}};
 W.dispatchEvent(new CustomEvent('usannote:wordbook-ready'));
 if(A.list)return;

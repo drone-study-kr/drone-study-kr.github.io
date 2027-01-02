@@ -10,9 +10,12 @@
   assets/monuments/data/*.json        지도 위의 유적·유물(5개국어 이름 · 한 줄 해설)
   assets/wordbook/maps.json           지도 단어집
   assets/wordbook/<작품>.json         명작관 본문
-도해는 저장소의 자체 모형(assets/monuments · assets/fx-modules · assets/relics)과 아래 선 그림만 쓴다. 바깥 사진은 쓰지 않는다.
+  episodes/<편>/episode.json          지도의 장면과 핀 해설
+도해는 저장소의 자체 모형(assets/monuments · assets/fx-modules · assets/relics)과 아래 선 그림만 쓴다.
+자세한 설명은 assets/heritage/detail-<언어>.json 다섯 개로 나누어 팝업을 처음 열 때 그 언어만 받는다.
+실물 사진은 assets/heritage/photos.json 에 적힌 것만 쓴다. 넣는 도구와 라이선스 기준은 scripts/heritage_photos.py 에 있고, 여기 --check 가 함께 본다.
 """
-import argparse, asyncio, glob, io, json, os, re, sys
+import argparse, asyncio, glob, io, json, math, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets/heritage/heritage.json')
@@ -106,6 +109,113 @@ def build():
         if not e['w']:
             del e['w']
     return dict(_='scripts/build_heritage.py 가 만든다. 손으로 고치지 않는다. n 이름 · a 다른 표기 · y 때 · t 설명 · p 편마다 다른 설명 · w 그 지도에 서 있는 모형 · img 도해. 글의 차례는 ko, en, ja, zh-TW, zh-CN', items=out)
+
+
+# ── 자세한 설명 ──  새 문장을 적지 않는다. 확인된 본문에서 그대로 옮긴다
+LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
+# 그 유물을 직접 다루는 본문: 번호 -> (단어장 작품, 항목 id)
+BODY = {
+    'giza-pyramids': [('world-architecture-3d', 'giza')], 'parthenon': [('world-architecture-3d', 'parthenon'), ('earth-time-machine-3d-events', 'v95')],
+    'colosseum': [('world-architecture-3d', 'colosseum')], 'pantheon': [('world-architecture-3d', 'pantheon')], 'taj-mahal': [('world-architecture-3d', 'taj')],
+    'angkor-wat': [('world-architecture-3d', 'angkor')], 'forbidden-city': [('world-architecture-3d', 'forbidden')], 'geunjeongjeon': [('world-architecture-3d', 'geunjeong')],
+    'notre-dame': [('world-architecture-3d', 'notredame'), ('earth-time-machine-3d-events', 'v578')], 'ishtar-gate': [('lost-cities-10-3d', 's3')],
+    'petra': [('earth-time-machine-3d-events', 'v205')], 'nao-victoria': [('first-ocean-crossings-3d', 's8')], 'hammurabi-stele': [('earth-time-machine-3d-events', 'v23')],
+    'ziggurat': [('earth-time-machine-3d-events', 'v19')], 'ziggurat-ur': [('earth-time-machine-3d-events', 'v19')], 'florin': [('earth-time-machine-3d-events', 'v401')],
+    'karakorum': [('earth-time-machine-3d-events', 'v390')], 'theodosian-walls': [('earth-time-machine-3d-events', 'v479')], 'hagia-sophia': [('earth-time-machine-3d-events', 'v289')],
+    'terracotta-army': [('earth-time-machine-3d', 'e40')], 'potosi': [('earth-time-machine-3d-events', 'v515')], 'turtle-ship': [('naval-battles-12-3d', 'hansando')],
+}
+NEAR = 15          # 핀이 유적에서 이 거리(km) 안에 있으면 그 핀의 해설을, 아니면 그 유적이 서 있는 장면의 요약을 쓴다
+
+
+def squeeze(t):
+    return re.sub(r'\W+', '', t)
+
+
+def body(i, work, key):
+    """본문의 문단과 [이름, 값] 표. 이름만 있는 줄(그림의 번호표)과 모형에 대한 안내 문단은 뺀다"""
+    l = next(x for x in book(work) if x['id'] == key)['l'][i]
+    paras = [x for x in l['d'] if isinstance(x, str)]
+    facts = [x for x in l['d'] if isinstance(x, list) and len(x) == 2]
+    if work == 'world-architecture-3d':
+        paras = paras[:1]                       # 둘째 문단은 그 작품의 모형을 어떻게 만들었는지에 대한 안내다
+    if work == 'naval-battles-12-3d':
+        facts = facts[:2]                       # 두 편의 지휘관 · 전력 · 손실. 그 뒤는 전투 단계라 유물 설명으로는 길다
+    return paras, facts
+
+
+def episodes():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'episodes/*/episode.json'))):
+        e = json.load(open(f, encoding='utf-8'))
+        out[e['slug']] = e
+    return out
+
+
+def scene(e, n, pin, i):
+    """장면 n(0부터)의 글. pin 이 있으면 그 핀, 없으면 장면 요약. 언어마다 같은 자리의 번역을 읽는다"""
+    S = e['scenes'][n] if i == 0 else e['i18n'][LANGS[i]]['scenes'][n]
+    if pin is None:
+        x = dict(h=S['title'], y=S['tagYear'], t=S['lede'])
+    else:
+        q = S['pins'][pin]
+        x = dict(h=q['name'], y=q.get('yearTxt') or q.get('year') or S['tagYear'], t=q.get('lede') or q['exam'])
+        if q.get('place'):
+            x['o'] = q['place']
+    t = e['title']
+    return dict(x, w=e['slug'], n=n + 1, k=t[LANGS[i]] if isinstance(t, dict) else t)
+
+
+def details(items):
+    ep, links = episodes(), {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'assets/monuments/data/*.json'))):
+        slug = os.path.basename(f)[:-5]
+        for m in load(os.path.relpath(f, ROOT))['items']:
+            if slug not in ep or 's' not in m:
+                continue
+            pins = ep[slug]['scenes'][m['s']]['pins']
+            far = [math.hypot((p['ll'][0] - m['ll'][0]) * math.cos(math.radians(m['ll'][1])), p['ll'][1] - m['ll'][1]) * 111 for p in pins]
+            k = min(range(len(pins)), key=lambda j: far[j]) if pins else None
+            links.setdefault(m['m'], []).append((slug, m['s'], k if k is not None and far[k] <= NEAR else None))
+    for m in MORE:                               # 단어집에서 온 것은 그 낱말이 나오는 장면
+        a = m['src'].split(':')
+        if a[0] == 'maps' and a[1] + '-map' in ep:
+            x = next(x for x in load('assets/wordbook/maps.json')['items'] if x['m'] == a[1] and x['t'][0] == a[2])
+            links.setdefault(m['id'], []).append((a[1] + '-map', x['n'] - 1, None))
+    out = []
+    for i in range(5):
+        D = {}
+        for k, e in items.items():
+            seen = [squeeze(e['t'][i])]
+            d = dict(b=[], f=[], s=[])
+            for work, key in BODY.get(k, []):
+                paras, facts = body(i, work, key)
+                for t in paras:
+                    if squeeze(t) not in seen:
+                        seen.append(squeeze(t)); d['b'].append(t)
+                d['f'] += facts
+            for t in (e.get('p') or {}).values():          # 편마다 다르게 적은 한 줄
+                if not any(squeeze(t[i]) in s for s in seen):
+                    seen.append(squeeze(t[i])); d['b'].append(t[i])
+            for l in links.get(k, []):
+                x = scene(ep[l[0]], l[1], l[2], i)
+                if x not in d['s'] and not any(y['t'] == x['t'] for y in d['s']):
+                    d['s'].append(x)
+            D[k] = {a: v for a, v in d.items() if v}
+        out.append(D)
+    for k in items:                                        # 다섯 언어의 짜임이 같아야 한다
+        shape = {tuple((a, len(D[k].get(a, []))) for a in 'bfs') for D in out}
+        assert len(shape) == 1, '언어마다 글의 수가 다름: %s %s' % (k, shape)
+        assert all(x for D in out for a in 'bs' for x in D[k].get(a, [])), k
+    return out
+
+
+def outputs():
+    """파일 이름 -> 내용"""
+    H = build()
+    res = {OUT: H}
+    for i, D in enumerate(details(H['items'])):
+        res[os.path.join(os.path.dirname(OUT), 'detail-%s.json' % LANGS[i].lower())] = dict(_='scripts/build_heritage.py 가 만든다. 손으로 고치지 않는다. b 문단 · f 표 · s 지도의 장면(w 편 · n 장면 · k 편 이름 · h 제목 · y 때 · o 곳 · t 글)', items=D)
+    return res
 
 
 # ── 모형이 없는 것의 선 그림(직접 그린 도해) ──
@@ -215,13 +325,21 @@ if __name__ == '__main__':
     ap.add_argument('--render', action='store_true')
     ap.add_argument('--only', default='')
     a = ap.parse_args()
-    s = json.dumps(build(), ensure_ascii=False, separators=(',', ':')) + '\n'
-    gone = [e['img'] for e in json.loads(s)['items'].values() if not os.path.exists(os.path.join(IMG, e['img'] + '.webp'))]
+    files = {f: json.dumps(j, ensure_ascii=False, separators=(',', ':')) + '\n' for f, j in outputs().items()}
+    items = json.loads(files[OUT])['items']
+    gone = [e['img'] for e in items.values() if not os.path.exists(os.path.join(IMG, e['img'] + '.webp'))]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import heritage_photos
+    bad, n = heritage_photos.verify(ROOT, set(items))
     if a.check:
-        same = os.path.exists(OUT) and open(OUT, encoding='utf-8').read() == s
-        print('heritage.json %s · 도해 %s' % ('원본과 같음' if same else '원본과 다름: python3 scripts/build_heritage.py', '모두 있음' if not gone else '없음 ' + ', '.join(gone)))
-        sys.exit(0 if same and not gone else 1)
-    open(OUT, 'w', encoding='utf-8').write(s)
-    print('유물 %d개 · %d바이트' % (len(json.loads(s)['items']), len(s.encode())))
+        diff = [os.path.basename(f) for f, t in files.items() if not os.path.exists(f) or open(f, encoding='utf-8').read() != t]
+        print('유물 자료 %s · 도해 %s · 실물 사진 %d장%s' % ('원본과 같음' if not diff else '원본과 다름(%s): python3 scripts/build_heritage.py' % ', '.join(diff), '모두 있음' if not gone else '없음 ' + ', '.join(gone), n, ''.join('\n  사진 ' + b for b in bad)))
+        sys.exit(1 if diff or gone or bad else 0)
+    for f, t in files.items():
+        open(f, 'w', encoding='utf-8').write(t)
+    rich = sum(1 for d in json.loads(files[[f for f in files if 'detail-ko' in f][0]])['items'].values() if d)
+    print('유물 %d개 · 자세한 설명 %d개 · 사진 %d장 · %s바이트' % (len(items), rich, n, ' + '.join(str(len(t.encode())) for t in files.values())))
+    for b in bad:
+        print('  사진 ' + b)
     if a.render:
         asyncio.run(render(a.only))

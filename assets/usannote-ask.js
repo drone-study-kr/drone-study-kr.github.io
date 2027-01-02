@@ -1,15 +1,16 @@
-/* 우산노트 'AI로 더 묻기' v1.0 (2027-01-01) — 지도 · museum · specials · 3D 영상 · 문화재 3편 · 단어장의 명언 탭 공용 (규격 S29)
+/* 우산노트 'AI로 더 묻기' v1.1 (2027-01-02) — 지도 · museum · specials · 3D 영상 · 문화재 3편 · 단어장의 명언 탭 공용 (규격 S29)
    방문자가 평소 쓰는 AI 를 새 탭으로 열고, 지금 보는 장면과 출처 주소를 질문에 담아 준다.
    우산노트는 질문을 받거나 저장하지 않는다. AI 를 부르는 서버도 열쇠(API key)도 없다. 이 브라우저에 남는 것은 고른 기본 AI 이름 하나(usannote_ask_v1)뿐이다.
 
    · ChatGPT · Claude · Perplexity 는 주소의 q 에 질문을 담는다. Gemini 는 주소로 질문을 받지 않아 복사한 뒤 연다
    · 주소가 MAX 를 넘으면 요약 → 제목 → 질문 차례로 줄이고, 줄이지 않은 글을 클립보드에 담는다. 출처 주소는 끝까지 남긴다
-   · [이 AI를 기본으로 기억하기]를 켜고 AI 를 고르면 다음부터 단추 한 번에 그 AI 가 열린다. 옆의 ▾ 는 늘 팝업을 연다
+   · [이 AI를 기본으로 기억하기]를 켜고 AI 를 고르면 다음부터 단추 한 번에 그 AI 가 열린다. 길게 누르면(0.5초) 늘 팝업이 열려 다른 AI 를 고른다
+   · 단추는 어디서나 반짝임 아이콘 하나다(30×30, 누르는 자리 44px). 'AI' 라는 글자나 배지를 화면에 적지 않는다. 이름은 aria-label 과 title 이 갖는다
    · 팝업이 떠 있을 때 뒤로 가기는 팝업만 닫는다(assets/shell/usn-back.js, S23)
    · 단추 자리: 화면 위에 따로 띄우지 않는다. ⚙ 패널의 맨 윗줄(usn-shell.js 의 .usn-askrow), 명작관·스페셜 설명 카드의 머리줄, 지도 학습 모드의 장면 설명, 명언 카드. 패널이 없는 3D 영상은 위쪽 막대 아래, 문화재 3편은 핀 설명 안
    · 색은 작품 색 60%(서명 우산의 안쪽과 같다)
 
-   붙이는 법   </body> 앞   <script src="../assets/usannote-ask.js?v=1.0.1" defer></script>
+   붙이는 법   </body> 앞   <script src="../assets/usannote-ask.js?v=1.1" defer></script>
    다른 화면에서   USANNOTE_ASK.pill(function(){ return {work,no,total,title,year,lines:[…],url,quote} })  → 단추 요소
    검사   node scripts/test_ask.js */
 (function (root, make) {
@@ -30,7 +31,8 @@ var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
 var TX = {
   ask:    ['AI로 더 묻기', 'Ask an AI', 'AIにもっと聞く', '用 AI 繼續問', '用 AI 继续问'],
   direct: ['{n}에 바로 묻기', 'Ask {n} now', '{n}にすぐ聞く', '直接問 {n}', '直接问 {n}'],
-  change: ['다른 AI 고르기 · 질문 쓰기', 'Choose another AI or write a question', '別のAIを選ぶ・質問を書く', '選擇其他 AI 或輸入問題', '选择其他 AI 或输入问题'],
+  hold:   ['{n}에 바로 묻기 · 길게 누르면 다른 AI 고르기', 'Ask {n} now · hold to choose another AI', '{n}にすぐ聞く・長押しで別のAIを選ぶ', '直接問 {n} · 長按可選擇其他 AI', '直接问 {n} · 长按可选择其他 AI'],
+  row:    ['이 내용 더 묻기', 'Ask more about this', 'この内容をもっと聞く', '繼續詢問這個內容', '继续询问这个内容'],
   close:  ['닫기', 'Close', '閉じる', '關閉', '关闭'],
   q:      ['궁금한 점 (선택)', 'Your question (optional)', '聞きたいこと（任意）', '想問的問題（選填）', '想问的问题（选填）'],
   hint:   ['비워 두면 이 장면의 설명을 부탁합니다', 'Leave blank to ask for more about this scene', '空欄なら、この場面の説明を頼みます', '留空則請 AI 說明這個場景', '留空则请 AI 说明这个场景'],
@@ -39,7 +41,7 @@ var TX = {
   paste:  ['복사한 뒤 붙여넣기', 'Copy, then paste', 'コピーして貼り付け', '複製後貼上', '复制后粘贴'],
   copy:   ['질문만 복사하기', 'Copy the question only', '質問だけコピー', '只複製問題', '只复制问题'],
   keep:   ['이 AI를 기본으로 기억하기', 'Remember this AI as my default', 'このAIを既定として記憶する', '記住這個 AI 作為預設', '记住这个 AI 作为默认'],
-  keepOn: ['이제 AI를 고르면 다음부터 단추 한 번에 열립니다', 'Now pick an AI. Next time one tap opens it', 'AIを選ぶと、次からワンタップで開きます', '選擇 AI 後，下次點一下即可開啟', '选择 AI 后，下次点一下即可打开'],
+  keepOn: ['이제 AI를 고르면 다음부터 단추 한 번에 열립니다. 길게 누르면 다시 고를 수 있습니다', 'Now pick an AI. Next time one tap opens it. Hold the button to choose again', 'AIを選ぶと、次からワンタップで開きます。長押しで選び直せます', '選擇 AI 後，下次點一下即可開啟，長按可重新選擇', '选择 AI 后，下次点一下即可打开，长按可重新选择'],
   keepNo: ['기본 AI를 해제했습니다', 'Default AI cleared', '既定のAIを解除しました', '已取消預設 AI', '已取消默认 AI'],
   see:    ['보낼 질문 보기', 'Preview the question', '送る質問を見る', '預覽要送出的問題', '预览要发送的问题'],
   copied: ['질문을 복사했습니다', 'Question copied', '質問をコピーしました', '已複製問題', '已复制问题'],
@@ -172,15 +174,11 @@ function start(w, d) {
 
   /* ── 모양 ──  페이지마다 다른 CSS 와 섞이지 않게 섀도 DOM 안에 그린다. 색은 공용 셸이 <html> 에 넣는 장르 색(--usn-…)을 읽고, 셸이 없는 3D 영상에서는 아래 tone() 이 작품 색만 넣는다 */
   var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">', STAR = SVG + '<path fill="currentColor" d="M10.2 4.200c.9 4.300 2.300 5.700 6.600 6.600-4.300.9-5.700 2.300-6.600 6.600-.9-4.300-2.300-5.700-6.600-6.600 4.300-.9 5.700-2.300 6.600-6.600zM18 14.200c.45 2.100 1.150 2.800 3.200 3.200-2.050.45-2.750 1.150-3.200 3.200-.45-2.050-1.150-2.750-3.200-3.200 2.050-.4 2.750-1.100 3.200-3.200z"/></svg>',
-    DOWN = SVG + '<path d="M6.500 9.500l5.500 5.500 5.500-5.500"/></svg>', OUT = SVG + '<path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg>', CROSS = SVG + '<path d="M6 6l12 12M18 6L6 18"/></svg>', COPY = SVG + '<rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500v-4h-11v11h4"/></svg>', PASTE = COPY;
+    OUT = SVG + '<path d="M9 6H6v12h12v-3M13 5h6v6M19 5l-8 8"/></svg>', CROSS = SVG + '<path d="M6 6l12 12M18 6L6 18"/></svg>', COPY = SVG + '<rect x="8.500" y="8.500" width="11" height="11" rx="2"/><path d="M15.500 8.500v-4h-11v11h4"/></svg>', PASTE = COPY;
   var FONT = 'font-family:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans SC",sans-serif;', FILL = 'background:var(--usn-panel,#1b2c42);background:color-mix(in srgb,var(--usn-cat,var(--usn-ask-cat,#56779B)) 60%,#0E1B2B);', EDGE = 'var(--usn-cat,var(--usn-ask-cat,#7c97b6))';
   var ICO = 'svg{display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}';
-  var PILL = '<style>*{box-sizing:border-box}.p{position:relative;display:flex;height:30px;border:1px solid ' + EDGE + ';border-radius:10px;' + FILL + FONT + 'color:#fff;white-space:nowrap}' + ICO +
-    '.m,.c{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;-webkit-user-select:none;user-select:none;border-radius:9px}' +
-    '.m{gap:5px;padding:0 10px 0 8px;font-size:12px;font-weight:700;line-height:1}.c{width:30px;border-left:1px solid rgba(255,255,255,.24);border-radius:0 9px 9px 0}.c svg{width:14px;height:14px}.c[hidden]{display:none}' +
-    '.m::before,.c::before{content:"";position:absolute;inset:-11px 0 -4px -4px}.c::before{left:0;right:-8px}' +
-    '.m:focus-visible,.c:focus-visible{outline:2px solid #fff;outline-offset:1px}@media(hover:hover){.m:hover,.c:hover{background:rgba(255,255,255,.14)}}' +
-    ':host([data-size=mini]) .t,:host([data-size=mini]) .c{display:none}:host([data-size=mini]) .m{width:28px;padding:0}:host([data-size=mini]) .m::before{inset:-7px -8px}:host([data-size=wide]) .p{height:44px}:host([data-size=wide]) .m{flex:1;font-size:14px;gap:7px}:host([data-size=wide]) .m::before{inset:0}:host([data-size=wide]) .c{width:48px}:host([data-size=wide]) .c::before{inset:0}:host([data-size=wide]) svg{width:18px;height:18px}@media print{:host{display:none}}</style>';
+  var PILL = '<style>*{box-sizing:border-box}.m{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;width:30px;height:30px;border:1px solid ' + EDGE + ';border-radius:10px;' + FILL + 'color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}' + ICO +
+    '.m::before{content:"";position:absolute;inset:-7px}.m svg{width:17px;height:17px}.m:focus-visible{outline:2px solid #fff;outline-offset:1px}@media(hover:hover){.m:hover{border-color:#fff}}@media print{:host{display:none}}</style>';
   var POP = '<style>*{box-sizing:border-box;margin:0}[hidden]{display:none!important}' + ICO +
     'dialog{position:fixed;inset:auto;left:var(--x,50%);top:var(--y,50%);width:min(372px,calc(var(--W) - 24px));max-width:none;max-height:calc(var(--H) - 24px);overflow:auto;overscroll-behavior:contain;padding:14px;border:1px solid var(--usn-edge,rgba(124,151,182,.5));border-radius:16px;background:var(--usn-panel-s,#14253a);color:#FBF7EE;color-scheme:dark;box-shadow:0 18px 48px rgba(0,0,0,.55);' + FONT + 'font-size:14px;line-height:1.5;text-align:left;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}' +
     'dialog::backdrop{background:rgba(3,7,14,.5)}dialog:lang(ja),dialog:lang(zh){word-break:normal}' +
@@ -216,7 +214,9 @@ function start(w, d) {
     P.ck.addEventListener('change', function () { if (!P.ck.checked && saved()) { save(''); mark(); say(T('keepNo', li())); } else say(P.ck.checked && !saved() ? T('keepOn', li()) : ''); });
     f('.x').addEventListener('click', close);
     P.dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
-    P.dlg.addEventListener('click', function (e) { if (e.target !== P.dlg) return; var r = P.dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); });
+    /* 단추를 길게 눌러 열었을 때 그 손가락을 떼며 생기는 click 은 바깥 누르기로 세지 않는다 */
+    var out = false; P.dlg.addEventListener('pointerdown', function (e) { out = e.target === P.dlg; });
+    P.dlg.addEventListener('click', function (e) { if (e.target !== P.dlg || !out) return; out = false; var r = P.dlg.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); });
     w.addEventListener('resize', seat); if (w.visualViewport) { visualViewport.addEventListener('resize', seat); visualViewport.addEventListener('scroll', seat); }
   }
   function say(s) { P.note.textContent = s || ''; seat(); }
@@ -251,23 +251,30 @@ host.setAttribute('open', '');
   function close() { if (!P || !P.dlg.open) return; P.dlg.close(); host.removeAttribute('open'); if (from && from.isConnected && from.focus) from.focus({ preventScroll: true }); }
   if (w.USN_BACK) w.USN_BACK.add({ id: 'ask', sel: '#usnAsk[open]', on: function () { return true; }, close: close });
 
-  /* ── 단추 ──  기본 AI 가 없으면 [✨ AI로 더 묻기] 하나, 있으면 [✨ ChatGPT | ▾] */
-  function pill(get, size) {
-    var e = d.createElement('span'), S = e.attachShadow({ mode: 'open' }); e.className = 'usn-askp'; e.style.display = size === 'wide' ? 'block' : 'inline-block'; if (size) e.setAttribute('data-size', size); S.innerHTML = PILL + '<span class="p" role="group"><a class="m">' + STAR + '<span class="t"></span></a><button type="button" class="c">' + DOWN + '</button></span>'; quiet(e);
-    var m = S.querySelector('.m'), c = S.querySelector('.c'), t = S.querySelector('.t'), key = '';
+  /* ── 단추 ──  어디서나 아이콘 하나. 기본 AI 가 없으면 누를 때 팝업, 있으면 그 AI 가 바로 열리고 길게 누르면(또는 오른쪽 클릭 · Shift+Enter) 팝업 */
+  function pill(get) {
+    var e = d.createElement('span'), S = e.attachShadow({ mode: 'open' }); e.className = 'usn-askp'; e.style.display = 'inline-block'; e.style.flex = 'none'; S.innerHTML = PILL + '<a class="m">' + STAR + '</a>'; quiet(e);
+    var m = S.querySelector('.m'), key = '', t = 0, at = null, held = 0;
+    function pop() { open((get || context)(), e); }
     e.draw = function () {
-      var L = li(), id = saved(), k = L + id; if (k === key) return; key = k; S.querySelector('.p').lang = LANGS[L];
-      c.hidden = !id; var lab = id ? T('direct', L, nameOf(id)) : T('ask', L); t.textContent = id && e.getAttribute('data-size') !== 'wide' ? nameOf(id) : lab; m.setAttribute('aria-label', lab); m.title = lab; c.setAttribute('aria-label', T('change', L)); c.title = T('change', L);
-      if (id) { m.href = AIS.filter(function (a) { return a.id === id; })[0].open || AIS.filter(function (a) { return a.id === id; })[0].base.split('?')[0]; m.target = '_blank'; m.rel = 'noopener noreferrer'; m.removeAttribute('role'); m.removeAttribute('tabindex'); }
-      else { m.removeAttribute('href'); m.removeAttribute('target'); m.setAttribute('role', 'button'); m.setAttribute('aria-haspopup', 'dialog'); m.tabIndex = 0; }
+      var L = li(), id = saved(), k = L + id; if (k === key) return; key = k; m.lang = LANGS[L];
+      var a = AIS.filter(function (x) { return x.id === id; })[0]; m.setAttribute('aria-label', id ? T('direct', L, a.name) : T('ask', L)); m.title = id ? T('hold', L, a.name) : T('ask', L);
+      if (id) { m.href = a.open || a.base.split('?')[0]; m.target = '_blank'; m.rel = 'noopener noreferrer'; m.removeAttribute('role'); m.removeAttribute('aria-haspopup'); m.removeAttribute('tabindex'); m.setAttribute('aria-keyshortcuts', 'Shift+Enter'); }
+      else { m.removeAttribute('href'); m.removeAttribute('target'); m.removeAttribute('aria-keyshortcuts'); m.setAttribute('role', 'button'); m.setAttribute('aria-haspopup', 'dialog'); m.tabIndex = 0; }
     };
     e.focus = function (o) { m.focus(o); };
+    function stop() { clearTimeout(t); t = 0; at = null; }
+    m.addEventListener('pointerdown', function (v) { held = 0; stop(); if (v.button || !saved()) return; at = [v.clientX, v.clientY]; t = setTimeout(function () { t = 0; held = Date.now(); pop(); }, 500); });
+    m.addEventListener('pointermove', function (v) { if (at && Math.hypot(v.clientX - at[0], v.clientY - at[1]) > 10) stop(); });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { m.addEventListener(n, stop); });
+    m.addEventListener('dragstart', function (v) { v.preventDefault(); });
+    m.addEventListener('contextmenu', function (v) { if (!saved()) return; v.preventDefault(); if (!held && !t) pop(); });
     m.addEventListener('click', function (v) {
-      var id = saved(), x = (get || context)(), r; if (!id) { v.preventDefault(); open(x, e); return; }
-      r = link(id, x, '', li()); m.href = r.url; sent(id, r, function (s) { if (s) toast(s); });
+      if (held) { held = 0; v.preventDefault(); return; }
+      var id = saved(), r; if (!id) { v.preventDefault(); pop(); return; }
+      r = link(id, (get || context)(), '', li()); m.href = r.url; sent(id, r, function (s) { if (s) toast(s); });
     });
-    m.addEventListener('keydown', function (v) { if ((v.key === 'Enter' || v.key === ' ') && !m.href) { v.preventDefault(); open((get || context)(), e); } });
-    c.addEventListener('click', function () { open((get || context)(), e); });
+    m.addEventListener('keydown', function (v) { if ((v.key === 'Enter' || v.key === ' ') && (!m.href || v.shiftKey)) { v.preventDefault(); pop(); } });
     pills = pills.filter(function (p) { return p.isConnected || p.keep; }); pills.push(e); e.keep = 1; setTimeout(function () { e.keep = 0; }, 4000); e.draw(); return e;
   }
 
@@ -288,7 +295,7 @@ host.setAttribute('open', '');
   }
   function put(n) {
     var e, q = $('.usn-askrow');
-    if (q) { q.appendChild(pill(null, 'wide')); q.hidden = false; if (/-map$/.test(slug)) card(); return; }
+    if (q) { var lb = d.createElement('b'); e = pill(); q.appendChild(lb); q.appendChild(e); (e.say = function () { lb.textContent = T('row', li()); })(); new MutationObserver(e.say).observe(R, { attributes: true, attributeFilter: ['lang', 'data-lang'] }); q.hidden = false; if (/-map$/.test(slug)) card(); return; }
     if ((q = $('#pincard'))) { tone(); e = pill(); e.style.cssText = 'display:block;width:max-content;align-self:flex-start;margin-top:12px'; q.appendChild(e); return; }
     if ((q = $('#u3d-ui'))) { if (!$('script[src*="usn-shell.js"]')) tone(); floatAt(q); return; }
     if (n < 240 && !$('#hdrCapsule')) setTimeout(put, 250, n + 1);
