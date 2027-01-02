@@ -116,9 +116,7 @@
     ]
    ]
   },
-  "narration": {"*": "../../audio/ww1/scene-{nn}.mp3"},
-  "duckDb": -10,
-  "ambience": {"s": [null, "modern", "modern", "modern", "naval", "modern", "modern", null], "mute": {"naval": ["creak", "ram"]}}
+  "narration": {"*": "../../audio/ww1/scene-{nn}.mp3"}
  },
  "clean": {
   "hook": "Two shots in Sarajevo. Then, war.",

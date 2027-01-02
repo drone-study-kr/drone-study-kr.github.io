@@ -18,6 +18,7 @@
 | `globe.js` | 지구(광선으로 그린 구), 국경, 핀, 근접 8K 조각, 카메라 |
 | `models.js` | 모형 12점. 먼 모습은 모두 합쳐 그리기 2번, 고른 한 점은 따로 1~2번 |
 | `app.js` · `earth.css` | 두 방향 탐색, 카드, 이름표, 5개국어 |
+| `data/people.json` | 항목과 위인 초상화를 잇는 자료(`tools/build_people.py`). 손으로 고치지 않는다 |
 | `data/items.json` · `text-*.json` | 만든 자료. 손으로 고치지 않는다 |
 | `data/art.json` · `korea-text.json` | 이번에 처음 적은 글(그림 15점, 한국사 34건의 번역). **공개 전에 사람이 확인한다** |
 | `tools/build_items.py` · `check_items.py` | 자료 만들기 · 스키마 검사(`--selftest`) |

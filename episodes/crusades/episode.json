@@ -117,9 +117,7 @@
      [31.56,33.08,"비잔티움을 크게 약화시켰고,","greatly weakened Byzantium,","ビザンツを大きく弱体化させ、","嚴重削弱了拜占庭，","严重削弱了拜占庭，"],
      [33.89,37.65,"이슬람 세계는 아이유브와 맘루크 아래 결속해 갔습니다.","while the Islamic world drew together under the Ayyubids and Mamluks.","イスラム世界はアイユーブ朝とマムルーク朝の下で結束していきました。","而伊斯蘭世界在阿尤布與馬木路克之下日益團結。","而伊斯兰世界在阿尤布与马穆鲁克之下日益团结。"]]
    ]}, 
-  "narration": {"*": "../../audio/crusades/scene-{nn}.mp3"},
-  "duckDb": -10,
-  "ambience": {"s": [null, "siege", "march", "march", "siege", "naval", "siege", null], "mute": {"siege": ["cannon"], "naval": ["broadside", "shell"]}}
+  "narration": {"*": "../../audio/crusades/scene-{nn}.mp3"}
  },
  "clean": {
   "hook": "Jerusalem changed hands again and again.",
