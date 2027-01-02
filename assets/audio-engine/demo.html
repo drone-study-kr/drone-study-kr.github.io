@@ -58,9 +58,9 @@ input[type=range]{ width:100%; height:44px; margin:0; accent-color:var(--gold); 
 </style>
 <script>
 /* ?guard=1 이면 사이트의 소리 문지기와 함께 돌려 본다. 문지기는 다른 스크립트보다 먼저 있어야 한다 */
-if (/[?&]guard=1/.test(location.search)) document.write('<script src="../usannote-audio-guard.js?v=1.2"><\/script>');
+if (/[?&]guard=1/.test(location.search)) document.write('<script src="../usannote-audio-guard.js?v=1.3"><\/script>');
 </script>
-<script src="usn-audio-mixer.js?v=1.0"></script>
+<script src="usn-audio-mixer.js?v=1.1"></script>
 <script src="../usannote-logo-live.js?v=3.1.1" defer></script>
 </head>
 <body>
@@ -143,10 +143,10 @@ if (/[?&]guard=1/.test(location.search)) document.write('<script src="../usannot
     if ($('#cap').textContent !== c) $('#cap').textContent = c;
   }
   fetch('../../episodes/exploration/episode.json').then(function (r) { return r.json(); }).then(function (j) { cues = j.audio.cues.ko; watch(); }).catch(function () { how = 'listen'; draw(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && mix.whenHidden === 'pause') narrate(false); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden && !mix.keeps()) narrate(false); });
 
   /* 소리 문지기(?guard=1)에게 재생 상태를 알린다. 화면으로 돌아온 뒤 어느 단추를 눌러도 이어진다 */
-  window.USANNOTE_WORK = { playing: function () { return want || mix.on; }, pause: function () { narrate(false); mix.hold(); } };
+  window.USANNOTE_WORK = { playing: function () { return want || mix.on; }, pause: function () { if (USAN_GUARD.state().leaving && mix.keeps()) return; narrate(false); mix.hold(); } };
 
   /* ───── 화면 ───── */
   function make(box, list, on) {
@@ -173,7 +173,7 @@ if (/[?&]guard=1/.test(location.search)) document.write('<script src="../usannot
   $('#narr').onclick = function () { if (want) return narrate(false); narrate(true); if (!mix.on) ran(mix.mix(picked)); };
   $('#multi').onclick = function () { multi = !multi; if (!multi) { picked = {}; picked[cur] = 1; if (mix.on) mix.mix(picked); } draw(); };
   $('#night').onclick = function () { if (mix.mode === 'night') mix.standard(); else { picked = {}; picked[cur] = 1; multi = false; ran(mix.night(cur)); } $('#depth').value = -mix.state().duckDb; draw(); };
-  $('#keep').onclick = function () { mix.whenHidden = mix.whenHidden === 'keep' ? 'pause' : 'keep'; draw(); };
+  $('#keep').onclick = function () { mix.hiddenMode(mix.whenHidden === 'night' ? 'pause' : 'night'); draw(); };
   $('#vol').oninput = function () { mix.volume(this.value / 100); $('#volO').textContent = this.value + '%'; };
   $('#depth').oninput = function () { mix.duckDepth(-this.value); draw(); };
   mix.listen(function (type) { if (type === 'hold') msg = 'held'; if (type === 'sleepend') { msg = 'slept'; want = false; clearTimeout(wait); } if (type !== 'duck') draw(); });
@@ -183,7 +183,7 @@ if (/[?&]guard=1/.test(location.search)) document.write('<script src="../usannot
     var s = mix.state(), on = s.on && msg !== 'block';
     $('#ambSw').setAttribute('aria-checked', on); $('#ambSw').textContent = t(on ? 'off' : 'on'); $('#note').textContent = msg ? t(msg) : '';
     $('#narr').textContent = t(want ? 'pause' : 'play'); $('#narr').setAttribute('aria-pressed', want);
-    $('#multi').setAttribute('aria-checked', multi); $('#night').setAttribute('aria-checked', s.mode === 'night'); $('#keep').setAttribute('aria-checked', mix.whenHidden === 'keep');
+    $('#multi').setAttribute('aria-checked', multi); $('#night').setAttribute('aria-checked', s.mode === 'night'); $('#keep').setAttribute('aria-checked', mix.whenHidden === 'night');
     $('#depthO').textContent = s.duckDb + ' dB'; document.body.classList.toggle('night', s.mode === 'night');
     caption();
     mark($('#langs'), function (k) { return k === lang; }); mark($('#scenes'), function (k) { return !!picked[k]; }); mark($('#how'), function (k) { return k === how; }); mark($('#sleep'), function (k) { return +k === s.sleepMinutes; });

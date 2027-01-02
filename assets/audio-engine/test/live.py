@@ -19,7 +19,7 @@ async def sleep(b, base, a, V):
     print('\n수면 페이드아웃 (실제 길이로 만들어 잼)')
     p = await b.new_page(); await p.goto(base + '/__blank')
     for m in (15, 30, 45, 60):
-        await p.evaluate("""async ([min, name]) => { const sr = 8000, c = new OfflineAudioContext(1, (min * 60 + 5) * sr, sr), x = UsnAudioMixer.create({ context: c, whenHidden: 'keep' }); x.night('rain', { minutes: min });
+        await p.evaluate("""async ([min, name]) => { const sr = 8000, c = new OfflineAudioContext(1, (min * 60 + 5) * sr, sr), x = UsnAudioMixer.create({ context: c }); x.night('rain', { minutes: min });
           x._mark.onended = null; const b = await c.startRendering(); await fetch('/' + name, { method: 'POST', body: b.getChannelData(0) }); }""", [m, 'sleep'])
         x = np.fromfile(os.path.join(V.TMP, 'sleep'), dtype='<f4'); n = 8000 * 10; d = 10 * np.log10((x[:len(x) // n * n].reshape(-1, n) ** 2).mean(1) + 1e-14)
         k = m * 6; h = k * 2 // 3; ref = d[2:h].mean(); hold = np.abs(d[2:h] - ref).max(); mid = d[(h + k) // 2] - ref; end = d[k - 1] - ref; up = np.diff(d[h:k]).max()
@@ -68,10 +68,52 @@ async def guard(b, base, a, V):
             await p.tap('#night')
         await p.wait_for_timeout(6000); sr, on = await p.evaluate(REC, 45); i, m, pk = V.lufs('rec', sr); top = 20 * np.log10(np.abs(V.load('rec')).max())
         V.say(on and abs(i + 24) <= 1.5 and top <= -17.9, '%s %s' % (s, '밤의 서재' if night else '기본'), '문지기를 지난 소리 %.1f LUFS, 최대 %.1f dBFS(상한 -18)' % (i, top)); await p.context.close()
-    for q in ('', '&guard=1'):
-        p = await open_demo(b, base, V, q); await p.tap('#narr'); await p.wait_for_timeout(1800); st = '({ c: mix.state().context, on: mix.state().on, a: docentAudio.paused, note: note.textContent })'
-        r0 = await p.evaluate(st); await p.evaluate(HIDE, True); await p.wait_for_timeout(500); r1 = await p.evaluate(st); await p.evaluate(HIDE, False); await p.wait_for_timeout(1500); r2 = await p.evaluate(st); await p.tap('#ambSw'); await p.wait_for_timeout(1500); r3 = await p.evaluate(st); db = await p.evaluate('mix.loudness()')
-        V.say(r0['c'] == 'running' and r1['c'] == r2['c'] == 'suspended' and r1['a'] and r2['a'] and r2['note'] and r3['c'] == 'running' and r3['on'] and not r3['note'] and db > -60, '화면 이탈 ' + ('(문지기 있음)' if q else '(문지기 없음)'), '벗어나면 멈춤, 돌아와도 멈춘 채, 한 번 누르면 %.0f dBFS 로 이어짐 %s' % (db, '' if r3['c'] == 'running' and not r3['note'] else [r0, r1, r2, r3])); await p.context.close()
+
+
+ST = """() => { const s = mix.state(), g = window.USAN_GUARD; return { ctx: s.context, on: s.on, keeps: s.keeps, mode: s.mode, duck: s.duckNowDb, db: mix.loudness(), voice: !docentAudio.paused, t: docentAudio.currentTime, note: note.textContent, keeping: g && g.state().keeping, locked: g && g.state().locked }; }"""
+DEAD = lambda r: r['ctx'] == 'suspended' and not r['on'] and not r['voice'] and not r['keeping']
+ALIVE = lambda r: r['ctx'] == 'running' and r['on'] and r['db'] > -60
+
+
+async def away(b, base, a, V):
+    print('\n화면 이탈: 기본은 멈추고, 밤의 서재만 잇는다')
+    old = subprocess.run(['git', '-C', V.ROOT, 'show', '616f8083:assets/usannote-audio-guard.js'], capture_output=True, text=True).stdout
+    for q, tag in (('', '문지기 없음'), ('&guard=1', '문지기 있음')):
+        async def go(night, prep=None):
+            p = await open_demo(b, base, V, q); await p.tap('#narr')
+            if night:
+                await p.tap('#night')
+            if prep:
+                await p.evaluate(prep)
+            await p.wait_for_timeout(5500); return p
+        st = lambda p: p.evaluate(ST)
+
+        p = await go(False); await p.evaluate(HIDE, True); await p.wait_for_timeout(600); r1 = await st(p); await p.evaluate(HIDE, False); await p.wait_for_timeout(1500); r2 = await st(p); await p.tap('#ambSw'); await p.wait_for_timeout(1500); r3 = await st(p)
+        V.say(DEAD(r1) and DEAD(r2) and r2['note'] and ALIVE(r3) and not r3['note'], '기본 · ' + tag, '멈춤, 돌아와도 멈춘 채, 한 번 누르면 이어짐' if DEAD(r1) else str([r1, r2, r3])); await p.context.close()
+
+        p = await go(True); r0 = await st(p); await p.evaluate(HIDE, True); await p.wait_for_timeout(5000); r1 = await st(p); await p.evaluate(HIDE, False); await p.wait_for_timeout(1000); r2 = await st(p); await p.tap('#scenes [data-k=rain]'); await p.wait_for_timeout(1500); r3 = await st(p); await p.tap('#ambSw'); await p.wait_for_timeout(3600); r4 = await st(p)
+        V.say(ALIVE(r1) and r1['voice'] and r1['t'] - r0['t'] > 4.5 and r1['duck'] < -7.9 and ALIVE(r2) and ALIVE(r3) and not r3['locked'] and r4['ctx'] == 'suspended' and not r4['keeping'], '밤의 서재 · ' + tag, '화면 밖 5초 동안 환경음 %.0f dBFS, 해설 %.1f초 진행, 덕킹 %.1f dB. 돌아와 소리 끄기도 듣는다' % (r1['db'], r1['t'] - r0['t'], r1['duck']) if ALIVE(r1) else str([r0, r1, r2, r3, r4])); await p.context.close()
+
+        p = await go(True); await p.tap('#keep'); await p.evaluate(HIDE, True); await p.wait_for_timeout(600); r1 = await st(p)
+        V.say(DEAD(r1), '밤의 서재에서 이어 듣기를 끔 · ' + tag, '멈춤' if DEAD(r1) else str(r1)); await p.context.close()
+
+        p = await go(True); await p.evaluate(HIDE, True); await p.evaluate('mix.sleep(0.1)'); await p.wait_for_timeout(7600); r1 = await st(p); await p.evaluate(HIDE, False); await p.tap('#langs [data-k=en]'); await p.wait_for_timeout(1200); r2 = await st(p)
+        V.say(DEAD(r1) and DEAD(r2), '화면 밖에서 수면 시간이 끝남 · ' + tag, '모두 멈추고, 돌아와 다른 단추를 눌러도 켜지지 않음' if DEAD(r1) and DEAD(r2) else str([r1, r2])); await p.context.close()
+
+        p = await go(True); await p.evaluate(HIDE, True); await p.wait_for_timeout(300); await p.evaluate("window.dispatchEvent(new PageTransitionEvent('pagehide'))"); await p.wait_for_timeout(500); r1 = await st(p)
+        V.say(r1['ctx'] == 'suspended' and not r1['on'] and not r1['keeping'], '다른 쪽으로 떠남 · ' + tag, '밤의 서재도 멈춤' if not r1['on'] else str(r1)); await p.context.close()
+
+    q = '&guard=1'
+    p = await open_demo(b, base, V, q); await p.evaluate("() => { addEventListener('click', () => { if (window.x) return; const c = window.x = new AudioContext(), o = c.createOscillator(); o.connect(c.destination); o.start(); window.y = new Audio('../../audio/exploration/scene-05.mp3'); y.play(); }); }")
+    await p.tap('#narr'); await p.tap('#night'); await p.wait_for_timeout(2500); r0 = await p.evaluate('[x.state, y.paused]'); await p.evaluate(HIDE, True); await p.evaluate('() => { x.resume(); y.play().catch(() => 0); window.f = 0; requestAnimationFrame(() => f++); }'); await p.wait_for_timeout(800); r1 = await p.evaluate('[x.state, y.paused, f, mix.state().running]')
+    V.say(r0 == ['running', False] and r1 == ['suspended', True, 0, True], '등록하지 않은 소리와 그리기', '밤의 서재가 이어지는 동안에도 모두 멈춤' if r1 == ['suspended', True, 0, True] else str([r0, r1])); await p.evaluate("mix.standard()"); await p.wait_for_timeout(400); r2 = await p.evaluate(ST)
+    V.say(r2['ctx'] == 'suspended' and not r2['voice'], '화면 밖에서 밤의 서재를 끔', '그 자리에서 멈춤' if r2['ctx'] == 'suspended' else str(r2)); await p.context.close()
+    p = await open_demo(b, base, V, q); await p.tap('#narr'); await p.tap('#night'); await p.wait_for_timeout(2500); await p.evaluate('() => { USAN_GUARD.hold(); USAN_GUARD.show(); }'); await p.wait_for_timeout(600); r = await p.evaluate(ST)
+    V.say(DEAD(r), '예고편을 틀 때(화면은 보임)', '밤의 서재도 멈춤' if DEAD(r) else str(r)); await p.context.close()
+    if old:
+        c = await b.new_context(viewport=dict(width=390, height=844), has_touch=True); p = await c.new_page(); await p.route('**/usannote-audio-guard.js*', lambda r: r.fulfill(body=old, content_type='text/javascript')); await p.goto(base + V.DEMO + '?lang=ko&guard=1'); await p.wait_for_timeout(600)
+        await p.tap('#narr'); await p.tap('#night'); await p.wait_for_timeout(2500); await p.evaluate(HIDE, True); await p.wait_for_timeout(600); r = await p.evaluate(ST); v = await p.evaluate('USAN_GUARD.version')
+        V.say(v == '1.2' and r['ctx'] == 'suspended' and not r['on'] and not r['voice'], '옛 문지기(1.2)가 남아 있는 쪽', '예전처럼 멈춤' if not r['on'] else str(r)); await c.close()
 
 
 LAYOUT = """() => { const W = innerWidth, H = innerHeight, bad = [], box = e => e.getBoundingClientRect(), dock = box(document.querySelector('.dock')), wm = box(document.querySelector('.usn-wm'));

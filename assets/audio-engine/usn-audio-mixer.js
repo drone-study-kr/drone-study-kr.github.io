@@ -1,5 +1,5 @@
 /*!
- * usn-audio-mixer.js v1.0.0 · 우산노트 공용 환경음 믹서
+ * usn-audio-mixer.js v1.1.0 · 우산노트 공용 환경음 믹서
  * 음원 파일 0개, 외부 요청 0, 의존성 0. 환경음 8종을 브라우저 안에서 합성해 해설 밑에 깐다.
  * 기본값 OFF: start() 를 부르기 전에는 AudioContext 도 만들지 않는다.
  *
@@ -17,7 +17,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  var VERSION = '1.0.0', TAU = Math.PI * 2;
+  var VERSION = '1.1.0', TAU = Math.PI * 2;
   var TARGET_LUFS = -24;                       /* volume 1 에서 모든 환경음의 평균 음량. TRIM 이 맞춘다 */
   var SLEEP = [15, 30, 45, 60];
   var NIGHT_HZ = 1000;                         /* 밤의 서재 로우패스(24 dB/oct) */
@@ -215,7 +215,7 @@
   /**
    * o.volume      0~1 (1 = -24 LUFS)
    * o.duckDb      -12 ~ -8. 주지 않으면 기본 -10, 밤의 서재 -8
-   * o.whenHidden  'pause'(기본. 화면을 벗어나면 멈추고 스스로 다시 틀지 않는다) | 'keep'(화면이 꺼져도 잇는다. usannote-audio-guard.js 가 있는 쪽에서는 문지기가 멈춘다)
+   * o.whenHidden  'night'(기본. 화면을 벗어나면 멈추되 밤의 서재만 잇는다) | 'pause'(밤의 서재도 멈춘다). 멈춘 뒤에는 스스로 다시 틀지 않는다
    * o.context     이미 있는 AudioContext. 주지 않으면 첫 start() 에서 만든다
    * o.destination 나갈 곳. 기본은 context.destination
    */
@@ -223,18 +223,29 @@
     o = o || {};
     this.o = o; this.mode = 'standard'; this.on = false; this.held = false;
     this.levels = {}; this.live = {}; this.voices = []; this.fns = []; this.says = false; this.ducked = false;
-    this.vol = clamp(o.volume == null ? 1 : o.volume, 0, 1); this.sleepMin = 0; this.sleepEnd = 0; this.whenHidden = o.whenHidden === 'keep' ? 'keep' : 'pause';
+    this.vol = clamp(o.volume == null ? 1 : o.volume, 0, 1); this.sleepMin = 0; this.sleepEnd = 0; this.whenHidden = o.whenHidden === 'pause' ? 'pause' : 'night';
     var me = this, D = root.document;
     if (D && D.addEventListener) {
-      this._hide = function () { if (D.visibilityState === 'hidden' && me.whenHidden === 'pause') me.hold(); };
+      this._hide = function () { if (D.visibilityState === 'hidden' && !me.keeps()) me.hold(); };
+      this._held = function () { if (D.visibilityState !== 'hidden') me.hold(); };                       /* 예고편 재생처럼 화면이 보이는 채로 문지기가 모두 멈춘 때 */
       this._bye = function () { me.hold(); };
-      D.addEventListener('visibilitychange', this._hide); root.addEventListener('pagehide', this._bye);
+      D.addEventListener('visibilitychange', this._hide); root.addEventListener('pagehide', this._bye); D.addEventListener('usannote:hold', this._held);
     }
   }
   var P = Mixer.prototype;
 
   P._tell = function (type) { var s = this.state(); this.fns.forEach(function (f) { f(type, s); }); };
   P._cfg = function () { var c = Object.assign({}, MODE[this.mode]); if (this.o.duckDb != null) c.duckDb = +this.o.duckDb; c.duckDb = clamp(c.duckDb, -12, -8); return c; };
+
+  /** 지금 화면이 꺼져도 이어지는가. 예외를 모르는 옛 문지기(1.2 이하)가 있으면 멈추는 쪽을 따른다 */
+  P.keeps = function () { var G = root.USAN_GUARD; return this.on && this.mode === 'night' && this.whenHidden === 'night' && (!G || !!G.keep); };
+  /* 문지기에게 밤의 서재를 켠 동안만 알린다. 해설은 sleep: true 로 붙인 것만 함께 잇는다 */
+  P._pass = function () {
+    var G = root.USAN_GUARD, old = this._un; this._un = null;
+    if (G && G.keep && this.keeps()) this._un = G.keep(this.ctx, this.voices.filter(function (v) { return v.o.sleep; }).map(function (v) { return v.el; }));
+    if (old) old();
+  };
+  P.hiddenMode = function (m) { this.whenHidden = m === 'pause' ? 'pause' : 'night'; this._pass(); };
 
   P._build = function () {
     if (this.ctx) return;
@@ -253,9 +264,9 @@
   /** 누른 그 이벤트 안에서 부른다. 소리가 실제로 돌기 시작하면 true */
   P.start = function () {
     var me = this, c;
-    this._build(); c = this.ctx; clearTimeout(this._off); this.on = true; this.held = false;
-    /* iPhone 무음 스위치에서도 들리게 한다(지원하는 브라우저만) */
+    /* iPhone: 무음 스위치에서도 들리고, iOS 17.5 부터는 화면이 잠겨도 이어진다. 문맥을 만들기 전에 정한다 */
     try { if (root.navigator && root.navigator.audioSession) root.navigator.audioSession.type = 'playback'; } catch (e) {}
+    this._build(); c = this.ctx; clearTimeout(this._off); this.on = true; this.held = false; this._pass();
     if (!c.startRendering) {
       try { var b = c.createBufferSource(); b.buffer = c.createBuffer(1, 1, 22050); b.connect(c.destination); b.start(0); } catch (e) {}
       quiet(c.resume());
@@ -275,7 +286,7 @@
     this.on = false; this.gate.to(0, sec, c.currentTime); this._clearSleep();
     clearTimeout(this._off); this._off = setTimeout(function () { me._rest(); }, sec * 1000 + 80); this._tell('stop');
   };
-  P._rest = function () { clearInterval(this._iv); if (!this.ctx.startRendering) quiet(this.ctx.suspend()); };
+  P._rest = function () { clearInterval(this._iv); this._pass(); if (!this.ctx.startRendering) quiet(this.ctx.suspend()); };
   /** 화면을 벗어났을 때. 그 자리에서 멈추고, 다시 누를 때까지 스스로 켜지 않는다(수면 시간도 함께 멈춘다) */
   P.hold = function () { if (!this.ctx || !this.on || this.held) return; this.on = false; this.held = true; this._rest(); this._tell('hold'); };
 
@@ -307,7 +318,7 @@
   P._drop = function (v, sec, t) { v.r.to(0, sec, t); v.src.forEach(function (s) { s.stop(t + sec + 0.1); }); v.src[0].onended = function () { v.out.disconnect(); }; };
 
   /* ───── 모드 ───── */
-  P._setMode = function (m) { if (this.mode === m) return; this.mode = m; if (this.ducked) this.duck.to(gain(this._cfg().duckDb), 2, this.ctx.currentTime); };
+  P._setMode = function (m) { if (this.mode === m) return; this.mode = m; this._pass(); if (this.ducked) this.duck.to(gain(this._cfg().duckDb), 2, this.ctx.currentTime); };
   /** 밤의 서재: 돌발음 0, 로우패스, 느린 덕킹, 수면 시간 15·30·45·60분 */
   P.night = function (id, o) {
     this._setMode('night'); if (o && o.minutes != null) this.sleep(o.minutes);
@@ -353,9 +364,10 @@
    * o.listen = false 이면 listen 을 건너뛴다
    * o.sleep = true 이면 수면 페이드아웃 때 해설도 함께 작아지고 끝에 멈춘다(iPhone 은 크기를 바꿀 수 없어 끝에 멈추기만 한다)
    */
-  P.attach = function (el, o) { this.detach(el); this.voices.push({ el: el, o: o || {}, cues: o && o.cues || null, last: -9, zero: 0, base: null }); return this; };
+  P.attach = function (el, o) { this._cut(el); this.voices.push({ el: el, o: o || {}, cues: o && o.cues || null, last: -9, zero: 0, base: null }); this._pass(); return this; };
   P.cues = function (el, cues) { this.voices.forEach(function (v) { if (v.el === el) v.cues = cues || null; }); };
-  P.detach = function (el) { this.voices = this.voices.filter(function (v) { if (v.el !== el) return true; unfade(v); if (v.node) v.node.disconnect(); return false; }); };
+  P.detach = function (el) { this._cut(el); this._pass(); };
+  P._cut = function (el) { this.voices = this.voices.filter(function (v) { if (v.el !== el) return true; unfade(v); if (v.node) v.node.disconnect(); return false; }); };
   /** <audio> 가 아닌 해설일 때 직접 알린다 */
   P.speech = function (b) { this.says = !!b; this._tick(); };
 
@@ -403,14 +415,14 @@
   P.state = function () {
     var c = this.ctx, t = c ? c.currentTime : 0;
     return {
-      on: this.on, running: !!c && c.state === 'running', held: this.held, context: c ? c.state : 'none', mode: this.mode, levels: Object.assign({}, this.levels), volume: this.vol,
+      on: this.on, keeps: this.keeps(), running: !!c && c.state === 'running', held: this.held, context: c ? c.state : 'none', mode: this.mode, levels: Object.assign({}, this.levels), volume: this.vol,
       ducked: this.ducked, duckDb: this._cfg().duckDb, duckNowDb: c ? toDb(this.duck.at(t)) : 0, detect: this.voices.map(function (v) { return v.how || 'none'; }),
       sleepMinutes: this.sleepMin, sleepLeft: this.sleepEnd ? Math.max(0, this.sleepEnd - t) : this.sleepMin * 60, sleepNowDb: c ? toDb(this.sleepG.at(t)) : 0
     };
   };
   P.destroy = function () {
-    var me = this; this.voices.slice().forEach(function (v) { me.detach(v.el); }); clearInterval(this._iv); clearTimeout(this._off); this.on = false; this.fns = [];
-    if (this._hide) { root.document.removeEventListener('visibilitychange', this._hide); root.removeEventListener('pagehide', this._bye); }
+    var me = this; this.voices.slice().forEach(function (v) { me.detach(v.el); }); clearInterval(this._iv); clearTimeout(this._off); this.on = false; this.fns = []; this._pass();
+    if (this._hide) { root.document.removeEventListener('visibilitychange', this._hide); root.removeEventListener('pagehide', this._bye); root.document.removeEventListener('usannote:hold', this._held); }
     if (this.ctx) { this.ctx.onstatechange = null; this.bus.disconnect(); if (!this.o.context) quiet(this.ctx.close()); }
   };
 

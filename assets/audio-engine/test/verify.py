@@ -44,7 +44,7 @@ class Web(http.server.SimpleHTTPRequestHandler):
 
 
 RENDER = """async ([id, mode, sec, sr, name]) => {
-  const c = new OfflineAudioContext(2, sec * sr, sr), m = UsnAudioMixer.create({ context: c, whenHidden: 'keep' }), t0 = performance.now();
+  const c = new OfflineAudioContext(2, sec * sr, sr), m = UsnAudioMixer.create({ context: c }), t0 = performance.now();
   if (mode === 'night') m.night(id); else m.play(id);
   m.gate.to(1, 0.02, 0); for (const k in m.live) m.live[k].r.to(1, 0.02, 0);
   const t1 = performance.now(), b = await c.startRendering(), t2 = performance.now(), L = b.getChannelData(0), R = b.getChannelData(1), x = new Float32Array(L.length * 2);
@@ -84,7 +84,7 @@ async def main():
             await loud(b, base, a)
         if not a.calibrate:
             import live
-            for k in ('sleep', 'duck', 'guard', 'page'):
+            for k in ('sleep', 'duck', 'guard', 'away', 'page'):
                 if want(k):
                     await getattr(live, k)(b, base, a, sys.modules[__name__])
         await b.close()

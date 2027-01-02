@@ -1,4 +1,4 @@
-/* 우산노트 소리 문지기 v1.2 (2027-01-01): 화면 이탈 자동 일시정지 + 현장음 크기 상한 + 첫 손짓에 AudioContext 깨우기
+/* 우산노트 소리 문지기 v1.3 (2027-01-02): 화면 이탈 자동 일시정지 + 현장음 크기 상한 + 첫 손짓에 AudioContext 깨우기 + 밤의 서재 예외
    지도 · museum/ · specials/ 전편이 함께 쓴다. <head> 맨 앞에서 defer 없이 불러야 한다(다른 스크립트보다 먼저 소리를 등록하기 위해).
 
    화면을 벗어날 때(visibilitychange → hidden, pagehide)
@@ -18,6 +18,11 @@
      화면 어디든 누르는 순간(pointerdown · touchstart · touchend · click · keydown) suspended 인 AudioContext 를 그 자리에서 resume() 한다.
      각 편이 스스로 쉬게 한 것(suspend() 를 부른 것, 예: 현장음 끄기)은 깨우지 않는다. 낭독 <audio> 는 각 편의 ▶ 처리기가 켠다.
 
+   밤의 서재 예외(v1.3 · 2027-01-02 사람이 정함)
+     화면이 꺼지거나 다른 앱으로 가도 밤의 서재의 소리만 잇는다. 이야기, 3D 그리기, 나머지 소리는 지금처럼 모두 멈춘다.
+     assets/audio-engine/usn-audio-mixer.js 가 밤의 서재를 켠 동안만 USAN_GUARD.keep(AudioContext, [함께 이을 <audio>]) 로 등록하고, 끄면 돌려받은 함수로 푼다. 다른 곳에서는 부르지 않는다.
+     화면이 보이는 채로 부른 hold()(예고편 재생 등)에는 예외가 없다.
+
    이벤트: document 에 'usannote:hold'(멈춤) · 'usannote:release'(방문자가 다시 재생). 상태: USAN_GUARD.state() */
 (function () {
   'use strict';
@@ -28,6 +33,9 @@
   var tapAt = -1e9;       /* 방문자가 마지막으로 누른 시각 */
   var TAP = 1000;
   var media = [], ctxs = [], resumeAt = null;
+  var keeps = [];         /* 밤의 서재로 등록한 { c, media } */
+  var spare = false;      /* 이번 멈춤이 화면 이탈이라 예외를 지킨다 */
+  function kept(x) { return spare && keeps.some(function (k) { return k.c === x || k.media.indexOf(x) >= 0; }); }
 
   function add(list, x) { if (list.indexOf(x) < 0) list.push(x); }
   function tapped() { return !hidden && performance.now() - tapAt < TAP; }
@@ -81,7 +89,7 @@
   var MP = W.HTMLMediaElement && W.HTMLMediaElement.prototype, play = MP && MP.play;
   if (play) MP.play = function () {
     add(media, this);
-    if (!this.muted && (hidden || locked)) {
+    if (!this.muted && (hidden || locked) && !kept(this)) {
       if (!tapped()) return Promise.reject(new DOMException('화면을 벗어나 일시정지된 상태입니다', 'AbortError'));
       release();
     }
@@ -100,7 +108,7 @@
   D.addEventListener('seeking', function (e) { if (resumeAt && resumeAt.el === e.target) resumeAt.t = e.target.currentTime; }, true);
   function stopMedia() {
     [].forEach.call(D.querySelectorAll('audio,video'), function (m) { add(media, m); });
-    media.forEach(function (m) { try { if (!m.paused) m.pause(); } catch (e) {} });
+    media.forEach(function (m) { try { if (!m.paused && !kept(m)) m.pause(); } catch (e) {} });
   }
 
   /* ───── 3. AudioContext ───── */
@@ -109,20 +117,28 @@
     ctxs.push(it);
     c.resume = function () {
       it.off = false;
-      if (hidden || locked) { it.want = true; return Promise.resolve(); }
+      if ((hidden || locked) && !kept(c)) { it.want = true; return Promise.resolve(); }
       return it.resume.apply(c, arguments);
     };
     c.suspend = function () { it.want = false; it.off = true; return it.suspend.apply(c, arguments); };
     /* 전화·다른 앱 때문에 끊겼던 소리를 브라우저가 스스로 되살리는 경우까지 막는다 */
     c.addEventListener('statechange', function () {
       if (c.state === 'closed') ctxs.splice(ctxs.indexOf(it), 1);
-      else if ((hidden || locked) && c.state === 'running') sleep(it);
+      else if ((hidden || locked) && !kept(c) && c.state === 'running') sleep(it);
     });
     if (hidden || locked) sleep(it);
     return c;
   }
   function sleep(it) { it.want = true; try { quiet(it.suspend.call(it.c)); } catch (e) {} }
-  function stopContexts() { ctxs.forEach(function (it) { if (it.c.state === 'running') sleep(it); }); }
+  function stopContexts() { ctxs.forEach(function (it) { if (it.c.state === 'running' && !kept(it.c)) sleep(it); }); }
+  /* 등록을 풀 때 아직 화면 밖이면 그 자리에서 재운다 */
+  function keep(c, list) {
+    var k = { c: c, media: list || [] }; keeps.push(k);
+    return function () {
+      var i = keeps.indexOf(k); if (i < 0) return; keeps.splice(i, 1);
+      if (hidden) { stopMedia(); stopContexts(); }
+    };
+  }
   ['AudioContext', 'webkitAudioContext'].forEach(function (k) {
     var AC = W[k];
     if (!AC || !W.Proxy || !W.Reflect) return;
@@ -189,6 +205,7 @@
   function tell(n) { try { D.dispatchEvent(new Event('usannote:' + n)); } catch (e) {} }
   function hold() {
     if (hidden) return;
+    spare = D.visibilityState === 'hidden';
     hidden = locked = true; tapAt = -1e9;
     stopPage(); stopMedia(); stopContexts();
     tell('hold');
@@ -236,10 +253,10 @@
   W.addEventListener('pageshow', show, true);
 
   W.USAN_GUARD = {
-    version: '1.2', ceiling: CEIL, outlet: function () { return ctxs.map(function (it) { return it.out; }).filter(Boolean); }, hold: hold, show: show,
+    version: '1.3', ceiling: CEIL, outlet: function () { return ctxs.map(function (it) { return it.out; }).filter(Boolean); }, hold: hold, show: show, keep: keep,
     state: function () {
       return {
-        hidden: hidden, locked: locked, playing: playing(), waitingFrames: wait.length,
+        hidden: hidden, locked: locked, leaving: spare, playing: playing(), waitingFrames: wait.length, keeping: keeps.length,
         media: media.map(function (m) { return { src: m.currentSrc || m.src, paused: m.paused, muted: m.muted, t: m.currentTime }; }),
         contexts: ctxs.map(function (it) { return it.c.state; })
       };
