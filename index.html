@@ -2028,12 +2028,13 @@ html:not([data-lang="ko"]) .axis a .ax-name{letter-spacing:0;font-size:10px}
 .axis a i.pre{margin-left:6px;border-radius:0 3px 3px 0}
 .axis a i.pre::before{content:"";position:absolute;right:100%;top:-2px;border:5px solid transparent;border-right:6px solid var(--bc,var(--ink2));border-left:0}
 .axis.on a i{opacity:.5}
-.axis a.on i{opacity:1!important;filter:brightness(1.28) saturate(1.08)}
-@media(hover:hover){.axis a:hover i{opacity:1;filter:brightness(1.28) saturate(1.08)}}
+.axis a.on i{opacity:1!important;filter:brightness(1.14)}
+@media(hover:hover){.axis a:hover i{opacity:1;filter:brightness(1.14)}}
 .axis a:focus-visible{outline:2px solid var(--bc,var(--now));outline-offset:-2px;border-radius:6px}
-.axis-tip{position:absolute;z-index:6;display:block;padding:5px 11px;border-radius:12px;background:#0B182C;border:1px solid rgba(244,201,93,.68);color:#F6EFDD;font:600 12px/1.25 var(--sans);letter-spacing:0;width:max-content;max-width:calc(100% - 6px);box-sizing:border-box;text-align:center;text-wrap:balance;word-break:keep-all;pointer-events:none;transform:translate(-50%,-100%);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(244,201,93,.10);opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease}
+/* 이름표: 그 작품의 연한 톤(C02, 재생 바와 같은 셈). --tc 는 tipShow 가 넣는다 */
+.axis-tip{--tc:rgba(244,201,93,.68);position:absolute;z-index:6;display:block;padding:5px 11px;border-radius:12px;background:color-mix(in srgb,var(--tc) 20%,#0B182C);border:1px solid var(--tc);color:#F6EFDD;font:600 12px/1.25 var(--sans);letter-spacing:0;width:max-content;max-width:calc(100% - 6px);box-sizing:border-box;text-align:center;text-wrap:balance;word-break:keep-all;pointer-events:none;transform:translate(-50%,-100%);box-shadow:0 8px 22px rgba(0,0,0,.45),0 0 0 3px rgba(244,201,93,.10);opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease}
 .axis-tip.on{opacity:1;visibility:visible}
-.axis-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:#0B182C;border-right:1px solid rgba(244,201,93,.68);border-bottom:1px solid rgba(244,201,93,.68)}
+.axis-tip::after{content:"";position:absolute;left:50%;bottom:-5px;width:8px;height:8px;transform:translateX(-50%) rotate(45deg);background:inherit;border-right:1px solid var(--tc);border-bottom:1px solid var(--tc)}
 .axis span{position:absolute;bottom:0;font:500 12px/1 var(--sans);color:var(--ink2);transform:translateX(-50%);white-space:nowrap;font-variant-numeric:tabular-nums}
 @media (max-width:639.98px){.axis span{font-size:11px}}
 .axis span:last-of-type{transform:translateX(-100%)}
@@ -9716,6 +9717,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     if (!tip || !axis || i == null || i < 0 || !TRACK_BARS[i]) return;
     var r = rows[i]; if (!r || r.hidden) return;
     tip.textContent = barTip(i);
+    var tc = window.USN_VIS && USN_VIS.tone(r.getAttribute('data-bm')); if (tc) tip.style.setProperty('--tc', tc);
     tip.classList.add('on');
     tipPlace(i);
     var j = i;
@@ -10962,7 +10964,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/page-i18n.js?v=1.2"></script>
 <script src="assets/usannote-player-bar.js?v=1.0" defer></script>
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
-<script src="assets/shell/usn-shell.js?v=5.0" defer></script>
+<script src="assets/shell/usn-shell.js?v=5.1" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
 <link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>

@@ -33,7 +33,7 @@
     "A05": "8ea5a2b4e52f40d0",
     "A06": "b35fbbdedb94a090",
     "C01": "2ef0a5ed15948860",
-    "C02": "bdf1da0444e47a37",
+    "C02": "4949e4def3939b58",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
     "F01": "ac880a2aa01c4079",
@@ -135,7 +135,7 @@
     "V03": "1a823dba1ca1348d",
     "W03": "08c83946df96345c"
    },
-   "sha": "e65dace1e66cb5e067ca4eb9e61b408c9df1092017ebec948df5ce99db023af9"
+   "sha": "dee020f4cffb7dd23f342e9c6bb17aac0d547ed1f17be1c0862e29255d9542da"
   },
   "engine.consts": {
    "kind": "consts",
@@ -476,9 +476,9 @@
    "sha": "30fcbb5d7fbf6630b61e1bcb40de7db5280658145886b8b52fb32e64a1cf3fa9"
   }
  },
- "blocks_sha": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
+ "blocks_sha": "904be43846c22e9c3d33da2388f1bbf1606ac8644d9dc143c6eaf2db627b1915",
  "files": {
-  "CLAUDE.md": "aa9113fdc0741d450c7441eafbe5e90e6b37832edcd4590bdc27e921b54c098f",
+  "CLAUDE.md": "58a007136b07fab4b90e536370403c8ef44e40510bd7d37482ef1b4ca11e2ecf",
   "scripts/usan_qa.py": "b13a8ae9079f2fba3eb6563ba88f60b45d7bb8e5793b82052fade254db7f8fec"
  },
  "history": [
@@ -984,8 +984,23 @@
    "new": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "비주얼 아이덴티티 v1.0 보강: 포인트 색·재생 바 색 C02, 썸네일·영상·쇼츠 자동 검수 V03 추가. 2027-01-02 사람의 요청(자동 검수 추가)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 13:08:08 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "C02",
+     "kind": "changed",
+     "text": "규칙 C02 문구·정규식 변경"
+    }
+   ],
+   "new": "904be43846c22e9c3d33da2388f1bbf1606ac8644d9dc143c6eaf2db627b1915",
+   "prev": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
+   "reason": "C02 보강: 재생 바·자세히 보기 연표·미리보기 막대를 흰색 30% 섞은 연한 톤으로, 통합 연표 이름표도 같은 톤. 2027-01-02 13:02 사람의 요청"
   }
  ],
- "updated_at": "2027-01-02 12:39:08 KST",
+ "updated_at": "2027-01-02 13:08:08 KST",
  "version": 1
 }

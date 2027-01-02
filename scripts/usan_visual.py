@@ -5,7 +5,7 @@
 색 값은 assets/theme-map.json 의 6색뿐이다. 이 파일에는 카테고리 색을 적지 않는다.
   point  짝꿍 포인트 색(파스텔) = 그 색에 흰색을 pointMix 만큼 섞은 값. 쓰는 곳은 셋뿐이다
          ① 위쪽 '카테고리 · EPISODE 번호'  ② 제목 아래 얇은 구분선  ③ 핵심 포인트 배지
-  bar    재생 바의 네 색. 그 작품의 카테고리 색은 들어 있지 않다
+  bar    재생 바의 네 색. 그 작품의 카테고리 색은 들어 있지 않다. 그 색에 흰색을 barMix(30%) 섞은 연한 톤이다
   제목·자막은 아이보리/화이트로 고정한다
 
 영상 렌더러(Pillow)에서 쓰는 법
@@ -17,7 +17,7 @@
 
   python3 scripts/usan_visual.py                 카테고리마다 포인트 색과 재생 바 색을 보여 준다
 """
-import glob, json, os, sys
+import glob, json, math, os, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 IVORY, WHITE = (247, 241, 227), (250, 250, 250)      # 이미 낸 쇼츠의 제목 · 자막 색 그대로
@@ -57,9 +57,14 @@ class Theme:
         t = self.raw.get('pointMix', .5)
         return tuple(round(v * (1 - t) + 255 * t) for v in rgb(self.token[self.cat(key)['point']]))
 
+    def tone(self, name):
+        """연한 톤: 색 이름(navy …)의 색에 흰색을 barMix 만큼 섞는다. 웹 쪽 짝은 assets/shell/usn-shell.js 의 tone"""
+        t = self.raw.get('barMix', .3)
+        return tuple(math.floor(v * (1 - t) + 255 * t + .5) for v in rgb(self.token[name]))
+
     def bar(self, key):
         c = self.cat(key)
-        return [rgb(self.token[n]) for n in c['bar'] if n != c['clip']]
+        return [self.tone(n) for n in c['bar'] if n != c['clip']]
 
     def kicker(self, key, no, lang='en'):
         return '%s · EPISODE %02d' % (self.cat(key)['label'][lang].upper(), no)
@@ -207,4 +212,4 @@ if __name__ == '__main__':
     T = theme()
     hx = lambda c: '#%02X%02X%02X' % tuple(c)
     for k, c in T.cats.items():
-        print('%-14s %-9s %s  포인트 %s(%s + 흰색 %d%%)  재생 바 %s' % (k, c['clip'], c['color'], hx(T.point(k)), c['point'], T.raw.get('pointMix', .5) * 100, ' · '.join(c['bar'])))
+        print('%-14s %-9s %s  포인트 %s(%s + 흰색 %d%%)  재생 바 %s' % (k, c['clip'], c['color'], hx(T.point(k)), c['point'], T.raw.get('pointMix', .5) * 100, ' · '.join('%s %s' % (n, hx(v)) for n, v in zip(c['bar'], T.bar(k)))))

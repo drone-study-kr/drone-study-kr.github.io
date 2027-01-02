@@ -310,6 +310,18 @@ def static_bad(root):
     m = re.search(r"var sg = d\.segs\[i\], col = (.*)", rd('index.html'))
     if not m or '--usn-bar-' not in m.group(1):
         bad.append('index.html: 홈 미리보기 막대 색이 --usn-bar-* 가 아님')
+    sh, mixv = rd('assets/shell/usn-shell.js'), T.raw.get('barMix')
+    if not isinstance(mixv, (int, float)) or not .2 <= mixv <= .4 or 'map.barMix||%s)' % str(mixv).lstrip('0') not in sh:
+        bad.append('연한 톤 barMix %s: 20~40%% 이고 usn-shell.js 의 기본값과 같아야 함' % mixv)
+    if not re.search(r'slice\(0,4\)\.map\(tone\)', sh):
+        bad.append('usn-shell.js: 재생 바 색이 tone() 을 거치지 않음')
+    if "USN_VIS.tone(r.getAttribute('data-bm'))" not in rd('index.html'):
+        bad.append('index.html: 통합 연표 이름표의 색이 USN_VIS.tone 이 아님')
+    for k in T.cats:                                         # 남은 구간은 같은 색 24% + 어두운 바탕(core-v3.js 의 .ux-pg-seg)
+        for v in T.bar(k):
+            rest = [v[i] * .24 + (12, 26, 44)[i] * .76 for i in range(3)]
+            if ratio(float(lum(v)), float(lum(rest))) < 3:
+                bad.append('theme-map %s: 재생 바의 지나간 구간과 남은 구간이 3:1 미만' % k)
     c, S = rd('assets/core-v3.js'), V.SHORTS
     for name, rx, want in (('ZOOM', r'ZOOM=([.\d]+)', S['zoom']), ('지명 크기', r'#ucPlace\{font-size:([.\d]+)vw', S['place_vw']), ('명대사 크기', r'#ucQuote\{font-size:([.\d]+)vw', S['quote_vw'])):
         m = re.search(rx, c)
