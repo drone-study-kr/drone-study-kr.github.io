@@ -12,4 +12,4 @@ with sync_playwright() as p:
         f = tmp / f'{i:04d}.jpg'; f.write_bytes(base64.b64decode(g.evaluate('([i,f])=>frame(i,f)', [i, FPS]).split(',')[1]))
         if i % 24 == 0: print(s, i, err[:2], flush=True)
     b.close()
-out = HERE / f'clips/{s}.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(tmp / '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], check=True); print(out, out.stat().st_size // 1024, 'KB')
+out = HERE / f'clips/{s}.mp4'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-framerate', str(FPS), '-i', str(tmp / '%04d.jpg'), '-c:v', 'libx264', '-preset', 'slow', '-crf', '26', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(out)], check=True); print(out, out.stat().st_size // 1024, 'KB')

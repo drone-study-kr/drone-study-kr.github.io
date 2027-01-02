@@ -39,4 +39,5 @@ const scene = {
   }
 };
 if (!OLD) scene.look = space({ exposure: 2.5, skyK: .17, rim: .8, env: 1.3, fill: .22, tint: [1, .74, .46] });
+/* 포구 섬광이 하늘과 바다 전체를 밝히지 않게 한다: 초당 두 번꼴의 포격에서 화면이 번쩍이지 않도록 */ if (!OLD) scene.look.u.fdC = [.022, .012, .006];
 export default scene;
