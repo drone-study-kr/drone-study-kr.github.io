@@ -14,8 +14,8 @@
 | 2 | 로마 제국 | 완료 | 017f2b0 | 10 · 17(17) | 450,240 / 909,876 | 29 / 83 MB | 20.0px · 0.35px | 4 | [모바일](webgl-maps/roman-empire-mobile.webp) · [PC](webgl-maps/roman-empire-pc.webp) |
 | 3 | 몽골 제국 | 완료 | 3528e66 | 10 · 44(44) | 424,042 / 847,218 | 24 / 75 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/mongol-empire-mobile.webp) · [PC](webgl-maps/mongol-empire-pc.webp) |
 | 4 | 십자군 | 완료 | 162c5f3 | 8 · 30(29) | 486,230 / 944,866 | 30 / 91 MB | 20.0px · 0.44px | 4 | [모바일](webgl-maps/crusades-mobile.webp) · [PC](webgl-maps/crusades-pc.webp) |
-| 5 | 대항해시대 | 완료 | 이 커밋 | 8 · 25(23) | 473,446 / 920,970 | 30 / 93 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/exploration-mobile.webp) · [PC](webgl-maps/exploration-pc.webp) |
-| 6 | 한국사 | 대기 | | | | | | | |
+| 5 | 대항해시대 | 완료 | ed6df67 | 8 · 25(23) | 473,446 / 920,970 | 30 / 93 MB | 20.0px · 0.35px | 3 | [모바일](webgl-maps/exploration-mobile.webp) · [PC](webgl-maps/exploration-pc.webp) |
+| 6 | 한국사 | 완료 | 이 커밋 | 25 · 48(47) | 408,490 / 916,048 | 34 / 95 MB | 19.8px · 0.36px | 3 | [모바일](webgl-maps/history-mobile.webp) · [PC](webgl-maps/history-pc.webp) |
 | 7 | 제1차 세계대전 | 대기 | | | | | | | |
 | 8 | 제2차 세계대전 | 대기 | | | | | | | |
 | 9 | 4대 문명 | 대기 | | | | | | | |
