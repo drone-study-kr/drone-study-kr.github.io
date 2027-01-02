@@ -32,10 +32,14 @@ html.carded #stick,html.carded #hint{opacity:0;pointer-events:none}
 #cX,#lX{display:grid;place-items:center;width:44px;height:44px;border-radius:8px}#cX svg,#lX svg{width:20px;height:20px}#cX{position:absolute;right:4px;top:4px}#cX::before{content:"";position:absolute;inset:5px;border-radius:8px;background:rgba(6,11,24,.72)}#cX svg{position:relative}
 #cZ{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--za)}#cZ i{width:9px;height:9px;border-radius:50%;background:var(--zc)}
 #cT{font:600 21px/1.35 var(--serif);letter-spacing:-.01em;margin-top:3px;text-wrap:balance}#cY{font-size:13.5px;color:var(--gold);font-variant-numeric:tabular-nums}#cY:empty{display:none}#cD{margin-top:5px;font-size:14.5px;line-height:1.55;color:#d6ddea;text-wrap:pretty}
-#cA{display:flex;gap:8px;margin-top:12px}#cA button{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:8px;border:1px solid var(--ln);color:#e6ebf5}#cA svg{width:20px;height:20px}#cO{flex:1;display:grid;place-items:center;height:48px;border-radius:8px;background:linear-gradient(#f3d184,#d9a441);color:#1a1204;font-size:16px;font-weight:700}
+#cA{display:flex;gap:8px;margin-top:12px}#cA button{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:8px;border:1px solid var(--ln);color:#e6ebf5}#cA svg{width:20px;height:20px}#cA:has(#cO[hidden]) button{flex:1}#cO{flex:1;display:grid;place-items:center;height:48px;border-radius:8px;background:linear-gradient(#f3d184,#d9a441);color:#1a1204;font-size:16px;font-weight:700}
 @media(min-width:760px){#card{left:auto;right:calc(36px + var(--r));bottom:auto;top:50%;width:380px;transform:translateY(-50%);animation-name:side}@keyframes side{from{opacity:0;transform:translate(26px,-50%)}}#cI{height:214px}#cB{padding:16px 20px 20px}#cT{font-size:25px}#cD{font-size:15px}#hint{bottom:calc(30px + var(--b))}#top{padding-left:calc(10px + var(--l))}#h1{font-size:20px}#sub{font-size:13px}#top{height:calc(62px + var(--t))}#zones{top:calc(66px + var(--t));padding-left:calc(22px + var(--l))}}
 @media(max-height:520px){#card{top:calc(52px + var(--t));bottom:calc(42px + var(--b));transform:none;width:330px;right:calc(12px + var(--r));left:auto;overflow:auto;animation:none}#cI{height:84px}#cB{padding:8px 14px 12px}#cT{font-size:18px}#cD{font-size:13.5px;line-height:1.45}#cA{margin-top:8px}#cA button,#cO{height:44px}#stick{width:100px;height:100px;bottom:calc(16px + var(--b))}#hint{bottom:calc(18px + var(--b));max-width:54vw}}
 @media(max-height:520px) and (min-width:760px){#card{margin:0}}
+
+/* 성능 표시(?perf=1): 구역 칩 아래 왼쪽. 누를 수 없고 촬영 화면에는 나오지 않는다 */
+#perf{position:fixed;z-index:3;left:calc(12px + var(--l));top:calc(104px + var(--t));padding:7px 10px;border-radius:8px;background:rgba(6,11,24,.78);border:1px solid var(--ln);color:#dfe5f0;font-size:12px;line-height:1.5;white-space:pre;font-variant-numeric:tabular-nums;pointer-events:none}html.clean #perf{display:none}
+@media(min-width:760px) and (min-height:521px){#perf{left:calc(22px + var(--l));top:calc(114px + var(--t))}}
 
 /* ⚙ 패널은 펼치면 구역 칩을 덮는다 */
 body>.usn-gear{z-index:7}

@@ -480,7 +480,7 @@ K.rig = function (scene, renderer, o) {
   rig.dispose = function () { scene.remove(sun, sun.target, hemi, sky, blob); Object.keys(envs).forEach(function (k) { envs[k].dispose(); }); pm.dispose(); };
   return rig;
 };
-AAA.Ctx = Ctx;
+AAA.Ctx = Ctx; AAA.Tex = Tex; AAA.volume = volume; /* 로비(museum-lobby/exhibit-build.js)가 작업자 안에서 모양·재질·격자를 따로 짓는 데 쓴다 */
 AAA.create = function (THREE, o) { return new Pack(THREE, o); };
 AAA.add = function (id, site) { AAA.sites[id] = site; if (AAA.order.indexOf(id) < 0) AAA.order.push(id); };
 })(typeof window !== 'undefined' ? window : globalThis);

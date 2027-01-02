@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """디지털 박물관 로비 검사. 저장소 맨 위에서: python3 museum-lobby/tools/qa.py
-진짜 키보드·마우스·터치로 걷고 누른다. 끝나면 captures/ 에 화면을 남기고, 하나라도 어긋나면 1 로 끝난다."""
+진짜 키보드·마우스·터치로 걷고 누른다. 끝나면 captures/ 에 화면을 남기고, 하나라도 어긋나면 1 로 끝난다.
+중앙 전시 12점은 tools/qa_exhibits.py 가 따로 본다."""
 import functools, http.server, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -15,7 +16,7 @@ def ok(name, v, info=''):
     if not v: bad.append(name)
 
 OVER = """()=>{const q=s=>[...document.querySelectorAll(s)].filter(e=>e.offsetParent!==null||getComputedStyle(e).position==='fixed').filter(e=>{const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width&&r.height&&c.visibility!=='hidden'&&+c.opacity>.05});
- const P=[...q('#h1'),...q('#sub'),...q('.usn-gear-b'),...q('.usn-find-b'),...q('#stick'),...q('.usn-wm'),...q('#card'),...q('#hint')],o=[];
+ const P=[...q('#h1'),...q('#sub'),...q('.usn-gear-b'),...q('.usn-find-b'),...q('#stick'),...q('.usn-wm'),...q('#card'),...q('#hint'),...q('#perf')],o=[];
  for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){if(P[i].contains(P[j])||P[j].contains(P[i]))continue;const a=P[i].getBoundingClientRect(),b=P[j].getBoundingClientRect(),w=Math.min(a.right,b.right)-Math.max(a.left,b.left),h=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);if(w>1&&h>1)o.push((P[i].id||P[i].className)+'×'+(P[j].id||P[j].className))}
  const cut=q('#h1,#zones button span,#cT,#cO,.lb-pan b,.lb-pan button').filter(e=>e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline').map(e=>e.id||e.textContent);
  return {o,cut,x:document.documentElement.scrollWidth-innerWidth}}"""
@@ -27,7 +28,7 @@ with sync_playwright() as p:
         # 바깥 통계 서버는 검사 환경에서 막혀 있어 빈 답으로 대신한다
         c.route(lambda u: '127.0.0.1' not in u, lambda r: r.fulfill(status=200, content_type='text/javascript', body=''))
         pg.on('pageerror', lambda e: pg.errs.append('pageerror ' + str(e))); pg.on('console', lambda m: pg.errs.append('console ' + m.text) if m.type == 'error' else None); pg.on('response', lambda r: pg.errs.append(f'{r.status} {r.url}') if r.status >= 400 else None); pg.on('requestfailed', lambda r: pg.errs.append('failed ' + r.url) if r.failure and 'ABORTED' not in r.failure else None)
-        pg.goto(URL + '?lang=ko&' + q); pg.wait_for_function('window.LOBBY&&!document.getElementById("usLoader")', timeout=120000); pg.wait_for_timeout(700); return pg
+        pg.goto(URL + '?lang=ko&' + q); pg.wait_for_function('window.LOBBY&&!document.getElementById("usLoader")&&(!LOBBY.ex||LOBBY.ex.ready)', timeout=170000); pg.wait_for_timeout(700); return pg
     st = lambda pg: pg.evaluate('LOBBY.state()')
     def rest(pg): pg.wait_for_timeout(250); pg.wait_for_function('!LOBBY.state().go', timeout=120000); pg.wait_for_timeout(1800)
     shot = lambda pg, f: pg.screenshot(path=os.path.join(CAP, f + '.jpg'), type='jpeg', quality=86)
@@ -39,7 +40,7 @@ with sync_playwright() as p:
     ok('구역 색 = theme-map.json 6색', pg.evaluate("fetch('../assets/theme-map.json').then(r=>r.json()).then(m=>{const s=new Set(Object.values(m.categories).map(c=>c.color));return LOBBY.zones.every(z=>s.has(z.color))&&new Set(LOBBY.zones.map(z=>z.color)).size===6&&LOBBY.works.every(w=>Object.values(m.categories).some(c=>c.color===w.color&&c.works.includes(w.id)))})"))
     r0 = pg.evaluate('LOBBY.hall.spin.rotation.y'); pg.wait_for_timeout(900); ok('지구본이 돈다', pg.evaluate('LOBBY.hall.spin.rotation.y') > r0)
     shot(pg, 'pc-1440x900-hall'); a = st(pg)
-    pg.focus('#gl'); pg.keyboard.down('d'); pg.wait_for_timeout(1500); pg.keyboard.up('d'); pg.wait_for_timeout(600); c = st(pg); ok('D 키로 옆걸음', abs(c['x'] - a['x']) + abs(c['z'] - a['z']) > .5)
+    pg.focus('#gl'); pg.keyboard.down('d'); pg.wait_for_function('a=>Math.abs(LOBBY.state().x-a[0])+Math.abs(LOBBY.state().z-a[1])>.5', arg=[a['x'], a['z']], timeout=30000); pg.keyboard.up('d'); pg.wait_for_timeout(600); c = st(pg); ok('D 키로 옆걸음', abs(c['x'] - a['x']) + abs(c['z'] - a['z']) > .5)
     pg.keyboard.down('w'); pg.wait_for_timeout(1800); pg.keyboard.up('w'); pg.wait_for_timeout(500); e = st(pg); ok('W 키로 전진', (e['x']**2 + e['z']**2) < (c['x']**2 + c['z']**2)); pg.keyboard.down('ArrowDown'); pg.wait_for_timeout(1200); pg.keyboard.up('ArrowDown'); pg.wait_for_timeout(400); g = st(pg); ok('↓ 키로 후진', (g['x']**2 + g['z']**2) > (e['x']**2 + e['z']**2))
     pg.mouse.move(800, 500); pg.mouse.down(); pg.mouse.move(600, 460, steps=6); pg.mouse.up(); h = st(pg); ok('끌어서 둘러보기', abs(h['yaw'] - g['yaw']) > .1)
     turn(pg, '0,-5,Math.PI,0'); pg.keyboard.down('w'); pg.wait_for_timeout(4200); pg.keyboard.up('w'); q = st(pg); ok('지구본 단을 뚫고 지나가지 않는다', (q['x']**2 + q['z']**2)**.5 > 3.6, round((q['x']**2 + q['z']**2)**.5, 2))
@@ -77,7 +78,7 @@ with sync_playwright() as p:
     print('\n■ 다른 화면과 5개국어')
     for w, h, t in ((390, 844, True), (844, 390, True), (1440, 900, False), (360, 780, True)):
         for l in ('ko', 'en', 'ja', 'zh-TW', 'zh-CN'):
-            pg = page(w, h, f'gfx=eco&work=first-ocean-crossings-3d', touch=t) if l == 'ko' else pg
+            pg = page(w, h, 'gfx=eco&perf=1&work=first-ocean-crossings-3d', touch=t) if l == 'ko' else pg
             if l != 'ko': pg.evaluate("l=>{const i=['ko','en','ja','zh-TW','zh-CN'].indexOf(l);document.querySelectorAll('.lb-seg')[1].children[i].click()}", l); pg.wait_for_timeout(350)
             o = pg.evaluate(OVER); ok(f'{w}×{h} {l}: 겹침·잘림·가로 넘침 0', not o['o'] and not o['cut'] and o['x'] <= 0 and pg.evaluate('document.documentElement.lang') == l, o if o['o'] or o['cut'] or o['x'] > 0 else '')
         if w == 844: shot(pg, 'mobile-844x390-card')

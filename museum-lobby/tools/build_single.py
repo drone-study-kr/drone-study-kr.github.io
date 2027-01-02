@@ -20,6 +20,7 @@ def css(t, d): return re.sub(r'url\((\.\./assets/3d-lite/fonts/[^)]+)\)', lambda
 h = rd('museum-lobby/index.html'); tail = []
 # 사이트 통계 코드는 미리보기에서 뺀다
 def script(m):
+    if 'exhibits.js' in m[1] or 'usn-aaa-core' in m[1]: return ''  # 중앙 전시는 작업자와 모듈을 쓰므로 한 파일 판에는 넣지 않는다
     p = os.path.normpath(os.path.join('museum-lobby', m[1])); t = '<script>' + re.sub(r"g\.src='https://www\.googletagmanager[^']*'; d\.head\.appendChild\(g\);|if\(!window\.clarity\)\{[^\n]*", '', re.sub(r"try \{ var x = new XMLHttpRequest\(\);[^\n]*", "learn(LOBBY_INLINE.json['theme-map.json?v=9']);", rd(p))).replace('</script', '<\\/script') + '</script>'
     if 'defer' in m[0]: tail.append(t); return ''
     return t
