@@ -1,0 +1,675 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "warring-states-qin",
+ "no": 14,
+ "status": "draft",
+ "title": {
+  "ko": "춘추전국과 진의 통일 — 낙읍에서 사구까지",
+  "en": "Warring States to Qin — From Luoyi to Shaqiu",
+  "ja": "春秋戦国と秦の統一 — 洛邑から沙丘まで",
+  "zh-TW": "春秋戰國與秦的統一 — 從洛邑到沙丘",
+  "zh-CN": "春秋战国与秦的统一 — 从洛邑到沙丘"
+ },
+ "years": [-771, -210],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [104, 28, 126, 44],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "zhou": {
+   "name": {"ko": "주 왕실과 중원의 나라들", "en": "Zhou court and central states", "ja": "周王室と中原の国々", "zh-TW": "周王室與中原諸國", "zh-CN": "周王室与中原诸国"},
+   "color": "#5B9BE6"
+  },
+  "east": {
+   "name": {"ko": "제·연·조", "en": "Qi, Yan and Zhao", "ja": "斉・燕・趙", "zh-TW": "齊、燕、趙", "zh-CN": "齐、燕、赵"},
+   "color": "#4FA98C"
+  },
+  "south": {
+   "name": {"ko": "초·오·월", "en": "Chu, Wu and Yue", "ja": "楚・呉・越", "zh-TW": "楚、吳、越", "zh-CN": "楚、吴、越"},
+   "color": "#E0A458"
+  },
+  "qin": {
+   "name": {"ko": "진(秦)", "en": "Qin", "ja": "秦", "zh-TW": "秦", "zh-CN": "秦"},
+   "color": "#D9655B"
+  },
+  "steppe": {
+   "name": {"ko": "견융", "en": "Quanrong", "ja": "犬戎", "zh-TW": "犬戎", "zh-CN": "犬戎"},
+   "color": "#A58BD0"
+  }
+ },
+ "units": {
+  "rong": {
+   "name": {"ko": "견융의 군대", "en": "Quanrong force", "ja": "犬戎の軍", "zh-TW": "犬戎軍", "zh-CN": "犬戎军"},
+   "faction": "steppe"
+  },
+  "ping": {
+   "name": {"ko": "평왕의 행렬", "en": "King Ping’s procession", "ja": "平王の行列", "zh-TW": "平王的隊伍", "zh-CN": "平王的队伍"},
+   "faction": "zhou"
+  },
+  "chonger": {
+   "name": {"ko": "중이 일행", "en": "Chong’er’s party", "ja": "重耳の一行", "zh-TW": "重耳一行", "zh-CN": "重耳一行"},
+   "faction": "zhou"
+  },
+  "jin": {
+   "name": {"ko": "진(晉)나라군", "en": "Jin army", "ja": "晋軍", "zh-TW": "晉軍", "zh-CN": "晋军"},
+   "faction": "zhou"
+  },
+  "chu": {
+   "name": {"ko": "초나라군", "en": "Chu army", "ja": "楚軍", "zh-TW": "楚軍", "zh-CN": "楚军"},
+   "faction": "south"
+  },
+  "qinold": {
+   "name": {"ko": "진(秦) 목공의 군대", "en": "Duke Mu of Qin’s army", "ja": "秦の穆公の軍", "zh-TW": "秦穆公的軍隊", "zh-CN": "秦穆公的军队"},
+   "faction": "qin"
+  },
+  "wu": {
+   "name": {"ko": "오나라군", "en": "Wu army", "ja": "呉軍", "zh-TW": "吳軍", "zh-CN": "吴军"},
+   "faction": "south"
+  },
+  "wuflt": {
+   "name": {"ko": "오나라 함대", "en": "Wu fleet", "ja": "呉の艦隊", "zh-TW": "吳國艦隊", "zh-CN": "吴国舰队"},
+   "faction": "south"
+  },
+  "yue": {
+   "name": {"ko": "월나라군", "en": "Yue army", "ja": "越軍", "zh-TW": "越軍", "zh-CN": "越军"},
+   "faction": "south"
+  },
+  "kong": {
+   "name": {"ko": "공자 일행", "en": "Confucius and his students", "ja": "孔子の一行", "zh-TW": "孔子一行", "zh-CN": "孔子一行"},
+   "faction": "zhou"
+  },
+  "wei": {
+   "name": {"ko": "위(魏)나라군", "en": "Wei army", "ja": "魏軍", "zh-TW": "魏軍", "zh-CN": "魏军"},
+   "faction": "zhou"
+  },
+  "qi": {
+   "name": {"ko": "제나라군", "en": "Qi army", "ja": "斉軍", "zh-TW": "齊軍", "zh-CN": "齐军"},
+   "faction": "east"
+  },
+  "baiqi": {
+   "name": {"ko": "백기의 진(秦)나라군", "en": "Bai Qi’s Qin army", "ja": "白起の秦軍", "zh-TW": "白起的秦軍", "zh-CN": "白起的秦军"},
+   "faction": "qin"
+  },
+  "chuct": {
+   "name": {"ko": "초나라 조정", "en": "Chu court", "ja": "楚の朝廷", "zh-TW": "楚國朝廷", "zh-CN": "楚国朝廷"},
+   "faction": "south"
+  },
+  "zhao": {
+   "name": {"ko": "조나라군", "en": "Zhao army", "ja": "趙軍", "zh-TW": "趙軍", "zh-CN": "赵军"},
+   "faction": "east"
+  },
+  "qina": {
+   "name": {"ko": "내사 등의 군대", "en": "Army of Neishi Teng", "ja": "内史騰の軍", "zh-TW": "內史騰的軍隊", "zh-CN": "内史腾的军队"},
+   "faction": "qin"
+  },
+  "wangj": {
+   "name": {"ko": "왕전의 군대", "en": "Wang Jian’s army", "ja": "王翦の軍", "zh-TW": "王翦的軍隊", "zh-CN": "王翦的军队"},
+   "faction": "qin"
+  },
+  "wangb": {
+   "name": {"ko": "왕분의 군대", "en": "Wang Ben’s army", "ja": "王賁の軍", "zh-TW": "王賁的軍隊", "zh-CN": "王贲的军队"},
+   "faction": "qin"
+  },
+  "meng": {
+   "name": {"ko": "몽염의 군대", "en": "Meng Tian’s army", "ja": "蒙恬の軍", "zh-TW": "蒙恬的軍隊", "zh-CN": "蒙恬的军队"},
+   "faction": "qin"
+  },
+  "tour": {
+   "name": {"ko": "시황제의 행렬", "en": "The First Emperor’s procession", "ja": "始皇帝の行列", "zh-TW": "始皇帝的車駕", "zh-CN": "始皇帝的车驾"},
+   "faction": "qin"
+  },
+  "xufu": {
+   "name": {"ko": "서복의 배", "en": "Xu Fu’s ships", "ja": "徐福の船", "zh-TW": "徐福的船", "zh-CN": "徐福的船"},
+   "faction": "qin"
+  }
+ },
+ "places": {
+  "rongland": {
+   "name": {"ko": "견융의 땅(추정)", "en": "Quanrong lands (approximate)", "ja": "犬戎の地(推定)", "zh-TW": "犬戎之地（推定）", "zh-CN": "犬戎之地（推定）"},
+   "ll": [106.700,35.800],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["lifeng"]
+  },
+  "haojing": {
+   "name": {"ko": "호경", "en": "Haojing", "ja": "鎬京", "zh-TW": "鎬京", "zh-CN": "镐京"},
+   "ll": [108.740,34.230],
+   "kind": "capital"
+  },
+  "luoyi": {
+   "name": {"ko": "낙읍(낙양)", "en": "Luoyi (Luoyang)", "ja": "洛邑(洛陽)", "zh-TW": "洛邑（洛陽）", "zh-CN": "洛邑（洛阳）"},
+   "ll": [112.450,34.620],
+   "kind": "capital"
+  },
+  "pu": {
+   "name": {"ko": "포성", "en": "Pu", "ja": "蒲城", "zh-TW": "蒲城", "zh-CN": "蒲城"},
+   "ll": [110.950,36.410],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "di": {
+   "name": {"ko": "적인의 땅(추정)", "en": "Land of the Di (approximate)", "ja": "狄の地(推定)", "zh-TW": "狄人之地（推定）", "zh-CN": "狄人之地（推定）"},
+   "ll": [110.600,37.500],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "diqiu": {
+   "name": {"ko": "제구(衛나라)", "en": "Diqiu (Wey)", "ja": "帝丘(衛)", "zh-TW": "帝丘（衛）", "zh-CN": "帝丘（卫）"},
+   "ll": [115.100,35.670],
+   "kind": "capital"
+  },
+  "linzi": {
+   "name": {"ko": "임치(제나라)", "en": "Linzi (Qi)", "ja": "臨淄(斉)", "zh-TW": "臨淄（齊）", "zh-CN": "临淄（齐）"},
+   "ll": [118.350,36.860],
+   "kind": "capital"
+  },
+  "shangqiu": {
+   "name": {"ko": "상구(송나라)", "en": "Shangqiu (Song)", "ja": "商丘(宋)", "zh-TW": "商丘（宋）", "zh-CN": "商丘（宋）"},
+   "ll": [115.650,34.380],
+   "kind": "capital"
+  },
+  "xinzheng": {
+   "name": {"ko": "신정(정나라·한나라)", "en": "Xinzheng (Zheng, later Han)", "ja": "新鄭(鄭・韓)", "zh-TW": "新鄭（鄭、韓）", "zh-CN": "新郑（郑、韩）"},
+   "ll": [113.730,34.400],
+   "kind": "capital"
+  },
+  "ying": {
+   "name": {"ko": "영(초나라)", "en": "Ying (Chu)", "ja": "郢(楚)", "zh-TW": "郢（楚）", "zh-CN": "郢（楚）"},
+   "ll": [112.180,30.420],
+   "kind": "capital"
+  },
+  "yong": {
+   "name": {"ko": "옹(秦나라)", "en": "Yong (Qin)", "ja": "雍(秦)", "zh-TW": "雍（秦）", "zh-CN": "雍（秦）"},
+   "ll": [107.400,34.500],
+   "kind": "capital"
+  },
+  "jiang": {
+   "name": {"ko": "강(晉나라)", "en": "Jiang (Jin)", "ja": "絳(晋)", "zh-TW": "絳（晉）", "zh-CN": "绛（晋）"},
+   "ll": [111.550,35.730],
+   "kind": "capital",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "chengpu": {
+   "name": {"ko": "성복", "en": "Chengpu", "ja": "城濮", "zh-TW": "城濮", "zh-CN": "城濮"},
+   "ll": [115.450,35.550],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "hua": {
+   "name": {"ko": "활", "en": "Hua", "ja": "滑", "zh-TW": "滑", "zh-CN": "滑"},
+   "ll": [112.850,34.600],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "xiao": {
+   "name": {"ko": "효산", "en": "Mount Xiao", "ja": "崤山", "zh-TW": "崤山", "zh-CN": "崤山"},
+   "ll": [111.300,34.680],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "gusu": {
+   "name": {"ko": "고소(오나라)", "en": "Gusu (Wu)", "ja": "姑蘇(呉)", "zh-TW": "姑蘇（吳）", "zh-CN": "姑苏（吴）"},
+   "ll": [120.620,31.310],
+   "kind": "capital"
+  },
+  "baiju": {
+   "name": {"ko": "백거", "en": "Boju", "ja": "柏挙", "zh-TW": "柏舉", "zh-CN": "柏举"},
+   "ll": [115.000,31.150],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "kuaiji": {
+   "name": {"ko": "회계(월나라)", "en": "Kuaiji (Yue)", "ja": "会稽(越)", "zh-TW": "會稽（越）", "zh-CN": "会稽（越）"},
+   "ll": [120.580,30.000],
+   "kind": "capital"
+  },
+  "hancheng": {
+   "name": {"ko": "한성(邗城, 양저우)", "en": "Hancheng (Yangzhou)", "ja": "邗城(揚州)", "zh-TW": "邗城（揚州）", "zh-CN": "邗城（扬州）"},
+   "ll": [119.420,32.395],
+   "kind": "city"
+  },
+  "huaiyin": {
+   "name": {"ko": "화이인", "en": "Huaiyin", "ja": "淮陰", "zh-TW": "淮陰", "zh-CN": "淮阴"},
+   "ll": [119.020,33.550],
+   "kind": "city"
+  },
+  "yangtze": {
+   "name": {"ko": "창장강 어귀", "en": "Mouth of the Yangtze", "ja": "長江河口", "zh-TW": "長江口", "zh-CN": "长江口"},
+   "ll": [122.200,31.400],
+   "kind": "port",
+   "anchor": [122.300,31.450],
+   "certainty": "estimated",
+   "source": ["zuo"]
+  },
+  "langya": {
+   "name": {"ko": "낭야", "en": "Langya", "ja": "琅邪", "zh-TW": "琅邪", "zh-CN": "琅琊"},
+   "ll": [119.850,35.650],
+   "kind": "port",
+   "anchor": [119.816,35.627]
+  },
+  "qufu": {
+   "name": {"ko": "곡부(노나라)", "en": "Qufu (Lu)", "ja": "曲阜(魯)", "zh-TW": "曲阜（魯）", "zh-CN": "曲阜（鲁）"},
+   "ll": [116.990,35.596],
+   "kind": "capital"
+  },
+  "chen": {
+   "name": {"ko": "진(陳)", "en": "Chen", "ja": "陳", "zh-TW": "陳", "zh-CN": "陈"},
+   "ll": [114.880,33.730],
+   "kind": "capital"
+  },
+  "fuhan": {
+   "name": {"ko": "부함", "en": "Fuhan", "ja": "負函", "zh-TW": "負函", "zh-CN": "负函"},
+   "ll": [114.080,32.130],
+   "kind": "city",
+   "certainty": "estimated",
+   "source": ["qianmu"]
+  },
+  "daliang": {
+   "name": {"ko": "대량(魏나라)", "en": "Daliang (Wei)", "ja": "大梁(魏)", "zh-TW": "大梁（魏）", "zh-CN": "大梁（魏）"},
+   "ll": [114.350,34.800],
+   "kind": "capital"
+  },
+  "handan": {
+   "name": {"ko": "한단(조나라)", "en": "Handan (Zhao)", "ja": "邯鄲(趙)", "zh-TW": "邯鄲（趙）", "zh-CN": "邯郸（赵）"},
+   "ll": [114.450,36.580],
+   "kind": "capital"
+  },
+  "guiling": {
+   "name": {"ko": "계릉", "en": "Guiling", "ja": "桂陵", "zh-TW": "桂陵", "zh-CN": "桂陵"},
+   "ll": [114.700,35.250],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["yangkuan"]
+  },
+  "maling": {
+   "name": {"ko": "마릉", "en": "Maling", "ja": "馬陵", "zh-TW": "馬陵", "zh-CN": "马陵"},
+   "ll": [115.450,36.050],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["yangkuan"]
+  },
+  "xianyang": {
+   "name": {"ko": "함양(셴양)", "en": "Xianyang", "ja": "咸陽", "zh-TW": "咸陽", "zh-CN": "咸阳"},
+   "ll": [108.700,34.350],
+   "kind": "capital"
+  },
+  "changping": {
+   "name": {"ko": "장평", "en": "Changping", "ja": "長平", "zh-TW": "長平", "zh-CN": "长平"},
+   "ll": [112.920,35.800],
+   "kind": "battle"
+  },
+  "ji": {
+   "name": {"ko": "계(연나라)", "en": "Ji (Yan)", "ja": "薊(燕)", "zh-TW": "薊（燕）", "zh-CN": "蓟（燕）"},
+   "ll": [116.360,39.890],
+   "kind": "capital"
+  },
+  "shouchun": {
+   "name": {"ko": "수춘(초나라)", "en": "Shouchun (Chu)", "ja": "寿春(楚)", "zh-TW": "壽春（楚）", "zh-CN": "寿春（楚）"},
+   "ll": [116.780,32.580],
+   "kind": "capital"
+  },
+  "liaodong": {
+   "name": {"ko": "요동(랴오양)", "en": "Liaodong (Liaoyang)", "ja": "遼東(遼陽)", "zh-TW": "遼東（遼陽）", "zh-CN": "辽东（辽阳）"},
+   "ll": [123.170,41.270],
+   "kind": "city"
+  },
+  "yunmeng": {
+   "name": {"ko": "운몽", "en": "Yunmeng", "ja": "雲夢", "zh-TW": "雲夢", "zh-CN": "云梦"},
+   "ll": [113.730,31.010],
+   "kind": "city"
+  },
+  "zhifu": {
+   "name": {"ko": "지부", "en": "Zhifu", "ja": "之罘", "zh-TW": "之罘", "zh-CN": "之罘"},
+   "ll": [121.350,37.560],
+   "kind": "port"
+  },
+  "shaqiu": {
+   "name": {"ko": "사구", "en": "Shaqiu", "ja": "沙丘", "zh-TW": "沙丘", "zh-CN": "沙丘"},
+   "ll": [115.200,37.050],
+   "kind": "city"
+  },
+  "jiuyuan": {
+   "name": {"ko": "구원", "en": "Jiuyuan", "ja": "九原", "zh-TW": "九原", "zh-CN": "九原"},
+   "ll": [109.870,40.620],
+   "kind": "city"
+  },
+  "eastsea": {
+   "name": {"ko": "동쪽 바다(간 곳 모름)", "en": "Eastern sea (destination unknown)", "ja": "東の海(行き先不明)", "zh-TW": "東方海上（去向不明）", "zh-CN": "东方海上（去向不明）"},
+   "ll": [123.300,35.200],
+   "kind": "naval",
+   "anchor": [123.300,35.200],
+   "certainty": "estimated",
+   "source": ["shiji"]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [-771, -770],
+   "title": {"ko": "동쪽으로 옮긴 왕", "en": "The King Moves East", "ja": "東へ移った王", "zh-TW": "東遷的王", "zh-CN": "东迁的王"},
+   "text": {
+    "ko": "기원전 771년 견융이 호경에 들이닥쳐 주나라 유왕이 죽었다. 이듬해 평왕이 도읍을 동쪽 낙읍으로 옮겼고, 왕의 힘이 줄자 제후들이 앞에 나섰다.",
+    "en": "In 771 BC the Quanrong stormed Haojing and King You of Zhou was killed. The next year King Ping moved the capital east to Luoyi, and as royal power shrank the lords came to the fore.",
+    "ja": "紀元前771年、犬戎が鎬京を襲い、周の幽王が殺された。翌年、平王が都を東の洛邑へ移した。王の力が弱まり、諸侯が前に出た。",
+    "zh-TW": "西元前771年，犬戎攻入鎬京，周幽王被殺。次年平王東遷洛邑，王室衰微，諸侯崛起。",
+    "zh-CN": "公元前771年，犬戎攻入镐京，周幽王被杀。次年平王东迁洛邑，王室衰微，诸侯崛起。"
+   },
+   "camera": {
+    "center": [109.575,35.015],
+    "span": 7.19
+   },
+   "pins": [
+    {"place": "haojing", "date": {"y": -771}},
+    {"place": "luoyi", "date": {"y": -770}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "rong", "mode": "land", "from": "rongland", "to": "haojing", "t": [0, 36], "certainty": "estimated", "source": ["lifeng"], "path": [[106.700,35.800],[107.700,35.100],[108.740,34.230]]},
+    {"id": "r1-2", "unit": "ping", "mode": "land", "from": "haojing", "to": "luoyi", "t": [48, 88], "path": [[108.740,34.230],[110.250,34.540],[111.200,34.700],[112.450,34.620]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [-655, -636],
+   "title": {"ko": "열아홉 해의 떠돌이", "en": "Nineteen Years of Wandering", "ja": "十九年の流浪", "zh-TW": "流亡十九年", "zh-CN": "流亡十九年"},
+   "text": {
+    "ko": "진(晉)나라 공자 중이는 집안싸움을 피해 적인의 땅과 제나라, 송나라, 초나라를 떠돌았다. 기원전 636년 진(秦)나라의 도움으로 돌아와 문공이 되었다.",
+    "en": "Fleeing a family feud, Prince Chong’er of Jin wandered among the Di and through Qi, Song and Chu. In 636 BC he returned with help from Qin and became Duke Wen.",
+    "ja": "晋の公子重耳は内紛を逃れ、狄の地や斉、宋、楚をさすらった。紀元前636年、秦の助けで帰国し文公となった。",
+    "zh-TW": "晉國公子重耳為避內亂，輾轉於狄、齊、宋、楚之間。西元前636年，他在秦國協助下歸國，是為晉文公。",
+    "zh-CN": "晋国公子重耳为避内乱，辗转于狄、齐、宋、楚之间。公元前636年，他在秦国协助下归国，是为晋文公。"
+   },
+   "camera": {
+    "center": [112.875,34.060],
+    "span": 13.69
+   },
+   "pins": [
+    {"place": "pu", "date": {"y": -655}, "certainty": "estimated", "source": ["zuo"]},
+    {"place": "di", "date": {"y": -655}, "certainty": "estimated", "source": ["zuo", "chonger"]},
+    {"place": "linzi", "date": {"y": -643}, "certainty": "estimated", "source": ["zuo", "chonger"]},
+    {"place": "shangqiu", "date": {"y": -638}, "certainty": "estimated", "source": ["zuo"]},
+    {"place": "ying", "date": {"y": -637}, "certainty": "estimated", "source": ["zuo"]},
+    {"place": "yong", "date": {"y": -637}, "certainty": "estimated", "source": ["zuo"]},
+    {"place": "jiang", "date": {"y": -636}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "chonger", "mode": "land", "from": "pu", "to": "di", "t": [0, 10], "certainty": "estimated", "source": ["zuo"], "path": [[110.950,36.410],[110.600,37.500]]},
+    {"id": "r2-2", "unit": "chonger", "mode": "land", "from": "di", "to": "linzi", "t": [18, 36], "certainty": "estimated", "source": ["zuo", "chonger"], "path": [[110.600,37.500],[112.700,37.700],[114.500,37.300],[115.100,35.670],[116.900,36.500],[118.350,36.860]]},
+    {"id": "r2-3", "unit": "chonger", "mode": "land", "from": "linzi", "to": "shangqiu", "t": [42, 56], "certainty": "estimated", "source": ["zuo"], "path": [[118.350,36.860],[116.500,35.900],[115.550,35.100],[115.650,34.380]]},
+    {"id": "r2-4", "unit": "chonger", "mode": "land", "from": "shangqiu", "to": "ying", "t": [60, 74], "certainty": "estimated", "source": ["zuo"], "path": [[115.650,34.380],[113.730,34.400],[112.500,33.000],[112.150,32.000],[112.180,30.420]]},
+    {"id": "r2-5", "unit": "chonger", "mode": "land", "from": "ying", "to": "yong", "t": [77, 88], "certainty": "estimated", "source": ["zuo"], "path": [[112.180,30.420],[112.150,32.000],[110.600,33.600],[109.000,34.250],[107.400,34.500]]},
+    {"id": "r2-6", "unit": "chonger", "mode": "land", "from": "yong", "to": "jiang", "t": [91, 98], "certainty": "estimated", "source": ["zuo"], "path": [[107.400,34.500],[109.500,34.700],[110.450,35.050],[111.550,35.730]]}
+   ],
+   "figures": [
+    {"label": {"ko": "떠돈 햇수", "en": "Years of wandering", "ja": "流浪の年数", "zh-TW": "流亡年數", "zh-CN": "流亡年数"}, "n": 19, "unit": "years", "certainty": "confirmed", "source": ["zuo"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [-632, -627],
+   "title": {"ko": "성복과 효산", "en": "Chengpu and Mount Xiao", "ja": "城濮と崤山", "zh-TW": "城濮與崤山", "zh-CN": "城濮与崤山"},
+   "text": {
+    "ko": "기원전 632년 문공은 성복에서 초나라군을 이겨 제후들의 우두머리가 되었다. 기원전 627년 정나라를 노리고 나선 진(秦)나라군은 돌아오다 효산에서 무너졌다.",
+    "en": "In 632 BC Duke Wen beat Chu at Chengpu and became leader of the lords. In 627 BC a Qin army sent against Zheng was destroyed at Mount Xiao on its way home.",
+    "ja": "紀元前632年、文公は城濮で楚軍を破り、諸侯の盟主となった。紀元前627年、鄭をねらった秦軍は帰り道の崤山で壊滅した。",
+    "zh-TW": "西元前632年，晉文公在城濮擊敗楚軍，成為諸侯盟主。西元前627年，襲鄭未果的秦軍回程時在崤山覆沒。",
+    "zh-CN": "公元前632年，晋文公在城濮击败楚军，成为诸侯盟主。公元前627年，袭郑未果的秦军回程时在崤山覆没。"
+   },
+   "camera": {
+    "center": [111.525,35.015],
+    "span": 10.31
+   },
+   "pins": [
+    {"place": "chengpu", "date": {"y": -632}},
+    {"place": "hua", "date": {"y": -627}},
+    {"place": "xiao", "date": {"y": -627}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "jin", "mode": "land", "from": "jiang", "to": "chengpu", "t": [0, 28], "certainty": "estimated", "source": ["zuo"], "path": [[111.550,35.730],[112.900,35.100],[114.300,35.400],[115.550,35.100],[115.450,35.550]]},
+    {"id": "r3-2", "unit": "chu", "mode": "land", "from": "shangqiu", "to": "chengpu", "t": [14, 32], "certainty": "estimated", "source": ["zuo"], "path": [[115.650,34.380],[115.450,35.550]]},
+    {"id": "r3-3", "unit": "qinold", "mode": "land", "from": "yong", "to": "hua", "t": [44, 66], "certainty": "estimated", "source": ["zuo"], "path": [[107.400,34.500],[108.740,34.300],[110.250,34.540],[111.300,34.680],[112.450,34.620],[112.850,34.600]]},
+    {"id": "r3-4", "unit": "qinold", "mode": "land", "from": "hua", "to": "xiao", "t": [70, 86], "certainty": "estimated", "source": ["zuo"], "path": [[112.850,34.600],[112.450,34.620],[111.300,34.680]]},
+    {"id": "r3-5", "unit": "jin", "mode": "land", "from": "jiang", "to": "xiao", "t": [74, 88], "certainty": "estimated", "source": ["zuo"], "path": [[111.550,35.730],[111.150,35.000],[111.300,34.680]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [-506, -473],
+   "title": {"ko": "강과 운하와 바다", "en": "River, Canal and Sea", "ja": "川と運河と海", "zh-TW": "江河、運河與海", "zh-CN": "江河、运河与海"},
+   "text": {
+    "ko": "기원전 506년 오나라군이 백거에서 이기고 초나라 도읍에 들어갔다. 오나라는 물길 한구를 파고 바다로 제나라를 치려 했지만, 기원전 473년 월나라에 무너졌다.",
+    "en": "In 506 BC Wu won at Boju and entered the Chu capital. Wu dug the Han canal and tried to strike Qi by sea, but Yue destroyed it in 473 BC.",
+    "ja": "紀元前506年、呉軍は柏挙で勝ち、楚の都に入った。呉は邗溝を掘り、海から斉を攻めようとしたが、紀元前473年に越に滅ぼされた。",
+    "zh-TW": "西元前506年，吳軍在柏舉得勝，攻入楚都。吳國開鑿邗溝，又試圖由海路攻齊，卻在西元前473年為越所滅。",
+    "zh-CN": "公元前506年，吴军在柏举得胜，攻入楚都。吴国开凿邗沟，又试图由海路攻齐，却在公元前473年为越所灭。"
+   },
+   "camera": {
+    "center": [117.240,32.825],
+    "span": 12.65
+   },
+   "pins": [
+    {"place": "baiju", "date": {"y": -506, "m": 11}},
+    {"place": "ying", "date": {"y": -506}},
+    {"place": "hancheng", "date": {"y": -486}},
+    {"place": "langya", "date": {"y": -485}, "certainty": "estimated", "source": ["zuo"]},
+    {"place": "gusu", "date": {"y": -473}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "wu", "mode": "land", "from": "gusu", "to": "baiju", "t": [0, 22], "certainty": "estimated", "source": ["zuo"], "path": [[120.620,31.310],[119.700,32.000],[118.300,32.700],[116.780,32.580],[115.400,31.900],[115.000,31.150]]},
+    {"id": "r4-2", "unit": "wu", "mode": "land", "from": "baiju", "to": "ying", "t": [25, 38], "certainty": "estimated", "source": ["zuo"], "path": [[115.000,31.150],[113.730,31.010],[112.180,30.420]]},
+    {"id": "r4-3", "unit": "wuflt", "mode": "canal", "from": "hancheng", "to": "huaiyin", "t": [44, 56], "certainty": "estimated", "source": ["zuo"], "path": [[119.420,32.395],[119.450,32.800],[119.300,33.200],[119.020,33.550]]},
+    {"id": "r4-4", "unit": "wuflt", "mode": "sea", "from": "yangtze", "to": "langya", "t": [60, 76], "certainty": "estimated", "source": ["zuo"], "path": [[122.300,31.450],[119.816,35.627]], "jump": true},
+    {"id": "r4-5", "unit": "yue", "mode": "land", "from": "kuaiji", "to": "gusu", "t": [82, 96], "certainty": "estimated", "source": ["zuo"], "path": [[120.580,30.000],[120.1372,30.2005],[120.200,30.300],[120.650,30.800],[120.620,31.310]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 5,
+   "years": [-497, -484],
+   "title": {"ko": "받아 주는 나라를 찾아", "en": "In Search of a Ruler", "ja": "受け入れる国を求めて", "zh-TW": "尋找願意任用他的國家", "zh-CN": "寻找愿意任用他的国家"},
+   "text": {
+    "ko": "공자는 쉰다섯 무렵 노나라를 떠나 제자들과 열네 해 동안 위·송·정·진(陳)·채를 다녔다. 그를 오래 쓴 임금은 없었고, 기원전 484년 고향으로 돌아왔다.",
+    "en": "At about fifty-five Confucius left Lu and spent fourteen years with his students in Wey, Song, Zheng, Chen and Cai. No ruler employed him for long, and he came home in 484 BC.",
+    "ja": "孔子は五十五歳ごろ魯を去り、弟子たちと十四年、衛・宋・鄭・陳・蔡をめぐった。長く用いる君主はなく、紀元前484年に帰郷した。",
+    "zh-TW": "孔子約55歲時離開魯國，與弟子周遊衛、宋、鄭、陳、蔡14年。沒有君主長期任用他，西元前484年返回故鄉。",
+    "zh-CN": "孔子约55岁时离开鲁国，与弟子周游卫、宋、郑、陈、蔡14年。没有君主长期任用他，公元前484年返回故乡。"
+   },
+   "camera": {
+    "center": [115.360,33.900],
+    "span": 6.19
+   },
+   "pins": [
+    {"place": "qufu", "date": {"y": -497}},
+    {"place": "diqiu", "date": {"y": -497}, "certainty": "estimated", "source": ["qianmu"]},
+    {"place": "shangqiu", "date": {"y": -492}, "certainty": "estimated", "source": ["qianmu"]},
+    {"place": "chen", "date": {"y": -492}, "certainty": "estimated", "source": ["qianmu"]},
+    {"place": "fuhan", "date": {"y": -489}, "certainty": "estimated", "source": ["qianmu"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "kong", "mode": "land", "from": "qufu", "to": "diqiu", "t": [0, 16], "path": [[116.990,35.596],[115.100,35.670]]},
+    {"id": "r5-2", "unit": "kong", "mode": "land", "from": "diqiu", "to": "shangqiu", "t": [24, 38], "certainty": "estimated", "source": ["qianmu"], "path": [[115.100,35.670],[115.550,35.100],[115.650,34.380]]},
+    {"id": "r5-3", "unit": "kong", "mode": "land", "from": "shangqiu", "to": "chen", "t": [42, 58], "certainty": "estimated", "source": ["qianmu"], "path": [[115.650,34.380],[113.730,34.400],[114.880,33.730]]},
+    {"id": "r5-4", "unit": "kong", "mode": "land", "from": "chen", "to": "fuhan", "t": [62, 72], "certainty": "estimated", "source": ["qianmu"], "path": [[114.880,33.730],[114.500,32.900],[114.080,32.130]]},
+    {"id": "r5-5", "unit": "kong", "mode": "land", "from": "fuhan", "to": "diqiu", "t": [75, 86], "certainty": "estimated", "source": ["qianmu"], "path": [[114.080,32.130],[114.650,33.600],[114.350,34.800],[115.100,35.670]]},
+    {"id": "r5-6", "unit": "kong", "mode": "land", "from": "diqiu", "to": "qufu", "t": [90, 98], "path": [[115.100,35.670],[116.990,35.596]]}
+   ],
+   "figures": [
+    {"label": {"ko": "떠나 있던 햇수", "en": "Years away from Lu", "ja": "魯を離れた年数", "zh-TW": "離開魯國的年數", "zh-CN": "离开鲁国的年数"}, "n": 14, "unit": "years", "certainty": "estimated", "source": ["shiji", "qianmu"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [-354, -341],
+   "title": {"ko": "아궁이를 줄인 까닭", "en": "Why the Stoves Grew Fewer", "ja": "かまどを減らしたわけ", "zh-TW": "減灶的理由", "zh-CN": "减灶的理由"},
+   "text": {
+    "ko": "위(魏)나라가 한단을 에워싸자 제나라의 손빈은 도읍 대량을 노려 적을 돌아오게 하고 계릉에서 쳤다. 위나라가 한나라를 치자 같은 길로 나섰고, 기원전 341년 마릉에서 아궁이 수를 줄여 방연을 끌어들였다.",
+    "en": "When Wei besieged Handan, Sun Bin of Qi threatened its capital Daliang, drew the enemy home and struck at Guiling. When Wei attacked Han he marched the same way, and at Maling in 341 BC he cut the number of cooking stoves to lure Pang Juan in.",
+    "ja": "魏が邯鄲を囲むと、斉の孫臏は都の大梁をねらって敵を引き返させ、桂陵で討った。魏が韓を攻めると同じ道をとり、紀元前341年の馬陵でかまどの数を減らして龐涓を誘い込んだ。",
+    "zh-TW": "魏圍邯鄲，齊國孫臏直指魏都大梁，誘敵回師並在桂陵擊之。魏攻韓時他故技重施，西元前341年在馬陵以減灶之計引龐涓入伏。",
+    "zh-CN": "魏围邯郸，齐国孙膑直指魏都大梁，诱敌回师并在桂陵击之。魏攻韩时他故技重施，公元前341年在马陵以减灶之计引庞涓入伏。"
+   },
+   "camera": {
+    "center": [116.040,35.630],
+    "span": 5.77
+   },
+   "pins": [
+    {"place": "handan", "date": {"y": -354}},
+    {"place": "guiling", "date": {"y": -353}, "certainty": "estimated", "source": ["yangkuan"]},
+    {"place": "daliang", "date": {"y": -342}, "certainty": "estimated", "source": ["yangkuan"]},
+    {"place": "maling", "date": {"y": -341}, "certainty": "estimated", "source": ["yangkuan"]}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "wei", "mode": "land", "from": "daliang", "to": "handan", "t": [0, 18], "path": [[114.350,34.800],[114.300,35.700],[114.450,36.580]]},
+    {"id": "r6-2", "unit": "qi", "mode": "land", "from": "linzi", "to": "guiling", "t": [22, 42], "certainty": "estimated", "source": ["yangkuan"], "path": [[118.350,36.860],[116.500,36.000],[115.400,35.300],[114.700,35.250]]},
+    {"id": "r6-3", "unit": "wei", "mode": "land", "from": "handan", "to": "guiling", "t": [28, 42], "certainty": "estimated", "source": ["yangkuan"], "path": [[114.450,36.580],[114.800,35.900],[114.700,35.250]]},
+    {"id": "r6-4", "unit": "qi", "mode": "land", "from": "linzi", "to": "daliang", "t": [50, 66], "certainty": "estimated", "source": ["yangkuan"], "path": [[118.350,36.860],[116.700,36.200],[115.900,35.500],[114.350,34.800]], "jump": true},
+    {"id": "r6-5", "unit": "qi", "mode": "land", "from": "daliang", "to": "maling", "t": [70, 86], "certainty": "estimated", "source": ["yangkuan"], "path": [[114.350,34.800],[115.150,35.350],[115.450,36.050]]},
+    {"id": "r6-6", "unit": "wei", "mode": "land", "from": "xinzheng", "to": "maling", "t": [74, 90], "certainty": "estimated", "source": ["yangkuan"], "path": [[113.730,34.400],[114.120,34.950],[114.700,35.700],[115.450,36.050]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [-278, -260],
+   "title": {"ko": "백기의 길", "en": "The Road of Bai Qi", "ja": "白起の道", "zh-TW": "白起的征途", "zh-CN": "白起的征途"},
+   "text": {
+    "ko": "진(秦)나라 장수 백기가 기원전 278년 초나라 도읍 영을 무너뜨려 초나라 조정이 진(陳)으로 옮겼다. 기원전 260년에는 장평에서 조나라군을 에워싸 항복한 병사들을 죽였다.",
+    "en": "In 278 BC the Qin general Bai Qi took Ying and the Chu court moved to Chen. In 260 BC he surrounded the Zhao army at Changping and killed the soldiers who surrendered.",
+    "ja": "秦の将軍白起は紀元前278年に楚の都の郢を落とし、楚の朝廷は陳へ移った。紀元前260年には長平で趙軍を囲み、降伏した兵を殺した。",
+    "zh-TW": "秦將白起於西元前278年攻破楚都郢，楚國朝廷遷往陳。西元前260年，他在長平包圍趙軍，並殺害降卒。",
+    "zh-CN": "秦将白起于公元前278年攻破楚都郢，楚国朝廷迁往陈。公元前260年，他在长平包围赵军，并杀害降卒。"
+   },
+   "camera": {
+    "center": [111.790,33.500],
+    "span": 10.78
+   },
+   "pins": [
+    {"place": "ying", "date": {"y": -278}},
+    {"place": "chen", "date": {"y": -278}},
+    {"place": "changping", "date": {"y": -260}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "baiqi", "mode": "land", "from": "xianyang", "to": "ying", "t": [0, 30], "path": [[108.700,34.350],[110.000,33.850],[111.200,33.300],[112.500,33.000],[112.200,31.900],[112.180,30.420]]},
+    {"id": "r7-2", "unit": "chuct", "mode": "land", "from": "ying", "to": "chen", "t": [34, 48], "path": [[112.180,30.420],[113.000,31.700],[114.000,32.600],[114.880,33.730]]},
+    {"id": "r7-3", "unit": "zhao", "mode": "land", "from": "handan", "to": "changping", "t": [56, 76], "path": [[114.450,36.580],[113.500,36.300],[112.920,35.800]]},
+    {"id": "r7-4", "unit": "baiqi", "mode": "land", "from": "xianyang", "to": "changping", "t": [62, 86], "path": [[108.700,34.350],[110.250,34.540],[111.300,34.720],[112.700,35.150],[112.920,35.800]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "조나라가 잃은 병사(사기)", "en": "Zhao losses (Shiji)", "ja": "趙の損失(史記)", "zh-TW": "趙軍損失（史記）", "zh-CN": "赵军损失（史记）"}, "n": 450000, "unit": "people", "certainty": "estimated", "source": ["shiji", "rthk"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [-230, -221],
+   "title": {"ko": "열 해 동안 사라진 여섯 나라", "en": "Six States in Ten Years", "ja": "十年で消えた六国", "zh-TW": "10年間消失的六國", "zh-CN": "10年间消失的六国"},
+   "text": {
+    "ko": "진(秦)나라는 기원전 230년 한나라부터 조·위·초·연을 차례로 무너뜨렸다. 기원전 221년 왕분이 제나라 임치에 들어가고 진왕 정이 시황제를 칭했다.",
+    "en": "Starting with Han in 230 BC, Qin destroyed Zhao, Wei, Chu and Yan in turn. In 221 BC Wang Ben entered Linzi in Qi, and King Zheng of Qin took the title of First Emperor.",
+    "ja": "秦は紀元前230年の韓から始め、趙・魏・楚・燕を次々に滅ぼした。紀元前221年、王賁が斉の臨淄に入り、秦王政が始皇帝を称した。",
+    "zh-TW": "秦自西元前230年滅韓起，接連攻滅趙、魏、楚、燕。西元前221年，王賁進入齊都臨淄，秦王政稱始皇帝。",
+    "zh-CN": "秦自公元前230年灭韩起，接连攻灭赵、魏、楚、燕。公元前221年，王贲进入齐都临淄，秦王政称始皇帝。"
+   },
+   "camera": {
+    "center": [115.935,36.925],
+    "span": 18.09
+   },
+   "pins": [
+    {"place": "xinzheng", "date": {"y": -230}},
+    {"place": "handan", "date": {"y": -228}},
+    {"place": "daliang", "date": {"y": -225}},
+    {"place": "shouchun", "date": {"y": -223}},
+    {"place": "liaodong", "date": {"y": -222}},
+    {"place": "linzi", "date": {"y": -221}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "qina", "mode": "land", "from": "xianyang", "to": "xinzheng", "t": [0, 12], "path": [[108.700,34.350],[110.250,34.540],[112.450,34.560],[113.730,34.400]]},
+    {"id": "r8-2", "unit": "wangj", "mode": "land", "from": "xianyang", "to": "handan", "t": [14, 28], "path": [[108.700,34.350],[110.300,35.150],[112.920,35.800],[114.450,36.580]]},
+    {"id": "r8-3", "unit": "wangj", "mode": "land", "from": "handan", "to": "ji", "t": [31, 40], "path": [[114.450,36.580],[114.700,38.100],[115.600,39.100],[116.360,39.890]]},
+    {"id": "r8-4", "unit": "wangb", "mode": "land", "from": "xianyang", "to": "daliang", "t": [40, 52], "path": [[108.700,34.350],[110.250,34.540],[112.450,34.620],[114.350,34.800]]},
+    {"id": "r8-5", "unit": "wangj", "mode": "land", "from": "xianyang", "to": "shouchun", "t": [55, 69], "certainty": "estimated", "source": ["shiji"], "path": [[108.700,34.350],[110.600,33.600],[112.500,33.000],[114.880,33.400],[116.780,32.580]], "jump": true},
+    {"id": "r8-6", "unit": "wangb", "mode": "land", "from": "daliang", "to": "liaodong", "t": [66, 80], "certainty": "estimated", "source": ["shiji"], "path": [[114.350,34.800],[114.700,36.580],[115.600,39.100],[116.700,40.050],[119.600,40.080],[121.200,41.250],[123.170,41.270]]},
+    {"id": "r8-7", "unit": "wangb", "mode": "land", "from": "liaodong", "to": "linzi", "t": [83, 97], "certainty": "estimated", "source": ["shiji"], "path": [[123.170,41.270],[121.200,41.250],[119.600,40.080],[117.300,39.800],[116.600,38.300],[116.900,37.000],[118.350,36.860]]}
+   ],
+   "figures": [
+    {"label": {"ko": "초나라로 간 병력(사기)", "en": "Army sent against Chu (Shiji)", "ja": "楚へ向かった兵(史記)", "zh-TW": "伐楚兵力（史記）", "zh-CN": "伐楚兵力（史记）"}, "n": 600000, "unit": "people", "certainty": "estimated", "source": ["shiji"]}
+   ]
+  },
+  {
+   "no": 9,
+   "years": [-219, -210],
+   "title": {"ko": "바다를 본 황제", "en": "The Emperor and the Sea", "ja": "海を見た皇帝", "zh-TW": "望海的皇帝", "zh-CN": "望海的皇帝"},
+   "text": {
+    "ko": "시황제는 통일한 땅을 다섯 번 돌았다. 낭야에서 서복을 바다로 보냈고, 기원전 210년 마지막 길의 사구에서 죽었다. 신하들은 죽음을 숨긴 채 구원을 돌아 함양으로 갔다.",
+    "en": "The First Emperor made five tours of his realm. He sent Xu Fu to sea from Langya and died at Shaqiu on his last journey in 210 BC. His ministers hid the death and went round by Jiuyuan to Xianyang.",
+    "ja": "始皇帝は統一した地を五度めぐった。琅邪から徐福を海へ送り、紀元前210年、最後の旅の沙丘で死んだ。臣下は死を隠し、九原を回って咸陽へ向かった。",
+    "zh-TW": "始皇帝五度巡行天下。他在琅邪派徐福入海，西元前210年於最後一次巡行途中死於沙丘。臣下祕不發喪，繞道九原返回咸陽。",
+    "zh-CN": "始皇帝五度巡行天下。他在琅琊派徐福入海，公元前210年于最后一次巡行途中死于沙丘。臣下秘不发丧，绕道九原返回咸阳。"
+   },
+   "camera": {
+    "center": [116.000,35.310],
+    "span": 18.58
+   },
+   "pins": [
+    {"place": "langya", "date": {"y": -219}},
+    {"place": "jiuyuan", "date": {"y": -215}},
+    {"place": "yunmeng", "date": {"y": -210}},
+    {"place": "kuaiji", "date": {"y": -210}},
+    {"place": "zhifu", "date": {"y": -210}},
+    {"place": "shaqiu", "date": {"y": -210}}
+   ],
+   "routes": [
+    {"id": "r9-1", "unit": "xufu", "mode": "sea", "from": "langya", "to": "eastsea", "t": [0, 20], "certainty": "estimated", "source": ["shiji"], "path": [[119.816,35.627],[120.1216,35.4743],[123.300,35.200]]},
+    {"id": "r9-2", "unit": "meng", "mode": "land", "from": "xianyang", "to": "jiuyuan", "t": [22, 36], "path": [[108.700,34.350],[108.800,36.500],[109.300,38.700],[109.870,40.620]]},
+    {"id": "r9-3", "unit": "tour", "mode": "land", "from": "xianyang", "to": "yunmeng", "t": [40, 50], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[108.700,34.350],[110.000,33.850],[111.200,33.300],[112.200,31.900],[113.730,31.010]]},
+    {"id": "r9-4", "unit": "tour", "mode": "land", "from": "yunmeng", "to": "kuaiji", "t": [52, 62], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[113.730,31.010],[115.300,30.400],[117.600,30.900],[119.300,31.300],[120.000,30.300],[120.1832,30.1713],[120.580,30.000]]},
+    {"id": "r9-5", "unit": "tour", "mode": "land", "from": "kuaiji", "to": "langya", "t": [64, 72], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[120.580,30.000],[120.142,30.1958],[120.050,30.300],[120.400,31.300],[119.700,32.200],[119.6027,32.176],[119.200,34.200],[119.1653,35.031],[119.6423,35.5963],[119.8367,35.667],[119.850,35.650]]},
+    {"id": "r9-6", "unit": "tour", "mode": "land", "from": "langya", "to": "zhifu", "t": [74, 79], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[119.850,35.650],[120.090,36.235],[120.600,36.700],[121.350,37.560]]},
+    {"id": "r9-7", "unit": "tour", "mode": "land", "from": "zhifu", "to": "shaqiu", "t": [81, 87], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[121.350,37.560],[119.900,37.100],[118.350,36.860],[116.420,37.150],[115.200,37.050]]},
+    {"id": "r9-8", "unit": "tour", "mode": "land", "from": "shaqiu", "to": "jiuyuan", "t": [89, 94], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[115.200,37.050],[114.050,38.050],[112.700,37.900],[111.900,39.600],[109.870,40.620]]},
+    {"id": "r9-9", "unit": "tour", "mode": "land", "from": "jiuyuan", "to": "xianyang", "t": [95, 99], "certainty": "estimated", "source": ["shiji", "tours"], "path": [[109.870,40.620],[109.300,38.700],[108.800,36.500],[108.700,34.350]]}
+   ],
+   "figures": [
+    {"label": {"ko": "북쪽으로 간 몽염의 병력(사기)", "en": "Meng Tian’s army (Shiji)", "ja": "蒙恬の兵(史記)", "zh-TW": "蒙恬兵力（史記）", "zh-CN": "蒙恬兵力（史记）"}, "n": 300000, "unit": "people", "certainty": "estimated", "source": ["shiji"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "유왕이 포사를 웃기려고 거짓 봉화를 올려 서주가 망했다.", "en": "Western Zhou fell because King You lit false beacons to make Bao Si laugh.", "ja": "幽王が褒姒を笑わせようと偽の烽火を上げたため西周は滅びた。", "zh-TW": "周幽王為博褒姒一笑烽火戲諸侯，西周因此滅亡。", "zh-CN": "周幽王为博褒姒一笑烽火戏诸侯，西周因此灭亡。"}, "adopted": {"ko": "전국시대의 죽간 「계년」에는 봉화 이야기가 없고, 후계 다툼 끝에 견융이 들어왔다고 적혀 있다. 지도에는 봉화를 넣지 않는다.", "en": "The Xinian, a bamboo text of the Warring States period, has no beacons. It tells of a succession quarrel that ended with the Quanrong attack, so the map leaves the beacons out.", "ja": "戦国時代の竹簡『繋年』に烽火の話はなく、後継争いの末に犬戎が攻め入ったと記す。地図に烽火は載せない。", "zh-TW": "戰國竹簡《繫年》並無烽火一事，而是記載繼承之爭終致犬戎入侵。本圖不收錄烽火故事。", "zh-CN": "战国竹简《系年》并无烽火一事，而是记载继承之争终致犬戎入侵。本图不收录烽火故事。"}, "certainty": "estimated", "source": ["xinian", "tsinghua"]},
+  {"claim": {"ko": "손빈과 손무는 같은 사람이다.", "en": "Sun Bin and Sun Wu were the same man.", "ja": "孫臏と孫武は同じ人物である。", "zh-TW": "孫臏與孫武是同一人。", "zh-CN": "孙膑与孙武是同一人。"}, "adopted": {"ko": "1972년 은작산 한나라 무덤에서 「손자병법」과 다른 「손빈병법」이 따로 나와, 두 책과 두 사람을 나누어 본다.", "en": "In 1972 the Han tombs at Yinqueshan yielded a Sun Bin text separate from the Art of War, so the two books and the two men are now told apart.", "ja": "1972年、銀雀山の漢墓から『孫子』とは別の『孫臏兵法』が出土し、二つの書と二人を区別する。", "zh-TW": "1972年，銀雀山漢墓同時出土《孫子兵法》與另一部《孫臏兵法》，兩書與兩人因而區分開來。", "zh-CN": "1972年，银雀山汉墓同时出土《孙子兵法》与另一部《孙膑兵法》，两书与两人因而区分开来。"}, "certainty": "confirmed", "source": ["yinque"]},
+  {"claim": {"ko": "장평에서 항복한 400,000명이 산 채로 묻혔다는 것은 확인된 사실이다.", "en": "It is proven that 400,000 prisoners were buried alive at Changping.", "ja": "長平で降伏した400,000人が生き埋めにされたことは確認された事実である。", "zh-TW": "長平40萬降卒遭活埋已獲證實。", "zh-CN": "长平40万降卒遭活埋已获证实。"}, "adopted": {"ko": "400,000명과 450,000명은 「사기」의 수다. 1995년 영록촌에서 뼈 구덩이가 나와 학살은 뒷받침되지만, 수와 죽인 방법은 확정되지 않았다. 지도에는 기록된 수라고 밝힌다.", "en": "The figures of 400,000 and 450,000 are from the Shiji. Bone pits found at Yonglu in 1995 support a massacre, but neither the number nor the method is settled, so the map labels them as recorded figures.", "ja": "400,000人と450,000人は『史記』の数である。1995年に永録村で人骨坑が見つかり虐殺は裏づけられるが、数と方法は確定していない。地図では記録上の数と明記する。", "zh-TW": "40萬與45萬均為《史記》所載。1995年永錄村發現的屍骨坑可佐證屠殺，但人數與方式仍無定論，本圖標明為史載數字。", "zh-CN": "40万与45万均为《史记》所载。1995年永录村发现的尸骨坑可佐证屠杀，但人数与方式仍无定论，本图标明为史载数字。"}, "certainty": "estimated", "source": ["shiji", "rthk", "uts"]},
+  {"claim": {"ko": "지금 보는 만리장성은 시황제가 쌓았다.", "en": "The Great Wall we see today was built by the First Emperor.", "ja": "今見る万里の長城は始皇帝が築いた。", "zh-TW": "今日所見的萬里長城是始皇帝修築的。", "zh-CN": "今日所见的万里长城是始皇帝修筑的。"}, "adopted": {"ko": "진나라는 연·조·진의 옛 성벽을 잇고 고쳤다. 오늘날 널리 알려진 벽돌 성벽은 대부분 명나라 때의 것이며 자리도 다르다.", "en": "Qin linked and repaired older walls of Yan, Zhao and Qin. The familiar brick walls are mostly Ming work and stand on a different line.", "ja": "秦は燕・趙・秦の古い城壁をつなぎ、直した。今日よく知られる煉瓦の城壁は大半が明代のもので、位置も違う。", "zh-TW": "秦連接並修繕了燕、趙、秦的舊城牆。今日常見的磚牆多為明代所建，位置也不同。", "zh-CN": "秦连接并修缮了燕、赵、秦的旧城墙。今日常见的砖墙多为明代所建，位置也不同。"}, "certainty": "confirmed", "source": ["waldron"]},
+  {"claim": {"ko": "서복은 일본에 도착해 나라를 세웠다.", "en": "Xu Fu reached Japan and founded a state.", "ja": "徐福は日本に着いて国を建てた。", "zh-TW": "徐福抵達日本並建國。", "zh-CN": "徐福抵达日本并建国。"}, "adopted": {"ko": "「사기」는 그가 넓은 들과 못을 얻어 돌아오지 않았다고만 적는다. 일본이라고 한 것은 후대의 글이며 유적은 없다. 지도에는 낭야 앞바다까지만 그리고 간 곳을 모른다고 적는다.", "en": "The Shiji says only that he found broad plains and marshes and never returned. Japan appears in later writings and no site confirms it, so the map stops off Langya and marks the destination unknown.", "ja": "『史記』は、広い平野と沢を得て帰らなかったとだけ記す。日本とするのは後世の書で、遺跡はない。地図は琅邪の沖までを描き、行き先不明とする。", "zh-TW": "《史記》僅載其「得平原廣澤」而不歸。日本之說見於後世文獻，並無遺跡佐證。本圖只繪至琅邪外海，並標明去向不明。", "zh-CN": "《史记》仅载其“得平原广泽”而不归。日本之说见于后世文献，并无遗迹佐证。本图只绘至琅琊外海，并标明去向不明。"}, "certainty": "estimated", "source": ["shiji"]}
+ ],
+ "sources": [
+  {"id": "shiji", "cite": "司馬遷『史記』 — 周本紀, 秦本紀, 秦始皇本紀, 孔子世家, 孫子吳起列傳, 白起王翦列傳", "checked": "reference"},
+  {"id": "zuo", "cite": "『春秋左氏傳』 — 희공 4~33년, 정공 4년, 애공 9·10·22년", "checked": "reference"},
+  {"id": "lifeng", "cite": "Li Feng, Landscape and Power in Early China (2006) — 서주의 멸망과 견융의 위치", "checked": "reference"},
+  {"id": "xinian", "cite": "淸華簡『繫年』을 다룬 홍콩침례대학 요종이국학원 논문", "url": "https://jas.hkbu.edu.hk/content/dam/jas-assets/publications/bulletin-of-the-jao-tsung-i-academy-of-sinology/issue---10/i10-4.pdf", "checked": "web"},
+  {"id": "tsinghua", "cite": "清华大学, 惊世清华简 — 봉화 이야기가 보이지 않는다는 설명", "url": "https://www.tsinghua.edu.cn/info/1182/117352.htm", "checked": "web"},
+  {"id": "chonger", "cite": "The Exile and Triumph of Duke Wen of Jin — 적에서 12년, 제에서 5년", "url": "https://ancientwarhistory.com/?p=18629", "checked": "web"},
+  {"id": "qianmu", "cite": "錢穆『先秦諸子繫年』 — 공자가 여러 나라를 다닌 순서", "checked": "reference"},
+  {"id": "yangkuan", "cite": "楊寬『戰國史』(증보판, 1998) — 계릉·마릉의 해와 위치", "checked": "reference"},
+  {"id": "yinque", "cite": "『銀雀山漢墓竹簡』 — 1972년에 나온 손빈병법과 손자병법", "checked": "reference"},
+  {"id": "rthk", "cite": "香港電台, 解密秦朝 第四講 長平之戰 — 1995년 영록촌 발굴과 수의 과장 가능성", "url": "https://www.rthk.hk/oldassets/files/extra_file/20260401150047_2019888636.pdf", "checked": "web"},
+  {"id": "uts", "cite": "A Study on the Battle of Changping, Journal of Chinese Military History (2024) — 과장이라고 단정할 수 없다는 견해", "url": "https://opus.lib.uts.edu.au/handle/10453/183828", "checked": "web"},
+  {"id": "tours", "cite": "Qin Shi Huang’s imperial tours — 다섯 차례의 순행", "url": "https://en.wikipedia.org/wiki/Qin_Shi_Huang%27s_imperial_tours", "checked": "web"},
+  {"id": "waldron", "cite": "A. Waldron, The Great Wall of China: From History to Myth (1990)", "checked": "reference"}
+ ]
+}
