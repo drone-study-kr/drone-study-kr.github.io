@@ -4032,7 +4032,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 }
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
-<link rel="preload" as="image" href="./assets/hero-one-earth.webp?v=1" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero-one-earth-tex.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=26">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-row-0101">
@@ -4311,12 +4311,12 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       <noscript><img src="./assets/hero-one-earth-still.webp?v=1" width="1000" height="1000" alt="One Earth 지구본"></noscript>
       <canvas id="heroGl" aria-hidden="true"></canvas>
     </div>
-    <a class="sc-hit" id="heroHit" href="./museum/earth-time-machine-3d.html" tabindex="-1" aria-hidden="true" draggable="false"></a>
+    <a class="sc-hit" id="heroHit" href="./one-earth/" tabindex="-1" aria-hidden="true" draggable="false"></a>
     <div class="hero-body">
       <h1 class="sc-h">One Earth</h1>
       <p class="sc-k" id="heroSub">하나의 지구, 한 번으로 끝내는 역사·문화</p>
       <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./museum/earth-time-machine-3d.html"><span>One Earth 열기</span></a>
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./one-earth/"><span>One Earth 열기</span></a>
         <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="6.4 4.6 12.3 14.8" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>60초 미리보기</span></button>
       </div>
     </div>
@@ -10099,7 +10099,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var LANGS = ['ko','en','ja','zh-TW','zh-CN'];
   function li(){ var i = LANGS.indexOf(D.documentElement.getAttribute('data-lang')); return i < 0 ? 0 : i; }
 
-  var OPEN = './museum/earth-time-machine-3d.html', PREVIEW = 'exploration-map';
+  var OPEN = './one-earth/', PREVIEW = 'exploration-map';
   var UI = {
     sub:  ['하나의 지구, 한 번으로 끝내는 역사·문화','One planet, all its history and culture in one go','ひとつの地球、これひとつで歴史と文化','一個地球，一次看懂歷史與文化','一个地球，一次看懂历史与文化'],
     open: ['One Earth 열기','Open One Earth','One Earthを開く','開啟 One Earth','打开 One Earth'],
@@ -10305,7 +10305,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   new MutationObserver(render).observe(D.documentElement, { attributes:true, attributeFilter:['data-lang'] });
   if (RM.addEventListener) RM.addEventListener('change', wake);
   if (initGl()){
-    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-one-earth.webp?v=1';
+    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-one-earth-tex.webp?v=1';
   } else goFlat();
   if (W.fetch) fetch('./assets/yt-links.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.slides && typeof j.slides === 'object') COPY = j.slides;

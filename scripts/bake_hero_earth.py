@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""홈 히어로의 One Earth 지구 그림 assets/hero-one-earth.webp 를 굽는다.
+"""홈 히어로의 One Earth 지구 그림 assets/hero-one-earth-tex.webp 를 굽는다.
 
 One Earth 박물관(커밋 da008c8c)의 지구본 색 '세계사'(one-earth/globe.js 의 uAtlas)와 같은 재료, 같은 식이다:
 갈색 대륙 + 산맥 음영 + 나라마다 옅은 영토색 + 대륙붕이 보이는 남색 바다 + 상아색 해안선.
@@ -14,7 +14,7 @@ import json, os, sys
 import numpy as np
 from PIL import Image, ImageDraw
 Image.MAX_IMAGE_PIXELS = None
-SRC, OUT, SCALE = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets/hero-one-earth.webp'), .42
+SRC, OUT, SCALE = sys.argv[1], os.path.join(os.path.dirname(os.path.abspath(__file__)), '../assets/hero-one-earth-tex.webp'), .42
 W, H = 4096, 2048
 im = lambda f: Image.open(os.path.join(SRC, f))
 mix = lambda a, b, k: a + (b - a) * k
