@@ -33,6 +33,7 @@
    16. ⚙ 바로 왼쪽에는 🔍 바로열기(S24)가 늘 있다. 누르거나 '/' 를 치면 전편 통합 검색이 열린다. 작품이나 장면을 더하면 python3 scripts/build_search.py 를 돌려 검색 자료를 함께 커밋한다
    17. 지도의 '3D 지구본 회전'(S30)은 ⚙ 패널의 스위치다: 켜면(기본) 3D = 자동 카메라로 지구본이 돌고(setAuto(true) → v2.follow()), 끄면 화면 고정 = setAuto(false) → v2.pin(true) + 오른쪽 아래 서명 위에 반투명 미니 조이스틱, − +, [↺ 기본 구도]가 나온다. 저장값은 usannote_autocam_v1:<slug> 그대로다. 잡은 구도는 장면이 바뀌어도, 다시 열어도 지킨다
    18. 지도의 사진 저장과 녹화(S31)는 ⚙ 패널 안에 둔다. 그리는 일은 assets/shell/usn-capture.js 가 맡고, 서명은 저장본의 모든 장에 들어가며 끄는 길을 만들지 않는다
+   20. 창과 3D 영상·지도 무대의 명도 · 크기 · 최소화(S42)는 assets/shell/usn-window.js 하나가 맡는다. 창의 왼쪽 아래 [− ↺ +][☀], 오른쪽 위 [_][×], 최소화하면 [↺ 제목] 탭. 이 파일이 부르지 않고, 승인받은 편의 쪽이 직접 부른다(붙이는 법은 그 파일 첫머리)
 
    새 편 붙이는 법
      <head> 맨 앞  <script src="../assets/shell/usn-back.js"></script><script src="../assets/shell/usn-head.js"></script><link rel="stylesheet" href="../assets/shell/usn-shell.css">

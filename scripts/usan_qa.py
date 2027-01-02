@@ -35,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면
+import play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW, window_qa as WIN         # S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면 · S42 창 공통 조절
 import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
@@ -113,7 +113,7 @@ SPEC = {
     'S14': ('전편 ⚙ 와 펼친 상자 · 설정 창의 색 = theme-map.json 의 장르 색(바탕 band, 테두리·선택 color), 홈은 탭을 바꾸는 즉시, 전체 탭은 딥 네이비, 글자 명암비 4.5:1 이상', r'^S14'),
     'S15': ('지도 9편: 장면·자막·범례가 바뀌어도 지도 상자·범례 띠·연표 창·설명 창·재생 바의 자리와 크기가 그대로(출렁임 0px)', r'^S15'),
     'S16': ('지도·3D 화면의 아래 모서리 라운드 = 위 모서리(overflow: hidden 포함)', r'^S16'),
-    'S17': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상', r'^S17'),
+    'S17': ('지도 9편 장면 설명의 크기 조절 − ↺ + 는 머리줄 맨 왼쪽, 누르는 자리 36×44px 이상(창 공통 조절 S42 를 붙인 편은 창의 왼쪽 아래 줄 맨 왼쪽)', r'^S17'),
     'S18': ('⚙ 는 3D 화면의 위와 오른쪽에서 12px(폰의 세로·가로 같음). 펼쳐도 같은 자리·모양, 한 번 눌러 펼침, 두 번 눌러 접힘', r'^S18'),
     'S19': ('usannote.com 서명: 화면 고정, 테두리·바탕 없음, 우산은 안쪽 작품 색 60%·연회색(#D3D7DE) 선 55%·바늘 없음, 한 번 펴지고 0·1 비, 글씨 연회색 45~55%(S25)·굵기 700, 경계 자료 출처와 겹침 0', r'^S19'),
     'S20': ('지도 명언은 머리글 바로 아래 얇은 배너: 지도 가운데 60% 를 0% 가림, 버튼은 별표와 OFF', r'^S20'),
@@ -136,7 +136,8 @@ SPEC = {
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
-    'S40': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S40'),
+    'S40': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개와 무대 조절 묶음 S42) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S40'),
+    'S42': ('창 공통 조절(assets/shell/usn-window.js, 연결한 편은 scripts/window_qa.py 의 PAGES): 창마다 왼쪽 아래 [− ↺ +][명도]와 오른쪽 위 [_][×], 최소화하면 [↺ 제목] 탭으로 수납되고 누르면 제자리, 지도·3D·영상 무대도 왼쪽 아래 [− ↺ +][명도][_]. 서명(S28)을 덮지 않고 재생(S35)을 멈추지 않음', r'^S42'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT. 영상 파일은 출고 전 60fps 모든 프레임(scripts/usan_engine_qa.py --tier master)', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -2313,7 +2314,7 @@ CORNER_JS = """() => { const out = [], seen = new Set(), W = innerWidth, H = inn
     if (t.some((v, i) => Math.abs(px(v)[0] - px(b[i])[0]) > .5)) out.push(n + ': 위 ' + t.join('·') + ' ↔ 아래 ' + b.join('·')); else if (px(t[0])[0] > 0 && e.tagName !== 'CANVAS' && !/hidden|clip/.test(c.overflowX + c.overflowY)) out.push(n + ': 라운드 ' + t[0] + ' 인데 overflow 가 ' + c.overflowX); };
   const m = document.querySelector('#mapbox'); if (m && m.getClientRects().length) look(m);
   document.querySelectorAll('canvas').forEach(e => { const r = e.getBoundingClientRect(); if (r.width * r.height < W * H * .2) return; for (let n = e; n && n !== document.body; n = n.parentElement) { const q = n.getBoundingClientRect(); if (Math.abs(q.width - r.width) > 6 || Math.abs(q.height - r.height) > 6) break; look(n); } }); return out; }"""
-SIZE_JS = """() => { const h = document.querySelector('#descHead'), out = []; if (!h) return ['장면 설명 머리줄(#descHead)이 없음']; h.scrollIntoView({ block: 'center', behavior: 'instant' });
+SIZE_JS = """() => { const h = document.querySelector('.usn-win-f:has(#descSize)') || document.querySelector('#descHead'), out = []; if (!h) return ['장면 설명 머리줄(#descHead)이 없음']; h.scrollIntoView({ block: 'center', behavior: 'instant' });
   const a = h.getBoundingClientRect(), b = ['descMinus', 'descReset', 'descPlus'].map(i => document.getElementById(i)); if (b.some(x => !x)) return ['크기 조절 − ↺ + 단추가 없음'];
   const r = b.map(x => x.getBoundingClientRect()); if (r[0].left - a.left > 32 || !(r[0].left < r[1].left && r[1].left < r[2].left)) out.push('크기 조절이 머리줄 왼쪽 끝에 없음(왼쪽에서 ' + Math.round(r[0].left - a.left) + 'px)');
   h.querySelectorAll('*').forEach(e => { if (!e.closest('#descSize') && !e.classList.contains('tl-grip') && e.getClientRects().length && e.getBoundingClientRect().width > 1 && e.getBoundingClientRect().left < r[2].right - 1) out.push('크기 조절보다 왼쪽에 ' + (e.id || e.className)); });
@@ -2392,6 +2393,26 @@ async def view_spec(pw, args, R, base, pg):
     red, yel = await VIEW.page_scan(pw, base, pg['path'], args.chrome, beats=2 if args.spec else 3)
     R.add('규격', RED if red else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']) if pg['kind'] != 'main' else '메인 (index.html)',
           'S38 여러 화면 위반 %d건' % len(red) if red else 'S38 여러 화면 확인 필요 %d건' % len(yel) if yel else 'S38 여섯 화면에서 넘침·겹침·검은 여백·시야 왜곡 0', '태블릿 · 폴드 · 노트북 · 와이드 PC', red + yel)
+
+
+def win_static(R, root):
+    """S42. 공용 파일이 있고, 재생 · 방문 기록 · 서명을 건드리지 않으며, 승인한 편에만 붙어 있다"""
+    bad = WIN.static(root)
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S42 창 공통 조절의 연결 위반 %d건' % len(bad) if bad else 'S42 창 공통 조절은 승인한 %d편에만 붙음' % len(WIN.PAGES), 'assets/shell/usn-window.js', bad)
+
+
+async def win_spec(args, R, base, root):
+    """S42. 연결한 편의 창과 무대를 세 화면 × 5개국어에서 눌러 본다. one-earth 는 목록에 없는 쪽이라 여기서 따로 연다"""
+    from playwright.async_api import async_playwright
+    async with async_playwright() as pw:
+        for path in WIN.PAGES:
+            if args.only and args.only not in path or not os.path.isfile(os.path.join(root, path)):
+                continue
+            try:
+                bad = await WIN.page_scan(pw, base, path, args.chrome)
+            except Exception as e:
+                bad = ['확인하지 못함: %s %s' % (type(e).__name__, str(e).split('\n')[0][:200])]
+            R.add('규격', RED if bad else GRN, '사이트 전체', 'S42 창 공통 조절 위반 %d건 (%s)' % (len(bad), path) if bad else 'S42 창 공통 조절 정상 (%s): 크기 · 명도 · 최소화, 겹침 · 오류 0' % path, '세 화면 × 5개국어. python3 scripts/window_qa.py --only %s' % path.split('/')[0].replace('.html', ''), bad)
 
 
 async def troop_spec(pw, args, R, base, pg):
@@ -3035,10 +3056,10 @@ ZEN_JS = r"""() => { const W = innerWidth, H = innerHeight, q = s => document.qu
   const seen = e => { if (!e || !e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
   const box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(x => Math.round(x * 10) / 10); };
   const btn = [...document.querySelectorAll('#zen .z-top button, #zen .z-bar button, #zen .z-compass')].filter(seen).map(e => ({ n: e.id || (e.getAttribute('aria-label') || '').slice(0, 14), b: box(e), hit: (r => { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t === e || e.contains(t); })(e.getBoundingClientRect()) }));
-  const more = [...document.querySelectorAll('button')].filter(e => seen(e) && !e.closest('#zen,.globe-overlay,#globeOverlay,.mon-l,.mon-ul,#usnPop,.usn-capt,.usn-joy,#speechBar,.hud-lock') && (r => r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H && !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))(e.getBoundingClientRect())).map(e => e.id || e.className || e.textContent.trim().slice(0, 12));
+  const more = [...document.querySelectorAll('button')].filter(e => seen(e) && !e.closest('#zen,.globe-overlay,#globeOverlay,.mon-l,.mon-ul,#usnPop,.usn-capt,.usn-joy,#speechBar,.hud-lock') && !(USN_ZEN.mode() === 'explore' && e.closest('#usnWin .usn-stg')) && (r => r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H && !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))(e.getBoundingClientRect())).map(e => e.id || e.className || e.textContent.trim().slice(0, 12));
   const y = q('#zen .z-year'), t = q('#zen .z-event'), cy = getComputedStyle(y), ct = getComputedStyle(t), m = q('#mapbox').getBoundingClientRect(), cm = getComputedStyle(q('#mapbox'));
   const gold = [...document.querySelectorAll('#zen *')].filter(e => seen(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && rgb(getComputedStyle(e).color) === 'GOLD' && !e.closest('.z-year,[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-expanded=true],[aria-current]')).map(e => e.textContent.trim().slice(0, 12));
-  const S = ['.z-name', '.z-top button:first-child', '.z-top button:last-child', '.z-now', '.z-bar', '.z-compass', '#gvCap', '.usn-wm', '.usn-src', '#speechBar.on', '.usn-scene-note', '.z-sheet:not([hidden])'], B = {}, hit = [];
+  const S = ['.z-name', '.z-top button:first-child', '.z-top button:last-child', '.z-now', '.z-bar', '.z-compass', '#gvCap', '.usn-wm', '.usn-src', '#speechBar.on', '.usn-scene-note', '.z-sheet:not([hidden])', '#usnWin .usn-stg'], B = {}, hit = [];
   for (const k of S) { const e = q(k); if (!seen(e)) continue; let b = box(e); if (k === '#gvCap') { const c = window.USN_CAP && USN_CAP.rect('cap'); if (!c) continue; b = [c.l, c.t, c.r, c.b]; } if (b[2] - b[0] > 2) B[k] = b; }
   const K = Object.keys(B); K.forEach((a, i) => { const x = B[a]; if (x[0] < -1 || x[1] < -1 || x[2] > W + 1 || x[3] > H + 1) hit.push(a + ' 화면 밖'); K.slice(i + 1).forEach(c => { const z = B[c]; if (Math.min(x[2], z[2]) - Math.max(x[0], z[0]) > 1 && Math.min(x[3], z[3]) - Math.max(x[1], z[1]) > 1) hit.push(a + ' × ' + c); }); });
   const cut = [...document.querySelectorAll('#zen button,#zen .z-event,#zen .z-row')].filter(e => seen(e) && e.textContent.trim() && e.scrollWidth > e.clientWidth + 1 && !e.closest('.side,#langPop,.usn-opts')).map(e => e.textContent.trim().slice(0, 14));
@@ -5478,6 +5499,7 @@ def run(args):
             asyncio.run(corner_spec(args, R, base, root))
             asyncio.run(sound_spec(args, R, base, root))
             asyncio.run(fpv_spec(args, R, base, root))
+            asyncio.run(win_spec(args, R, base, root))
             asyncio.run(leak_spec(args, R, base, root))
         os.makedirs(args.out, exist_ok=True)
         json.dump(dict(rows=R.rows, sheet=R.sheet, store={k: dict(data=v.get('data'), clay=v.get('clay'), mobile=dict(shot=v.get('mobile', {}).get('shot'))) for k, v in store.items()},
@@ -5517,12 +5539,14 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         zen_static(R, root)
+        win_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(win_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
         miss, extra = check_sync(root)
         if srv:
@@ -5564,6 +5588,7 @@ def run(args):
         film_voice_static(R, root)
         custom_static(R, root)
         zen_static(R, root)
+        win_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
@@ -5571,6 +5596,7 @@ def run(args):
         asyncio.run(corner_spec(args, R, base, root))
         asyncio.run(sound_spec(args, R, base, root))
         asyncio.run(fpv_spec(args, R, base, root))
+        asyncio.run(win_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
     route_static(R, root, pages)
     troop_static(R, root, pages)
@@ -5611,7 +5637,8 @@ def selftest(args):
 <nav id="axis" style="position:relative;width:300px;height:30px"><a data-bm="bad-map"><b class="ax-name" style="display:block;width:30px;overflow:hidden;white-space:nowrap">아주 긴 작품 이름</b><i style="position:absolute;left:100px;width:40px;height:5px;background:#123456"></i></a><span>500</span></nav><div id="trackPanel"><button id="trackNow" data-trk="all" style="height:30px;padding:0">통합</button><div id="trackMenu"><button class="trk-opt" data-trk="all" style="height:20px;padding:0"><span class="trk-dot"></span>통합</button></div></div>
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<!-- assets/shell/usn-zen.js --><script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><i data-usn-fpv style="position:fixed;left:0;bottom:200px;width:60px;height:20px;pointer-events:none">FPV</i><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('assets/shell/usn-window.js', 'v.pause();')   # S42: 재생을 멈추는 창 단추
+    w('bad-map.html', head % '나쁜 지도' + '''<!-- assets/shell/usn-zen.js --><!-- assets/shell/usn-window.js?v=1 --><script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><i data-usn-fpv style="position:fixed;left:0;bottom:200px;width:60px;height:20px;pointer-events:none">FPV</i><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><div id="mapbox" style="position:fixed;left:0;top:300px;width:200px;height:90px;border-radius:18px 18px 0 0;pointer-events:none"></div><div id="descHead" style="position:absolute;left:0;top:500px;width:300px"><b>설명</b><button id="descMinus" style="margin-left:150px">−</button><button id="descReset">↺</button><button id="descPlus">+</button></div><div style="position:fixed;right:20px;bottom:30px"><p id="cap" style="width:200px;margin:0">자막</p><span class="usn-wm" style="position:absolute;border:2px solid #E5B94C;background:#0E1E36"><i class="usn-umb usan-bare"><svg width="24" height="21" viewBox="0 2 64 56"><path fill="#56779B" d="M8 30h48z"/></svg></i><b>usannote.com</b></span></div><script>
 setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.style.height==='90px'?'130px':'90px'},300);
@@ -5718,7 +5745,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
+            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S42': r'사이트 전체\|\[S42\] 창 공통 조절의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*roman-empire-map\.html: 파일 없음', 'S42 코드': r'\[S42\].*재생 · 방문 기록 · 서명을 건드리는 코드 \.pause\(', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
@@ -5802,7 +5829,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest()), ('S42 판정', WIN.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

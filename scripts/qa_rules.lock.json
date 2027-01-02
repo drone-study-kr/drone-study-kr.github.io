@@ -89,7 +89,7 @@
     "S05": "a76be24662ee10b0",
     "S06": "3bcf04563d125e86",
     "S07": "1f9cc4062dc4be28",
-    "S08": "91b2034369008a77",
+    "S08": "0ac6ca6a003c5c3a",
     "S09": "66b48a70e5b32f11",
     "S10": "e2cb3d18705c4955",
     "S11": "33411b2e8350c9fe",
@@ -98,7 +98,7 @@
     "S14": "993b9384e9de2216",
     "S15": "a74bc586b6ca0f82",
     "S16": "6e616f93e885d124",
-    "S17": "2402da0c5f25e8aa",
+    "S17": "e3eee8b077143072",
     "S18": "29a478fe9077943b",
     "S19": "2cbace3a68d42a65",
     "S20": "f795bb06c0c6b749",
@@ -111,7 +111,7 @@
     "S27": "e992e6d9ae8489bd",
     "S28": "8800b714941b3261",
     "S29": "6ab8c4bbb5f6bc13",
-    "S30": "a3b9d691d8d2ae10",
+    "S30": "c8201a5259dd471e",
     "S31": "b9df270e516b04b6",
     "S32": "8cb990050c5fb0a5",
     "S33": "a1190e5db15ccc29",
@@ -121,7 +121,8 @@
     "S37": "e49e721a0bc98453",
     "S38": "36ae5d0eb6cab728",
     "S39": "5353bf13706a63a4",
-    "S40": "7ca9da7577a4ab29",
+    "S40": "c2736753154764da",
+    "S42": "f5e1452e54849d94",
     "T01": "23325487aebdea5b",
     "T02": "d476cb68278cde15",
     "T03": "4dbd271e5d363b1b",
@@ -134,7 +135,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "3f9e3cb9aa822fe120903cc05c89868eae5889b4dc60657b1197a83ceac18d9b"
+   "sha": "ebbe37a4c38a4342b72cf214d4a06876d033cc683d925d4ab62682ec5293f114"
   },
   "engine.consts": {
    "kind": "consts",
@@ -435,7 +436,7 @@
     "S14": "6e6e1cc045fd508a",
     "S15": "9f6623fcb6ec1349",
     "S16": "7cb66a7c4d4acda6",
-    "S17": "759c96ef332ee5e6",
+    "S17": "57c6e88f65c67801",
     "S18": "d374f4262cdfff8f",
     "S19": "71b4dd13a503d6b0",
     "S20": "e180f5b55c622505",
@@ -458,7 +459,8 @@
     "S37": "a054ee59fdc95e82",
     "S38": "7c2eab314c7567af",
     "S39": "f15405ee9128e14f",
-    "S40": "2e03d8001fe3515e",
+    "S40": "ce28deddb06ea1bc",
+    "S42": "0fb9ec1bc43fd971",
     "T01": "73746dfb9f4e642a",
     "T02": "ced31b8ccfd1092b",
     "T03": "b2329e827b2fc37a",
@@ -471,13 +473,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "76100b0b5d90944d4aa08bd1cab4935697a9122a7175c6ad0a32bb2e1a0e76ce"
+   "sha": "ef98016e7db8facc5b2078118c46a3abc71fae5b67a7e806cfef55b185ccffbe"
   }
  },
- "blocks_sha": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+ "blocks_sha": "fffe5a4ae1130e28a9b243071b85d6e9d0955fa848e2dcb09a76afae580caff8",
  "files": {
-  "CLAUDE.md": "b6410c0a83aae5f32875cb10829acb684f7c663f5bf5ebc5c922f55a320653a6",
-  "scripts/usan_qa.py": "f9baee138588801cd31751f75ab1076b16421a32faa4f267f34cd301b8c1878f"
+  "CLAUDE.md": "66dffc4566cf658c9da740098c06644332220d5843ea6f93038c53ad6a51132f",
+  "scripts/usan_qa.py": "aa56b0befaa777d045a557e5298f5185ea7ca025470a64b9c83617d0f8778aee"
  },
  "history": [
   {
@@ -970,8 +972,65 @@
    "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 20:30:54 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "S08",
+     "kind": "changed",
+     "text": "규칙 S08 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S17",
+     "kind": "changed",
+     "text": "규칙 S17 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S30",
+     "kind": "changed",
+     "text": "규칙 S30 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S40",
+     "kind": "changed",
+     "text": "규칙 S40 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "S42",
+     "kind": "added",
+     "text": "규칙 S42 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S17",
+     "kind": "changed",
+     "text": "규칙 S17 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S40",
+     "kind": "changed",
+     "text": "규칙 S40 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S42",
+     "kind": "added",
+     "text": "규칙 S42 추가"
+    }
+   ],
+   "new": "fffe5a4ae1130e28a9b243071b85d6e9d0955fa848e2dcb09a76afae580caff8",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "S42 창 공통 조절(명도·크기·최소화/복귀) 신설과 그에 따른 S08·S17·S30·S40 예외 문구. 2027-01-02 사람이 대화에서 요청(브랜치 feat/window-controls-brightness-size)"
   }
  ],
- "updated_at": "2027-01-02 15:09:55 KST",
+ "updated_at": "2027-01-02 20:30:54 KST",
  "version": 1
 }

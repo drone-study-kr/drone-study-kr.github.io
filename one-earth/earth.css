@@ -81,6 +81,17 @@ body::after{content:"";position:fixed;z-index:2;pointer-events:none;inset:auto 0
 }
 @media(min-width:521px) and (max-width:899px) and (min-height:521px){.pane{left:auto;width:420px;max-height:min(52dvh,520px);right:calc(12px + var(--r))}}
 
+/* 창 공통 조절(S42, assets/shell/usn-window.js): 창의 왼쪽 아래 [− ↺ +][명도], 오른쪽 위 [_][×]. 지구본의 조절 묶음은 화면 왼쪽 아래, 수납 탭은 그 위 */
+.pane{--usn-win-ln:var(--ln);--usn-win-on:var(--gold)}#usnWin{--usn-win-bg:rgba(9,16,32,.84);--usn-win-on:var(--gold);color:var(--ink)}html.oe-tuck .pane,html.oe-tuck #hint{display:none}
+html.usn-win-on #card>.usn-win-b:not(#_#_#_){position:absolute;right:47px;top:3px;z-index:1}html.usn-win-on #card>.usn-win-b:not(#_#_#_)::before{content:"";position:absolute;inset:6px;border-radius:8px;background:rgba(6,11,24,.72)}html.usn-win-on #card>.usn-win-b svg{position:relative}html.usn-win-on #cK{padding-right:84px}html.usn-win-on #cT{padding-right:76px}
+.ph>.usn-win-b{margin-left:auto}.ph{gap:0}.ph>div{flex:1;min-width:0;padding-right:8px}html.usn-win-on #cW{bottom:111px}:is(#cB,#sL,.ph>div)>*{zoom:var(--usn-w-k,1)}
+html.usn-win-on .pane{max-height:min(calc(max(46dvh,300px)*var(--usn-w-k,1)),calc(430px*var(--usn-w-k,1)),calc(100dvh - 104px - var(--t) - var(--foot)))}
+:root{--usn-stg-l:calc(8px + var(--l));--usn-stg-b:var(--b);--usn-tab-l:calc(12px + var(--l));--usn-tab-b:calc(96px + var(--b))}html.nogl{--usn-tab-b:var(--b)}
+@media(max-width:899px) and (min-height:521px){html.paned #usnWin .usn-stg{display:none}#usnWin .usn-stg .usn-win-b:not(#_#_#_#_#_),#usnWin .usn-stg input:not(#_#_#_#_){height:40px}}   /* 세로 폰: 창이 떠 있는 동안 지구본의 묶음은 물러난다. 같은 단추가 두 줄로 포개지지 않는다 */
+@media(min-width:900px) and (min-height:521px){html.usn-win-on #cK,html.usn-win-on #cT{padding-right:0}html.usn-win-on .pane{width:min(calc(372px*max(1,var(--usn-w-k,1))),calc(100vw - 300px));max-height:calc(100dvh - 190px - var(--t) - var(--b))}html.usn-win-on:not(.lfold) #lands{bottom:calc(80px + var(--b))}:root{--usn-stg-l:calc(22px + var(--l));--usn-stg-b:calc(24px + var(--b));--usn-tab-l:calc(256px + var(--l));--usn-tab-b:calc(24px + var(--b))}}
+@media(max-height:520px){html.usn-win-on .pane{width:min(calc(344px*max(1,var(--usn-w-k,1))),46vw);max-height:none}html.usn-win-on #lands{left:calc(232px + var(--l))}:root{--usn-tab-b:calc(50px + var(--b))}html.nogl #lands{left:0!important}}
+@media(min-width:521px) and (max-width:899px) and (min-height:521px){html.usn-win-on .pane{width:min(calc(420px*max(1,var(--usn-w-k,1))),calc(100vw - 24px));max-height:min(calc(52dvh*var(--usn-w-k,1)),calc(520px*var(--usn-w-k,1)),calc(100dvh - 104px - var(--t) - var(--foot)))}}
+
 /* ⚙ 패널 */
 body>.usn-gear{z-index:7}
 .oe-pan{width:min(296px,calc(100vw - 26px));max-height:calc(100dvh - 30px);overflow:auto;padding:36px 14px 12px;color:#f2ecdf;font:500 14px/1.4 var(--sans)}

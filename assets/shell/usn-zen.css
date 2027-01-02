@@ -1,4 +1,4 @@
-/* 우산노트 · usn-zen.css v1.0 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
+/* 우산노트 · usn-zen.css v1.1 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
    <html class="usn-zen"> 일 때만 듣는다. 클래스는 usn-zen.js 가 붙인다(주소 끝 ?zen=0 이면 붙지 않아 예전 화면 그대로다).
    색은 아래 변수 한 곳. 골드(--zg)는 현재 연도와 고른 상태에만 쓴다 */
 html.usn-zen{ --zb:#0B1424; --zp:#111D2E; --zp2:#18273B; --zt:#F1F0EB; --zs:#ADB7C5; --zg:#D6B674; --zd:#8995A5; --zl:rgba(173,183,197,.16);
@@ -154,3 +154,20 @@ html.usn-zen:not(#_#_#_#_#_) body #speechBar .ux-q-off span{ border:0 !important
 /* 긴 명언은 두 줄까지(누르면 모두 펼쳐진다). 지도 가운데를 비운다(S20) */
 html.usn-zen:not(.usn-kb-quote):not(#_#_#_#_#_) body #speechBar:not(.usn-qopen) .sbl{ display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } html.usn-zen:not(#_#_#_#_#_) body #speechBar:not(.usn-qopen) .sbname{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 #zen #card#card .lede{ font-size:calc(14.5px * var(--text-scale,1)) !important; } #zen #card#card .kicker{ font-size:calc(12.5px * var(--text-scale,1)) !important; }
+/* 창 공통 조절(S42, usn-window.js): 시트의 왼쪽 아래 줄과 오른쪽 위 [_]. 장면 설명의 − ↺ + 는 머리줄에서 이 줄로 옮겨 담으므로 빈 머리줄은 걷는다 */
+html.usn-zen{ --usn-win-bg:var(--zp); --usn-win-ln:var(--zl); } html.usn-zen #zen{ --usn-win-on:var(--zg); } html.usn-zen #usnWin{ --usn-win-on:var(--zg); color:var(--zt); }
+#zen .usn-win-f{ color:var(--zs); } #zen .usn-win .z-head .usn-win-b:not(#_#_#_){ width:48px; height:48px; color:var(--zs); }
+#zen .usn-win .z-body #descHead#descHead{ display:none !important; }
+#zen .usn-win-f #descSize#descSize:not(#_){ display:flex !important; flex:none !important; width:auto !important; max-width:none !important; height:44px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; }
+#zen .usn-win-f #descSize#descSize button:not(#_){ position:relative !important; display:grid !important; place-items:center !important; flex:none !important; width:44px !important; height:44px !important; min-width:44px !important; max-width:none !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; color:inherit !important; font-size:0 !important; opacity:1; }
+#zen .usn-win-f #descSize#descSize button:not(#_)::before{ content:"" !important; position:absolute !important; inset:0 !important; display:block !important; width:19px !important; height:19px !important; margin:auto !important; border:0 !important; background:currentColor !important; box-shadow:none !important; -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; } #zen .usn-win-f #descSize#descSize button::after{ content:none !important; }
+#zen #descMinus{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E"); } #zen #descPlus{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E"); } #zen #descReset{ --ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12a7 7 0 1 0 2.3-5.2M5 4.5v4h4'/%3E%3C/svg%3E"); }
+#zen-tl.usn-win .z-body>*, #zen-study.usn-win .z-body>[data-p]:not(.z-side){ zoom:var(--usn-w-k,1); }
+@media (min-height:521px){ html.usn-zen:not(.ux-land) #zen .z-sheet.usn-win{ height:min(calc(min(46vh,480px)*var(--usn-w-k,1)),calc(100vh - var(--zbar) - 56px - var(--zn,132px) - var(--zch,46px) - 40px)); } }
+/* 무대 묶음은 탐색에서만 나온다(S40: 늘 보이는 단추는 7개). 자막이 세 줄이 될 때까지는 자리가 움직이지 않는다(누르려는 단추가 달아나지 않게). 수납 탭은 그 위 */
+html.usn-zen{ --usn-stg-l:calc(16px + env(safe-area-inset-left,0px)); --usn-stg-b:calc(var(--zcb,112px) + max(var(--zch,46px),68px) + 14px + var(--zsb)); --usn-tab-l:var(--usn-stg-l); --usn-tab-b:var(--usn-stg-b); }
+html.usn-zen.zen-explore{ --usn-tab-b:calc(var(--usn-stg-b) + 50px); } html.usn-zen:not(.zen-explore) #usnWin .usn-stg{ display:none; }
+@media (min-width:960px) and (min-height:521px){ html.usn-zen{ --usn-stg-l:32px; --usn-stg-b:20px; } }
+@media (max-height:520px){ html.usn-zen{ --usn-stg-b:calc(8px + var(--zsb)); --usn-tab-l:auto; --usn-tab-r:calc(16px + env(safe-area-inset-right,0px)); --usn-tab-t:calc(56px + var(--zst)); --usn-tab-b:auto; --usn-tab-a:flex-end; } html.usn-zen.zen-explore{ --usn-tab-b:auto; } }
+html.usn-zen.ux-land{ --usn-stg-b:8px; --usn-tab-l:auto; --usn-tab-r:16px; --usn-tab-t:56px; --usn-tab-b:auto; --usn-tab-a:flex-end; }
+html.usn-zen #usnWin .usn-stg .usn-win-b:not(#_#_#_#_#_){ width:44px; } html.usn-zen #usnWin .usn-stg .usn-win-l:not(#_#_#_#_){ width:132px; } html.usn-zen #usnWin .usn-stg .usn-win-v:not(#_#_#_#_#_#_){ width:42px; }   /* 서명과 다른 줄이라 좁은 폰에서도 44px 를 지킨다 */

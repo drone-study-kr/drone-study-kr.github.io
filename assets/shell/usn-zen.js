@@ -1,4 +1,4 @@
-/* 우산노트 · usn-zen.js v1.0 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
+/* 우산노트 · usn-zen.js v1.1 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
    대항해시대 지도 · 로마 제국 지도 두 편에만 붙는다. 승인 전이므로 CLAUDE.md 의 규격 표에는 아직 적지 않는다
 
    화면에 늘 있는 것   위: ← · 작품명 · ⋯      지도 위: 현재 연도(골드) · 사건 제목      아래: [연표][이전][▶][다음][학습]
@@ -99,7 +99,20 @@ function build(R){
   Z.appendChild(top); Z.appendChild(now); Z.appendChild(ui.home); Z.appendChild(ui.dock); Z.appendChild(bar);
   ui.s={tl:sTl(),study:sStudy(),more:sMore()}; Object.keys(ui.s).forEach(function(k){ Z.appendChild(ui.s[k]); });
   ['pointerdown','pointerup','wheel','touchstart'].forEach(function(n){ Z.addEventListener(n,function(e){ if(e.target!==Z) e.stopPropagation(); },{passive:true}); });
-  R.appendChild(Z);
+  R.appendChild(Z); wins();
+}
+/* 창 공통 조절(S42, usn-window.js 를 부르는 편만): 학습 · 연표 시트와 지도 무대. 크기는 원래 단추(장면 설명 − ↺ +, 화면 배율)를 그대로 쓴다 */
+function wins(){
+  if(!w.USN_WIN){ if($('script[src*="shell/usn-window.js"]')) setTimeout(wins,120); return; }
+  ['tl','study'].forEach(function(k){ var s=ui.s[k], o={ id:'zen-'+k, el:s, before:s.x, name:function(){ return T(k); }, retitle:function(){ return T(k); }, scroll:function(){ return s.b; }, hide:function(){ sheet(''); }, show:function(){ sheet(k); }, changed:seat };
+    if(k==='study'&&$('#descSize')){ o.group=$('#descSize'); o.scale=function(){ return parseFloat(getComputedStyle($('.side')).getPropertyValue('--text-scale'))||1; }; } USN_WIN.add(o); });
+  function zoom(n){ return $('#zen .usn-zoom button:nth-child('+n+')'); }
+  /* 감상(자동 카메라)은 화면 배율이, 멈춘 탐색(손으로 잡은 카메라)은 지금 거리가 답한다. ↺ 는 이 단추로 바꾼 만큼만 되돌린다. 구도 전체는 나침반이 되돌린다 */
+  var zk=1, run=0; function freed(){ return !!(w.MV2&&MV2.current()==='explore'&&v2()); }
+  function near(k){ k=Math.max(.45,Math.min(2.2,k)); if(Math.abs(k-1)<.02) k=1; var g=v2(), p=g.pose(), a=p[2]-1, b=Math.max(.03,a*zk/k), n=matchMedia('(prefers-reduced-motion:reduce)').matches?1:10, i=0, id=++run; zk=k; g.stop();
+    (function step(){ if(id!==run||down||!freed()) return; i++; var q=g.pose(), t=i/n; g.pose([q[0],q[1],1+a*Math.pow(b/a,t*(2-t))]); if(i<n) requestAnimationFrame(step); })(); }
+  function by(n,k){ return function(){ if(freed()) near(k?zk*k:1); else tap(zoom(n)); }; }
+  USN_WIN.stage({ sel:'#globeLayer>canvas,#sgCanvas', less:by(1,1/1.18), home:by(2,0), more:by(3,1.18), state:function(){ if(freed()) return {min:zk<=.46,max:zk>=2.19,base:zk===1}; zk=1; var b=zoom(2); return b?{min:zoom(1).disabled,max:zoom(3).disabled,base:/^1\.0/.test(b.textContent)}:{min:1,max:1,base:1}; } });
 }
 function frame(k,head){ var s=el('section','z-sheet'), h=el('div','z-head'), x=btn('z-x','x',function(){ sheet(''); }), b=el('div','z-body'); s.hidden=true; s.id='zen-'+k; s.setAttribute('role','dialog'); x.setAttribute('data-usn-close',''); s.x=x; h.appendChild(head); h.appendChild(x); s.appendChild(h); s.appendChild(b); s.b=b; return s; }
 function sheet(k){
