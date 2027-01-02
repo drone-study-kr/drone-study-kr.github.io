@@ -1,6 +1,6 @@
-/*! usannote-deeplink.js v1.0 (2026-12-31) — 지도 9편 공용 주소 옵션
+/*! usannote-deeplink.js v1.1 (2027-01-02) — 지도 9편 공용 주소 옵션
    붙이는 법: 지도 html 의 <head> 맨 앞(언어를 읽는 첫 스크립트보다 먼저), defer 없이
-     <script src="assets/usannote-deeplink.js?v=1.0"></script>
+     <script src="assets/usannote-deeplink.js?v=1.1"></script>
 
    ?year=117      그해가 들어 있는 장면. 기원전은 -44 또는 BC44. 딱 맞는 장면이 없으면 가장 가까운 장면
    ?scene=5       장면 번호(1부터). year 와 함께 오면 scene 이 먼저다
@@ -35,9 +35,17 @@ function normYear(v) {
 function normScene(v) { return /^\s*\d{1,3}\s*$/.test(v == null ? '' : v) && +v > 0 ? +v : null; }
 
 /* ───── 장면의 해 읽기 ─────
-   "BC 509~264" "기원전 27~서기 14년" "1545~17C" "기원전 12~10세기" "1914.06~08" "1914년 6~8월" "427–475" */
+   "BC 509~264" "기원전 27~서기 14년" "1545~17C" "기원전 12~10세기" "1914.06~08" "1914년 6~8월" "427–475"
+   v1.1: 화면의 글도 읽는다. "紀元前264〜146年" "西元前27~西元14年" "紀元前27~紀元後14年" "336–334 BC" "12th–10th century BC"
+   예전에는 紀元前·西元前·公元前 을 몰라 기원전 264년이 서기 264년이 되었다. 다섯 언어의 글을 먼저 한 가지 표기로 바꾼 뒤 같은 규칙으로 읽는다 */
+var MON = '(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\\.?';
+var PLAIN = [[/[〜～]/g, '~'], [/紀元前|西元前|公元前/g, '기원전 '], [/(^|[\s~–→·(（、，])前(?=\s*\d)/g, '$1기원전 '], [/紀元後|紀元|西暦|西元|公元/g, '서기 '], [/世[紀纪]/g, '세기'],
+  [new RegExp(MON + '\\s+\\d{1,2}(?!\\d)(?:\\s*[~–-]\\s*(?:' + MON + '\\s+)?\\d{1,2}(?!\\d))?,?', 'g'), ' '], [new RegExp('(^|\\D)\\d{1,2}(?:\\s*[~–-]\\s*\\d{1,2})?\\s+' + MON + '(?![a-z])', 'g'), '$1 '],
+  [/(\d+)(?:st|nd|rd|th)?(\s*[~–-]\s*)(\d+)(?:st|nd|rd|th)[\s-]+centur(?:y|ies)/gi, '$1$2$3세기'], [/(\d+)(?:st|nd|rd|th)[\s-]+centur(?:y|ies)/gi, '$1세기'],
+  [/(\d+(?:세기)?(?:\s*[~–-]\s*\d+(?:세기)?)?)\s*(?:BCE?|B\.C\.)(?![A-Za-z])(?!\s*\d)/g, '기원전 $1']];
 function years(t) {
   var s = String(t == null ? '' : t), out = [], era = 1, m, i;
+  PLAIN.forEach(function (r) { s = s.replace(r[0], r[1]); });
   s = s.replace(/[$₩€£¥]\s*[\d,.]+/g, ' ');   /* 금액은 해가 아니다 */
   s = s.replace(/(\d{4})\s*\.\s*\d{1,2}(?:\s*[~–-]\s*\d{1,2}(?!\d))?/g, '$1 ').replace(/\d{1,2}(?:\s*[~–·-]\s*\d{1,2})?\s*[월月]/g, ' ');
   var re = /(BC|기원전)?\s*(AD|서기)?\s*(\d{1,5})(?!\d)\s*(세기|C\b)?/g;
@@ -126,5 +134,5 @@ function sync() {
 d.addEventListener('exp:scene', function (e) { var i = e.detail && e.detail.i; if (typeof i !== 'number' || i === cur) return; var was = cur; cur = i; if (was >= 0) sync(); });
 if (had.lang) new MutationObserver(function () { setTimeout(sync, 0); }).observe(root, { attributes: true, attributeFilter: ['lang'] });
 
-w.USN_LINK = { version: '1.0', link: link, start: start, current: current, params: params, years: years, find: function (y) { return find(y, list); } };
+w.USN_LINK = { version: '1.1', link: link, start: start, current: current, params: params, years: years, find: function (y) { return find(y, list); } };
 })(window, document);

@@ -30,11 +30,12 @@ function lonlat(q){ return q.length===2?q:[Math.atan2(q[0],q[2])/RAD,Math.asin(c
 /* 핀과 지명의 자리(무대 좌표). 0.2초마다 다시 읽는다 */
 var TAG=[], tagAt=0; function tags(c){ var n=performance.now(); if(n-tagAt<200) return TAG; tagAt=n; var b=c.canvas.getBoundingClientRect(), o=[]; Array.prototype.forEach.call(doc.querySelectorAll('.gpin,.gpin-lbl,#globeOverlay .glab'),function(e){ var r=e.getBoundingClientRect(); if(r.width>1&&!e.classList.contains('mfx-under')&&+getComputedStyle(e).opacity>.1) o.push([r.left-b.left,r.top-b.top,r.right-b.left,r.bottom-b.top]); }); return TAG=o; }
 function clear(x,y,m){ for(var i=0;i<TAG.length;i++){ var r=TAG[i]; if(x>r[0]-m&&x<r[2]+m&&y>r[1]-m&&y<r[3]+m) return false; } return true; }
+var MAXU=1.5;   /* 휴대폰에서 이미 말 한 마리가 약 58px 이던 편이라 키우는 상한을 낮게 둔다(assets/usan-world/unit-scale.js) */
 function draw(c,E){
   var st=window.USAN_DGATE&&USAN_DGATE.state(), D=st&&EP.reveal.scenes[st.scene]; if(!D||!USAN_STAGE.on(st.scene)) return;
   warm();
   var p=st.pct, W=E.W, H=E.H, t=E.reduce?0:E.t, full=st.q==='full', eco=window.USHELL&&USHELL.eco, COL=EP.reveal.colors, o={x:0,y:0,z:0,w:0}, DPR=c.canvas.width/W||1;
-  var K=clamp(Math.min(W,H*1.25)/560,.80,1.35)*clamp(Math.pow(.34/Math.max(.05,E.dist-1),.30),.62,1.10), S=28*K;   /* S: 1m 가 화면에서 몇 px 인가. 말 한 마리가 휴대폰에서 약 58px, 컴퓨터에서 약 98px */
+  var K=clamp(Math.min(W,H*1.25)/560,.80,1.35)*clamp(Math.pow(.34/Math.max(.05,E.dist-1),.30),.62,1.10), S=28*K*(window.USAN_SCALE?USAN_SCALE.k(W,H,MAXU):1);   /* S: 1m 가 화면에서 몇 px 인가. 말 한 마리가 휴대폰에서 약 58px, 컴퓨터에서 약 98px */
   var men=[], town=[], over=[], TR=window.USAN_TROOPS, FI=0, ONE=TR?TR.crowd():function(){ return 1; };
   function pt(q){ E.proj(q.length===2?U(q[0],q[1]):q,o); return {x:o.x,y:o.y,v:o.w>.02?clamp((o.z-E.limb)/.05,0,1):0}; }
   function env(a,b,m){ m=m||2.4; return Math.min(ss(a,a+m,p),b>=100?1:1-ss(b-m,b,p)); }

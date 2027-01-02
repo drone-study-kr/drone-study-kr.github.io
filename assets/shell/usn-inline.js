@@ -1,4 +1,4 @@
-/* 우산노트 · usn-inline.js v1.0 (2027-01-02 시범) — 범례가 필요 없는 지도. 뜻을 지도 위에 바로 적는다
+/* 우산노트 · usn-inline.js v1.1 (2027-01-02 시범) — 범례가 필요 없는 지도. 뜻을 지도 위에 바로 적는다
    로마 제국 · 대항해시대 · 1차 세계대전 지도에만 붙는다
 
    공통 시각 규칙 (이 파일 한 곳에서만 바꾼다)
@@ -140,7 +140,7 @@ function draw(c,E,top){
   var o={x:0,y:0,z:0,w:0}, lim=1/E.dist+.01;
   if(!top){ R.forEach(function(r){ r.runs.forEach(function(z){ stroke(c,z,r.k,r.es,r.col,r.v.a,u,H); }); }); return; }
   PTS=[]; R.forEach(function(r){ r.runs.forEach(function(z){ var e=z[z.length-1].s, s; for(s=0;s<=e;s+=9) PTS.push(at(z,s)); }); }); if(WAR) (EP.reveal.scenes[i].fx||[]).forEach(function(f){ if(f.t!=='line'||p!==null&&p<f.s) return; if(!f.inU) f.inU=even(f.ll,40).map(function(q){ return uv(q[0],q[1]); }); f.inU.forEach(function(q){ E.proj(q,o); if(o.w>.05) PTS.push({x:o.x,y:o.y}); }); });
-  var dt=Math.min(80,now-LAST), W0=(E.rects||[]).concat(E.obs||[],walls(now)), B=W0.slice(), fs=Math.max(11.5,12.4*u), F=font(fs,700), D=11.6*u, M=[]; LAST=now;
+  var dt=Math.min(80,now-LAST), W0=(E.rects||[]).concat(E.obs||[],walls(now),w.USAN_ATLAS?w.USAN_ATLAS.boxes():[]), B=W0.slice(), fs=Math.max(11.5,12.4*u), F=font(fs,700), D=11.6*u*(w.USAN_SCALE?w.USAN_SCALE.k(E.W,E.H):1), M=[]; LAST=now;   /* 표식은 휴대폰에서 병사 · 함선과 같은 배율로 키운다(assets/usan-world/unit-scale.js). 글자는 그대로 */
   R.forEach(function(r){ tip(c,r.runs[r.runs.length-1],r.col,r.v.a,u,r.k!=='line'); });
   /* 전투: 핀 바로 곁의 교차한 검. 이름표가 해를 적고 있으면 검만, 아니면 검 옆에 해를 적는다 */
   battles(i,now).forEach(function(b){ E.proj(b.u,o); if(!(o.w>.05&&o.z>lim)) return; var x=o.x, y=o.y, t=b.told||CLEAN?'':b.year, tw=t?width(c,t,F)+5:0, S=D*.9, g=12.5+S+1, L=[[-g,0],[-g*.74,-g*.74],[0,-g],[g*.74,-g*.74],[-g*.74,g*.74],[0,g],[g,0],[g*.74,g*.74]].map(function(m){ var lf=m[0]<0&&t; return {x:x+m[0]-S-(lf?tw:0),y:y+m[1]-S,w:S*2+tw,h:S*2,cx:x+m[0],cy:y+m[1],tx:lf?x+m[0]-S-tw:x+m[0]+S+5}; });
@@ -210,5 +210,5 @@ var css=d.createElement('style'); css.id='usn-inline-css'; css.textContent=CSS; 
     EP=U.episode; CF=EP.inline; if(!CF||!CF.scenes){ root.classList.remove('usn-inline'); return; } WAR=!!EP.reveal.war; SHIP=CF.ship||'sail'; FA=EP.factions||{}; FONT=getComputedStyle(d.body).fontFamily||FONT; join(); return; }
   if(n<900) setTimeout(wait,60,n+1); else root.classList.remove('usn-inline'); })(0);
 (function wait(n){ var R=d.getElementById('usnRoot'); if(R&&$('.usn-opts .usn-ends')){ if(root.classList.contains('usn-inline')) shell(R); return; } if(n<900) setTimeout(wait,60,n+1); })(0);
-w.USN_INLINE={version:'1.0',log:function(){ return LOG; },open:function(){ show(true); },close:function(){ show(false); },errors:function(){ return bad; }};
+w.USN_INLINE={version:'1.1',log:function(){ return LOG; },open:function(){ show(true); },close:function(){ show(false); },errors:function(){ return bad; }};
 })(window,document);

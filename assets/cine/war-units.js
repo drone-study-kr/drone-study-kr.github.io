@@ -65,7 +65,7 @@ var ST={}, LAST={i:-1,p:0,t:0}, LOG={}, LP={i:-1,t:0};   /* LP: 순차 공개가
 function draw(c,E){
   var i=W.ROME?ROME.cur():-1, Ep=W.USN&&USN.episode, Q=Ep&&Ep.scenes[i]&&Ep.scenes[i].units, G=W.USAN_DGATE; if(!Q||!G) return;
   var p=G.live(i), still=!!E.reduce, loop=p===null&&!still, win=G.lanes(i), AR=ROME.SCENES[i].arrows||[], now=performance.now(), dt=Math.min(50,now-LAST.t)/1000, SD=W.USAN_STEADY, snap=still||LAST.i!==i||(p!==null&&Math.abs(p-LAST.p)>2.5); if(p!==null||LAST.i!==i) LP.i=-1; else if(LAST.p>=0){ LP.i=i; LP.t=E.t; } LAST={i:i,p:p===null?-1:p,t:now};
-  if(snap) ST={}; var u=cl(E.W/820,.86,1.22)*cl(E.H/420,.68,1), lim=1/E.dist+.01, o={x:0,y:0,z:0,w:0}, OB=(E.rects||[]).concat(E.obs||[],chips()), mine=[]; LOG={scene:i,p:p,units:[]};
+  if(snap) ST={}; var u=cl(E.W/820,.86,1.22)*cl(E.H/420,.68,1)*(W.USAN_SCALE?W.USAN_SCALE.k(E.W,E.H):1), lim=1/E.dist+.01, o={x:0,y:0,z:0,w:0}, OB=(E.rects||[]).concat(E.obs||[],chips()), mine=[]; LOG={scene:i,p:p,units:[]};
   function pj(q){ E.proj(uv(q[0],q[1]),o); return o.w>.05&&o.z>lim?[o.x,o.y]:null; }
   Q.forEach(function(U,ui){ var a=AR[U.a]; if(!a||a.off||!win[U.a]) return; var set=U.set||Array.apply(null,Array(U.n||1)).map(function(){ return U.k; }), place=KIND[set[0]][1], w=[win[U.a].k3[0][0],win[U.a].end], R=road(i+'/'+ui,a,U), P=R.P, M=P.length-1;
     var G0=P[Math.round(M/2)], fxq={t:E.t,tier:still||!W.USAN_TRAIL?'off':USAN_TRAIL.tier(),soil:U.soil||(W.USAN_TRAIL?USAN_TRAIL.soil(G0[0],G0[1],U.month||0):'earth')};

@@ -46,10 +46,11 @@ function dryOf(f,G,F){ if(!F) return null; var D={d:function(lo,la){ return Math
 function onWay(W,s){ var t=clamp(s,0,1)*W.len,a=0,b=W.C.length-1,m; while(b-a>1){ m=(a+b)>>1; if(W.C[m]<=t) a=m; else b=m; } var k=(t-W.C[a])/((W.C[b]-W.C[a])||1e-9), p=W.Q[a], q=W.Q[b], v=[p[0]+(q[0]-p[0])*k,p[1]+(q[1]-p[1])*k,p[2]+(q[2]-p[2])*k], l=Math.hypot(v[0],v[1],v[2])||1; return [v[0]/l,v[1]/l,v[2]/l]; }
 function rgb(h){ h=h.replace('#',''); return [0,2,4].map(function(i){ return parseInt(h.substr(i,2),16); }); }
 var HEADS=[];
+var MAXU=1.5;   /* 휴대폰에서 키우는 상한: 한 덩이가 이미 큰 편이다(assets/usan-world/unit-scale.js) */
 /* pass 1 길의 몸통(지명·핀 이름 아래) · pass 2 부대와 촉 */
 function draw(c,E,pass){
   var g=window.USAN_DGATE, st=g&&g.state&&g.state(), D=window.USN&&USN.episode&&USN.episode.reveal, d=st&&D&&D.scenes[st.scene]; if(!d||!LANE) return;
-  var p=st.pct, t=E.reduce?0:E.t, still=E.reduce, W=E.W, H=E.H, full=window.USAN_FX?st.q==='full':false, o={x:0,y:0,z:0,w:0}, Z=clamp(Math.min(W,H*1.25)/560,.98,1.4)*clamp(Math.pow(.34/Math.max(.05,E.dist-1),.35),.62,1.12), S=80*Z, list=[];
+  var p=st.pct, t=E.reduce?0:E.t, still=E.reduce, W=E.W, H=E.H, full=window.USAN_FX?st.q==='full':false, o={x:0,y:0,z:0,w:0}, Z=clamp(Math.min(W,H*1.25)/560,.98,1.4)*clamp(Math.pow(.34/Math.max(.05,E.dist-1),.35),.62,1.12)*(window.USAN_SCALE?USAN_SCALE.k(W,H,MAXU):1), S=80*Z, list=[];
   function pt(q){ E.proj(q.length===2?U(q[0],q[1]):q,o); return {x:o.x,y:o.y,v:o.w>.02?clamp((o.z-E.limb)/.05,0,1):0}; }
   /* 병사는 땅에만: 한 덩이의 발자국(가운데·양 끝)이 모두 뭍인 가장 가까운 자리로 옮기고, 가까이에 뭍이 없으면 그리지 않는다.
      화면에서 옮긴 만큼을 경도·위도로 바꿔 엔진의 해안선 자료(USAN_SEA)와 대조한다. 한 번 찾은 자리는 그 부대가 기억해 떨리지 않는다 */

@@ -19,6 +19,7 @@
 | `app.js` · `earth.css` | 두 방향 탐색, 카드, 이름표, 5개국어 |
 | `data/items.json` · `text-*.json` | 만든 자료. 손으로 고치지 않는다 |
 | `data/art.json` · `korea-text.json` | 이번에 처음 적은 글(그림 15점, 한국사 34건의 번역). **공개 전에 사람이 확인한다** |
+| `../assets/commander-2d/` | 핀에 붙는 장수 · 유물 그림(USAN ATLAS). 지도와 같은 연결표와 규격을 쓴다. 대륙보다 가까이 가면 나오고, 3D 모형이 선 자리에는 그리지 않는다. 끄기 `?atlas=0` |
 | `tools/build_items.py` · `check_items.py` | 자료 만들기 · 스키마 검사(`--selftest`) |
 | `tools/pull_literary.py` | 가지 `feat/literary-atlas`의 문학 장소를 옮긴다 |
 | `tools/bake_*.py` · `bake_countries.js` | 지구 그림, 국경(Natural Earth 1:50m) 굽기 |

@@ -143,11 +143,13 @@ function ashore(o, E, B, H) {
   if (root.__SEALOG) root.__SEALOG.push({ k: 'army' + (o.id || o.i), n: B.length, sea: B.filter(function (b) { return b.al > .02 && wet(b.x, b.y) > .004; }).length, out: Math.round(out) });
   return clamp(1.6 - out / B.length * 1.6);
 }
+/* 휴대폰에서 병사 · 말 · 배를 키우는 배율(assets/usan-world/unit-scale.js). 이 편은 본디 병사 키가 25px 이라 상한을 1.5 로 둔다 */
+function KU(E) { return root.USAN_SCALE ? root.USAN_SCALE.k(E.W, E.H, 1.5) : 1; }
 /* 부대의 자리. 같은 시각에는 한 번만 셈한다: 맞붙는 상대도 이 값을 읽어 서로 비켜 선다 */
 function rank(o, E) {
   if (o._rk && o._rk.t === E.T && o._rk.p === E.pct && o._rk.w === E.W) return o._rk; var R = o._rk = { t: E.T, p: E.pct, w: E.W, B: [], sunk: 0 };
   var f = F.fieldFrame(o, E.pct), m = f.m, P = E.at(m.x, m.z), W = E.W, cav = o.unit === 'cavalry', small = o.size < .75 && o.size > .62 ? 1 : 1;
-  var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small;
+  var H = (W < 520 ? 25 : 31) * clamp(Math.sqrt(E.s / 7), .9, 1.18) * (cav ? 1.12 : 1) * small * KU(E);
   var rd = roadOf(o, E, H * 2), sh = rd ? root.USAN_TROOPS.at(rd.off, f.k) : [0, 0, 0]; R.sunk = 1 - ss(.8, 1.25, sh[2]); if (rd) P = via(E, m.x, m.z, sh);
   var n = cav ? clamp(Math.round(Math.sqrt(o.count) * .5), 4, 7) : clamp(Math.round(Math.sqrt(o.count) * .62), 5, 13);
   var tx = o.face ? o.face[0] : m.tx, tz = o.face ? o.face[1] : m.tz, Q = E.at(m.x + tx * 3, m.z + tz * 3), dx = Q[0] - P[0], dir = Math.abs(dx) < .25 * Math.hypot(dx, Q[1] - P[1]) ? (o._dir || (dx < 0 ? -1 : 1)) : (dx > 0 ? 1 : -1); o._dir = dir;
@@ -247,7 +249,7 @@ function shipOf(o, i) { var w = who(o.color); if (o.ship === 'turtle') return 't
 /* 편대의 자리: 겹치지 않게 간격을 벌리고, 하나씩 바다로 옮긴 뒤 화면 좌표로 돌려준다 */
 function lay(o, E) {
   if (o._t === E.T && o._p === E.pct && o._w === E.W && o._Q) return o._Q; var st = E.st, N = [], i, P0 = E.at(0, 0), a = st.ll(0, 0), b = st.xz(a[0], a[1] + .1), P1 = E.at(b[0], b[1]), ppd = Math.max(1, Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) * 10);
-  var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
+  var w = clamp(5.4 * o.size * E.s, E.W < 520 ? 19 : 26, E.W < 520 ? 34 : 50) * KU(E), gs = clamp(w * .78 / Math.max(1, (o.gap || w / E.s) * .55 * E.s), 1, 2.6 * KU(E)), mx = 0, mz = 0, jump = o._p == null || Math.abs(E.pct - o._p) > 1.2; if (jump || !o._off) o._off = {};
   for (i = 0; i < o.count; i++) { var q = F.navalPos(o, i, E.pct); N.push({ i: i, q: q }); mx += q.x / o.count; mz += q.z / o.count; }
   N.forEach(function (n) { var x = mx + (n.q.x - mx) * gs, z = mz + (n.q.z - mz) * gs, l = st.ll(x, z), r = w * .72 / ppd, t = toSea(l[0], l[1], r), f = o._off[n.i], dx = t[0] - l[0], dy = t[1] - l[1]; if (f) { /* 밀려나는 양은 부드럽게 바꾸되, 그 사이에도 땅에는 오르지 않는다 */ var ax = mix(f[0], dx, .16), ay = mix(f[1], dy, .16); if (depth(l[0] + ax, l[1] + ay) >= r * .8) { dx = ax; dy = ay; } } o._off[n.i] = [dx, dy]; n.ll = [l[0] + dx, l[1] + dy]; var v = st.xz(n.ll[0], n.ll[1]), P = E.at(v[0], v[1]), A = E.at(v[0] + n.q.tx * 2, v[1] + n.q.tz * 2); n.x = P[0]; n.y = P[1]; n.d = A[0] - P[0] >= 0 ? 1 : -1; });
   if (root.__SEALOG) N.forEach(function (n) { root.__SEALOG.push({ k: 'fleet' + o.i + '/' + n.i, d: +depth(n.ll[0], n.ll[1]).toFixed(3) }); });

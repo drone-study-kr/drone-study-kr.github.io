@@ -814,6 +814,7 @@ if(MAP&&$('#speechBar')) new MutationObserver(function(){ place(); }).observe($(
 if(MAP) w.addEventListener('usannote:quotes-off',function(e){ if(e.detail.off&&!opened()) toast(T('quoteOff')); });   /* 배너의 OFF 를 눌렀을 때만 알린다 */
 d.addEventListener('usn:cap',function(){ now(); all(); });   /* 사용자가 자막을 옮기거나 키웠다: 서명과 칩이 바로 비킨다 */
 if(MAP) d.addEventListener('exp:scene',function(){ dockNow(); });   /* 하단 제목이 그림보다 0.3초 늦게 바뀌지 않게 */
+if(MAP) d.addEventListener('usn:text',function(){ dockNow(); });   /* 언어를 바꾼 순간 장면 제목과 기간도 함께 바뀐다. 다음 확인(0.3초)까지 앞 언어의 제목이 남아 있었다 */
 function now(){ if(d.hidden) return; root.classList.add('usn-snap'); place(); void wm.offsetWidth; root.classList.remove('usn-snap'); }
 /* 자막이 한 줄에서 두 줄로 바뀌는 바로 그 순간에 서명·칩을 비킨다(다음 확인까지 0.3초 겹치지 않게) */
 if(MAP) (function wc(){ var c=$('#gvCap'); if(!c){ setTimeout(wc,400); return; } new MutationObserver(function(){ now(); requestAnimationFrame(now); }).observe(c,{childList:true,characterData:true,subtree:true}); })();

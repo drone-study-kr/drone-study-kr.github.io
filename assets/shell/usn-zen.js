@@ -1,4 +1,4 @@
-/* 우산노트 · usn-zen.js v1.0 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
+/* 우산노트 · usn-zen.js v1.1 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
    대항해시대 지도 · 로마 제국 지도 두 편에만 붙는다. 승인 전이므로 CLAUDE.md 의 규격 표에는 아직 적지 않는다
 
    화면에 늘 있는 것   위: ← · 작품명 · ⋯      지도 위: 현재 연도(골드) · 사건 제목      아래: [연표][이전][▶][다음][학습]
@@ -152,7 +152,7 @@ function era(y){ var n=li(), a=Math.abs(y); return y<0?['기원전 '+a,'BC '+a,'
 function nowYear(tag){
   var Y=w.USN_LINK&&USN_LINK.years, g=v2(), c=w.ROME?ROME.cur():-1; if(!Y||c<0) return tag;
   var R=Y(tag); if(!R.length) return tag; var lo=R[0][0], hi=R[R.length-1][1], y=null, S;
-  if(yr.k!==c+'|'+tag){ yr.k=c+'|'+tag; yr.v=lo; }   /* 탐험은 지점을 한꺼번에 보여 주므로 감상에서 보던 해를 그대로 둔다 */
+  var id=c+'|'+lo+'|'+hi; if(yr.k!==id){ yr.k=id; yr.v=lo; }   /* 기간을 수로 견준다: 언어만 바꾸면 보던 해가 그대로다 */   /* 탐험은 지점을 한꺼번에 보여 주므로 감상에서 보던 해를 그대로 둔다 */
   if(!(w.MV2&&MV2.current()==='explore')) try{ S=ROME.scene(c); var P=S.pins[Math.min(g.stage(),S.pins.length-1)], q=P?Y(String(P.year||P.short)):[]; if(q.length) y=q[q.length-1][0]; }catch(e){}
   if(y!==null&&y>=lo&&y<=hi) yr.v=y; return era(yr.v); }
 /* 세로 화면에서 두 줄이 될 긴 제목은 작품이 이미 갖고 있는 짧은 이름(chip)으로 */
@@ -193,5 +193,5 @@ function prog(){ var a=$('#docentAudio'), f=a&&a.duration>0&&isFinite(a.duration
   new MutationObserver(function(){ setTimeout(function(){ paint(); seat(); if(open==='tl') fillTl(); },80); }).observe(root,{attributes:true,attributeFilter:['lang','data-hyb-theme']});
   w.addEventListener('resize',function(){ seat(); }); setInterval(function(){ if(!d.hidden){ paint(); prog(); if(ui.mode==='explore'||has('usn-pin')) seat(); } },300);
 })(0);
-w.USN_ZEN={version:'1.0',mode:function(){ return ui.mode; },sheet:function(k){ if(k!==undefined) sheet(k); return open; },wake:wake,rest:rest};
+w.USN_ZEN={version:'1.1',mode:function(){ return ui.mode; },sheet:function(k){ if(k!==undefined) sheet(k); return open; },wake:wake,rest:rest};
 })(window,document);

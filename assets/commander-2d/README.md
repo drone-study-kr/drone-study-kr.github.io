@@ -1,6 +1,6 @@
 # 2D 지도 장수·유물 모음 (`assets/commander-2d`)
 
-2D 지도(캔버스) 위에서 장수와 유물·랜드마크를 한눈에 구분되게 그리는 공용 모음이다. 그림은 모두 코드로 그린 길(path)이고 그림 파일은 없다. 지도에는 아직 연결하지 않았다. 둘러보기는 [`gallery.html`](gallery.html)이다.
+2D 지도(캔버스) 위에서 장수와 유물·랜드마크를 한눈에 구분되게 그리는 공용 모음이다. 그림은 모두 코드로 그린 길(path)이고 그림 파일은 없다. 로마 제국 지도와 One Earth 에 시범으로 연결했다(아래 '공용 연결'). 둘러보기는 [`gallery.html`](gallery.html)이다.
 
 - 장수 146명: 기존 11편과 `feat/history-10-specs`의 10편. 깃발은 146종이 모두 다르고(실제로 그려지는 색으로 견준다), 투구와 무기의 짝도 모두 다르다
 - 유물·랜드마크 107곳: 기존 유적 자료(`assets/monuments/data/`)의 70종과 새로 그린 37종
@@ -51,12 +51,31 @@
 | `commander-2d.js` | 그리기, 걸음과 바운스, 떨림·크기 제한, 이름표, 문서 안 SVG |
 | `commander-2d-3d.js` | 선택 단계의 3D 무대. 고를 때만 부른다 |
 | `commander-2d-map.js` | 지도 11편의 엔진에 얹는 연결부. 엔진은 고치지 않고 좌표와 진행만 읽는다 |
+| `link.js` | 공용 연결표: 어느 장수가 어느 핀에 서는지, One Earth 의 어느 항목인지. `tools/link.mjs`가 만든다 |
+| `atlas-link.js` | 공용 규격(크기 · 자리 · 이름표 · 땅과 바다)과 지도 · One Earth 연결부 |
 | `sprites.svg` | 스크립트 없이 쓰는 정지 그림. `<use href="sprites.svg#yisunsin"/>`, 걷는 모습은 `#yisunsin.foot` |
 | `gallery.html` · `demo-map.js` | 갤러리와 지도 시연 |
 | `tools/roster.src.mjs` · `pins.src.mjs` · `atlas.src.mjs` | 원본. 고치는 곳은 여기다 |
 | `tools/tone.mjs` | 선명한 색을 뮤트 톤으로 바꾸는 도구 |
 
 지도가 부르는 것은 `parts.js`, `data.js`, `commander-2d.js` 셋이고 압축하면 약 74KB다.
+
+## 공용 연결 (지도 ↔ One Earth, 2027-01-02 시범)
+
+지도와 One Earth 는 같은 파일(`link.js`, `atlas-link.js`)과 같은 키 `<지도>#<핀 id>`를 쓴다. 한 곳을 고치면 두 화면이 함께 바뀐다.
+
+- **누가 어디에 서는가**: 이미 공개된 `episodes/<편>/episode.json`의 핀 `people` 글에 이름이 그대로 있는 장수만 세운다. 새 사실을 적지 않는다. 줄여 적은 이름은 `tools/link.mjs`의 `ALIAS`에 적은 것만 인정한다
+- **어느 쪽에 서는가**: 지도에 이미 그려진 제 편 부대가 오는 쪽(`SIDE`). 부대가 없으면 글의 `↔` 앞이 왼쪽
+- **탈것**: 전투 핀과 이름이 적힌 행군 길에서만 말 · 코끼리를 타고, 제 함대가 싸우는 핀에서만 배를 탄다. 나머지는 걷는 모습
+- **크기**: `SPEC`의 본디 키 × `USAN_SCALE`(`assets/usan-world/unit-scale.js`, 병사 · 말 · 함선과 같은 배율)
+- **유물**: 3D 모형이 서 있는 자리에는 2D 그림을 세우지 않는다. 로마 지도의 8종은 모두 3D 모형이 있어 2D 는 모형을 쓸 수 없을 때만 나온다. One Earth 에서는 항목 73건에 붙고, 이름이 확인 전(`src: review`)인 37종은 잇지 않는다
+- **켜진 지도**: `tools/link.mjs`의 `ON`. 지금은 로마 제국 하나다. 나머지 10편의 연결표는 만들어 두었고 꺼져 있다. 한 편씩 눈으로 확인한 뒤 `ON`에 더하고 html 에 스크립트 다섯 줄을 붙인다
+- 끄고 보기: 주소에 `?atlas=0`
+
+```sh
+node assets/commander-2d/tools/link.mjs           # 연결표 다시 만들기(episode.json 의 people 이나 One Earth 항목을 고쳤을 때)
+node assets/commander-2d/tools/link.mjs --check
+```
 
 ## 쓰는 법
 
