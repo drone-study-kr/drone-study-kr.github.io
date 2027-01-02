@@ -563,15 +563,15 @@
    "lodLevels": [
     {
      "level": 0,
-     "triangles": 98205
+     "triangles": 98645
     },
     {
      "level": 1,
-     "triangles": 31331
+     "triangles": 31459
     },
     {
      "level": 2,
-     "triangles": 13128
+     "triangles": 13200
     }
    ],
    "assetLicense": "project-original"
@@ -1064,7 +1064,7 @@
     "gon_y": -6.8,
     "gon": 0.22,
     "chin_y": -11.0,
-    "chin_w": 1.25,
+    "chin_w": 1.45,
     "chin_z": 7.45,
     "chin_r": 1.2,
     "zyg": 0.14,
@@ -1100,7 +1100,7 @@
     "naso": 0.0,
     "neck": 4.9,
     "skew": 0.015,
-    "taper": 0.2,
+    "taper": 0.13,
     "soft": 1.0,
     "mentum": 0.16,
     "muz": 0.2

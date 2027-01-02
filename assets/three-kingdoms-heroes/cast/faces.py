@@ -26,7 +26,7 @@ FACES = dict(
   sunquan=dict(cran_w=7.45, cran_h=8.3, face_w=6.30, jaw_w=5.25, gon_x=5.65, gon_y=-7.2, gon=.58, chin_y=-11.3, chin_w=2.15, chin_z=7.45, chin_r=1.45, zyg=.34, zyg_x=4.95, arch=.16, hollow=.04, buccal=.04, temple=.16, brow_r=.40, brow_y=1.50, brow_tilt=.34, brow_in=.06, glab=.12,
     eye_x=3.22, eye_w=1.50, eye_up=.52, eye_lo=.44, eye_tilt=.11, lid_in=.10, hood=.20, fold=.28, bag=.05, nose_z=.12, nose_y=-4.15, nose_r=.90, nose_w=1.08, bridge=.72, ala=.74, mouth_y=-7.0, mouth_w=2.72, lip_up=.44, lip_lo=.64, mouth_curve=-.04, naso=.07, furrow=.06, neck=6.1, skew=.03, soft=.6),
   # 주유: 갸름한 귀공자, 길고 맑은 눈매, 가는 코와 단정한 입술
-  zhouyu=dict(lip_v=0.3, cran_w=7.15, cran_h=8.4, face_w=5.68, jaw_w=3.80, gon_x=4.25, gon_y=-6.8, gon=.22, chin_y=-11.0, chin_w=1.25, chin_z=7.45, chin_r=1.2, zyg=0.14, zyg_x=4.60, zyg_y=-1.85, arch=.06, hollow=.05, temple=.16, brow_r=.17, brow_y=1.66, brow_tilt=0.26, glab=.03,
-    eye_x=3.14, eye_w=1.62, eye_up=0.55, eye_lo=0.38, eye_tilt=0.19, hood=0.07, fold=.27, bag=.02, nose_z=.24, nose_y=-4.1, nose_r=0.66, nose_w=0.8, bridge=.52, nas=.10, ala=.52, mouth_y=-6.9, mouth_w=1.88, lip_up=0.54, lip_lo=0.72, mouth_curve=.08, naso=.0, neck=4.9, skew=.015, taper=.20, soft=1., mentum=.16, muz=.20),
+  zhouyu=dict(lip_v=0.3, cran_w=7.15, cran_h=8.4, face_w=5.68, jaw_w=3.80, gon_x=4.25, gon_y=-6.8, gon=.22, chin_y=-11.0, chin_w=1.45, chin_z=7.45, chin_r=1.2, zyg=0.14, zyg_x=4.60, zyg_y=-1.85, arch=.06, hollow=.05, temple=.16, brow_r=.17, brow_y=1.66, brow_tilt=0.26, glab=.03,
+    eye_x=3.14, eye_w=1.62, eye_up=0.55, eye_lo=0.38, eye_tilt=0.19, hood=0.07, fold=.27, bag=.02, nose_z=.24, nose_y=-4.1, nose_r=0.66, nose_w=0.8, bridge=.52, nas=.10, ala=.52, mouth_y=-6.9, mouth_w=1.88, lip_up=0.54, lip_lo=0.72, mouth_curve=.08, naso=.0, neck=4.9, skew=.015, taper=.13, soft=1., mentum=.16, muz=.20),
 )
 face.FACES.update(FACES)

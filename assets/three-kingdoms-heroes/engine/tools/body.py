@@ -91,7 +91,8 @@ class Torso:
     def shell(s, y0, y1, mat, off=0., m=16, n=44, th0=None, th1=None, fold=0., seed=0):
         y = np.linspace(y1, y0, nq(m))[:, None]
         if th0 is None: th = np.linspace(-np.pi, np.pi, nq(n, 12), endpoint=False)[None] + np.pi; cl = True
-        else: th = np.linspace(th0, th1, nq(n, 5))[None]; cl = False
+        else:      # 앞이 열린 옷. 여는 각도가 높이에 따라 달라지면 함수로 준다
+            k = np.linspace(0, 1, nq(n, 5))[None]; e = [f(y) if callable(f) else f for f in (th0, th1)]; th = e[0] + (e[1] - e[0])*k; cl = False
         o = off + (fold * np.sin(th * 9 + seed + y * 14) * np.sin(y * 31 + th * 2 + seed) if fold else 0); G = s.pt(th, y, o); C = np.stack([0*y, y, 0*y], -1)
         return grid(G, mat, closed=cl, ref=C)
     def line(s, pts, off=0., n=24):
