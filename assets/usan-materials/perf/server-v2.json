@@ -1,0 +1,398 @@
+{
+ "v1/pc": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   1280,
+   720
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 249,
+    "p95": 257.8,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "LOW",
+    "ms": 803.1,
+    "p95": 832.4,
+    "load": 292,
+    "first": 3539,
+    "mem": 21.3,
+    "reads": 5,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 1039.4,
+    "p95": 1062.4,
+    "load": 646,
+    "first": 6666,
+    "mem": 85.3,
+    "reads": 8,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "HIGH",
+    "ms": 1139.6,
+    "p95": 1169,
+    "load": 612,
+    "first": 4884,
+    "mem": 85.3,
+    "reads": 14,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1297.5,
+    "p95": 1342.2,
+    "load": 2297,
+    "first": 8796,
+    "mem": 341.3,
+    "reads": 22,
+    "calls": 25,
+    "tris": 92594
+   }
+  ]
+ },
+ "v1/phone": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   585,
+   1266
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 222,
+    "p95": 232.6,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "LOW",
+    "ms": 648,
+    "p95": 707,
+    "load": 273,
+    "first": 2089,
+    "mem": 21.3,
+    "reads": 5,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 909.3,
+    "p95": 918.4,
+    "load": 666,
+    "first": 2546,
+    "mem": 85.3,
+    "reads": 8,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "HIGH",
+    "ms": 991.6,
+    "p95": 997.6,
+    "load": 595,
+    "first": 2544,
+    "mem": 85.3,
+    "reads": 14,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1184.1,
+    "p95": 1291.5,
+    "load": 2431,
+    "first": 3616,
+    "mem": 341.3,
+    "reads": 22,
+    "calls": 20,
+    "tris": 77714
+   }
+  ]
+ },
+ "v2-off/pc": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   1280,
+   720
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 257.1,
+    "p95": 262.5,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "LOW",
+    "ms": 936.1,
+    "p95": 955.1,
+    "load": 286,
+    "first": 4936,
+    "mem": 22.7,
+    "reads": 8,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 1099.8,
+    "p95": 1113.9,
+    "load": 697,
+    "first": 7581,
+    "mem": 86.7,
+    "reads": 9,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "HIGH",
+    "ms": 1179.2,
+    "p95": 1191.2,
+    "load": 663,
+    "first": 6257,
+    "mem": 86.7,
+    "reads": 15,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1367.8,
+    "p95": 1402,
+    "load": 2242,
+    "first": 9615,
+    "mem": 342.7,
+    "reads": 23,
+    "calls": 27,
+    "tris": 85202
+   }
+  ]
+ },
+ "v2-off/phone": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   585,
+   1266
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 221.2,
+    "p95": 244,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "LOW",
+    "ms": 827.8,
+    "p95": 838.1,
+    "load": 261,
+    "first": 2370,
+    "mem": 22.7,
+    "reads": 8,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 933.6,
+    "p95": 939,
+    "load": 667,
+    "first": 2390,
+    "mem": 86.7,
+    "reads": 9,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "HIGH",
+    "ms": 1002.6,
+    "p95": 1010.9,
+    "load": 633,
+    "first": 2584,
+    "mem": 86.7,
+    "reads": 15,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1291.9,
+    "p95": 1345.8,
+    "load": 2145,
+    "first": 3665,
+    "mem": 342.7,
+    "reads": 23,
+    "calls": 22,
+    "tris": 70322
+   }
+  ]
+ },
+ "v2-on/pc": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   1280,
+   720
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 256.3,
+    "p95": 296.4,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "LOW",
+    "ms": 1088.1,
+    "p95": 1090.9,
+    "load": 316,
+    "first": 7694,
+    "mem": 22.7,
+    "reads": 8,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 1226.1,
+    "p95": 1257.2,
+    "load": 691,
+    "first": 3675,
+    "mem": 86.7,
+    "reads": 9,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "HIGH",
+    "ms": 1303.3,
+    "p95": 1327.1,
+    "load": 627,
+    "first": 3479,
+    "mem": 86.7,
+    "reads": 15,
+    "calls": 27,
+    "tris": 85202
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1474.2,
+    "p95": 1528.1,
+    "load": 2219,
+    "first": 4687,
+    "mem": 342.7,
+    "reads": 23,
+    "calls": 27,
+    "tris": 85202
+   }
+  ]
+ },
+ "v2-on/phone": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   585,
+   1266
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 219.2,
+    "p95": 236.8,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "LOW",
+    "ms": 896.1,
+    "p95": 905.6,
+    "load": 540,
+    "first": 2274,
+    "mem": 22.7,
+    "reads": 8,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 1056.8,
+    "p95": 1094.2,
+    "load": 675,
+    "first": 2985,
+    "mem": 86.7,
+    "reads": 9,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "HIGH",
+    "ms": 1110.1,
+    "p95": 1125.3,
+    "load": 627,
+    "first": 3115,
+    "mem": 86.7,
+    "reads": 15,
+    "calls": 22,
+    "tris": 70322
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 1400.4,
+    "p95": 1422.8,
+    "load": 2348,
+    "first": 3846,
+    "mem": 342.7,
+    "reads": 23,
+    "calls": 22,
+    "tris": 70322
+   }
+  ]
+ }
+}
