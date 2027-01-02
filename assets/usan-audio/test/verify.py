@@ -163,7 +163,8 @@ def main():
                 for b in ('0.05', '0.10', '0.40'):
                     g.click('#pre button:text-is("%s")' % b); g.wait_for_timeout(400)
                     v, want = g.evaluate('__rms()') * math.sqrt(2), float(b)
-                    if abs(dbr(v, want * AMP)) > .15 or abs(g.evaluate("USAN_AUDIO.gain('sfx')") / want - 1) > .01:
+                    c = .1258                                     # 문지기의 상한 곡선: 작은 소리는 그대로, 커질수록 조금 눌린다
+                    if abs(dbr(v, c * math.tanh(want * AMP / c))) > .15 or abs(g.evaluate("USAN_AUDIO.gain('sfx')") / want - 1) > .01:
                         off.append('%s → %.4f' % (b, v))
                 ok('비교 단추가 그 배율로 나감', not off, ', '.join(off) or g.inner_text('#lvO'))
                 g.evaluate("USAN_AUDIO.volume('sfx', 0)"); g.wait_for_timeout(400)
