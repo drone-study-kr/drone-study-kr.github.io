@@ -1,0 +1,32 @@
+// node assets/usan-world/weather/test/check.mjs  — 화면 없이 재는 것: 쌓임과 녹음, 일정표 되감기, 바람의 길이, 빛, 단계
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { KINDS, climate, advance, bare, begin, forward, Schedule, light, leaf, season } from '../state.js';
+import { SPEC, LEVELS, nameOf, tierOf } from '../lod.js';
+import { TIERS, LEVELS as LIVING } from '../../living/lod.js';
+import { WIND_GLSL } from '../../living/wind.js';
+import { coverPatch } from '../cover.js';
+import { swayPatch, SWAYS } from '../sway.js';
+import { FALL_VERT } from '../fall.js';
+let n = 0; const ok = (name, f) => { f(); n++; console.log('통과 · ' + name); }, near = (a, b, e, m) => assert.ok(Math.abs(a - b) <= e, (m || '') + ' ' + a + ' ≠ ' + b);
+const CASES = []; for (const kind of KINDS) for (const s of [0, 1, 2, 3]) for (const hour of [3, 9, 15, 21]) for (const amount of [.2, .7, 1]) CASES.push(climate({ kind, season: s, hour, amount }));
+const FROM = [bare(), { snow: .5, sand: .3, wet: .2, pool: .1, melt: 0 }, { snow: 1, sand: 1, wet: 1, pool: 1, melt: 0 }];
+
+ok('한 번에 넘기든 잘게 넘기든 같다(눈·모래·젖음·고인 물, 오차 1e-6)', () => { for (const c of CASES) for (const s of FROM) { const a = advance(s, c, 12); let b = s; for (let i = 0; i < 720; i++) b = advance(b, c, 1 / 60); for (const k of ['snow', 'sand', 'wet', 'pool']) near(a[k], b[k], 1e-6, k + JSON.stringify(c)); } });
+ok('쌓인 양은 언제나 0~1', () => { for (const c of CASES) for (const s of FROM) for (const dt of [.01, 3, 90, 4000]) for (const k of ['snow', 'sand', 'wet', 'pool', 'melt']) { const v = advance(s, c, dt)[k]; assert.ok(v >= 0 && v <= 1 && Number.isFinite(v), k + v); } });
+ok('눈은 내릴 때 점점 쌓이고, 겨울 밤에는 남고, 봄 낮에는 녹아 물이 된다', () => { const c = climate({ kind: 'snow', season: 3, amount: 1 }); let s = bare(), p = 0; for (let i = 0; i < 20; i++) { s = advance(s, c, 1); assert.ok(s.snow > p); p = s.snow; } const night = advance(s, climate({ kind: 'clear', season: 3, hour: 2 }), 60), spring = climate({ kind: 'clear', season: 0, hour: 14 }), half = advance(s, spring, 6), gone = advance(s, spring, 60); near(night.snow, s.snow, 1e-9); assert.ok(half.snow < s.snow && half.snow > 0 && half.melt > 0 && half.wet > .5); assert.equal(gone.snow, 0); });
+ok('비는 빨리 젖고 천천히 마르며 모래를 씻어 낸다', () => { const r = climate({ kind: 'rain', season: 1, amount: 1 }), w = advance({ ...bare(), sand: 1 }, r, 8), d = advance(w, climate({ kind: 'clear', season: 1 }), 8); assert.ok(w.wet > .95 && w.sand < .2 && d.wet > .2 && d.wet < w.wet); });
+ok('일정표: 어느 순서로 물어도 같고, 차례로 흘려보낸 것과 같다', () => {
+  const keys = [{ t: 0, hour: 9, season: 3, kind: 'clear' }, { t: 5, hour: 12, season: 3, kind: 'snow', amount: .9 }, { t: 30, hour: 16, season: 3.4, kind: 'clear' }, { t: 45, hour: 18, season: 4, kind: 'rain', amount: .6, dir: 2 }], P = new Schedule(keys);
+  const one = [3, 17, 33, 52].map(t => P.at(t)); [52, 3, 33, 17].forEach(t => P.at(t)); [3, 17, 33, 52].forEach((t, i) => assert.deepEqual(P.at(t), one[i]));
+  let s = begin(climate(keys[0]), .9), t = 0; for (let i = 0; i < 52 * 60; i++) { const k = [...keys].reverse().find(k => k.t <= t + 1e-9); s = forward(s, climate(k), 1 / 60, { dir: k.dir == null ? .9 : k.dir }); t = (i + 1) / 60; } const e = P.at(52); for (const k in s.cover) near(s.cover[k], e.cover[k], 1e-4, k); near(s.run, e.run, 1e-3, 'run'); near(s.gx, e.gx, 1e-3, 'gx'); for (const k in s.see) near(s.see[k], e.see[k], 1e-4, k); });
+ok('바람을 바꿔도 지나간 길이는 이어진다(깃발이 튀지 않는다)', () => { let s = begin(climate({ kind: 'clear' })), run = 0; for (let i = 0; i < 600; i++) { const c = climate({ kind: i % 120 < 60 ? 'snow' : 'sand', amount: (i % 50) / 50 }); s = forward(s, c, 1 / 60); const d = s.run - run; assert.ok(d >= 0 && d < 20 / 60, '' + d); run = s.run; } });
+ok('슬라이더의 모든 값에서 빛과 색이 정상이다', () => { for (let hour = 0; hour <= 24; hour += .5) for (let s = 0; s < 4; s += .25) for (const kind of KINDS) for (const amount of [0, .5, 1]) { const c = climate({ hour, season: s, kind, amount }), l = light({ ...c, hour, season: s }); [...l.sun, ...l.top, ...l.low, ...l.key, ...l.fog, l.keyPower, l.fill, l.far, ...leaf(s)].forEach(v => assert.ok(Number.isFinite(v))); assert.ok(l.sun[1] > 0 && l.far > 40 && Math.min(...l.top, ...l.low) >= 0 && Math.abs(Math.hypot(...l.sun) - 1) < 1e-9); } });
+ok('하루와 한 해의 끝이 이어진다', () => { const a = light({ hour: 0, season: 0 }), b = light({ hour: 24, season: 0 }); a.top.forEach((v, i) => near(v, b.top[i], .02)); for (const k of ['temp', 'sun', 'day']) near(season(3.9999)[k], season(0)[k], .01); });
+ok('한낮의 해는 여름에 높고 겨울에 낮다', () => { const h = s => light({ hour: 12, season: s }).alt; assert.ok(h(1) > h(0) && h(0) > h(2) && h(2) > h(3)); });
+ok('단계는 living 과 짝이 맞고 LOW 로 갈수록 가볍다', () => { for (const k of Object.keys(TIERS)) assert.ok(SPEC[nameOf(k)], k); assert.equal(tierOf('low'), 'lite'); assert.equal(LEVELS.length, LIVING.length); const L = ['low', 'mobile', 'high', 'ultra'].map(k => SPEC[k]); for (const k of ['taps', 'rings', 'fall', 'smoke', 'shelter', 'env']) for (let i = 1; i < 4; i++) assert.ok(L[i][k] >= L[i - 1][k], k); });
+ok('덮개의 무늬 읽기: LOW 는 마른 날 0번, 눈·비에 2번(웅덩이 포함) 이하', () => { const reads = (Q, o) => (coverPatch(Q, o).pars.match(/texture2D\(/g) || []).length; assert.equal(reads(SPEC.low, {}), 2); assert.equal(reads(SPEC.mobile, {}), 3); assert.ok(reads(SPEC.high, {}) <= 4); assert.match(coverPatch(SPEC.low, {}).pars, /wxAmt\.x\+wxAmt\.y\+wxAmt\.w<\.002\)return/); });
+ok('흔들림은 living 의 바람 식(livGust)을 읽고 시각을 따로 셈하지 않는다', () => { assert.match(WIND_GLSL, /float livGust\(/); for (const k of Object.keys(SWAYS)) { const p = swayPatch(k).pars; assert.match(p, /livGust\(dot\(O\.xz,livWind\.xy\),livT\)/); assert.match(p, /wxRun/); } assert.match(FALL_VERT, /livWind/); });
+ok('GLSL 의 괄호가 맞고 정수 나눗셈이 없다', () => { const list = [FALL_VERT, ...Object.keys(SWAYS).flatMap(k => [1, 2].map(w => swayPatch(k, {}, w).pars)), ...Object.values(SPEC).flatMap(Q => [{}, { water: true }, { hold: .3, cling: 0 }, { base: 1, leaf: true }].map(o => coverPatch(Q, o).pars))]; for (const s of list) { for (const [a, b] of ['()', '{}', '[]']) assert.equal(s.split(a).length, s.split(b).length, s.slice(0, 60)); assert.ok(!/undefined|NaN/.test(s), s.match(/.{20}(undefined|NaN).{20}/)); } });
+ok('공용 파일에 작품 이름과 장면 번호가 없다', () => { const d = new URL('../', import.meta.url); for (const f of readdirSync(d).filter(f => f.endsWith('.js'))) assert.ok(!/hulao|호로관|로마|대항해|십자군|episode|scene=\d/i.test(readFileSync(new URL(f, d), 'utf8')), f); });
+console.log(n + '항목 통과');

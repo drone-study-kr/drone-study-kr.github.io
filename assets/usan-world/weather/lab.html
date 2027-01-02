@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>날씨 셰이더 · 시범 장면</title>
+<link rel="icon" type="image/svg+xml" href="../../../icons/favicon-bv6.svg">
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}html,body{margin:0;height:100%;background:#14171b;overflow:hidden;font:500 14px/1.3 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;color:#eee8dc}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#g{position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border:1px solid #ffffff38;border-radius:8px;background:#12161bd9;color:inherit;font-size:20px;line-height:1;cursor:pointer;z-index:3}
+#n{position:fixed;left:12px;top:max(12px,env(safe-area-inset-top));max-width:calc(100% - 92px);font-size:12px;line-height:1.5;color:#eee8dcd0;text-shadow:0 1px 3px #000a;pointer-events:none}
+#f{display:block;font-variant-numeric:tabular-nums}
+#p{position:fixed;z-index:2;left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));bottom:calc(46px + env(safe-area-inset-bottom));padding:10px 12px;border:1px solid #ffffff24;border-radius:12px;background:#12161bdb;display:grid;gap:8px}
+#p[hidden]{display:none}.r{display:flex;gap:6px}.r button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;border:1px solid #ffffff2e;border-radius:8px;background:#ffffff0d;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}.r button[aria-pressed=true]{border-color:#d6b674;color:#f2dca6;background:#d6b67426}button:active{opacity:.78}button:focus-visible,input:focus-visible{outline:2px solid #d6b674;outline-offset:2px}
+label{display:grid;grid-template-columns:34px 1fr 74px;align-items:center;gap:10px;min-height:32px}label output{text-align:right;font-variant-numeric:tabular-nums;color:#f2dca6;font-size:13px}input[type=range]{width:100%;height:32px;margin:0;accent-color:#d6b674;background:transparent}
+#wm{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:5px;color:#d3d7de;font-size:12.5px;line-height:1;text-decoration:none}#wm b{opacity:.5;font-weight:700;letter-spacing:-.01em;text-shadow:0 1px 2px rgba(0,0,0,.45)}#wm .usn-umb{position:relative;display:block;flex:0 0 auto;width:2.654em;height:2.654em;margin:-.601em -.477em -.352em}#wm svg{display:block;width:100%;height:100%;overflow:visible;fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}#wm svg path:first-child{fill:var(--cat,#a3625a);fill-opacity:.6}
+#e{position:fixed;inset:auto 16px 50%;text-align:center}.clean #p,.clean #g,.clean #n{display:none}
+@media (min-width:720px){#p{right:auto;width:344px;bottom:max(12px,env(safe-area-inset-bottom))}}@media (max-height:500px){#p{gap:3px;padding:8px 10px}.r button{min-height:40px}label{min-height:28px}input[type=range]{height:28px}}
+</style></head>
+<body><canvas id="c" aria-label="날씨 시범 장면"></canvas>
+<div id="n"><span id="t"></span><span id="f"></span></div><button id="g" type="button" aria-label="날씨 조작 펼치기" aria-expanded="true" aria-controls="p">⚙</button>
+<div id="p">
+ <div class="r" data-k="scene"><button type="button" data-v="fort">성채</button><button type="button" data-v="harbor">부두와 범선</button></div>
+ <div class="r" data-k="kind"><button type="button" data-v="clear">맑음</button><button type="button" data-v="rain">비</button><button type="button" data-v="snow">눈</button><button type="button" data-v="sand">모래</button></div>
+ <label>시간<input type="range" id="hour" min="0" max="24" step="0.1"><output></output></label>
+ <label>계절<input type="range" id="season" min="0" max="3.99" step="0.01"><output></output></label>
+ <label>세기<input type="range" id="amount" min="0" max="1" step="0.01"><output></output></label>
+ <label>바람<input type="range" id="wind" min="0" max="18" step="0.1"><output></output></label>
+ <div class="r" data-k="q"><button type="button" data-v="auto">자동</button><button type="button" data-v="low">LOW</button><button type="button" data-v="mobile">보통</button><button type="button" data-v="high">높음</button></div>
+ <div class="r" data-k="on"><button type="button" data-v="0">덮개 끄기</button><button type="button" data-v="1">덮개 켜기</button></div>
+</div>
+<a id="wm" href="https://usannote.com/"><span class="usn-umb"></span><b>usannote.com</b></a><div id="e" role="alert"></div>
+<script src="../../usannote-logo-live.js"></script>
+<script type="module">
+/* 공개한 작품과 이어지지 않은 시범 화면(noindex).
+   ?scene=fort|harbor ?q=auto|low|mobile|high ?kind=clear|rain|snow|sand ?hour= ?season=0~3.99 ?amount=0~1 ?fps=1 ?clean=1
+   ?wx=0 모듈을 아예 부르지 않은 처음 그대로의 장면(전후 비교용)  ?shot=1 멈춘 채 window.lab 으로만 그린다 */
+import * as T from '../vendor/three-r188/three.js';
+import { createLiving } from '../living/index.js';
+import { createWeather, climate, light, KINDS } from './index.js';
+const $ = s => document.querySelector(s), Q = new URLSearchParams(location.search), num = (k, d) => Q.has(k) && Number.isFinite(+Q.get(k)) ? +Q.get(k) : d, one = (k, list, d) => list.includes(Q.get(k)) ? Q.get(k) : d;
+const name = one('scene', ['fort', 'harbor'], 'fort'), quality = one('q', ['auto', 'low', 'mobile', 'high'], 'auto'), raw = Q.get('wx') === '0', shot = Q.has('shot'); if (Q.get('clean') === '1') document.documentElement.classList.add('clean');
+$('#wm').style.setProperty('--cat', name === 'fort' ? '#A3625A' : '#46858C'); try { UsanLogoLive.mount($('#wm .usn-umb'), { bare: true }); } catch (e) { console.warn(e); }
+try {
+  const M = await import('./scenes/' + name + '.js'), R = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: shot }); R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.0; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
+  const S = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, .1, 1200), sun = new T.DirectionalLight(0xffffff, 3), hemi = new T.HemisphereLight(0xffffff, 0x777777, 1); S.add(sun, sun.target, hemi);
+  const L = await createLiving({ T, renderer: R, scene: S, camera: cam, ground: { height: M.height, half: 60 }, tier: quality === 'auto' ? 'auto' : quality === 'low' ? 'lite' : quality }), low = L.tier === 'lite', small = low || L.tier === 'mobile';
+  R.setPixelRatio(low ? 1 : Math.min(devicePixelRatio || 1, 1.5)); sun.castShadow = true; sun.shadow.mapSize.setScalar(small ? 1024 : 2048); const D = M.shade; Object.assign(sun.shadow.camera, { left: -D, right: D, top: D, bottom: -D, near: 10, far: 220 }); sun.shadow.normalBias = .06; sun.shadow.bias = -.0004;
+  const B = await M.build({ T, scene: S, low: small }), knobs = { ...M.start }; if (Q.has('kind')) knobs.kind = one('kind', KINDS, knobs.kind); for (const k of ['hour', 'season', 'amount', 'wind', 'dir']) if (Q.has(k)) knobs[k] = num(k, knobs[k]);
+  let W = null;
+  const wear = async () => { W = await createWeather({ T, renderer: R, scene: S, camera: cam, living: L }); B.weather(W); W.sky({ sun, hemi, center: [0, 2, 0] }); W.set(knobs); return W; };
+  /* 처음 그대로: 같은 시각의 맑은 빛과 하늘빛만 준다 */
+  const plain = () => { const l = light({ ...knobs, cloud: .12 }); S.background = new T.Color(...l.low); S.fog = new T.Fog(new T.Color(...l.low), 60, 700); sun.color.setRGB(...l.key); sun.intensity = l.keyPower; sun.position.set(...l.sun).multiplyScalar(90); hemi.color.setRGB(...l.low); hemi.groundColor.setRGB(.2, .18, .15); hemi.intensity = 1.9; R.shadowMap.needsUpdate = true; };
+  if (raw) plain(); else { L.motes({ fires: B.fires, share: { haze: .16, sand: .62, ember: .22 }, box: 40 }); await wear(); }
+  /* 둘러보기: 끌면 돌고, 두 손가락이나 휠로 가까이 */
+  const V = M.view, tgt = new T.Vector3(...V.at), off = new T.Vector3(...V.from).sub(tgt), o = { r: off.length(), a: Math.atan2(off.x, off.z), e: Math.asin(off.y / off.length()), drag: 0 }, pts = new Map(); if (Q.has('yaw')) o.a = num('yaw', 0); if (Q.has('dist')) o.r = num('dist', o.r); if (Q.has('pitch')) o.e = num('pitch', o.e); let gap = 0;
+  const C = $('#c'), zoom = k => { o.r = Math.min(V.far, Math.max(V.near, o.r * k)); }; C.addEventListener('pointerdown', e => { C.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); gap = 0; }); for (const n of ['pointerup', 'pointercancel']) C.addEventListener(n, e => { pts.delete(e.pointerId); gap = 0; });
+  C.addEventListener('pointermove', e => { const p = pts.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; pts.set(e.pointerId, [e.clientX, e.clientY]); o.drag = 1; if (pts.size === 1) { o.a = Math.min(V.yaw[1], Math.max(V.yaw[0], o.a - dx * .005)); o.e = Math.min(1.2, Math.max(.01, o.e + dy * .004)); } else { const q = [...pts.values()], g = Math.hypot(q[0][0] - q[1][0], q[0][1] - q[1][1]); if (gap) zoom(gap / g); gap = g; } }); C.addEventListener('wheel', e => { e.preventDefault(); zoom(Math.exp(e.deltaY * .001)); }, { passive: false });
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, place = t => { const a = o.a + (o.drag || calm || shot ? 0 : Math.sin(t * .05) * .16), y = tgt.y + Math.sin(o.e) * o.r, x = tgt.x + Math.sin(a) * Math.cos(o.e) * o.r, z = tgt.z + Math.cos(a) * Math.cos(o.e) * o.r; cam.position.set(x, Math.max(y, M.height(x, z) + 1.2), z); cam.lookAt(tgt); cam.updateMatrixWorld(); };
+  const size = () => { R.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; cam.fov = cam.aspect < .8 ? 60 : 42; cam.updateProjectionMatrix(); }; size(); addEventListener('resize', size);
+  const draw = (t, ms = 0) => { place(t); if (B.tick) B.tick(t, W ? W.wind.speed : 3); if (W) W.tick(t, ms); L.tick(t, ms); R.render(S, cam); };
+  /* 조작 */
+  const SEASON = ['봄', '여름', '가을', '겨울'], show = { hour: v => { const h = Math.floor(v) % 24, m = Math.floor((v % 1) * 60); return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); }, season: v => SEASON[Math.round(v) % 4], amount: v => Math.round(v * 100) + '%', wind: v => v.toFixed(1) + ' m/s' };
+  const paint = () => { const c = climate(knobs); for (const k in show) { const i = $('#' + k), v = k === 'wind' ? c.speed : knobs[k]; i.value = v; i.nextElementSibling.textContent = show[k](v); } const on = { scene: name, kind: knobs.kind, q: quality, on: String(+(W ? lab.on : 0)) }; document.querySelectorAll('.r').forEach(r => r.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', on[r.dataset.k] === b.dataset.v))); $('#t').textContent = '기능을 보는 모식 장면 · ' + c.temp.toFixed(0) + '℃'; };
+  const go = o => { const q = new URLSearchParams(location.search); for (const k of ['kind', 'hour', 'season', 'amount', 'wind']) if (knobs[k] != null && !o.scene) q.set(k, typeof knobs[k] === 'number' ? +knobs[k].toFixed(2) : knobs[k]); if (o.scene) ['kind', 'hour', 'season', 'amount', 'wind', 'dir'].forEach(k => q.delete(k)); for (const k in o) q.set(k, o[k]); location.replace('?' + q); };
+  const lab = window.lab = { T, W, L, R, S, cam, B, o, knobs, on: 1, draw, plain, async again() { W.dispose(); lab.W = await wear(); }, off() { W.dispose(); W = lab.W = null; L.set({ motes: 0 }); plain(); }, set(x) { Object.assign(knobs, x); if (W) W.set(knobs); paint(); }, info: () => ({ calls: R.info.render.calls, triangles: R.info.render.triangles, geometries: R.info.memory.geometries, textures: R.info.memory.textures, programs: R.info.programs.length, tier: L.tier, ...(W ? { weather: W.stats() } : {}) }) };
+  for (const k in show) $('#' + k).addEventListener('input', e => lab.set({ [k]: +e.target.value }));
+  document.querySelectorAll('.r button').forEach(b => b.addEventListener('click', () => { const k = b.parentElement.dataset.k, v = b.dataset.v; if (k === 'scene') { if (v !== name) go({ scene: v }); } else if (k === 'q') { if (v !== quality) go({ q: v }); } else if (k === 'on') { lab.on = +v; if (W) W.on(+v); paint(); } else lab.set({ kind: v, wind: null }); }));
+  const fold = v => { $('#p').hidden = !v; $('#g').setAttribute('aria-expanded', v); }; $('#g').addEventListener('click', () => fold($('#p').hidden)); if (innerHeight < 500) fold(false); if (raw) $('#p').hidden = $('#g').hidden = true;
+  paint(); draw(0); window.READY = 1;
+  if (!shot) { let t = 0, last = performance.now(), n = 0, t0 = last, worst = 0; const loop = now => { requestAnimationFrame(loop); if (document.hidden) { last = t0 = now; n = 0; return; } const ms = now - last; last = now; t += Math.min(.05, ms / 1000); draw(t, ms); n++; worst = Math.max(worst, ms); if (Q.get('fps') === '1' && now - t0 > 1000) { const i = lab.info(); $('#f').textContent = (n * 1000 / (now - t0)).toFixed(0) + ' FPS · 가장 긴 장 ' + worst.toFixed(0) + 'ms · ' + (low ? 'LOW' : i.tier) + ' · 그리기 ' + i.calls + '회 · 삼각형 ' + Math.round(i.triangles / 1000).toLocaleString() + '천'; n = worst = 0; t0 = now; } }; requestAnimationFrame(loop); }
+} catch (e) { console.error(e); $('#e').textContent = '장면을 띄우지 못했습니다. 새로 고쳐 주세요.'; window.READY = 1; }
+</script></body></html>
