@@ -20,6 +20,7 @@ sys.dont_write_bytecode = True
 
 JUMP, SHAKE, SWAY = 4, .15, 2.5            # px · px · 라디안/초(초당 0.4번)
 FIELD_PAGE = 'exploration-map.html'      # 야전 모듈을 이 쪽에서 세워 잰다
+NEAR = .42                                 # 땅 위의 자리를 아는 지도: 두 병사 사이(병사 키의 비율)
 WIDE, DEEP = .40, .26                      # 몸통의 좌우 · 앞뒤(병사 키의 비율). 화면에서는 세로가 .62 로 눌린다
 MODULE, CORE = 'assets/usan-world/troops.js', 'assets/core-v3.js'
 DRAWN = ['assets/core-v3.js', 'assets/korea-fx/korea-units.js', 'assets/alexander-fx/alexander-fx.js', 'assets/mongol-fx/mongol-fx.js', 'assets/fx-modules/fx-field-battle.js']
@@ -51,7 +52,7 @@ def data_check(root):
 
 
 def judge(F):
-    """F: 장마다 [[부대, 번호, x, y, 키, 짙기, 방향, 말, 쓰러짐, 색]]. {jump, shake, foe, ally, men}"""
+    """F: 장마다 [[부대, 번호, x, y, 키, 짙기, 방향, 말, 쓰러짐, 색, (땅 위의 자리 셋)]]. {jump, shake, foe, ally, men}"""
     tr = collections.defaultdict(list)
     for k, fr in enumerate(F):
         for q in fr:
@@ -93,7 +94,7 @@ def judge(F):
     for i, q in enumerate(live):
         for t in live[i + 1:]:
             s = (q[4] + t[4]) / 2
-            if abs(q[2] - t[2]) / s < WIDE and abs(q[3] - t[3]) / s / .62 < DEEP:
+            if (math.dist(q[10:13], t[10:13]) < NEAR if len(q) > 12 and len(t) > 12 and abs(q[4] - t[4]) < .2 * s else abs(q[2] - t[2]) / s < WIDE and abs(q[3] - t[3]) / s / .62 < DEEP):
                 (foe if q[9] != t[9] else ally).update([(q[0], q[1]), (t[0], t[1])])
     return dict(jump=round(jump, 1), shake=shake, foe=len(foe), ally=len(ally), men=max([len(f) for f in F] or [0]))
 

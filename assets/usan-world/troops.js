@@ -97,8 +97,8 @@ function settle(P, bad, gx, gy, max) { var put = [], out = P.map(function () { r
   P.forEach(function (p, i) { if (out[i]) return; for (var R = gy * .5; R <= max; R += gy * .5) for (var n = 0; n < 24; n++) { var x = p[0] + Math.cos(n * TAU / 24) * R, y = p[1] + Math.sin(n * TAU / 24) * R; if (!bad(x, y) && free(x, y)) { out[i] = [x - p[0], y - p[1]]; put.push([x, y]); return; } } }); return out; }
 
 /* ═ 한 자리에 한 명 ═ 여러 부대가 한곳을 지나거나 모일 때 쓴다. 그 장에서 먼저 선 병사와 몸이 겹치는 만큼 뒤에 온 병사가 옅어진다(화면 좌표, z 키, 세로는 눌려 보이므로 .62)
-   장마다 var C = crowd() 를 새로 만들고, 병사마다 짙기에 C(x, y, z, 짙기) 를 곱한다 */
-function crowd() { var P = []; return function (x, y, z, a) { var f = 1, i; for (i = 0; i < P.length; i++) { var q = P[i], s = (z + q[2]) / 2, m = Math.max(Math.abs(x - q[0]) / (.64 * s), Math.abs(y - q[1]) / (.26 * s)); if (m < 1) f *= 1 - q[3] * (1 - ss(.64, 1, m)); } P.push([x, y, z, Math.min(1, (a == null ? 1 : a) * f * 1.4)]); return f; }; }
+   장마다 var C = crowd() 를 새로 만들고, 병사마다 짙기에 C(x, y, z, 짙기, 부대) 를 곱한다. 부대를 적으면 다른 부대하고만 견준다 */
+function crowd() { var P = []; return function (x, y, z, a, u) { var f = 1, i; for (i = 0; i < P.length; i++) { var q = P[i]; if (u != null && q[4] === u) continue; var s = (z + q[2]) / 2, m = Math.max(Math.abs(x - q[0]) / (.64 * s), Math.abs(y - q[1]) / (.26 * s)); if (m < 1) f *= 1 - q[3] * (1 - ss(.64, 1, m)); } P.push([x, y, z, Math.min(1, (a == null ? 1 : a) * f * 1.4), u]); return f; }; }
 
 /* ═ 검사용 ═ __TROOPS 가 배열이면 그리는 병사의 자리를 적는다 (scripts/usan_qa.py 의 M07) */
 function log(v) { if (root.__TROOPS) root.__TROOPS.push(v); }
