@@ -2,6 +2,7 @@
    · 앞은 +z, 위는 +y, 키(배는 길이)가 1 이다. 크기는 코어가 화면 픽셀로 정한다
    · 점마다 색(rgb)과 ext(진영 색을 입히는 몫, 흔들 팔다리의 부호, 축의 높이, 축의 z)를 가진다. 걸음과 노는 셰이더가 움직인다
    · KIND 의 값: px 화면 크기 · cols·rows 대열 · gap 앞뒤 간격 · lat 옆 간격(몸집의 몫) · at 'land'·'sea'·'air' · r 땅·바다를 살필 반지름 */
+import { KIND_NEXT, makeNext, loadBin } from './next/units-next.js?v=1';   // 다음 지도의 종류. 아래 16종은 그대로다
 export const KIND = {
   inf:     { px: 27, cols: 3, rows: 5, gap: .62, lat: .52, at: 'land', r: .30, step: .62 },
   gun:     { px: 27, cols: 3, rows: 5, gap: .68, lat: .56, at: 'land', r: .30, step: .62 },
@@ -18,7 +19,7 @@ export const KIND = {
   steam:   { px: 60, cols: 1, rows: 3, gap: 1.1, lat: 0, at: 'sea', r: .50, step: 1 },
   war:     { px: 64, cols: 2, rows: 2, gap: 1.1, lat: .46, at: 'sea', r: .50, step: 1 },
   sub:     { px: 52, cols: 1, rows: 2, gap: 1.3, lat: 0, at: 'sea', r: .48, step: 1 },
-  plane:   { px: 38, cols: 3, rows: 2, gap: 1.05, lat: 1.05, at: 'air', r: 0, step: 1 }
+  plane:   { px: 38, cols: 3, rows: 2, gap: 1.05, lat: 1.05, at: 'air', r: 0, step: 1 }, ...KIND_NEXT
 };
 
 const C = { skin: [.62, .43, .31], iron: [.44, .46, .48], dark: [.10, .09, .08], wood: [.30, .18, .10], pale: [.50, .34, .20], hide: [.27, .16, .09], bay: [.33, .19, .11], sand: [.58, .43, .27], sailc: [.80, .74, .62], steel: [.35, .39, .43], olive: [.25, .27, .18], cloth: [.55, .50, .42], gold: [.72, .55, .25], red: [.40, .12, .09] };
@@ -69,5 +70,6 @@ export function buildUnits(T) {
     sub(s) { s.hull([[-.52, .008, .05, .08], [-.30, .042, .01, .09], [.10, .046, 0, .095], [.38, .030, .01, .09], [.54, .004, .05, .08]], C.steel, { t: .22 }); s.box(.045, .075, .13, [0, .125, .02], C.steel, { t: .35 }).cyl(.004, .004, .10, [0, .20, .03], C.dark, { n: 4 }).box(.014, .020, .06, [0, .11, .18], C.dark); },
     plane(s) { const y = .2; s.cyl(.035, .060, .74, [0, y, 0], C.olive, { r: [-PI / 2, 0, 0], n: 8, t: .2 }).cyl(.045, .056, .08, [0, y, .38], C.dark, { r: [PI / 2, 0, 0], n: 8 }); s.box(1.02, .020, .18, [0, y - .01, .12], C.olive, { t: .35 }).box(.36, .016, .11, [0, y + .01, -.33], C.olive, { t: .35 }).box(.016, .15, .12, [0, y + .08, -.33], C.olive, { t: .6 }).ball(.05, [0, y + .055, .06], C.steel, { s: [.8, .8, 1.6] }); }
   };
-  return { get(kind) { if (!cache[kind]) { const s = shape(); MAKE[kind](s); cache[kind] = s.done(); } return cache[kind]; }, dispose() { Object.values(cache).forEach(g => g.dispose()); } };
+  Object.assign(MAKE, makeNext({ man, horse, C, PI }));
+  return { /* units.bin 에 담긴 종류는 지도를 열 때 미리 읽는다 */ async load(kinds) { Object.assign(cache, await loadBin(T, kinds.filter(k => !cache[k]))); }, get(kind) { if (!cache[kind]) { const s = shape(); MAKE[kind](s); cache[kind] = s.done(); } return cache[kind]; }, dispose() { Object.values(cache).forEach(g => g.dispose()); } };
 }
