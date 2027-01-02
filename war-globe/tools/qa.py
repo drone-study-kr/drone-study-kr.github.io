@@ -92,7 +92,7 @@ def run():
         pg = page(390, 844, '?op=normandy-1944', reduced_motion='reduce'); pg.evaluate("WG.day(1);WG.play()"); pg.wait_for_timeout(2600); v = pg.evaluate('WG.S.day'); ok('동작 줄이기: 하루씩 넘어감', v >= 2 and v == int(v), f'D+{v}'); pg.context.close()
         # 이어지는 작품의 주소가 그 장면으로 열리는가
         for h in pg_links(b): ok('이어지는 작품 ' + h[0], h[1], h[2])
-        c = b.new_context(viewport={'width': 390, 'height': 844}); c.route(lambda u: not u.startswith(HOST), lambda r: r.abort()); pg = c.new_page(); pg.goto(HOST + '/one-earth/?lang=ko'); pg.wait_for_function("document.documentElement.classList.contains('ready')", timeout=90000); pg.click('.usn-gear-b'); pg.wait_for_function("[...document.querySelectorAll('.oe-go')].some(b=>/USAN WAR GLOBE/.test(b.textContent)&&b.getClientRects().length&&(b.click(),1))", timeout=20000); pg.wait_for_url('**/war-globe/**', timeout=20000); ok('One Earth 박물관의 ⚙ 에서 들어옴', True); c.close(); b.close()
+        c = b.new_context(viewport={'width': 390, 'height': 844}); c.route(lambda u: not u.startswith(HOST), lambda r: r.abort()); pg = c.new_page(); pg.goto(HOST + '/one-earth/?lang=ko'); pg.wait_for_function("document.documentElement.classList.contains('ready')", timeout=90000); pg.click('.usn-gear-b'); pg.wait_for_timeout(600); pg.evaluate("(b=>{if(!b.getClientRects().length)throw 0;setTimeout(()=>b.click(),0)})([...document.querySelectorAll('.oe-go')].find(b=>/USAN WAR GLOBE/.test(b.textContent)))"); pg.wait_for_url('**/war-globe/**', timeout=20000); ok('One Earth 박물관의 ⚙ 에서 들어옴', True); c.close(); b.close()
 def pg_links(b):
     import json; L = json.load(open(os.path.join(ROOT, 'war-globe/data/hooks.json')))['links']; out = []
     for k, v in L.items():
