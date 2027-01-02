@@ -81,10 +81,12 @@ function fit(l, r, half) { var z = cl((l + r) / (2 * half), .66, 1), h = half * 
 function shore(d, w) { return 1 - ss(-w, -w * .12, d); }
 
 /* ═ 길 위의 정확한 거리 ═ 행렬이 표본에 맞춰 덜컥거리지 않게 한다. pos(i) 는 길 표본 i(0~n-1, 소수 가능)의 [화면 x, 화면 y, 그 밖의 값…], hx 는 선두의 표본 자리, far 는 잴 길이(px), sm 은 길의 꺾인 마디를 고르게 할 폭(px)
-   돌려주는 on(d) 는 선두에서 d px 뒤의 같은 값들. 지나온 길이 모자라면 null */
+   돌려주는 on(d) 는 선두에서 d px 뒤의 같은 값들. 지나온 길이 모자라면 null, on.len 은 잰 길이 */
 function trail(pos, hx, far, step, sm) { var P = [], ac = 0, pv = null, n = Math.ceil(hx / step), x = hx, i; for (;;) { var q = pos(x); if (pv) ac += Math.hypot(q[0] - pv[0], q[1] - pv[1]); P.push([ac, q]); pv = q; if (x <= 0 || ac > far) break; n--; x = Math.max(0, n * step); }
   function raw(d) { d = cl(d, 0, ac); i = 1; while (i < P.length - 1 && P[i][0] < d) i++; var A = P[i - 1], B = P[i], g = cl((d - A[0]) / ((B[0] - A[0]) || 1), 0, 1); return A[1].map(function (v, j) { return v + (B[1][j] - v) * g; }); }
-  return function (d) { if (P.length < 2 || d > ac) return null; if (!sm) return raw(d); var R = raw(d).map(function (v) { return v * 3; }); [-2, -1, 1, 2].forEach(function (k) { var w = 3 - Math.abs(k); raw(d + k * sm / 2).forEach(function (v, j) { R[j] += v * w; }); }); return R.map(function (v) { return v / 9; }); }; }
+  on.len = ac; return on; function on(d) { if (P.length < 2 || d > ac) return null; if (!sm) return raw(d); var R = raw(d).map(function (v) { return v * 3; }); [-2, -1, 1, 2].forEach(function (k) { var w = 3 - Math.abs(k); raw(d + k * sm / 2).forEach(function (v, j) { R[j] += v * w; }); }); return R.map(function (v) { return v / 9; }); } }
+/* 떠날 때와 멈출 때 뚝 끊기지 않게: 진행률 p 에서 길의 진행 f(p) 를 조금 늦게, 고르게 따라간다(w %). 화살표보다 앞서지 않는다 */
+function lag(f, p, w) { var s = 0, i; w = w || 2.4; for (i = 0; i < 9; i++) s += f(p - w * i / 8); return s / 9; }
 /* 표본 배열 T 를 소수 자리로 읽는다: f(T[i]) 는 숫자 배열 */
 function between(T, x, f) { x = cl(x, 0, T.length - 1); var i = Math.min(Math.floor(x), T.length - 2), g = x - i; if (T.length < 2) return f(T[0]); var A = f(T[i]), B = f(T[i + 1]); return A.map(function (v, j) { return Math.abs(B[j] - v) > 180 && j > 2 ? v : v + (B[j] - v) * g; }); }
 
@@ -101,6 +103,6 @@ function crowd() { var P = []; return function (x, y, z, a) { var f = 1, i; for 
 /* ═ 검사용 ═ __TROOPS 가 배열이면 그리는 병사의 자리를 적는다 (scripts/usan_qa.py 의 M07) */
 function log(v) { if (root.__TROOPS) root.__TROOPS.push(v); }
 
-var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, trail: trail, between: between, settle: settle, crowd: crowd, log: log };
+var API = { version: '1.0', SPACE: SPACE, HZ: HZ, AMP: AMP, SWAY: SWAY, hash: hash, ss: ss, mix: mix, turn: turn, near: near, heads: heads, unit: unit, shape: shape, slot: slot, push: push, lean: lean, pairs: pairs, front: front, gap: gap, box: box, cross: cross, stop: stop, side: side, flank: flank, veil: veil, inland: inland, reach: reach, road: road, at: at, fit: fit, shore: shore, trail: trail, between: between, lag: lag, settle: settle, crowd: crowd, log: log };
 root.USAN_TROOPS = API; if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : this);

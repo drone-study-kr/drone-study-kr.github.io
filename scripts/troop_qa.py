@@ -74,13 +74,19 @@ def judge(F):
                 s = sg(e)
         return n / max(.5, (len(v) - 2 * half) / 30) if n > 2 else 0      # 두 번까지는 다가섰다 멈추는 한 번의 움직임이다
     for (u, _), d in step.items():
-        ks = sorted(d)
+        runs, ks = [], []                                       # 이어서 보인 동안만 견준다: 옅어져 안 보인 사이의 이동은 튐이 아니다
+        for k in sorted(d):
+            if ks and k != ks[-1] + 1:
+                runs.append(ks)
+                ks = []
+            ks.append(k)
+        ks = max(runs + [ks], key=len)
         if len(ks) < 36:
             continue
         for i, k in enumerate(ks):
             near = [d[x] for x in ks[max(0, i - 4):i + 5]]
             jump = max(jump, math.hypot(d[k][0] - sum(x[0] for x in near) / len(near), d[k][1] - sum(x[1] for x in near) / len(near)))
-        shake += max(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]) for ax in (0, 1)) >= 1.2 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
+        shake += max(min(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]), turns([d[k][ax] for k in ks])) for ax in (0, 1)) >= 1.2 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
     foe, ally = set(), set()
     live = [q for q in (F[len(F) // 2] if F else []) if q[5] > .5 and not q[8]]
     for i, q in enumerate(live):
@@ -132,7 +138,7 @@ def moments(L, quick=False):
         elif cl is None:
             ps.add(round(s + (e - s) * .6, 1))
     out = []
-    for p in sorted(x for x in ps if x < 95):
+    for p in sorted(x for x in ps if x < 92):         # 그 뒤에는 다음 장면으로 넘어갈 수 있다
         if not out or p - out[-1] > (4 if quick else .6):
             out.append(p)
     return out

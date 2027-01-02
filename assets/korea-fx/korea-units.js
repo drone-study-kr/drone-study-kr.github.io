@@ -192,9 +192,15 @@ function axis(f, C, E) {
 }
 function foeAxis(o, A, E) { return axis(o === o._bt.c ? A : o, o._bt.c, E); }
 function besides(o, E, R) { if (R.sx != null) return R.sx; bouts(o); var x = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (!foe || foeAxis(o, A, E) !== 'x') return; var sd = o._sd || -A._sd, near = 1 - ss(.75, 1.6, Math.abs(R.G[1] - Q.G[1]) / (high(R, Q) + .1 * R.H)), half = T.L.length === 1 ? .5 : o === T.c ? 0 : 1; x += Math.max(0, wide(R, Q) - (R.G[0] - Q.G[0]) * sd) * half * near * sd * w; }); return R.sx = x; }
-function apart(o, E, R) {
-  var x = besides(o, E, R), y = 0, T = o._bt; others(o, E, R, function (A, Q, foe, w) { if (foe && foeAxis(o, A, E) === 'x') return; var sg = north(o, A), half = !foe || T.L.length === 1 ? .5 : o === T.c ? 0 : 1, dx = R.G[0] + x - Q.G[0] - besides(A, E, Q), side = 1 - ss(1.1, 1.4, Math.abs(dx) / (R.half + Q.half)); y += Math.max(0, high(R, Q) - (R.G[1] - Q.G[1]) * sg) * half * side * sg * w; }); return [x, y];
+/* 앞뒤로 나누어 서기: 화면에 있는 부대를 한꺼번에 놓고 겹치는 만큼 서로 밀어 여덟 번 고른다. 그 장의 자리만으로 셈하므로 되감아도 같다 */
+function stack(o, E) {
+  var K = o.all._ys; if (K && K.t === E.T && K.p === E.pct && K.w === E.W) return K; K = o.all._ys = { t: E.T, p: E.pct, w: E.W, y: {} }; var L = [], P = [], i, j, n;
+  o.all.forEach(function (A) { if (!A.path || (A.type !== 'army' && A.type !== 'charge')) return; var on = (A.startPct > 0 ? ss(A.startPct, A.startPct + 3, E.pct) : 1) * (A.untilPct == null ? 1 : 1 - ss(A.untilPct, A.untilPct + 3, E.pct)); if (on <= 0) return; var Q = rank(A, E); if (!Q.half || !Q.B.length || Q.kf > .5) return; L.push({ o: A, R: Q, x: Q.G[0] + besides(A, E, Q), y: Q.G[1], on: on * (1 - ss(.15, .5, Q.kf)) }); });
+  for (i = 0; i < L.length; i++) for (j = i + 1; j < L.length; j++) { var a = L[i], b = L[j], T = a.o._bt, foe = T && T === b.o._bt && (T.c === a.o || T.c === b.o); if (foe && foeAxis(a.o, b.o, E) === 'x') continue; var w = 1 - ss(1.1, 1.4, Math.abs(a.x - b.x) / (a.R.half + b.R.half)); if (w <= 0) continue; var m = foe && T.L.length > 1 ? (a.o === T.c ? .25 : .75) : .5; P.push([a, b, north(a.o, b.o), high(a.R, b.R), w, m]); }
+  for (n = 0; n < 8; n++) P.forEach(function (q) { var d = Math.max(0, q[3] - (q[0].y - q[1].y) * q[2]) * q[4]; q[0].y += d * q[5] * q[2] * q[1].on; q[1].y -= d * (1 - q[5]) * q[2] * q[0].on; });
+  L.forEach(function (q) { K.y[q.o.i] = q.y - q.R.G[1]; }); return K;
 }
+function apart(o, E, R) { bouts(o); return [besides(o, E, R), o.all ? stack(o, E).y[o.i] || 0 : 0]; }
 function army(c, o, E) {
   var R = rank(o, E), B = R.B, H = R.H, G = R.G, f = R.f, cav = R.cav, run = R.run, kf = R.kf, dir = R.dir, per = R.per, gx2 = R.gx, L = o._lk || (o._lk = looks(o)), sunk = R.sunk, i; if (!B.length || sunk <= .02) return;
   if (G[0] < -160 || G[1] < -160 || G[0] > E.W + 160 || G[1] > E.H + 160) return;
