@@ -95,7 +95,7 @@ def main():
                     d = g.evaluate('i => { const b = NAVAL.DATA[i]; return [b.name[0], b.yr[0]]; }', i)
                     g.evaluate('async i => { await NAVAL.go(i, 0); __n = {}; }', i)
                     # 가장 오래 쏘는 단계로 옮겨 잰다
-                    g.evaluate('''() => { let t = 0, d = 0; for (const p of NAVAL.M.P) { const k = (p.fire || p.p?.fire || []).length; if (k && p.d > d) { d = p.d; t = p.s + p.d * .2; } } NAVAL.seek(t); NAVAL.play(); }''')
+                    g.evaluate('''() => { let t = 0, d = 0; for (const p of NAVAL.M.P) { const f = p.fire || p.p?.fire || [], k = f.length && p.d + (f.some(x => /cannon|shell/.test(x[2])) ? 1000 : 0); if (k > d) { d = k; t = p.s + p.d * .2; } } NAVAL.seek(t); NAVAL.play(); }''')
                     g.wait_for_timeout(1500)
                     g.evaluate('() => { __pcm = []; __rec = true; }'); g.wait_for_timeout(int(a.sec * 1000)); g.evaluate('() => { __rec = false; }')
                     raw, sr = base64.b64decode(g.evaluate('__take()')), g.evaluate('__sr')
@@ -103,10 +103,11 @@ def main():
                     s, c = g.evaluate('USAN_AUDIO.state()'), g.evaluate('__n')
                     import numpy as np
                     f = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ar', str(sr), '-ac', '2', '-i', '-', '-af', 'highpass=f=400,highpass=f=400', '-ac', '1', '-f', 'f32le', '-'], input=raw, capture_output=True).stdout, np.float32)
-                    w = sr // 10; e = [20 * np.log10(np.sqrt((f[k:k + w] ** 2).mean()) + 1e-9) for k in range(0, len(f) - w, w)]
+                    z = sr // 10; e = [20 * np.log10(np.sqrt((f[k:k + z] ** 2).mean()) + 1e-9) for k in range(0, len(f) - z, z)]
                     pop = max(e) - float(np.median(e))
                     steel = d[1] >= 1900
-                    good = not g.errs and L > -50 and pk <= -17.9 and ('sea_wooden_hull' in s['playing']) != steel
+                    guns = g.evaluate("NAVAL.M.P.some(p => (p.fire || p.p?.fire || []).some(x => /cannon|shell/.test(x[2])))")
+                    good = bool(c.get('ww2_distant_artillery')) == guns and not g.errs and L > -50 and pk <= -17.9 and ('sea_wooden_hull' in s['playing']) != steel
                     ok('%s (%d)' % tuple(d), good, '%.1f LUFS, 최고 %.1f dBFS, 폰 %.1f LUFS(튀는 폭 %.0f dB) · 포격 %d번 · %s' % (L, pk, P, pop, c.get('ww2_distant_artillery', 0), ', '.join(x for x in s['playing'])))
                 # 설명 창을 열면 낮아지고, 닫으면 돌아온다
                 g.evaluate('NAVAL.openT(0)'); g.wait_for_timeout(700); lo = g.evaluate('USAN_AUDIO.state().duckDb')
