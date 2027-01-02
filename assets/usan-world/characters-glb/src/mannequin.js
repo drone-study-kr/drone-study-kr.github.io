@@ -94,4 +94,4 @@ export function makeWeapon(T, kind) {
   const g = m.geometry(); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight'); const o = new T.Mesh(g, new T.MeshStandardMaterial({ vertexColors: true, roughness: .5, metalness: .3, side: T.DoubleSide })); o.name = 'weapon-' + kind; return o;
 }
 /* 동작마다 손에 드는 것 */
-export function weaponFor(slot, arm) { if (!arm || arm === 'none') return null; if (slot === 'spear_thrust') return arm === 'rifle' ? 'rifle' : 'spear'; if (slot === 'sword_slash' || slot === 'cavalry_gallop_slash') return 'sword'; return arm; }
+export function weaponFor(slot, arm) { if (!arm || arm === 'none') return null; slot = slot.replace(/^ride:/, ''); if (slot === 'spear_thrust') return arm === 'rifle' ? 'rifle' : 'spear'; if (slot === 'sword_slash' || slot === 'cavalry_gallop_slash') return 'sword'; return arm; }

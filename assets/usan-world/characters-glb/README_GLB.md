@@ -96,7 +96,7 @@ npx @gltf-transform/cli optimize 원본.glb ancient-infantry.glb --compress mesh
 
 ```js
 import * as THREE from '/assets/usan-world/vendor/three-r188/three.js';
-import { createCharacters, SilhouetteCamera, silhouetteLight } from '/assets/usan-world/characters-glb/index.js?v=1';
+import { createCharacters, SilhouetteCamera, silhouetteLight } from '/assets/usan-world/characters-glb/index.js?v=2';
 
 const chars = createCharacters(THREE, renderer);          // tier 를 비우면 기기에 맞춘다
 
@@ -110,11 +110,35 @@ man.root.position.z += man.update(dt);                     // 돌려받은 만�
 const crowd = await chars.crowd('steppe-cavalry', 300, { speed: 9 }); scene.add(crowd.group);
 crowd.update(dt, camera, innerHeight); crowd.pace(frameMs); // 느리면 근경 수부터 줄인다
 crowd.play(crowd.units[0], 'hit_recoil');
+crowd.playAll('sword_slash', { spread: 1 });                 // 1초 안에서 저마다 다른 때에
 ```
 
 - `three.js`는 부르는 쪽이 넘긴다. r188에서만 확인했다. `WebGLRenderer` 전용이다.
 - 땅 높낮이는 `ground: (x, z) => 높이`, 방향 바꾸기는 `unit.steer = (u, dt) => { u.yaw += … }`.
 - 파일을 고치면 `index.js`를 부르는 주소의 `?v=`를 올린다.
+
+### 경사와 움직이는 발판
+
+```js
+const crowd = await chars.crowd('modern-infantry', 90, { ground: (x, z) => 땅높이 });
+const deck = crowd.addPlatform(new Platform(THREE, 배, { deck: (x, z) => 갑판높이 }));   // 배 좌표. 밖이면 null
+crowd.board(unit, deck, 0, 2.6);                 // 배 좌표로 태운다
+배.position.z += 1; deck.update(dt); crowd.update(dt, camera, innerHeight);   // 배를 먼저 옮긴다
+```
+
+- 탄 사람은 배 좌표로 걷는다. 갑판 끝을 넘거나 땅이 갑판보다 높아지는 선에서 세계 좌표로 갈아타며, 그 장의 자리·방향·빠르기를 그대로 이어받는다.
+- 가까운 사람은 다리를 다시 굽혀 발을 땅에 붙이고(Foot IK), 원경은 셰이더에서 발밑만 기울기에 맞춘다. 말은 몸통째 기운다.
+- 상륙 장면을 통째로 쓰려면 `src/landing.js`의 `craft`, `storm`. 혼자 선 인물은 `man.plant((x, z) => 땅높이, dt)`.
+- `deck`과 `ground`는 그리는 모형과 같은 식에서 값을 내야 발이 뜨지 않는다.
+
+### 말과 기수
+
+말은 빠르기만 보고 서기·걷기·질주를 고르고, 기수는 `안장 층(골반·다리) + 동작 층(허리 위)`으로 따로 움직인다. 그래서 멈춘 말 위에서도 찌르고 맞을 수 있다.
+
+```js
+const crowd = await chars.crowd('steppe-cavalry', 120, { mounted: true, slot: 'ride', speed: 0 });
+crowd.units.forEach((u) => { u.speed = 9; });  crowd.playAll('spear_thrust', { spread: .8 });
+```
 
 ### 기존 절차적 인물로 fallback 하기
 
@@ -138,7 +162,28 @@ crowd.play(crowd.units[0], 'hit_recoil');
 
 `SilhouetteCamera`는 사람 키가 화면 높이의 36%를 넘게 다가가지 못하고, 6.5m보다 가까워지지 않는다. `silhouetteLight`는 무리 뒤에서 비추는 해다.
 
-## 6. 짜임
+## 6. 검사
+
+```
+python3 -m http.server 8123 &
+python3 assets/usan-world/characters-glb/tools/verify.py
+```
+
+| 보는 것 | 기준 | 2027-01-02 잰 값 |
+|---|---|---|
+| 경사 20°까지 디딘 발과 땅 | 10mm 이하 | 2.6mm (Foot IK를 끄면 124mm) |
+| 상륙정 좌표 인계 | 1mm 이하 | 0mm |
+| 내리는 순간 한 장 사이 빠르기 변화 | 20mm 이하 | 9.4mm, 30cm 턱에서 16.3mm |
+| 안장과 골반의 간격 | 5mm 이하 | 0mm |
+| 같은 위상으로 움직이는 몫(300명) | 25% 이하 | 10% |
+| T-pose 노출 | 0장 | 0장 |
+| 저장소 물리 검사 G01~G15 | 차단·경고 0 | 0 (그림자·재질 등 재지 않은 것은 미검사) |
+
+일부러 기수를 6cm 띄운 예, 모두 발을 맞춘 예, T-pose로 되돌린 예를 함께 돌려 검출기가 살아 있는지도 본다. 화면 속도는 재지 않는다.
+
+T-pose는 세 단계로 막는다: 바인드 자세뿐인 동작은 버리고, 한쪽 동작에만 있는 뼈는 모든 동작에 채우며, 쓸 동작이 없는 파일은 절차적 모델로 바꾼다.
+
+## 7. 짜임
 
 | 파일 | 하는 일 |
 |---|---|
@@ -146,7 +191,10 @@ crowd.play(crowd.units[0], 'hit_recoil');
 | `src/rig.js` · `src/motions.js` | 뼈 이름 알아보기와 동작 옮기기, 절차적 동작 8종 |
 | `src/mannequin.js` · `src/hold.js` | 기본 사람과 말, 무기, 긴 무기 방향 |
 | `src/actor.js` | `AnimationMixer`, 전환, 보폭 맞추기 |
-| `src/far.js` · `src/crowd.js` | 원경 굽기, 거리 단계 |
+| `src/horse.js` | 말의 시계(기수와 따로) |
+| `src/foot.js` · `src/platform.js` · `src/landing.js` | Foot IK, 움직이는 발판, 상륙정 장면 |
+| `src/far.js` · `src/crowd.js` | 원경 굽기, 거리 단계, 몸 옮기기, 위상 분산 |
+| `src/qa.js` · `tools/scene-qa.js` | 안장 간격·T-pose·위상 재기, 저장소 G 검사 자료 |
 | `src/camera.js` | 중·원거리 카메라, 역광 |
 | `tools/check-glb.mjs` · `tools/verify.py` | 커밋 전 점검, 움직임 측정 |
 | `tools/build-vendor.mjs` · `tools/build-sample.mjs` | 해제기와 표본 다시 만들기 |

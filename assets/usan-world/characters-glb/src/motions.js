@@ -84,6 +84,8 @@ const LAND = keys([
   [.84, { hp: [0, .86, .03], hr: [.22, 0, 0], sp: [.14, 0, 0], ch: [.10, 0, 0], hd: [-.22, 0, 0], hL: [.30, 1.0, .12], eL: [.35, 0, -1], hR: [-.31, 1.06, .20], bR: [-.03, .94, .34] }],
   [1, { ...stand(), fL: [.15, .085, .24], fR: [-.15, .085, -.06], hp: [0, .925, .06] }]]);
 
+/* 안장에 앉아 기다리는 상체. 8칸에는 들지 않고, 기마 중 동작 사이를 잇는다 */
+const SIT = { dur: 4, mounted: true, at(u) { const p = ride(), a = sin(TAU * u), b = sin(2 * TAU * u); p.sp = [.05 + .012 * b, .03 * a, 0]; p.ch = [.05 - .014 * b, .03 * a, 0]; p.hd = [-.06, .16 * sin(TAU * u + 1), 0]; p.hR = [-.33, 1.16 + .006 * b, .24]; p.eR = [-.7, -.5, -.6]; p.bR = [-.08, .90, .42]; return p; } };
 const MOVES = {
   idle: { dur: 4, at(u) { const p = stand(), a = sin(TAU * u), b = sin(2 * TAU * u + .6); p.hp = [.018 * a, .932 - .005 * Math.abs(a), 0]; p.hr = [0, .04 * a, .03 * a]; p.sp = [.03, 0, -.03 * a]; p.ch = [.03 - .018 * b, 0, -.01 * a]; p.hd = [-.04 + .01 * b, .14 * sin(TAU * u + 1), 0]; p.hL = [.285, .935 + .006 * b, .05]; return p; } },
   walk: { dur: 1.0, speed: 1.25, at: (u) => gait(u, WALK) },
@@ -92,7 +94,7 @@ const MOVES = {
   spear_thrust: { dur: 1.25, at: SPEAR },
   sword_slash: { dur: 1.05, at: SLASH },
   hit_recoil: { dur: 1.0, at: HIT },
-  cavalry_gallop_slash: { dur: 2.0, speed: 9, mounted: true, at(u) { const p = SABRE(u), a = 4 * TAU * u; p.hp = [0, .935 + .028 * sin(a + .5), 0]; p.sp = p.sp.slice(); p.sp[0] += .05 * sin(a + 1.6); p.hd = p.hd.slice(); p.hd[0] -= .03 * sin(a + 1.6); return p; } }
+  cavalry_gallop_slash: { dur: 2.0, speed: 9, mounted: true, at: SABRE }
 };
 
 /* 자세 → 관절마다 세계 회전. 팔다리는 두 마디 IK */
@@ -116,5 +118,5 @@ export function makeMotions(T) {
     }
     return { q, hips: pos.hips, pos };
   }
-  const out = {}; for (const k of SLOTS) { const m = MOVES[k]; out[k] = { ...m, at: (u) => solve(m.at(u)) }; } return out;
+  const out = {}; for (const k of SLOTS) { const m = MOVES[k]; out[k] = { ...m, at: (u) => solve(m.at(u)) }; } out.ride = { ...SIT, at: (u) => solve(SIT.at(u)) }; return out;
 }
