@@ -1,0 +1,20 @@
+{
+ "_": "공중전 3점(사람의 요청, 2027-01-02). 사람이 처음 적은 글이라 공개 전에 사실과 번역을 확인받는다. 글의 차례는 ko, en, ja, zh-TW, zh-CN",
+ "items": [
+  {"id": "red-baron", "lat": 49.9321, "lon": 2.5377, "country": "FR", "year": 1918, "certainty": "exact", "source": "https://en.wikipedia.org/wiki/Manfred_von_Richthofen",
+   "t": ["붉은 남작 리히트호펜 — 마지막 비행", "The Red Baron — Richthofen's Last Flight", "レッド・バロン、リヒトホーフェン — 最後の飛行", "紅男爵里希特霍芬 — 最後一次飛行", "红男爵里希特霍芬 — 最后一次飞行"],
+   "p": ["프랑스 보쉬르솜 북쪽 들판", "a field north of Vaux-sur-Somme, France", "フランス、ヴォー＝シュル＝ソンム北方の野原", "法國索姆河畔沃以北的田野", "法国索姆河畔沃以北的田野"],
+   "y": ["1918년 4월 21일", "April 21, 1918", "1918年4月21日", "1918年4月21日", "1918年4月21日"],
+   "d": ["적기 80대를 떨어뜨린 것으로 기록된 독일 조종사 리히트호펜이 영국군 전투기를 쫓다가 총에 맞아 이 들판에 내려앉고 숨졌다. 누가 쏘았는지를 두고는 아직 의견이 갈린다.", "Manfred von Richthofen, the German pilot credited with 80 victories, was shot while chasing a British fighter. He came down in this field and died. Who fired the shot is still debated.", "撃墜80機と記録されるドイツの操縦士リヒトホーフェンは、イギリス軍の戦闘機を追ううちに撃たれ、この野原に降りて息を引き取った。誰が撃ったのかは今も意見が分かれる。", "德國飛行員里希特霍芬的紀錄為擊落80架敵機。他在追擊一架英軍戰鬥機時中彈，迫降於這片田野後身亡。究竟是誰擊中他，至今仍有爭議。", "德国飞行员里希特霍芬的记录为击落80架敌机。他在追击一架英军战斗机时中弹，迫降在这片田野后身亡。究竟是谁击中了他，至今仍有争议。"]},
+  {"id": "mig-alley", "lat": 39.9, "lon": 124.9, "country": "KP", "year": 1950, "certainty": "approx", "source": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/196389/soviet-pilots-over-mig-alley",
+   "t": ["미그 회랑 — 제트 전투기의 공중전", "MiG Alley — Jet Against Jet", "ミグ回廊 — ジェット戦闘機の空中戦", "米格走廊 — 噴射戰鬥機的空戰", "米格走廊 — 喷气式战斗机的空战"],
+   "p": ["압록강과 청천강 사이의 하늘", "the sky between the Yalu and Chongchon rivers", "鴨緑江と清川江の間の空", "鴨綠江與清川江之間的天空", "鸭绿江与清川江之间的天空"],
+   "y": ["1950년 11월 ~ 1953년 7월", "November 1950 – July 1953", "1950年11月〜1953年7月", "1950年11月至1953年7月", "1950年11月至1953年7月"],
+   "d": ["한국전쟁 때 유엔군 조종사들이 한반도 북서쪽 하늘에 붙인 이름이다. 1950년 11월 제트 전투기끼리 처음 맞붙었고, 그 뒤 휴전까지 주로 미그-15와 F-86 세이버가 싸웠다.", "UN pilots gave this name to the sky over northwestern Korea during the Korean War. Jet fighters first fought each other here in November 1950. Until the armistice, most battles were between the MiG-15 and the F-86 Sabre.", "朝鮮戦争のとき、国連軍の操縦士たちが朝鮮半島北西部の空につけた名前。1950年11月にジェット戦闘機どうしが初めて戦い、その後は休戦まで主にMiG-15とF-86セイバーが戦った。", "韓戰期間，聯合國軍飛行員為朝鮮半島西北部的空域取了這個名字。1950年11月，噴射戰鬥機首次在此交戰，此後直到停戰，主要由米格-15與F-86軍刀機交鋒。", "朝鲜战争期间，联合国军飞行员给朝鲜半岛西北部的空域起了这个名字。1950年11月，喷气式战斗机首次在此交战，此后直到停战，主要由米格-15与F-86佩刀式战斗机交锋。"]},
+  {"id": "six-day-war", "lat": 30.4072, "lon": 33.1542, "country": "EG", "year": 1967, "certainty": "exact", "source": "https://en.wikipedia.org/wiki/Operation_Focus",
+   "t": ["6일 전쟁 — 이스라엘 공군의 비행장 기습", "Six-Day War — Israel's Strike on the Airfields", "第三次中東戦争（六日戦争） — イスラエル空軍の飛行場奇襲", "六日戰爭 — 以色列空軍突襲機場", "六日战争 — 以色列空军突袭机场"],
+   "p": ["이집트 시나이반도, 비르 기프가파 비행장", "Bir Gifgafa airfield, Sinai, Egypt", "エジプト・シナイ半島、ビール・ギフガーファ飛行場", "埃及西奈半島，比爾吉夫加法機場", "埃及西奈半岛，比尔吉夫加法机场"],
+   "y": ["1967년 6월 5일", "June 5, 1967", "1967年6月5日", "1967年6月5日", "1967年6月5日"],
+   "d": ["이스라엘 공군이 아침에 이집트 비행장들을 한꺼번에 기습했다. 이곳은 가장 먼저 이륙한 편대의 목표였다. 공격은 요르단과 시리아로 이어졌고, 그날 항공기 약 450대가 대부분 땅에 선 채 파괴됐다.", "In the morning, the Israeli Air Force struck Egyptian airfields all at once. This one was the target of the first formation to take off. The attacks spread to Jordan and Syria, and about 450 aircraft were destroyed that day, most of them on the ground.", "朝、イスラエル空軍がエジプトの飛行場を一斉に奇襲した。ここは最初に離陸した編隊の目標だった。攻撃はヨルダンとシリアにも及び、この日に約450機が、その大半は地上で破壊された。", "以色列空軍於清晨同時突襲埃及多座機場，這裡是最先起飛的編隊的目標。攻擊隨後擴及約旦與敘利亞，當天約450架飛機被毀，大多還停在地面上。", "以色列空军在清晨同时突袭埃及多座机场，这里是最先起飞的编队的目标。攻击随后扩大到约旦和叙利亚，当天约450架飞机被毁，大多还停在地面上。"]}
+ ]
+}

@@ -49,7 +49,7 @@
   var NICK = { 'ev-ts8b': ['노르망디', 'Normandy', 'ノルマンディー', '諾曼第', '诺曼底'], 'ev-ts7b': ['스탈린그라드', 'Stalingrad', 'スターリングラード', '史達林格勒', '斯大林格勒'], 'ev-ts2c': ['됭케르크', 'Dunkirk', 'ダンケルク', '敦克爾克', '敦刻尔克'], 'ev-ts3d': ['영국 본토 항공전', 'Battle of Britain', 'バトル・オブ・ブリテン', '不列顛空戰', '不列颠空战'], 'ev-ts5a': ['진주만', 'Pearl Harbor', '真珠湾', '珍珠港', '珍珠港'] };
   var SPECIAL = { XZ: ['바다', 'At sea', '海', '海域', '海域'], XJ: ['예루살렘', 'Jerusalem', 'エルサレム', '耶路撒冷', '耶路撒冷'] }, ORDER = ['colosseum', 'giza', 'geunjeong', 'moby-dick', 'angkor', 'machu', 'taihe', 'notredame', 'nautilus', 'petra', 'parthenon', 'greatwall'];
 
-  var items = [], by = {}, LAND = {}, text = {}, V = '?v=4';
+  var items = [], by = {}, LAND = {}, text = {}, V = '?v=5';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }

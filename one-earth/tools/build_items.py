@@ -5,7 +5,7 @@
   유적/건축  assets/monuments/data/*.json(글은 assets/heritage/heritage.json) · 세계 10대 건축물 · 사라진 고대 도시 · 내 연표의 유적
   그림/미술  one-earth/data/art.json(사람의 확인이 필요한 새 글) · 100대 발명의 동굴 벽화
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
-  전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
+  전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전 · one-earth/data/air.json(공중전 3점, 사람의 확인이 필요한 새 글)
              갈래(subCategory 육상전·해전·공중전), 3D 장면(d3), 대표 전투(star)는 이 파일의 '전투의 갈래'에 적는다
   과학       100대 발명 · 전기의 밤 · 훈민정음
   탐험       내 연표의 항해 · 인류 최초의 대양 횡단 · 인류 대이동 · 등반의 역사
@@ -100,6 +100,9 @@ for i, e in EV['ev'].items():
 for i in ('k01', 'k02', 'k03', 'k04', 'k05', 'k06', 'k07', 'he2c', 'k30', 'k36', 'k47', 'k69', 'k96', 'vs6a', 'vs4b'): ev(i, 'heritage')
 ev('k83', 'science')
 
+# 공중전: 내 연표에 없는 것 셋. 글은 one-earth/data/air.json(사람의 확인이 필요한 새 글)
+for a in rd('one-earth/data/air.json')['items']: add('air-' + a['id'], 'battle', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'], new=1)
+
 # ───── 해전, 발명, 전기, 대양 횡단, 인류 대이동, 등반 ─────
 NB = book(NAV); NL = [('salamis', 23.56, 37.95, -480), ('actium', 20.7, 38.93, -31), ('chibi', 113.6, 29.9, 208), ('lepanto', 21.1, 38.25, 1571), ('armada', 1.95, 51.05, 1588), ('hansando', 128.47, 34.79, 1592), ('myeongnyang', 126.31, 34.57, 1597), ('trafalgar', -6.2, 36.25, 1805), ('tsushima', 129.9, 34.35, 1905), ('jutland', 5.9, 56.9, 1916), ('midway', -178.5, 30.5, 1942), ('leyte', 125.3, 10.9, 1944)]
 for n, (i, lon, lat, y) in enumerate(NL, 1): t, yy, d = NB[i]; w = next(q for q in rd('assets/wordbook/%s.json' % NAV)['items'] if q['id'] == i); add('naval-' + i, 'battle', lon, lat, y, 'usn:%s#%d' % (NAV, n), 'inferred' if i == 'chibi' else 'approx', t, yy, place(NAV, i), [cut(next(x[1] for x in l['d'] if isinstance(x, list) and re.match(r'1\. ', x[0]))) for l in w['l']], h='museum/%s.html?scene=%d' % (NAV, n))
@@ -127,7 +130,7 @@ for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature',
 # ───── 전투의 갈래 ───── subCategory: land 육상전 · sea 해전 · air 공중전. 모든 전투가 셋 가운데 꼭 하나다
 # 기준은 그 글이 다루는 싸움이 벌어진 곳이다. 배로 건너가 뭍에서 싸운 상륙전과 섬·항구의 공성전은 육상전, 물 위의 싸움과 해상 봉쇄·군함은 해전, 하늘에서 벌인 싸움과 폭격은 공중전
 SEAS = {'naval-' + q[0] for q in NL} | {'ev-k40', 'ev-he8b', 'ev-k76', 'ev-hc2e', 'ev-os3d', 'ev-os5b', 'ev-ts5d', 'ev-ts6b', 'her-u-boat', 'her-carrier'}   # 백강 · 기벌포(676) · 진포 · 노량 · 다르다넬스 봉쇄 · 북해 봉쇄 · 쿠안탄 · 산호해 · U보트 · 항공모함
-AIRS = {'ev-ts3a', 'ev-ts3b', 'ev-ts3c', 'ev-ts3d', 'ev-ts5a', 'ev-ts6a', 'ev-ts10b'}   # 영국 본토 항공전 넷 · 진주만 · 둘리틀 공습 · 원자폭탄 투하
+AIRS = {'ev-ts3a', 'ev-ts3b', 'ev-ts3c', 'ev-ts3d', 'ev-ts5a', 'ev-ts6a', 'ev-ts10b', 'air-red-baron', 'air-mig-alley', 'air-six-day-war'}   # 영국 본토 항공전 넷 · 진주만 · 둘리틀 공습 · 원자폭탄 투하 · 붉은 남작 · 미그 회랑 · 6일 전쟁
 # 전투가 나오는 3D 장면(d3). 영상은 '몇 장면의 몇째 사건'으로 적고 시작하는 초는 영상의 시각표에서 셈한다(다섯 언어가 같다). 시각표를 고치면 이 파일을 다시 돌린다
 # 영상의 사건과 연도(4년 안. 항공모함은 취역한 해로 적혀 있다)와 자리(150km 안, 넷째 값이 있으면 그 안)가 맞지 않으면 멈춘다
 def film3(f):
@@ -145,7 +148,8 @@ D3 = {
  'ww1-3d': {'os1a': (1, 2), 'os2a': (3, 1), 'os2b': (3, 3), 'os2c': (3, 2), 'os2d': (3, 5, 300), 'os3a': (5, 3), 'os3c': (6, 3), 'os4a': (7, 1), 'os4b': (7, 3), 'her-mark1-tank': (7, 4), 'os4c': (6, 4, 160), 'her-u-boat': (8, 2, 1700), 'os7b': (10, 1), 'os7c': (10, 2)},   # U보트는 같은 일(1917년 무제한 잠수함전)을 대서양에서 보여 준다
  'korea-3d': {'k19': (2, 1), 'he1a': (2, 2), 'k25': (2, 3), 'he2b': (2, 4), 'he3b': (2, 6), 'he4a': (3, 1), 'he5a': (3, 2), 'he6a': (3, 3), 'he6b': (3, 3), 'he6c': (3, 3), 'he7a': (3, 4), 'he8b': (3, 5), 'k46': (4, 2), 'hn2c': (4, 6), 'hn4a': (5, 2), 'hn6d': (5, 4), 'k72': (5, 5), 'k73': (6, 1), 'k76': (6, 2), 'hc2a': (7, 1), 'k89': (7, 3), 'hc2c': (7, 4), 'hc2e': (7, 6), 'hc3b': (8, 1), 'k105': (8, 4), 'hc5d': (9, 5), 'hc7a': (10, 3), 'hc7b': (10, 4), 'hc7c': (10, 5), 'hc7d': (10, 6, 210), 'hc7e': (10, 7), 'hc8a': (10, 8)},
  'crusades-3d': {'cs1e': (1, 6), 'cs2b': (2, 2), 'cs2c': (2, 3), 'cs2d': (2, 4), 'cs2e': (2, 5), 'cs2f': (3, 2), 'cs2g': (3, 3), 'cs3b': (4, 1), 'cs3c': (4, 4), 'cs3e': (5, 4), 'cs4b': (6, 1), 'her-trebuchet': (6, 3), 'cs4c': (6, 5), 'cs5b': (7, 2), 'cs5c': (7, 3), 'cs6a': (8, 1), 'cs6c': (9, 2), 'cs6d': (9, 6), 'cs6e': (9, 7), 'cs7a': (10, 3)},
- 'roman-empire-3d': {'rs1b': (1, 2, 180), 'rs1c': (1, 3), 'rs1d': (1, 4), 'rs2a': (1, 6), 'rs2b': (2, 2), 'rs2c': (2, 3), 'rs2d': (2, 4), 'rs2e': (2, 5), 'rs3a': (3, 1), 'rs3b': (3, 2), 'rs3c': (3, 3), 'rs3d': (3, 4), 'rs4d': (4, 4), 'rs5d': (5, 4), 'rs6b': (6, 2), 'rs6c': (6, 3), 'rs6d': (6, 4), 'rs7a': (7, 1), 'rs8b': (8, 2), 'rs9a': (9, 1), 'rs9b': (9, 2), 'rs9c': (9, 3), 'rs9d': (9, 4), 'rs9e': (9, 5)}}   # 베이(rs1b)는 내 연표의 좌표(42.9, 10.7)가 영상의 자리(42.02, 12.40)와 170km 다르다. 좌표는 사람의 승인을 받아 고친다
+ 'roman-empire-3d': {'rs1b': (1, 2), 'rs1c': (1, 3), 'rs1d': (1, 4), 'rs2a': (1, 6), 'rs2b': (2, 2), 'rs2c': (2, 3), 'rs2d': (2, 4), 'rs2e': (2, 5), 'rs3a': (3, 1), 'rs3b': (3, 2), 'rs3c': (3, 3), 'rs3d': (3, 4), 'rs4d': (4, 4), 'rs5d': (5, 4), 'rs6b': (6, 2), 'rs6c': (6, 3), 'rs6d': (6, 4), 'rs7a': (7, 1), 'rs8b': (8, 2), 'rs9a': (9, 1), 'rs9b': (9, 2), 'rs9c': (9, 3), 'rs9d': (9, 4), 'rs9e': (9, 5)}}
+PIN3 = {'ev-rs1b'}   # 자리를 3D 영상의 핀에서 읽는 것. 베이는 내 연표(로마 제국 지도의 핀)에 42.9, 10.7 로 적혀 실제 자리 42.02, 12.40 과 170km 달라 사람의 승인으로 바로잡았다(2027-01-02)
 WAR = {(2, 3), (6, 4), (7, 2), (9, 1)}   # 2차 세계대전 3D 에서 War Engine 무대가 서는 사건(덩케르크 · 미드웨이 · 스탈린그라드 · 노르망디). 울트라에서만 나오므로 그렇게 연다
 SAME = {'naval-' + q[0] for q in NL} | {'ev-as4a', 'ev-as6b', 'ev-as7a', 'ev-xs1a'}   # 여는 작품(h)의 그 장면이 곧 3D 무대인 것: 12대 해전, 티레 · 가우가멜라 · 페르세폴리스, 1453년 공성전
 # 대표 전투(star). 이 차례로 늘어선다. 모두 3D 장면이 있어야 한다
@@ -156,7 +160,9 @@ for i in SAME: BAT[i]['d3'] = BAT[i]['h']
 for f, M in D3.items():
     bt = beats(f)
     for i, v in M.items():
-        it = BAT[i if i[:4] == 'her-' else 'ev-' + i]; s, b = bt[v[:2]]; (lon, lat), y = b['pin'], math.radians(it['lat']); km = 111.2 * math.hypot((lon - it['lon']) * math.cos(y), lat - it['lat'])
+        it = BAT[i if i[:4] == 'her-' else 'ev-' + i]; s, b = bt[v[:2]]; (lon, lat) = b['pin']
+        if it['id'] in PIN3: it.update(lat=round(lat, 4), lon=round(lon, 4), country=country(lon, lat))
+        y = math.radians(it['lat']); km = 111.2 * math.hypot((lon - it['lon']) * math.cos(y), lat - it['lat'])
         assert 'd3' not in it and abs(b['year'] - it['year']) <= 4 and km <= (v[2] if len(v) > 2 else 150), (f, i, v, b['year'], it['year'], round(km)); it['d3'] = '%s.html?t=%.1f' % (f, math.ceil(s * 10 + .5) / 10) + ('&gfx=ultra' if f == 'ww2-3d' and v[:2] in WAR else '')
 for n, i in enumerate(STAR, 1): assert BAT[i].get('d3'), i; BAT[i]['star'] = n
 
