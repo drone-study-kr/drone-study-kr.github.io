@@ -113,20 +113,20 @@ def svg(kind):
     w = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="960" height="720">']
     if kind == 'tablet':
         w += ['<defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9b084"/><stop offset=".55" stop-color="#b98a5b"/><stop offset="1" stop-color="#8a603b"/></linearGradient></defs>',
-              '<path d="M138 42q102-16 204 2 16 4 18 22 10 112-4 226-3 18-20 21-98 14-194-1-17-3-19-21-12-114-3-228 2-18 18-21z" fill="url(#c)" stroke="#5f4126" stroke-width="3"/>',
-              '<g fill="#6b4727">']
-        rows = ['LVVLHVLVHV', 'VHLVVLVHLV', 'HVLVHVVLVH', 'VLHVLVVHVL', 'LVHVVLHVLV', 'VVLHVLVVHL', 'HLVVHVLVLV']
-        for r, s in enumerate(rows):
-            y = 74 + r * 32
-            for i, c in enumerate(s):
-                x = 150 + i * 19
-                if c == 'V':
-                    w.append('<path d="M%d %dl10 0-4 8-1 15-1 0-1-15z"/>' % (x, y))
-                elif c == 'H':
-                    w.append('<path d="M%d %dl0 10 7-4 11-1 0-1-11-1z"/>' % (x - 3, y + 5))
-                else:
-                    w.append('<path d="M%d %dl-9 9 9 9-2-9z"/>' % (x + 8, y + 1))
-        w += ['</g><g stroke="#8c6138" stroke-width="1.4" opacity=".7">'] + ['<path d="M140 %dh200"/>' % (102 + r * 32) for r in range(6)] + ['</g>',
+              '<path d="M150 48q90-8 180 0 10 2 11 14 6 110-2 222-2 14-14 15-85 6-170 0-12-1-14-15-8-112-2-222 1-12 11-14z" fill="url(#c)" stroke="#5f4126" stroke-width="3"/>']
+        # 실제 점토판의 글이다: 베렌스 소장품 17번의 앞면 여섯 줄(맥주·음식·참기름 배급 기록). 출처와 줄마다의 풀이는 cuneiform-berens17.json
+        # 원본에서는 넷째 줄의 끝 글자(a)가 옆면으로 넘어간다. 그 글자까지 앞면에 보이도록 글 전체를 같은 비율로 맞췄고, 줄 사이의 금은 양쪽 가장자리까지 잇는다
+        t = load('assets/heritage/tools/cuneiform-berens17.json')
+        x0, _, x1, _ = t['box']
+        at = 'transform="translate(243 173) scale(.318) translate(%g -464)"' % (-(x0 + x1) / 2)
+        w.append('<g fill="#6b4727" %s>' % at)
+        for ln in t['lines']:       # 겹칠수록 깊게 눌린다: 꼬리는 얕고 머리의 한가운데가 가장 깊다
+            w += ['<path fill-opacity="%g" d="%s"/>' % (o, ln[k]) for k, o in (('tail', .5), ('head', .5), ('mid', .5), ('deep', .6))]
+        w.append('</g><g stroke="#8c6138" stroke-width="3.4" stroke-opacity=".55" %s>' % at)
+        for a, b, c, d in t['rules']:
+            m = (d - b) / (c - a)
+            w.append('<path d="M%g %gL%g %g"/>' % (50, b + m * (50 - a), 712, b + m * (712 - a)))
+        w += ['</g><g fill="#a9805a" %s><path d="%s"/></g>' % (at, t['chips']),
               '<path d="M382 292l44-150 12 4-42 151-12 6z" fill="#c8a75c" stroke="#6d5526" stroke-width="2"/><path d="M394 250l10 3" stroke="#6d5526" stroke-width="2"/>']
     elif kind == 'bone':
         w += ['<defs><radialGradient id="b" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#f3e6c6"/><stop offset=".7" stop-color="#dcc593"/><stop offset="1" stop-color="#b1925b"/></radialGradient></defs>',
