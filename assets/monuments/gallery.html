@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<title>세계 10대 유적 3D 에셋 쇼케이스 — 우산노트</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-bv6.svg">
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}
+:root{--bg:#0b0d12;--pan:#12151c;--line:#2a2f3a;--ink:#ece7db;--sub:#a3a396;--gold:#d9b46a;--gold2:#2b2415;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans","PingFang TC","PingFang SC","Microsoft YaHei",sans-serif}
+#app{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr)}
+#stage{position:relative;min-width:0;min-height:0;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage:active{cursor:grabbing}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#wait{position:absolute;inset:0;display:grid;place-items:center;background:var(--bg);transition:opacity .45s;font-size:14px;color:var(--sub)}
+#wait.off{opacity:0;pointer-events:none}
+#wait b{display:block;color:var(--ink);font-size:18px;font-weight:700;margin-bottom:6px;text-align:center}
+#pan{background:var(--pan);border-top:1px solid var(--line);padding:12px 0 calc(10px + var(--sab));min-width:0}
+.row{display:flex;align-items:center;gap:8px;padding:0 max(14px,var(--sar)) 0 max(14px,var(--sal));min-width:0}
+h1{margin:0;font-size:19px;line-height:1.3;font-weight:750;letter-spacing:-.01em;text-wrap:balance}
+#place{margin:1px 0 0;font-size:12.5px;line-height:1.4;color:var(--sub)}
+#list{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 14px;scroll-snap-type:x proximity}
+#list::-webkit-scrollbar{display:none}
+button{all:unset;box-sizing:border-box;cursor:pointer;text-align:center;font-size:13.5px;line-height:1.25;color:var(--ink)}
+button:active{opacity:.78}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#list button{flex:none;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid var(--line);scroll-snap-align:center;white-space:nowrap}
+button[aria-pressed=true]{color:#f5dca6!important;border-color:var(--gold)!important;background:var(--gold2)}
+.seg{display:flex;flex:1 1 0;min-width:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1 1 0;min-width:0;min-height:44px;padding:0 4px;display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line)}
+.seg button:first-child{border-left:0}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;padding:0 14px}
+.ctl>span{font-size:12.5px;color:var(--sub);white-space:nowrap}
+#foot{display:flex;gap:2px;padding:6px 150px 0 8px;align-items:center}
+#foot button{min-width:36px;min-height:44px;font-size:12.5px;color:var(--sub);border-radius:8px}
+#foot button[aria-pressed=true]{background:none;color:#f5dca6!important}
+#perf{display:none;margin:0;padding:8px 14px 0;font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#c9c3b2;font-variant-numeric:tabular-nums}
+.perf #perf{display:block}
+#sign{position:fixed;right:max(12px,var(--sar));bottom:max(10px,var(--sab));display:flex;align-items:center;gap:6px;text-decoration:none;color:rgba(211,215,222,.5);font-size:13px;font-weight:700;pointer-events:none;z-index:6}
+#sign span{width:2.667em;height:2.333em;--usan-line:rgba(211,215,222,.55);color:rgba(211,215,222,.55)}
+.clean #pan{display:none}.clean #wait{transition:none}
+@media (orientation:landscape) and (max-height:560px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 320px}#pan{border-top:0;border-left:1px solid var(--line);overflow-y:auto;padding-top:calc(10px + var(--sat));padding-bottom:46px}.clean #app{grid-template:1fr/1fr}#foot{padding-right:8px}#list{padding:8px 14px}h1{font-size:17px}}
+@media (min-width:1000px) and (min-height:561px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 340px}#pan{border-top:0;border-left:1px solid var(--line);padding:26px 0 60px;overflow-y:auto}.clean #app{grid-template:1fr/1fr}h1{font-size:25px}#list{flex-wrap:wrap;padding:18px 14px}#list button{flex:1 1 44%;white-space:normal;padding:8px 10px}#foot{padding:16px 8px 0}.ctl{grid-template-columns:minmax(0,1fr);gap:6px}.ctl>span{margin-top:8px}}
+@media (hover:hover){#list button:hover,.seg button:hover{background:#1b2029}button[aria-pressed=true]:hover{background:var(--gold2)!important}}
+@media (prefers-reduced-motion:reduce){#wait{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage" role="img" tabindex="0"><div id="wait"><div><b id="wname"></b><span id="wtext"></span></div></div></div>
+  <div id="pan">
+    <div class="row"><div><h1 id="name"></h1><p id="place"></p></div></div>
+    <div id="list" role="group"></div>
+    <div class="ctl">
+      <span data-t="light"></span><div class="seg" id="light" role="group"></div>
+      <span data-t="view"></span><div class="seg" id="view" role="group"></div>
+      <span data-t="lod"></span><div class="seg" id="lod" role="group"></div>
+    </div>
+    <p id="perf"></p>
+    <div id="foot" role="group"></div>
+  </div>
+</div>
+<a id="sign" href="https://usannote.com/"><span data-usan-logo-live='{"bare":true,"once":"monuments-gallery"}'></span>usannote.com</a>
+<script src="../vendor/three-r170.iife.min.js"></script>
+<script src="aaa/usn-aaa-core.js?v=1.0.1"></script>
+<script src="aaa/usn-aaa-parts.js?v=1.0.0"></script>
+<script src="aaa/usn-aaa-sites-west.js?v=1.0.0"></script>
+<script src="aaa/usn-aaa-sites-east.js?v=1.0.0"></script>
+<script src="aaa/usn-aaa-sites-world.js?v=1.0.0"></script>
+<script src="../usannote-logo-live.js?v=3.1" defer></script>
+<script>
+(function(){
+'use strict';
+var L5=['ko','en','ja','zh-TW','zh-CN'],Q=new URLSearchParams(location.search),$=function(i){return document.getElementById(i);};
+var UI={light:['조명','Light','照明','燈光','灯光'],golden:['황금시간대','Golden hour','夕暮れ','黃金時刻','黄金时刻'],noon:['한낮','Midday','昼','正午','正午'],night:['야간 횃불','Torchlight','夜の松明','夜間火把','夜间火把'],view:['보기','View','視点','視角','视角'],front:['정면','Front','正面','正面','正面'],close:['근접','Close-up','接写','近景','近景'],spin:['360° 회전','Spin 360°','360°回転','360° 旋轉','360° 旋转'],
+lod:['정밀도','Detail','精細度','精細度','精细度'],auto:['자동','Auto','自動','自動','自动'],l0:['근경','Near','近','近景','近景'],l1:['중경','Mid','中','中景','中景'],l2:['원경','Far','遠','遠景','远景'],wait:['모형을 짓고 있습니다','Building the model','模型を組み立てています','正在建造模型','正在建造模型'],perf:['성능','Stats','性能','效能','性能'],tri:['삼각형','triangles','三角形','三角形','三角形'],draw:['그리기','draws','描画','繪製','绘制'],sketch:['모식 재현','schematic model','模式再現','示意重現','示意重现'],
+title:['세계 10대 유적 3D 에셋 쇼케이스 — 우산노트','Ten World Monuments in 3D — Usan Note','世界の遺跡10選 3D — Usan Note','世界十大古蹟 3D — Usan Note','世界十大古迹 3D — Usan Note'],nogl:['이 브라우저는 WebGL 2를 지원하지 않습니다','This browser does not support WebGL 2','このブラウザーは WebGL 2 に対応していません','此瀏覽器不支援 WebGL 2','此浏览器不支持 WebGL 2']};
+var M={colosseum:[['콜로세움','Colosseum','コロッセオ','羅馬競技場','罗马斗兽场'],['이탈리아 로마','Rome, Italy','イタリア・ローマ','義大利羅馬','意大利罗马']],giza:[['기자 대피라미드와 스핑크스','Great Pyramid and Sphinx of Giza','ギザの大ピラミッドとスフィンクス','吉薩大金字塔與獅身人面像','吉萨大金字塔与狮身人面像'],['이집트 기자','Giza, Egypt','エジプト・ギザ','埃及吉薩','埃及吉萨']],parthenon:[['파르테논 신전','Parthenon','パルテノン神殿','帕德嫩神廟','帕特农神庙'],['그리스 아테네','Athens, Greece','ギリシャ・アテネ','希臘雅典','希腊雅典']],greatwall:[['만리장성','Great Wall of China','万里の長城','萬里長城','万里长城'],['중국 베이징','Beijing, China','中国・北京','中國北京','中国北京']],taihe:[['자금성 태화전','Hall of Supreme Harmony','紫禁城 太和殿','紫禁城太和殿','紫禁城太和殿'],['중국 베이징','Beijing, China','中国・北京','中國北京','中国北京']],geunjeong:[['경복궁 근정전','Geunjeongjeon, Gyeongbokgung','景福宮 勤政殿','景福宮勤政殿','景福宫勤政殿'],['대한민국 서울','Seoul, South Korea','韓国・ソウル','韓國首爾','韩国首尔']],angkor:[['앙코르와트','Angkor Wat','アンコール・ワット','吳哥窟','吴哥窟'],['캄보디아 시엠레아프','Siem Reap, Cambodia','カンボジア・シェムリアップ','柬埔寨暹粒','柬埔寨暹粒']],machu:[['마추픽추','Machu Picchu','マチュ・ピチュ','馬丘比丘','马丘比丘'],['페루 쿠스코','Cusco, Peru','ペルー・クスコ','祕魯庫斯科','秘鲁库斯科']],petra:[['페트라 알카즈네','Al-Khazneh, Petra','ペトラ エル・カズネ','佩特拉卡茲尼神殿','佩特拉卡兹尼神殿'],['요르단 페트라','Petra, Jordan','ヨルダン・ペトラ','約旦佩特拉','约旦佩特拉']],notredame:[['노트르담 대성당','Notre-Dame de Paris','ノートルダム大聖堂','巴黎聖母院','巴黎圣母院'],['프랑스 파리','Paris, France','フランス・パリ','法國巴黎','法国巴黎']]};
+var A=window.USAN_AAA,ORDER=Object.keys(M).filter(function(k){return A.sites[k];}),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,clean=Q.get('clean')==='1',still=Q.get('still')==='1';
+function pick(l){l=(l||'').toLowerCase();return /^en/.test(l)?1:/^ja/.test(l)?2:/^zh/.test(l)?(/tw|hk|hant/.test(l)?3:4):/^ko/.test(l)?0:-1;}
+var li=pick(Q.get('lang')||navigator.language);if(li<0)li=Q.get('lang')?0:1;
+var st={m:ORDER.indexOf(Q.get('m'))>=0?Q.get('m'):ORDER[0],light:A.PRESETS[Q.get('light')]?Q.get('light'):'golden',view:Q.get('view')||(calm?'front':'spin'),lod:Q.get('lod')||'auto'};
+document.documentElement.classList.toggle('clean',clean);document.documentElement.classList.toggle('perf',Q.get('perf')==='1');
+function t(k){return UI[k][li];}
+function seg(box,ks,key,fn){box.textContent='';ks.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=t(k[1]);b.setAttribute('aria-pressed',st[key]===k[0]);b.onclick=function(){st[key]=k[0];fn(k[0]);seg(box,ks,key,fn);};box.appendChild(b);});}
+function ui(){document.documentElement.lang=L5[li];document.title=t('title');document.querySelectorAll('[data-t]').forEach(function(e){e.textContent=t(e.dataset.t);});$('name').textContent=M[st.m][0][li];$('place').textContent=M[st.m][1][li]+' · '+t('sketch');$('stage').setAttribute('aria-label',M[st.m][0][li]);
+ var l=$('list');l.textContent='';ORDER.forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=M[k][0][li];b.setAttribute('aria-pressed',k===st.m);b.onclick=function(){if(k!==st.m)load(k);};l.appendChild(b);if(k===st.m)requestAnimationFrame(function(){l.scrollLeft=b.offsetLeft-l.offsetLeft-(l.clientWidth-b.offsetWidth)/2;});});
+ seg($('light'),[['golden','golden'],['noon','noon'],['night','night']],'light',function(v){rig.set(v);wake();});
+ seg($('view'),[['front','front'],['close','close'],['spin','spin']],'view',function(v){go(v);});
+ seg($('lod'),[['auto','auto'],['0','l0'],['1','l1'],['2','l2']],'lod',function(){lodSet();wake();});
+ var f=$('foot');f.textContent='';[['한','ko'],['EN','en'],['日','ja'],['繁','zh-TW'],['简','zh-CN']].forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x[0];b.lang=x[1];b.setAttribute('aria-pressed',i===li);b.onclick=function(){li=i;ui();};f.appendChild(b);});
+ var p=document.createElement('button');p.type='button';p.textContent=t('perf');p.style.padding='0 8px';p.setAttribute('aria-pressed',document.documentElement.classList.contains('perf'));p.onclick=function(){document.documentElement.classList.toggle('perf');ui();size();wake();};f.appendChild(p);}
+
+var T=window.THREE,stage=$('stage'),renderer;
+try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:still});}catch(e){$('wtext').textContent=t('nogl');return;}
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.info.autoReset=false;stage.insertBefore(renderer.domElement,stage.firstChild);
+var scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,.1,1000),pack=A.create(T,{quality:/Mobi|Android|iPhone/.test(navigator.userAgent)?'mobile':'high'}),rig=pack.rig(scene,renderer,{still:still}),cur=null,keep=[];
+var DPRS=[1.5,1.25,1],tier=0,W=1,H=1;
+function size(){var r=stage.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);renderer.setPixelRatio(still?+(Q.get('dpr')||1):Math.min(window.devicePixelRatio||1,DPRS[tier]));renderer.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();wake();}
+/* 카메라: 끌기 회전 · 두 손가락/휠 확대 · 관성 */
+var c={az:0,el:.2,d:2,x:0,y:0,z:0},g={az:0,el:.2,d:2,x:0,y:0,z:0},va=0,spin=false;
+function fit(){return cam.aspect<1.15?Math.pow(1.15/cam.aspect,.94):1;}
+function target(v){var s=cur.site.views[v]||cur.site.views.front,hx=(cur.max[0]-cur.min[0])/2,hy=cur.max[1],hz=(cur.max[2]-cur.min[2])/2,cx=(cur.max[0]+cur.min[0])/2,cz=(cur.max[2]+cur.min[2])/2;g.az=s.az;g.el=s.el;g.d=s.d;g.x=cx+(s.tx||0)*hx;g.y=(s.ty||0)*hy;g.z=(s.tz===undefined?0:cz+s.tz*hz);['az','el','d'].forEach(function(k){if(Q.get(k)!==null)g[k]=+Q.get(k);});['tx','ty','tz'].forEach(function(k,i){if(Q.get(k)!==null)g['xyz'[i]]=[cx+Q.get(k)*hx,Q.get(k)*hy,cz+Q.get(k)*hz][i];});}
+function go(v,now){if(!cur)return;spin=v==='spin'&&!still;var a=c.az;target(v==='spin'?'front':v);if(!now){var k=Math.round((a-g.az)/6.28318);g.az+=k*6.28318;}if(v==='spin'&&!now)g.az=a;if(now)Object.keys(g).forEach(function(k){c[k]=g[k];});va=0;wake();}
+function lodSet(){if(!cur)return;var l=cur.lod;l.autoUpdate=st.lod==='auto';if(st.lod!=='auto')l.levels.forEach(function(e,i){e.object.visible=i===+st.lod;});}
+var ptr={},np=0,pd=0;
+stage.addEventListener('pointerdown',function(e){stage.setPointerCapture(e.pointerId);ptr[e.pointerId]=[e.clientX,e.clientY];np=Object.keys(ptr).length;pd=0;spin=false;va=0;if(st.view==='spin'){st.view='';ui();}wake();});
+stage.addEventListener('pointermove',function(e){var p=ptr[e.pointerId];if(!p)return;var dx=e.clientX-p[0],dy=e.clientY-p[1];p[0]=e.clientX;p[1]=e.clientY;if(np===1){var k=3.6/Math.min(W,700);g.az-=dx*k;va=-dx*k;g.el=Math.min(1.35,Math.max(.02,g.el+dy*k*.8));}else{var q=Object.keys(ptr).map(function(i){return ptr[i];}),d=Math.hypot(q[0][0]-q[1][0],q[0][1]-q[1][1]);if(pd)zoom(pd/d);pd=d;}wake();});
+function up(e){delete ptr[e.pointerId];np=Object.keys(ptr).length;pd=0;if(!np&&!calm)g.az+=Math.max(-.5,Math.min(.5,va*5));}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+function zoom(k){g.d=Math.min(4.6,Math.max(.14,g.d*k));}
+stage.addEventListener('wheel',function(e){e.preventDefault();spin=false;zoom(Math.exp(e.deltaY*.0011));wake();},{passive:false});
+stage.addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowLeft')g.az-=.15;else if(k==='ArrowRight')g.az+=.15;else if(k==='ArrowUp')g.el=Math.min(1.35,g.el+.08);else if(k==='ArrowDown')g.el=Math.max(.02,g.el-.08);else if(k==='+'||k==='=')zoom(.88);else if(k==='-')zoom(1.14);else return;spin=false;e.preventDefault();wake();});
+/* 유적 바꾸기: 최근 세 채만 메모리에 둔다 */
+function load(id){st.m=id;ui();$('wname').textContent=M[id][0][li];$('wtext').textContent=t('wait');$('wait').classList.remove('off');window.GALLERY.ready=false;setTimeout(function(){requestAnimationFrame(function(){var k=keep.filter(function(x){return x.id===id;})[0];if(cur)cur.object.visible=false;if(!k){k=pack.build(id);scene.add(k.object);keep.push(k);if(keep.length>3)keep.shift().dispose();}else{keep.splice(keep.indexOf(k),1);keep.push(k);}cur=k;k.object.visible=true;rig.fit(k);rig.set(st.light);lodSet();go(st.view||'front',true);if(st.view==='')st.view='front',ui();frame(performance.now(),true);$('wait').classList.add('off');window.GALLERY.ready=true;});},40);}
+var idle=0,raf=0,last=0,ft=[],fps=0,t0=performance.now();
+function wake(){idle=0;if(!raf&&!still)raf=requestAnimationFrame(frame);}
+function frame(now,force){raf=0;if(!cur)return;var dt=Math.min(.1,(now-last)/1000)||.016;last=now;if(spin)g.az+=dt*.22;var k=still||force===true?1:1-Math.exp(-dt*(spin?9:7)),mv=0;Object.keys(g).forEach(function(q){var d=g[q]-c[q];c[q]+=d*k;mv+=Math.abs(d)/(q==='x'||q==='y'||q==='z'?cur.radius:1);});
+ var D=c.d*cur.radius*fit(),ce=Math.cos(c.el),y=c.y+Math.sin(c.el)*D;cam.position.set(c.x+Math.sin(c.az)*ce*D,y,c.z+Math.cos(c.az)*ce*D);cam.lookAt(c.x,c.y,c.z);cam.near=Math.max(D*.02,cur.radius*.004);cam.far=D+cur.radius*6;cam.updateProjectionMatrix();
+ rig.update(still?1.3:(now-t0)/1000);renderer.info.reset();renderer.render(scene,cam);
+ if(!still){var raw=dt*1000;if(idle<1){ft.push(raw);if(ft.length>=50){var a=ft.reduce(function(x,y){return x+y;})/ft.length;fps=Math.round(1000/a);ft=[];if(a>21&&tier<2&&performance.now()-t0>4000){tier++;size();}stat();}}}
+ if(force===true)stat();
+ var busy=spin||mv>.0006||np||st.light==='night'&&!calm;idle=busy?0:idle+1;if(idle<4&&!still&&!document.hidden)raf=requestAnimationFrame(frame);}
+function stat(){var i=cur.lod.getCurrentLevel();if(st.lod!=='auto')i=+st.lod;var n=cur.info[i];$('perf').textContent=(fps?fps+' fps · ':'')+t('l'+i)+' '+n.tris.toLocaleString('en-US')+' '+t('tri')+' · '+t('draw')+' '+renderer.info.render.calls+' · DPR '+renderer.getPixelRatio();}
+document.addEventListener('visibilitychange',function(){if(!document.hidden){last=performance.now();ft=[];wake();}});
+renderer.domElement.addEventListener('webglcontextrestored',function(){location.reload();});addEventListener('resize',size);new ResizeObserver(size).observe(stage);
+window.GALLERY={ready:false,pack:pack,order:ORDER,state:st,get cur(){return cur;},shot:function(){frame(performance.now(),true);},set:function(o){Object.assign(st,o);if(o.light)rig.set(o.light);lodSet();target(st.view);frame(performance.now(),true);},size:size,renderer:renderer};
+ui();size();load(st.m);
+})();
+</script>
+</body>
+</html>
