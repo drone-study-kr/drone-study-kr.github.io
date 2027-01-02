@@ -169,9 +169,7 @@
     ]
    ]
   },
-  "narration": {"*": "../../audio/ww2/scene-{nn}.mp3"},
-  "duckDb": -10,
-  "ambience": {"s": ["modern", "modern", "modern", "modern", "modern", "naval", "modern", "modern", "modern", null], "mute": {"naval": ["creak", "ram"]}}
+  "narration": {"*": "../../audio/ww2/scene-{nn}.mp3"}
  },
  "clean": {
   "hook": "He signed a pact. Then he broke it.",
