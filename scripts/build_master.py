@@ -85,7 +85,9 @@ def delta(slug, w, E, was, link):
         if i.startswith('her-') and w['kind'] != 'earth':
             if T: put('assets/heritage/heritage.json', 'rows', {**{k: v for k, v in x.items() if k != 'll'}, 'row': key})
             if own and w['kind'] == 'map': put('assets/monuments/data/%s.json' % slug, 'rows', {**x, 'row': key, 'text': {k: v for k, v in T.items() if k != 'y'}})
-        elif own and w['kind'] == 'map' and i.startswith('ev-'): put(w['episode'], 'map', {**x, 'pin': key[1:]})
+        elif own and w['kind'] == 'map' and i.startswith('ev-'):
+            put(w['episode'], 'map', {**x, 'pin': key[1:]}); ep = rj(w['episode']); n = next((n for n, S in enumerate(ep['scenes']) if any(p['id'] == key[1:] for p in S['pins'])), None); cue = ((ep.get('audio') or {}).get('cues') or {}).get('ko') or []
+            if T and n is not None and n < len(cue) and cue[n]: yel('%s %s: 이 장면에는 녹음된 해설이 있다. 해설 자막(audio.cues)과 목소리는 그대로이므로 사실이 달라지면 녹음도 고친다(A03)' % (slug, i))
         elif own and w['kind'] == 'film' and 'll' in x:
             B = film(w)[0]['scenes']; d = [x['ll'][1][n] - x['ll'][0][n] for n in (0, 1)]
             for p, j in link.items():

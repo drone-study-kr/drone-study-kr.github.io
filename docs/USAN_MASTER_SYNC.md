@@ -1,6 +1,6 @@
 # USAN MASTER: 한 번 고치면 함께 바뀌는 허브
 
-공용 엔진과 One Earth 자료를 작품에 잇는 단 하나의 입구다. 자리는 `assets/usan-master/`, 가지는 `feat/usan-engine-master-sync`, 기준은 `main` `1b9195d9`(2027-01-02)이다.
+공용 엔진과 One Earth 자료를 작품에 잇는 단 하나의 입구다. 자리는 `assets/usan-master/`, 가지는 `feat/usan-engine-master-sync`, 기준은 `main` `b4995c54`(2027-01-02)이다.
 
 **공개 전이다.** 시범 2편(로마 제국, 대항해시대)의 지도와 3D 영상, One Earth까지 다섯 쪽만 이었다.
 
@@ -33,6 +33,8 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 퍼지지 않는 것과 까닭:
 
 - **3D 영상의 자막과 연도.** 녹음된 해설과 맞춰 둔 글이다(A03, A05). 글만 바뀌면 소리와 어긋난다.
+- **지도의 녹음된 해설.** 설명을 고치면 소리를 끈 단계 재생의 자막은 함께 바뀌지만, 목소리와 그 자막(`audio.cues`)은 그대로다. 도구가 🟡로 알린다. 사실이 달라지는 고침이면 녹음도 다시 만든다(A03).
+- **One Earth의 건설 과정.** 대표 랜드마크 6종의 단계별 연도와 글은 `one-earth/data/build.json`에 따로 있다.
 - **카메라, 부대, 전선.** 좌표를 60km 넘게 옮기면 도구가 멈춘다. 그때는 작품 원본을 고친다.
 - **One Earth에 없는 핀.** One Earth에는 지도의 모든 핀이 있지 않다. 로마 지도는 50곳 가운데 24곳, 대항해시대 지도는 42곳 가운데 23곳이다.
 - **명작관·스페셜의 본문.** 쪽 안에 직접 적힌 글과 3D 장면은 허브가 읽지 못한다. 설명 창과 단어장이 부르는 `assets/wordbook/`만 된다.
@@ -49,7 +51,7 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 | `data/<편>.json` | 그 편에 얹을 것만. 고친 것이 없으면 파일도 없다 | `build_master.py` |
 | `lock.json` | 가지, 커밋, 파일 묶음의 지문, 영상 연결표 | `build_master.py` |
 | `usan-master.js` | 작품이 부르는 한 줄 | 사람 |
-| `test/` | `check.mjs`(몇 초), `browser.py`(약 7분) | |
+| `test/` | `check.mjs`(몇 초) · `guard.py`(약 30초) · `browser.py`(약 7분) | |
 
 엔진(`core-v3.js`)과 3D 영상의 그리기 코드는 고치지 않았다. 작품이 하던 대로 원본을 받으면 허브가 그사이에 고친 칸만 얹는다. **고친 것이 없으면 원본을 그대로 넘긴다.**
 
@@ -100,7 +102,7 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 
 ## 6. 충돌 점검표
 
-`python3 scripts/build_master.py --check --remote`가 보는 것. 🔴이면 올리지 않는다.
+`python3 scripts/build_master.py --check --remote`가 보는 것. 🔴이면 올리지 않는다. 승인, 근거, 거리는 파일을 쓰기 전에 보므로 걸리면 One Earth도 바뀌지 않는다. 일부러 어겨 보는 시험은 `test/guard.py`다.
 
 | # | 보는 것 | 어긋나면 |
 |---:|---|---|
@@ -108,7 +110,7 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 | 2 | `edits.json`: 없는 항목, 빈 승인·근거, 다섯 언어 빠짐, 좌표 범위, 60km 초과 | 🔴 |
 | 3 | 고치기 전 값(`was`)이 지금 원본과 같은가 | 🔴 |
 | 4 | 고친 칸이 실제로 얹히는가(화면과 같은 코드로 미리 얹어 본다) | 🟡 |
-| 5 | 같은 해, 같은 자리의 다른 항목이 남는가(T09) | 🟡 |
+| 5 | 같은 해, 같은 자리의 다른 항목이 남는가(T09), 녹음된 해설이 있는 장면의 글인가(A03) | 🟡 |
 | 6 | 모듈 파일이 잠근 커밋과 같은가 | 🔴, `fork`에 까닭이 있으면 통과 |
 | 7 | 가지에 아직 받지 않은 커밋이 있는가 | 🟡 |
 | 8 | 두 가지가 같은 파일을 고쳤는가 | 🔴, `fork`가 있으면 🟡 |
