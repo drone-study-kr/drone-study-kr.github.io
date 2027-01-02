@@ -318,7 +318,7 @@
 "inv-binary":["Binary numbers","1703","Hanover, Germany","Leibniz published a paper on arithmetic that writes every number with only 0 and 1."],
 "inv-steam":["Steam engine","1712","Dudley, England","Newcomen's machine pumped water out of a coal mine."],
 "her-bank-of-england":["Bank of England","1734","","Founded in 1694; in Threadneedle Street since 1734."],
-"art-inwang":["Clearing After Rain on Mount Inwang","1751","National Museum of Korea, Seoul","Jeong Seon painted Seoul's Mount Inwang just after rain in dark and light ink. A National Treasure of Korea."],
+"art-inwang":["Clearing After Rain on Mount Inwang","1751","Collection of the National Museum of Korea, Seoul","Jeong Seon painted Seoul's Mount Inwang just after rain in dark and light ink. A National Treasure of Korea."],
 "inv-chronometer":["Marine chronometer","1759","London, England","Harrison built his fourth timekeeper to carry a reference time through a voyage."],
 "her-winter-palace":["Winter Palace","1762","","The tsars’ palace, seized by the Bolsheviks in 1917."],
 "inv-watt":["Watt's steam engine","1769","Glasgow, Scotland","Watt cooled the steam in a separate chamber and cut the waste of coal."],
@@ -448,7 +448,7 @@
 "inv-penicillin":["Penicillin","1928","London, England","Fleming noticed that bacteria vanished around a patch of mould."],
 "art-rivera":["The History of Mexico","1929–1935","National Palace, Mexico City","Diego Rivera covered three walls of the palace stairway, from the Aztec world to the 20th century."],
 "inv-turing":["Turing machine","1936","Cambridge, England","Turing imagined a machine that reads and writes symbols by rule."],
-"art-guernica":["Guernica","1937","Museo Reina Sofía, Madrid","Picasso's mural-sized painting of the bombing of the Basque town of Guernica."],
+"art-guernica":["Guernica","1937","Museo Reina Sofía, Madrid","Picasso's mural-sized oil painting of the bombing of the Basque town of Guernica."],
 "inv-jet":["Jet engine","1937","Rugby, England","In 1937, Frank Whittle tested his experimental jet engine on the ground at Rugby."],
 "her-carrier":["USS Enterprise","1938","","Its dive bombers sank Japanese carriers at Midway."],
 "ev-ts1b":["Danzig · Westerplatte — Opening Shelling","September 1, 1939 04:45","","On September 1, 1939, at 04:45, the German battleship Schleswig-Holstein shelled Westerplatte, marking the start of WWII."],
@@ -522,5 +522,14 @@
 "night-s7":["The Largest Blackout","31 July 2012","Delhi","India’s grid collapsed two days in a row."],
 "inv-mrna":["Messenger RNA vaccine","2020","Mainz, Germany","It delivers a blueprint, not the virus, to wake the immune system."],
 "inv-ai":["Artificial intelligence","2022","San Francisco, USA","Named in 1956 and lifted by deep learning in 2012, it became a tool anyone could talk to in 2022."],
-"arch-sagrada":["Sagrada Família","Still under construction","Barcelona, Spain","Gaudí took his answer from the forest."]
+"arch-sagrada":["Sagrada Família","Still under construction","Barcelona, Spain","Gaudí took his answer from the forest."],
+"mus-korea":["National Museum of Korea","","Seoul","On this globe: Clearing After Rain on Mount Inwang"],
+"mus-louvre":["Musée du Louvre","","Paris","On this globe: Mona Lisa"],
+"mus-mauritshuis":["Mauritshuis","","The Hague","On this globe: Girl with a Pearl Earring"],
+"mus-moma":["Museum of Modern Art","","New York","On this globe: The Starry Night"],
+"mus-oslo":["National Museum","","Oslo","On this globe: The Scream"],
+"mus-palace":["Palace Museum","","Beijing","On this globe: Along the River During the Qingming Festival"],
+"mus-prado":["Museo del Prado","","Madrid","On this globe: Las Meninas"],
+"mus-rijks":["Rijksmuseum","","Amsterdam","On this globe: The Night Watch"],
+"mus-sofia":["Museo Reina Sofía","","Madrid","On this globe: Guernica"]
 }
