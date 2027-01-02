@@ -9,6 +9,7 @@
 | `assets/usan-world/steady.js` | 최단각 보간과 회전 상한, 사다리꼴 가감속, 차선과 최소 간격, 배의 느린 흔들림, 땅에 세우기(`ground` · `stand`) |
 | `assets/usan-world/trail.js` | 먼지 · 매연 · 증기 · 항적 · 불티 18겹과 병기·기계별 프리셋 16종, 접지 그림자, 궤도 자국 |
 | `assets/usannote-3d/film-steady.js` | 3D 영상 8편에 안정화·잔상·접지를 잇는 연결부. 편마다 아이콘별로 `[움직임, 잔상, 바닥]` 표만 적는다 |
+| `assets/usan-world/troops.js` | 지도의 병사 대열: 간격, 전선, 해안, 행렬(8절, 규격 M07) |
 | `assets/usan-world/tools/trail-sheet.html` | 프리셋 시험 화면(개발용) |
 | `assets/war-engine/src/men.js`, `tools/models/gi.mjs` | 가까이 잡히는 보병: 모형, 걸음, 젖은 천, 거품, 접지 그림자 |
 
@@ -70,12 +71,13 @@
 |---|---|---|---|
 | 제2차 세계대전 3D · 지도 | 전차, 보병, 군함, 항공기 | 공용 모듈 | 시범 완료 |
 | 성경, 제1차 세계대전, 한국사, 십자군, 4대 문명, 로마, 경제사, 대항해시대 3D 영상 8편 | 부대, 배, 대상 | 2차 대전과 같은 `unit` 셰이더. 통통 튐 `abs(sin(uT*8))`도 같았다 | 완료(`film-steady.js`) |
-| `assets/core-v3.js`의 함대 · 전쟁 효과(지도 9편) | 함대, 편대, 행군, 로마 군단, 항로의 배 | 길 표본 사이를 잇고, 해안을 피해 비킨 자리는 `steady.seat`로 미끄러진다 | 완료 |
+| `assets/core-v3.js`의 함대 · 전쟁 효과(지도 9편) | 함대, 편대, 행군, 로마 군단, 항로의 배 | 길 표본 사이를 잇고, 해안을 피해 비킨 배는 `steady.seat`로 미끄러지고, 병사는 `troops.js`가 미리 정한 자리에 선다 | 완료 |
 | `assets/cine/war-units.js` | 2차 대전 지도의 병기 | 공용 모듈 | 완료 |
 | `assets/cine/war-cine.js`, `epic-mongol.js`, `assets/alexander-fx/alexander-cine.js` | 3D 무대의 기병, 전차(고대), 공성기 | 길 함수와 공용 모션 | 떨림 없음. 접지와 잔상만 |
 | `assets/mongol-fx/`, `assets/alexander-fx/` | 기병, 밀집 보병 | 시각으로 셈하는 길 | 대열 머리와 행군 보간 완료. 잔상 프리셋은 남음 |
 | `assets/korea-fx/` | 거북선, 수군 | 시각으로 셈하는 길 | 아직 재지 않음 |
-| `assets/fx-modules/fx-naval.js`, `fx-field-battle.js`, `fx-modern-war.js` | 해전, 야전 | `sin` 흔들림과 `atan2` | 가능. 흔들림을 0.25Hz 아래로 |
+| `assets/fx-modules/fx-field-battle.js`, `assets/korea-fx/korea-units.js`의 부대 | 야전 | `troops.js`의 간격 · 전선 · 밀고 밀리기 | 완료(8절) |
+| `assets/fx-modules/fx-naval.js`, `fx-modern-war.js` | 해전, 현대전 | `sin` 흔들림과 `atan2` | 가능. 흔들림을 0.25Hz 아래로 |
 | `assets/usan-world/packs/ocean/` | 범선, 함대 | `dt` 누적(상한 있음) | 물보라 프리셋만 |
 | `assets/discovery-3d-embed/globe.js` | 교역선 | 길 표본 | 방향만 `unwrap`으로 |
 | `assets/siege-1453/` | 갤리선, 공성탑 | 묶인 파일 | 원본에서 따로 |
@@ -139,4 +141,13 @@
 
 ### 잰 값(390×844, 1초에 30장)
 
-ROWS
+| 지도 | 고치기 전 | 고친 뒤 |
+|---|---|---|
+| 로마 제국(열 장면, 147곳): 위반이 있는 곳 | 126곳 | 0곳 |
+| · 한 장에 가장 크게 튄 거리 | 139.9px | 0.7px |
+| · 몸이 겹친 병사(적과 · 제 편과) | 529 · 1,471명 | 0 · 0명 |
+| · 떠는 병사 | OLDSHAKE명 | 0명 |
+| 한국사(여섯 장면, 63곳): 위반이 있는 곳 | 28곳 | 0곳 |
+| · 한 장에 가장 크게 튄 거리 | 73.1px | 1px 아래 |
+
+병사 수는 그린 모든 곳의 합이다. 십자군, 알렉산드로스, 몽골 지도는 예전 판에 자리를 읽는 통로가 없어 고친 뒤만 쟀다. 간격을 넓힌 만큼 로마 지도의 한 부대는 약 26% 적은 인원으로 그린다(같은 너비). 실제 병력과는 관계가 없는 모식 표현이다.

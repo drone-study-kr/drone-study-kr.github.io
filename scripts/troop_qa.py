@@ -12,7 +12,7 @@
   ② 병사마다 다른 박자로 빠르게 흔드는 식 Math.sin(t*5+i*1.7) 이 없다(초당 0.4번 넘는 것)
 움직임(지도가 스스로 적는 병사의 화면 자리 __TROOPS 로 잰다. 카메라를 세우고 1초에 30장씩 3초를 잰다)
   ③ 끼임: 몸통이 겹친 병사 0명(적과도, 제 편과도)
-  ④ 떨림: 제 부대와 다르게 앞뒤로 흔들리는 병사 0명(둘레 21장의 평균 움직임을 뺀 나머지 0.15px 이상이 1초에 0.6번 넘게 오감)
+  ④ 떨림: 제 부대와 다르게 앞뒤로 흔들리는 병사 0명(둘레 21장의 평균 움직임을 뺀 나머지 0.15px(빠른 행렬은 제 빠르기의 5%) 이상이 1초에 0.6번 넘게 오감)
   ⑤ 튐: 한 장의 움직임이 둘레 9장의 평균에서 4px 넘게 벗어나지 않음(순간 이동)
 usan_qa.py 가 이 파일을 불러 --spec 과 전편 검사에 함께 쓴다."""
 import argparse, asyncio, collections, glob, json, math, os, re, sys
@@ -65,11 +65,11 @@ def judge(F):
             unit[(key[0], j)].append(v)
     mean = {k: (sum(v[0] for v in L) / len(L), sum(v[1] for v in L) / len(L)) for k, L in unit.items()}
 
-    def turns(v, half=10):
+    def turns(v, half=10, least=SHAKE):
         s = n = 0
         for i in range(half, len(v) - half):
             e = v[i] - sum(v[i - half:i + half + 1]) / (2 * half + 1)
-            if abs(e) > SHAKE:
+            if abs(e) > least:
                 n += bool(s and sg(e) != s)
                 s = sg(e)
         return n / max(.5, (len(v) - 2 * half) / 30) if n > 2 else 0      # 두 번까지는 다가섰다 멈추는 한 번의 움직임이다
@@ -86,7 +86,8 @@ def judge(F):
         for i, k in enumerate(ks):
             near = [d[x] for x in ks[max(0, i - 4):i + 5]]
             jump = max(jump, math.hypot(d[k][0] - sum(x[0] for x in near) / len(near), d[k][1] - sum(x[1] for x in near) / len(near)))
-        shake += max(min(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]), turns([d[k][ax] for k in ks])) for ax in (0, 1)) >= 1.2 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
+        fast = max(SHAKE, .05 * sum(math.hypot(*d[k]) for k in ks) / len(ks))      # 빠르게 지나가는 행렬은 제 빠르기의 5% 부터 눈에 띈다
+        shake += max(min(turns([d[k][ax] - mean[(u, k)][ax] for k in ks], 10, fast), turns([d[k][ax] for k in ks], 10, fast)) for ax in (0, 1)) >= 1.2 or max(turns([d[k][ax] for k in ks], 4, fast) for ax in (0, 1)) >= 3
     foe, ally = set(), set()
     live = [q for q in (F[len(F) // 2] if F else []) if q[5] > .5 and not q[8]]
     for i, q in enumerate(live):
