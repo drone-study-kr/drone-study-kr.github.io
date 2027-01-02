@@ -2,10 +2,10 @@
 
 | 항목 | 출처 | 라이선스 |
 |---|---|---|
-| 인물 9명, 기마용 4명, 말 4필, 병사, 관문 | 이 폴더의 `tools/`로 생성 | 우산노트 자체 제작 |
-| 질감 16종, 얼굴 채색, 접지 그림자 | `tools/detail.py`, `tools/headgear.py`로 생성 | 자체 제작 |
-| 땅, 하늘, 환경광, 깃발, 흙먼지 | `src/`에서 실행할 때 그림 | 자체 제작 |
-| 동작 | `src/moves.js`, `src/battle.js`, `src/horse.js`(손으로 쓴 수식) | 자체 제작. 모션 캡처 자료 없음 |
+| 인물 9명, 기마용 4명, 말 4필, 병사, 관문 | `cast/`와 `engine/tools/`로 생성 | 우산노트 자체 제작 |
+| 질감 20종, 얼굴 채색, 접지 그림자 | `engine/tools/detail.py`, `skin.py`로 생성 | 자체 제작 |
+| 땅, 하늘, 환경광, 깃발, 흙먼지, 불꽃, 머리카락과 말 털 무늬 | `engine/src/`에서 실행할 때 그림 | 자체 제작 |
+| 동작 | `src/moves.js`, `src/hulao-script.js`, `engine/src/`(손으로 쓴 수식) | 자체 제작. 모션 캡처 자료 없음 |
 | three.js r188 (GLTFLoader, OrbitControls 포함) | npm `three@0.188` | MIT (`dist/LICENSE-three.txt`) |
 | meshopt 디코더 | three.js에 포함된 meshoptimizer | MIT |
 | 소리 | 없음 | - |

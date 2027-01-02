@@ -1,12 +1,6 @@
-// 대기와 시그니처 동작. 각도는 도(°), 거리는 m, 묶은 자세에서 더하는 값이다.
-const S = Math.sin, ease = x => x * x * (3 - 2 * x), cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-// 구간 함수: a→b 에서 0→1, c→d 에서 1→0
-const win = (k, a, b, c, d) => k <= a || k >= d ? 0 : k < b ? ease((k - a) / (b - a)) : k <= c ? 1 : 1 - ease((k - c) / (d - c));
-const key = (k, ks) => { if (k <= ks[0][0]) return ks[0][1]; for (let i = 1; i < ks.length; i++) if (k < ks[i][0]) { const u = ease((k - ks[i - 1][0]) / (ks[i][0] - ks[i - 1][0])), p = ks[i - 1][1], q = ks[i][1]; return Array.isArray(p) ? p.map((v, j) => v + (q[j] - v) * u) : p + (q - p) * u; } return ks[ks.length - 1][1]; };
-// 숨, 무게 이동, 시선. 사람마다 빠르기(hz), 깊이(br), 흔들림(sw), 두리번거림(lk)이 다르다
-const idle = (t, { hz = 1.35, br = 1, sw = 1, lk = 1, nod = 1 } = {}) => { const q = S(t * hz) * br, s = S(t * hz * .35) * sw; return { hip: [s * .007, q * .0022 - .002, 0], hips: [0, s * .4, s * .25], spine: [q * .45, s * .6, -s * .35], chest: [-q * 1.0, s * .7, s * .4], neck: [q * .3, -s * .4, 0], head: [S(t * .61) * .9 * nod - q * .2, S(t * .33) * 2.6 * lk + S(t * .173 + 1) * 1.6 * lk, S(t * .41) * .7], gaze: [S(t * .47) * .25 * lk, S(t * .31) * .12] }; };
-const add = (o, k, r, w = 1) => { const b = o[k] || (o[k] = [0, 0, 0]); for (let i = 0; i < 3; i++) b[i] += r[i] * w; return o; };
-export const MOVES = {
+// 삼국지 아홉 명의 대기와 시그니처 동작. 각도는 도(°), 거리는 m, 묶은 자세에서 더하는 값이다.
+import { registerMoves, S, cl, win, key, idle, add } from '../engine/src/moves.js';
+registerMoves({
   // 관우: 느린 숨, 수염을 쓸어내린 뒤 언월도를 짧게 들어 땅을 울린다
   guanyu: { dur: 5.2, pose(t, k) { const o = idle(t, { hz: 1.05, br: .8, sw: .6, lk: .45 }), st = S(t * .55) * .5 + .5; o.handL = { pos: [0, .035 - st * .07, 0], rot: [0, 0, 0] }; if (k >= 0) { const s = key(k, [[0, 0], [.22, 1], [.5, -1], [.62, 0], [1, 0]]), w = win(k, 0, .15, .5, .62), u = win(k, .58, .74, .76, .82); o.handL.pos = [0, s * .11 * w + o.handL.pos[1] * (1 - w), 0]; add(o, 'head', [4 * w, 3 * w, 0]); o.weapon = { pos: [0, u * .10, 0] }; add(o, 'chest', [-3, -3, 0], u); const g = win(k, .80, .84, .86, 1); add(o, 'head', [-5, 0, 0], g); } return o; } },
   // 장비: 거친 숨, 상체를 젖혔다가 앞으로 내밀며 포효, 사모를 짧게 두 번 지른다
@@ -25,6 +19,4 @@ export const MOVES = {
   zhouyu: { dur: 4.6, fire: true, pose(t, k, h) { const o = idle(t, { hz: 1.2, br: .7, sw: 1.1, lk: .9 }), b = S(t * 1.1); o.handL = { pos: [0, b * .012, 0], rot: [b * 1.5, 0, b * 2] }; let f = 0; if (k >= 0) { const r = win(k, .05, .25, .7, .92), c = key(k, [[0, 0], [.26, 0], [.44, 1], [.7, 1], [1, 0]]); f = win(k, .12, .3, .8, 1); o.handL = { pos: [.02 * r, .26 * r, .10 * r], rot: [b * 1.5, 0, b * 2 - 6 * r] }; o.weapon = { pivot: [-.40, 1.50, .24], rot: [74 * c, 10 * c, 0], pos: [.02 * c, -.10 * c, .16 * c] }; add(o, 'chest', [5 * c, 12 * c - 8 * r, 0]); add(o, 'head', [-4 * r, -8 * c, 0]); } o.fire = f; return o; } },
   // 유비: 형제들을 살피는 시선, 두 검을 모았다가 펼친다
   liubei: { dur: 3.4, pose(t, k) { const o = idle(t, { hz: 1.25, br: .8, sw: .7, lk: 1.9 }); if (k >= 0) { const u = key(k, [[0, 0], [.26, 1], [.42, 1], [.56, -.7], [.74, -.5], [1, 0]]); for (const [n, s] of [['weapon', 1], ['weapon2', -1]]) o[n] = { pivot: [-.42 * s, 1.06, .24], rot: [26 * Math.max(0, u), 0, s * (-34 * Math.max(0, u) + 22 * Math.max(0, -u))], pos: [s * .24 * Math.max(0, u), .14 * Math.abs(u), .08 * Math.max(0, u)] }; add(o, 'chest', [3 * u, 0, 0]); } return o; } },
-  default: { dur: 4, pose: t => idle(t) },
-};
-export { S, ease, cl, win, key, idle, add };
+});
