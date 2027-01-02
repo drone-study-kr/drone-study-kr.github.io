@@ -105,7 +105,9 @@
 
   /* 사선이 그어진 칸은 쪽의 코드보다 먼저 가로챈다 */
   addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('.usn-lx');
+    if (!e.target.closest) return;
+    if (data && e.target.closest(OPT)) scan();   /* 늦게 그려진 목록도 누르는 순간에는 판정이 끝나 있다 */
+    var b = e.target.closest('.usn-lx');
     if (!b) { soon(); setTimeout(scan, 120); return; }
     e.preventDefault(); e.stopImmediatePropagation();
     var kind = kindOf(b), code = codeOf(b); toast(words(kind, code));
@@ -135,7 +137,7 @@
   var ready = fetch(HERE + 'availability.json').then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (j) {
     data = j; langs = j.langs; work = j.works[key()] || null; API.langs = langs; API.work = work;
     (D.head || R).appendChild(css); scan(); guard();
-    var n = 0, t = setInterval(function () { scan(); if (++n > 20) clearInterval(t); }, 500);   /* 지도는 화면 틀을 스크립트가 나중에 그린다 */
+    var n = 0, t = setInterval(function () { scan(); if (++n > 120) clearInterval(t); }, 500);   /* 지도는 화면 틀을 스크립트가 나중에 그린다 */
     new MutationObserver(soon).observe(R, { attributes: true, attributeFilter: ['lang', 'data-lang'] });
     return API;
   }).catch(function () { return API; });
