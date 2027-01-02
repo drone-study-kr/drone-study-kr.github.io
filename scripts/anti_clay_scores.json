@@ -1,8 +1,8 @@
 {
  "alexander-map.html": {
   "verdict": "PASS",
-  "score": 94,
-  "hash": "7d5066ef5e15c6b4",
+  "score": 95,
+  "hash": "f88413cf5269de6d",
   "date": "2027-01-02",
   "scenes": [
    95,
@@ -11,7 +11,7 @@
    96,
    93,
    94,
-   90
+   93
   ],
   "why": []
  },
@@ -33,17 +33,17 @@
  },
  "crusades-map.html": {
   "verdict": "PASS",
-  "score": 91,
-  "hash": "dcfccbc4f711a9cd",
+  "score": 92,
+  "hash": "b3351181b2a83f75",
   "date": "2027-01-02",
   "scenes": [
    95,
-   95,
+   96,
    95,
    96,
-   89,
+   90,
    94,
-   85
+   89
   ],
   "why": []
  },
@@ -66,7 +66,7 @@
  "history-map.html": {
   "verdict": "PASS",
   "score": 95,
-  "hash": "b4bb8a3363292a45",
+  "hash": "2984f0ecb72401b5",
   "date": "2027-01-02",
   "scenes": [
    96,
@@ -74,7 +74,7 @@
    96,
    96,
    96,
-   96,
+   95,
    95
   ],
   "why": []
@@ -111,15 +111,15 @@
  "mongol-empire-map.html": {
   "verdict": "PASS",
   "score": 91,
-  "hash": "02034aceaaefe9f8",
+  "hash": "43ef8f7ffd3813ab",
   "date": "2027-01-02",
   "scenes": [
-   94,
+   93,
    86,
    93,
    94,
    93,
-   93,
+   94,
    94
   ],
   "why": []
@@ -316,11 +316,11 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "766d42f25e5f584b",
+  "hash": "405b3b0e58381a2d",
   "date": "2027-01-02",
   "scenes": [
    92,
-   93,
+   92,
    94,
    95,
    94,
