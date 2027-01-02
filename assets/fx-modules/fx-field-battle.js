@@ -25,7 +25,9 @@ function man(o,i,p,m,mv,T,out){ out=out||tmp; var j=i*4,lx=o.sl[j],lz=o.sl[j+1],
   if(pf>o.clash){ /* 이웃과 함께 밀고 밀린다. 마주 선 두 군대가 같은 물결을 쓰므로 사이가 좁아지지 않는다 */ var c=ss(o.clash,o.clash+4,pf)*(o.breakPct!=null?1-ss(o.breakPct,o.breakPct+6,pf):1),sg=o.fr&&!o.fr.first?-1:1,h=TR?TR.push(dead?o.fall[i]*.36:T,sg*lx/o.gapU*.6)*sg*o.gapU*1.6*c:0; x+=tx*h; z+=tz*h; yaw+=(hash(i,10)-.5)*.3*c; sp=mv; }
   if(o.flee&&o.breakPct!=null){ /* 뒷줄부터 차례로, 대열의 간격을 벌리며 달아난다 */ var t0=o.breakPct+sd*.6+(1-o.sl[j+3]/Math.max(1,o.front))*5; if(pf>t0){ var q=ss(0,1,(pf-t0)/30),fx=o.flee[0]+(x-m.x)*1.3,fz=o.flee[1]+(z-m.z)*1.3, a=Math.atan2(fx-x,fz-z); a-=Math.round((a-yaw)/(2*PI))*2*PI; yaw+=(a-yaw)*ss(0,.10,q); x=mix(x,fx,q); z=mix(z,fz,q); sp=1.5*ss(0,.06,q)*(1-ss(.9,1,q)); } }
   out.x=x; out.z=z; out.yaw=yaw; out.mv=dead?0:sp; out.fall=dead?ss(0,.7,(p-o.fall[i])):0; return out; }
-function frame(o,p){ var k=lead(o,p),m=meet(o,k,o.path.k(k)),on=k>0&&k<1, v=o.path.len/Math.max(1,(o.endPct-o.startPct)/100*36); return {m:m,mv:(on?(o.fast?mix(.8,1.9,ss(.1,.6,k)):clamp(.45+v*.35,.5,1.2)):0)*ss(0,.04,k)*(1-ss(.94,1,k)),k:k}; }
+/* 길의 꺾인 마디에서 덜컥거리지 않게 앞뒤를 섞어 읽는다 */
+function even(P,k){ var o={x:0,z:0,tx:0,tz:0},w=[1,2,3,2,1],i,q,l; for(i=0;i<5;i++){ q=P.k(clamp(k+(i-2)*.012)); o.x+=q.x*w[i]/9; o.z+=q.z*w[i]/9; o.tx+=q.tx*w[i]; o.tz+=q.tz*w[i]; } l=Math.hypot(o.tx,o.tz)||1; o.tx/=l; o.tz/=l; return o; }
+function frame(o,p){ var k=lead(o,p),m=meet(o,k,even(o.path,k)),on=k>0&&k<1, v=o.path.len/Math.max(1,(o.endPct-o.startPct)/100*36); return {m:m,mv:(on?(o.fast?mix(.8,1.9,ss(.1,.6,k)):clamp(.45+v*.35,.5,1.2)):0)*ss(0,.04,k)*(1-ss(.94,1,k)),k:k}; }
 function byId(X,id){ return X.fx.filter(function(f){ return f.id===id&&(f.type==='army'||f.type==='charge'); })[0]; }
 
 /* ── 2D ── */

@@ -10,15 +10,16 @@
 코드
   ① 병사를 그리는 지도는 공용 모듈 assets/usan-world/troops.js 를 core-v3.js 보다 먼저 부른다
   ② 병사마다 다른 박자로 빠르게 흔드는 식 Math.sin(t*5+i*1.7) 이 없다(초당 0.4번 넘는 것)
-움직임(지도가 스스로 적는 병사의 화면 자리 __TROOPS 로 잰다. 카메라를 세우고 1초에 30장씩 1.5초를 잰다)
+움직임(지도가 스스로 적는 병사의 화면 자리 __TROOPS 로 잰다. 카메라를 세우고 1초에 30장씩 2초를 잰다)
   ③ 끼임: 몸통이 겹친 병사 0명(적과도, 제 편과도)
-  ④ 떨림: 앞뒤로 뒤집히는 병사 0명(둘레 9장의 평균 움직임을 뺀 나머지가 1초에 두 번 넘게 뒤집힘)
+  ④ 떨림: 제 부대와 다르게 앞뒤로 흔들리는 병사 0명(둘레 21장의 평균 움직임을 뺀 나머지 0.15px 이상이 1초에 0.7번 넘게 오감)
   ⑤ 튐: 한 장의 움직임이 둘레 9장의 평균에서 4px 넘게 벗어나지 않음(순간 이동)
 usan_qa.py 가 이 파일을 불러 --spec 과 전편 검사에 함께 쓴다."""
 import argparse, asyncio, collections, glob, json, math, os, re, sys
 sys.dont_write_bytecode = True
 
 JUMP, SHAKE, SWAY = 4, .15, 2.5            # px · px · 라디안/초(초당 0.4번)
+FIELD_PAGE = 'exploration-map.html'      # 야전 모듈을 이 쪽에서 세워 잰다
 WIDE, DEEP = .40, .26                      # 몸통의 좌우 · 앞뒤(병사 키의 비율). 화면에서는 세로가 .62 로 눌린다
 MODULE, CORE = 'assets/usan-world/troops.js', 'assets/core-v3.js'
 DRAWN = ['assets/core-v3.js', 'assets/korea-fx/korea-units.js', 'assets/alexander-fx/alexander-fx.js', 'assets/mongol-fx/mongol-fx.js', 'assets/fx-modules/fx-field-battle.js']
@@ -57,22 +58,29 @@ def judge(F):
             tr[(q[0], q[1])].append((k, q))
     sg = lambda v: (v > 0) - (v < 0)
     jump, shake = 0, 0
-    for L in tr.values():
-        d = [(b[2] - a[2], b[3] - a[3], min(a[5], b[5])) for (i, a), (j, b) in zip(L, L[1:]) if j - i == 1]
-        d = [x for x in d if x[2] > .1]
-        if len(d) < 12:
+    step = {key: {j: (b[2] - a[2], b[3] - a[3]) for (i, a), (j, b) in zip(L, L[1:]) if j - i == 1 and min(a[5], b[5]) > .1} for key, L in tr.items()}
+    unit = collections.defaultdict(list)                        # 부대 전체의 움직임: 함께 나아가고 물러서는 것은 떨림이 아니다
+    for key, d in step.items():
+        for j, v in d.items():
+            unit[(key[0], j)].append(v)
+    mean = {k: (sum(v[0] for v in L) / len(L), sum(v[1] for v in L) / len(L)) for k, L in unit.items()}
+
+    def turns(v, half=10):
+        s = n = 0
+        for i in range(half, len(v) - half):
+            e = v[i] - sum(v[i - half:i + half + 1]) / (2 * half + 1)
+            if abs(e) > SHAKE:
+                n += bool(s and sg(e) != s)
+                s = sg(e)
+        return n / max(.5, (len(v) - 2 * half) / 30)
+    for (u, _), d in step.items():
+        ks = sorted(d)
+        if len(ks) < 36:
             continue
-        avg = lambda i, ax: sum(x[ax] for x in d[max(0, i - 4):i + 5]) / len(d[max(0, i - 4):i + 5])
-        jump, turns = max(jump, max(math.hypot(x[0] - avg(i, 0), x[1] - avg(i, 1)) for i, x in enumerate(d))), 0
-        for ax in (0, 1):
-            v, s, n = [x[ax] for x in d], 0, 0
-            for i in range(4, len(v) - 4):
-                e = v[i] - sum(v[i - 4:i + 5]) / 9
-                if abs(e) > SHAKE:
-                    n += bool(s and sg(e) != s)
-                    s = sg(e)
-            turns = max(turns, n)
-        shake += turns / (len(d) / 30) >= 2
+        for i, k in enumerate(ks):
+            near = [d[x] for x in ks[max(0, i - 4):i + 5]]
+            jump = max(jump, math.hypot(d[k][0] - sum(x[0] for x in near) / len(near), d[k][1] - sum(x[1] for x in near) / len(near)))
+        shake += max(turns([d[k][ax] - mean[(u, k)][ax] for k in ks]) for ax in (0, 1)) >= 1.4 or max(turns([d[k][ax] for k in ks], 4) for ax in (0, 1)) >= 3
     foe, ally = set(), set()
     live = [q for q in (F[len(F) // 2] if F else []) if q[5] > .5 and not q[8]]
     for i, q in enumerate(live):
@@ -89,17 +97,25 @@ def faults(r):
 
 # 지도가 쓰는 세 가지 방식에서 병사의 자리를 꺼낸다: show(로마) · field(한국사 · 대항해시대) · stage(알렉산드로스)
 HOOK = """() => { if (window.__tq) return; const cv = document.createElement('canvas'); cv.width = cv.height = 4; const cx = cv.getContext('2d'), last = {}, Q = window.__tq = { err: '' };
-  Q.kind = () => window.EXPLORATION_GLOBE && EXPLORATION_GLOBE.troops && window.ROME_SHOW ? 'show' : window.USAN_STAGE && USN.episode.reveal.type === 'stage' ? 'stage' : window.UsanFX ? 'field' : '';
+  Q.kind = () => Q.mode ? Q.mode : window.EXPLORATION_GLOBE && EXPLORATION_GLOBE.troops && window.ROME_SHOW ? 'show' : window.USAN_STAGE && USN.episode.reveal.type === 'stage' ? 'stage' : window.UsanFX ? 'field' : '';
   Q.hook = () => { const F = window.UsanFX, T = F && F.modules.field && F.modules.field.types; if (T) ['army', 'charge'].forEach(t => { if (T[t].__w) return; const f = T[t].draw2d; T[t].draw2d = function (c, o, E) { last[o.i] = [f, o, E, performance.now()]; return f.call(this, c, o, E); }; T[t].__w = 1; });
     const s = window.USAN_STAGE, f = s && s.draw; if (f && !f.__w) { s.draw = function (c, E) { Q.E = E; return f.call(s, c, E); }; s.draw.__w = 1; s.draw.alx = f.alx; Q.sd = f; } };
   Q.sweep = (p, dur, n) => { const k = Q.kind(), R = [], r3 = v => typeof v === 'number' ? Math.round(v * 1000) / 1000 : v; for (let i = 0; i < n; i++) { const q = p + i / 30 * 100 / dur, t = 20 + i / 30; let L = window.__TROOPS = [];
       try { if (k === 'show') L = EXPLORATION_GLOBE.troops(q, t);
-        else if (k === 'field') { const now = performance.now(); Object.values(last).forEach(z => { if (now - z[3] > 4000) return; const E = Object.create(z[2]), o = z[1], a = o.a, n0 = L.length; E.pct = q; E.T = t; cx.globalAlpha = 1; z[0].call(null, cx, o, E); o.a = a;
+        else if (k === 'field') { const now = Math.max(0, ...Object.values(last).map(z => z[3])); Object.values(last).forEach(z => { if (now - z[3] > 250) return; const E = Object.create(z[2]), o = z[1], a = o.a, n0 = L.length; E.pct = q; E.T = t; cx.globalAlpha = 1; z[0].call(null, cx, o, E); o.a = a;
             if (L.length === n0 && !window.HIST_UNITS && q > o.startPct) { const F = UsanFX, f = F.fieldFrame(o, q); for (let u = 0; u < o.count; u += 1) { const m = F.fieldMan(o, u, q, f.m, f.mv, t, {}), P = E.at(m.x, m.z); L.push([o.i, u, P[0], P[1], .8 * o.size * E.s, 1, m.yaw, o.unit === 'cavalry' ? 1 : 0, m.fall > .05 ? 1 : 0, o.color]); } } }); }
         else if (k === 'stage' && Q.E && Q.sd) { const G = USAN_DGATE, st = G.state, s0 = st(), E = Object.create(Q.E); E.t = t; E.qaPct = q; G.state = () => Object.assign({}, s0, { pct: q }); try { cx.globalAlpha = 1; Q.sd.call(USAN_STAGE, cx, E); } finally { G.state = st; } }
       } catch (e) { Q.err = String(e && e.stack || e).slice(0, 300); } R.push(L.map(z => z.map(r3))); } window.__TROOPS = null; return R; }; }"""
 # 장면마다 볼 때: 행군 가운데와 끝, 맞붙기 직전과 직후, 무너져 달아나는 동안
 WHEN = """i => { const R = USN.episode.reveal || {}, s = (R.scenes || [])[i] || {}, n = (a, b) => a == null ? b : a; return (s.fx || []).filter(o => Array.isArray(o) && ['march', 'path', 'siege', 'battle', 'horde', 'clash', 'ring'].includes(o[0])).map(u => [u[1], u[2], /battle|clash/.test(u[0]) ? u[1] + (u[2] - u[1]) * .44 : null, /battle|clash/.test(u[0]) ? u[1] + (u[2] - u[1]) * .6 : null]).concat((s.fx || []).filter(o => o && (o.type === 'army' || o.type === 'charge')).map(o => [n(o.s, n(o.startPct, 0)), n(o.e, n(o.endPct, 100)), o.clashPct, o.breakPct]).concat((s.units || []).filter(u => u[0] === 'march' || u[0] === 'battle' || u[0] === 'siege').map(u => [u[1], u[2], u[0] === 'battle' ? u[1] + (u[2] - u[1]) * .42 : null, u[0] === 'battle' ? u[1] + (u[2] - u[1]) * .6 : null]))); }"""
+
+
+# 야전 모듈(fx-field-battle.js)은 장면 자료에 적히지 않고 불려 나오므로, 정해 둔 전투 하나를 세워서 잰다: 보병끼리 맞붙고, 기병이 무너져 달아난다
+FIELD = """async () => { const A = f => new Promise((ok, no) => { if (window.UsanFX) return ok(); const t = document.createElement('script'); t.src = f; t.onload = ok; t.onerror = no; document.head.appendChild(t); });
+  const u = ((performance.getEntriesByType('resource').find(e => /fx-core\\.js/.test(e.name)) || {}).name) || 'assets/fx-modules/fx-core.js'; if (!window.UsanFX) await A(u); const h = document.createElement('div'); h.style.cssText = 'position:fixed;left:0;top:0;width:390px;height:600px;z-index:99999'; document.body.appendChild(h);
+  const a = (o) => Object.assign({ module: 'field', type: 'army', startPct: 0, endPct: 30, clashPct: 32, size: 1 }, o);
+  window.__qf = await UsanFX.auto(h, { duration: 40, stage: { bounds: [0, 0, 8, 10], land: 'all', ranges: false }, phases: [{ endPct: 100 }], steps: [], effects: [a({ id: 'a', coords: [[2, 2], [3.6, 4.6]], count: 90, color: '#4aa3ff', unit: 'spear', losses: .1 }), a({ id: 'b', coords: [[6, 8], [4, 5.2]], count: 110, color: '#ff8f6b', unit: 'sword', losses: .4, breakPct: 60, fleeTo: [6.5, 9] }), a({ type: 'charge', id: 'c', coords: [[1, 9], [2, 7]], count: 30, color: '#ffd76a', unit: 'cavalry', clashPct: 50, startPct: 30, endPct: 50 })] }, { bar: false, caption: false, autoplay: false, quality: 'std', base: 'assets/fx-modules/' });
+  __tq.hook(); __tq.mode = 'field'; }"""
 
 
 def moments(L, quick=False):
@@ -138,7 +154,7 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
                 if k > only:
                     break
                 continue
-            await p.goto(base.rstrip('/') + '/' + path + '?scene=%d' % k, wait_until='load', timeout=180000)
+            await p.goto(base.rstrip('/') + '/' + path + '?scene=%d' % min(k, 30), wait_until='load', timeout=180000)
             if await p.evaluate('!!window.__qaStub'):
                 return [], [], 0, 0
             await p.wait_for_function("!!(window.USN && USN.episode && USN.loaded)", timeout=180000)
@@ -156,7 +172,7 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
                 await p.wait_for_timeout(700)
                 await p.evaluate('__tq.hook()')
                 await p.wait_for_timeout(900)
-                F = await p.evaluate('a => __tq.sweep(a[0], a[1], 45)', [q, dur])
+                F = await p.evaluate('a => __tq.sweep(a[0], a[1], 60)', [q, dur])
                 r = judge(F)
                 n, men = n + 1, men + r['men']
                 x = faults(r)
@@ -166,6 +182,19 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
             err = await p.evaluate('__tq.err')
             if err:
                 yel.append('%d장면: %s' % (k, err))
+        if os.path.basename(path) == FIELD_PAGE and not only:
+            await p.evaluate(HOOK)
+            await p.evaluate(FIELD)
+            for q in (34, 62) if quick else (12, 27, 34, 45, 52, 62, 68, 80):
+                await p.evaluate('q => __qf.seek(q)', q)
+                await p.wait_for_timeout(500)
+                r = judge(await p.evaluate('q => __tq.sweep(q, 40, 60)', q))
+                x = faults(r) + ([] if r['men'] else ['병사를 그리지 않음'])
+                n, men, bad = n + 1, men + r['men'], bad + (['야전 모듈 %s%%: %s' % (q, ' · '.join(x))] if x else [])
+                if log:
+                    log('    야전 모듈 %4d%% 병사 %3d명 · 튐 %.1fpx %s' % (q, r['men'], r['jump'], '위반: ' + ' · '.join(x) if x else '통과'))
+            err = await p.evaluate('__tq.err')
+            yel += ['야전 모듈: ' + err] if err else []
     finally:
         await b.close()
     return bad, yel, n, men
@@ -173,10 +202,10 @@ async def page_scan(pw, base, path, chrome='', log=None, only=0, quick=False, si
 
 def selftest():
     man = lambda a, i, x, y, col='red', al=1: [a, i, x, y, 20, al, 0, 0, 0, col]
-    grid = lambda f: [[man(0, i, 100 + i * 12 + f(i, k), 100) for i in range(5)] + [man(1, i, 100 + i * 12 + f(i, k), 110, 'blue') for i in range(5)] for k in range(45)]
+    grid = lambda f: [[man(0, i, 100 + i * 12 + f(i, k), 100) for i in range(5)] + [man(1, i, 100 + i * 12 + f(i, k), 110, 'blue') for i in range(5)] for k in range(60)]
     ok = lambda i, k: k * .8 + 1.5 * math.sin(2 * math.pi * .17 * k / 30)
     far = [[q if q[0] == 0 else man(1, q[1], q[2], q[3] - 9, 'blue') for q in fr] for fr in grid(ok)]
-    cases = [('정상', grid(ok), []), ('제각각 흔들기', grid(lambda i, k: 2 * math.sin(k / 30 * 9 + i * 1.9)), ['떠는']), ('적과 겹침', far, ['적과']), ('제 편 겹침', [[man(0, i, 100 + i * 5, 100) for i in range(5)] for _ in range(45)], ['제 편']), ('순간 이동', grid(lambda i, k: 40 if k > 20 else 0), ['튐'])]
+    cases = [('정상', grid(ok), []), ('제각각 흔들기', grid(lambda i, k: 2 * math.sin(k / 30 * 9 + i * 1.9)), ['떠는']), ('걸어가며 흔들기', grid(lambda i, k: k + 3.4 * math.sin(k / 30 * 5 + i * 1.9)), ['떠는']), ('길을 돌아가기', [[man(0, i, 100 + i * 30 + 60 * math.sin(k / 40), 100 + 60 * math.cos(k / 40)) for i in range(5)] for k in range(60)], []), ('적과 겹침', far, ['적과']), ('제 편 겹침', [[man(0, i, 100 + i * 5, 100) for i in range(5)] for _ in range(60)], ['제 편']), ('순간 이동', grid(lambda i, k: 40 if k > 20 else 0), ['튐'])]
     fail = [n for n, F, w in cases if len(faults(judge(F))) < len(w) or any(not any(y in x for x in faults(judge(F))) for y in w) or (not w and faults(judge(F)))]
     fail += [n for n, js, w in (('흔드는 식', 'x+=Math.sin(t*5+u*1.9)*gp; y+=Math.sin(E.T * 5 + i * 1.7)*H;', 2), ('느린 너울', 'Math.sin(t*1.7+s*2)+Math.sin(T * 4 - j)', 0)) if len(shaky(js)) != w]
     print('M07 자가 점검 %s' % ('실패: ' + ', '.join(fail) if fail else '통과 (%d종)' % (len(cases) + 2)))
