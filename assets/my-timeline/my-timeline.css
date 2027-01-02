@@ -130,7 +130,9 @@ html[data-theme="dark"] :is(#mtl,#mtx,.mtl-card) .mtl-star,#mtl.is-dark .mtl-sta
 
 /* 지구본 재생 */
 :is(#mtl,#mtx,.mtl-card) .mtl-globe{border-color:var(--ma);white-space:nowrap}
-:is(#mtl,#mtx,.mtl-card) .mtl-globe svg{color:color-mix(in srgb,var(--ma) 82%,var(--mi))}
+/* 시그니처 지구본: 밝은 바탕에서는 같은 샴페인 골드를 짙게 */
+:is(#mtl,#mtx,.mtl-card) .mtl-globe svg{width:21px;height:21px;margin:-2px 0;--ug-c:#8A6824;--ug-g:#D3A84C;--ug-hi:#6B4E14}
+html[data-theme="dark"] :is(#mtl,#mtx,.mtl-card) .mtl-globe svg,:is(#mtl,#mtx).is-dark .mtl-globe svg{--ug-c:#E6D2A4;--ug-g:#FFF4D6;--ug-hi:#FFF4D6}
 :is(#mtl,#mtx,.mtl-card) .mtl-globe[aria-disabled="true"]{opacity:.5;border-color:var(--ml);cursor:default}
 @media(hover:hover){:is(#mtl,#mtx,.mtl-card) .mtl-globe:not([aria-disabled="true"]):hover{background:var(--mp)}}
 .mtl-gl{min-width:0;font-size:12.5px;line-height:1.45;color:var(--ms);font-variant-numeric:tabular-nums}

@@ -3787,7 +3787,7 @@ html[data-lang="en"] body .card.acc.c34 > .c34-sub > .sig{ font-size:12px !impor
 #videoModal.vm-live3d.vm-loading .pv3-load{display:flex}
 #videoModal.vm-live3d:not(.vm-loading) .pv3-load{display:none}
 /* 🌐 5언어 버튼 — 라이브 3D 일 때만 누를 수 있다 (평소 mp-lang 과 같은 금 스타일 유지) */
-:is(#mpLang,#vmLang):not([hidden]){display:inline-flex;align-items:center;gap:4px}:is(#mpLang,#vmLang)::before{content:"";flex:none;width:13px;height:13px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Cpath d='M3.5 12h17M12 3.5c2.6 2.4 3.8 5.3 3.8 8.5s-1.2 6.1-3.8 8.5c-2.6-2.4-3.8-5.3-3.8-8.5s1.2-6.1 3.8-8.5z'/%3E%3C/svg%3E") center/contain no-repeat}:is(#mpLang,#vmLang)::after{content:"";flex:none;border:3px solid transparent;border-top:4px solid currentColor;border-bottom:0}
+:is(#mpLang,#vmLang):not([hidden]){display:inline-flex;align-items:center;gap:4px}:is(#mpLang,#vmLang)::before{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='translate(12 12)'%3E%3Cg transform='rotate(14)'%3E%3Ccircle r='8.2'/%3E%3Cpath d='M0-8.200A5.200 8.200 0 0 0 0 8.200M0-8.200A3.400 8.200 0 0 1 0 8.200'/%3E%3C/g%3E%3Cpath transform='rotate(-24)' d='M7.805-2.515A11.600 3.400 0 1 1-7.805-2.515'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round'%3E%3Cg transform='translate(12 12)'%3E%3Cg transform='rotate(14)'%3E%3Ccircle r='8.2'/%3E%3Cpath d='M0-8.200A5.200 8.200 0 0 0 0 8.200M0-8.200A3.400 8.200 0 0 1 0 8.200'/%3E%3C/g%3E%3Cpath transform='rotate(-24)' d='M7.805-2.515A11.600 3.400 0 1 1-7.805-2.515'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}:is(#mpLang,#vmLang)::after{content:"";flex:none;border:3px solid transparent;border-top:4px solid currentColor;border-bottom:0}
 #mapPreviewModal .mp-lang{pointer-events:none;border:0;font-family:inherit;line-height:1.3}
 #mapPreviewModal.mp-live3d .mp-lang{pointer-events:auto;cursor:pointer}
 #mapPreviewModal.mp-live3d .mp-lang:hover,#mapPreviewModal.mp-live3d .mp-lang:focus-visible{background:#FFE7A8;outline:none}
@@ -3946,7 +3946,8 @@ html[data-lang="en"] .astra-hero .sc-k{ font-size:13.5px; }
   html .astra-hero .sc-h, html[data-lang="ja"] .astra-hero .sc-h{ font-size:clamp(26px, 2.7vw, 38px); }
   html .astra-hero .sc-k, html[data-lang="en"] .astra-hero .sc-k{ font-size:clamp(15px, 1.35vw, 19px); margin-top:6px; }
 }
-html .astra-hero .hero-btn-primary svg{ width:15px; height:15px; }
+/* 금색 단추 위에서는 샴페인 선이 묻히므로 네이비 원형 배지에 담는다(assets/usn-globe.js) */
+html .astra-hero .hero-btn-primary svg.ug-badge{ width:26px; height:26px; margin-left:-3px; padding:2px; box-sizing:border-box; border-radius:50%; background-color:#132340; }
 html .astra-hero .hero-btn-ghost svg{ display:none; flex:0 0 auto; width:17px; height:17px; margin-right:-2px; }
 html .astra-hero .hero-btn-ghost.is-video{ border-color:rgba(244,201,93,.72); color:#F6D787; font-weight:800; }
 html .astra-hero .hero-btn-ghost.is-video svg{ display:block; }
@@ -4352,7 +4353,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
           <span class="hdr-cap-div" aria-hidden="true"></span>
           <div class="lang-wrap">
                 <button type="button" class="lang-pill" id="langPill" aria-label="언어 선택" title="언어 선택" aria-haspopup="true" aria-expanded="false" aria-controls="langPop">
-                  <svg class="lb-globe" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
+                  <svg class="lb-globe" data-usn-globe viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"></svg>
                 </button>
           <div class="theme-pop lang-pop" id="langPop" role="dialog" aria-label="언어 선택" hidden>
             <div class="tp-title tp-title-lang">언어</div>
@@ -4452,7 +4453,7 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
         <div class="sc-txt on"><h1 class="sc-h">대항해시대</h1><p class="sc-k">바다는 어떻게 세계를 하나로 묶었는가</p><p class="hero-meta"><b>1453 ~ 17세기</b> <span>· 5개국어 3D 지도</span></p></div>
       </div>
       <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./exploration-map.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/></svg><span>3D 지도 열기</span></a>
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./exploration-map.html"><svg class="ug-badge" data-usn-globe="s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>3D 지도 열기</span></a>
         <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>60초 미리보기</span></button>
       </div>
     </div>
@@ -10961,7 +10962,7 @@ html body .card.acc.c34[hidden]{ display:none !important; }
 <script src="assets/usannote-wordbook.js?v=32" data-work="home" defer></script>
 <script src="assets/shell/usn-shell.js?v=4.9" defer></script>
 <script src="assets/usannote-mydata.js?v=1.0" defer></script>
-<link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.3"><script src="assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+<script src="assets/usn-globe.js?v=1.0" defer></script><link rel="stylesheet" href="assets/my-timeline/my-timeline.css?v=2.6"><script src="assets/my-timeline/my-timeline.js?v=2.6" defer></script>
 <script src="assets/ambient/mp4-save.js?v=1.0" defer></script>
 <script src="assets/ambient/ambient-studio.js?v=3.6.2" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>

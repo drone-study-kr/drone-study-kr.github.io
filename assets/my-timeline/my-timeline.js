@@ -1,5 +1,5 @@
 /* 나만의 커스텀 연표 v2.2 (2027-01-01)
-   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.3"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.3" defer></script>
+   붙이는 법: <link rel="stylesheet" href="/assets/my-timeline/my-timeline.css?v=2.6"> 와 <script src="/assets/my-timeline/my-timeline.js?v=2.6" defer></script>. 지구본 그림은 그보다 먼저 부르는 /assets/usn-globe.js 의 것을 쓴다
    · 홈: 통합 연표(#trackPanel) 네모칸 위에 [통합 | 내 연표 (N)]. 내 연표는 그 칸 안에서 바로 바뀌고, 확장 아이콘을 누르면 큰 창으로 열린다
    · 한능검 3D 연표 허브: 사건 줄마다 ☆, 사건 목록 위에 [내 연표 (N)]
    자료  events.json · text-<언어>.json 은 scripts/build_my_timeline.py 가 만든다. 파일을 고치면 아래 V 와 부르는 쪽의 ?v= 를 함께 올린다
@@ -14,7 +14,7 @@
   'use strict';
   var D = document, W = window, R = D.documentElement;
   if (W.UsanMyTimeline || !W.HTMLDialogElement || !HTMLDialogElement.prototype.showModal || /[?&]clean=1\b/.test(location.search)) return;   /* 촬영 화면에는 붙지 않는다 */
-  var V = '2.3', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
+  var V = '2.6', BASE = '/assets/my-timeline/', KEY = 'usannote_mytl_v1', MAX = 999, TMAX = 40;
   var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   var T = {
     ko: { globe: '지구본 재생', globeN: function (n, m) { return '지구본에서 재생 가능 ' + n + ' / 전체 ' + m + '건'; }, globe0: '사건을 1개 이상 담으면 지구본에서 재생할 수 있습니다.',
@@ -65,7 +65,7 @@
     edit: svg('<path d="M4 20l1-4.2L16.2 4.6a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L8.2 19zM14 6.8l3.2 3.2"/>'),
     done: svg('<path d="M5 12.5l4.7 4.7L19 7.5"/>'),
     cmp: svg('<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.5h16M9.5 4v16M14.75 9.5V20"/>'),
-    globe: svg('<circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.5 3.9 5.4 3.9 8.6s-1.3 6.1-3.9 8.6c-2.6-2.5-3.9-5.4-3.9-8.6s1.3-6.1 3.9-8.6z"/>'),
+    globe: window.UsnGlobe ? UsnGlobe.svg('s') : '',
     plus: svg('<path d="M12 5v14M5 12h14"/>'),
     x: svg('<path d="M6 6l12 12M18 6L6 18"/>')
   };
