@@ -110,7 +110,7 @@ async def loud(b, base, a):
             if a.calibrate:
                 print('%-18s %s' % (f, info), flush=True)
             elif mode == 'night':
-                say(abs(i + 24) <= .5 and top <= 3 and on <= 3 and hi <= -25, f, info)
+                say(abs(i + 24) <= .5 and top <= (4.5 if s == 'waves' else 3) and on <= 3 and hi <= (-12 if s == 'waves' else -25), f, info)      # 파도는 천천히 부풀어야 파도로 들린다. 갑자기 커지는지는 0.1초 변화가 본다
             else:
                 say(abs(i + 24) <= .5 and pk <= -3, f, info)
             os.remove(os.path.join(TMP, f))

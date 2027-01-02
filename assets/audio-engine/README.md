@@ -12,7 +12,7 @@
 ## 쓰는 법
 
 ```html
-<script src="/assets/audio-engine/usn-audio-mixer.js?v=1.1"></script>
+<script src="/assets/audio-engine/usn-audio-mixer.js?v=1.2"></script>
 <script>
 var mix = UsnAudioMixer.create();
 mix.attach(audio, { cues: episode.audio.cues.ko[장면] });   // 해설 <audio>. cues 는 없어도 된다
@@ -42,9 +42,10 @@ button.onclick = function () { mix.play('waves'); };         // 반드시 누른
 | 덕킹 깊이 | -10 dB | -8 dB |
 | 내려가는 시간 / 돌아오는 시간 | 0.35초 / 3초 | 1.2초 / 6초 |
 | 같은 말로 보는 짧은 쉼 | 1.5초 | 2.5초 |
-| 로우패스 | 없음 | 1,000 Hz, 24 dB/oct |
+| 로우패스 | 없음 | 1,000 Hz, 24 dB/oct (파도만 2,400 Hz, 12 dB/oct) |
 | 불티, 빗방울, 물방울, 천둥, 풀벌레 | 있음 | 만들지 않음 |
 
+- 파도는 잡음에 필터를 거는 대신 물거품 알갱이를 쌓아 만든다. 파도 여덟 번의 시간표 하나에서 부서짐, 쓸려 감, 잦아듦을 함께 움직인다. 층의 비율은 실제 바다 녹음(ESC-50, 재는 데만 씀)의 음색, 출렁임, 알갱이 통계에 맞췄다. 밤에는 부서지지 않고 부풀었다 가라앉기만 한다.
 - 해설 `<audio>`의 소리 길은 건드리지 않는다. 말하는 때는 시각표(`cues`) → 소리 크기(`captureStream`, Chrome·Android) → 재생 여부 차례로 되는 것을 쓴다. iPhone에는 `captureStream`이 없으므로 시각표를 넣어야 긴 무음에서 돌아온다.
 - 문장 사이의 짧은 쉼에서는 돌아오지 않는다. 문장마다 오르내리면 출렁여 들린다.
 - 밤에 튀는 소리는 줄이는 것이 아니라 아예 만들지 않는다.

@@ -62,7 +62,7 @@ HIDE = "h => { Object.defineProperty(document, 'visibilityState', { configurable
 
 async def guard(b, base, a, V):
     print('\n사이트의 소리 문지기(usannote-audio-guard.js)와 함께')
-    for s, night in (('rain', True), ('waves', True), ('rain', False), ('storm', False)):
+    for s, night in (('rain', True), ('waves', True), ('waves', False), ('rain', False), ('storm', False)):
         p = await open_demo(b, base, V, '&guard=1'); await p.tap('#scenes [data-k=%s]' % s)
         if night:
             await p.tap('#night')
