@@ -25,6 +25,11 @@
   var cleanBtn = D.getElementById('u3dCleanBtn');
   if (!ui || !playBtn || !range || !timeEl || !rateBtn) return;
 
+  /* 배속 목록. 엔진(편마다의 __U3D.rate)도 같은 값만 받는다 */
+  var RATES = [1, 2, 4];
+  function okRate(r) { return RATES.indexOf(+r) >= 0 ? +r : 1; }
+  function nextRate(r) { return RATES[(RATES.indexOf(okRate(r)) + 1) % RATES.length]; }
+
   var DUR = 0, dragging = false, wasPlaying = false, lastTimeText = '';
 
   if (hasLang && lang === 'en') { try { D.documentElement.lang = 'en'; } catch (e) {} }
@@ -34,7 +39,7 @@
      · 단추 그림은 실제로 소리가 날 수 있을 때만 켜짐이다. 막혀 있으면 음소거 그림 + '탭하여 소리 켜기' 안내를 6초 동안 한 번 띄운다
      · 로마(window.__U3D_PAGE.audio)는 열자마자 한 번 시도하고, 브라우저가 막으면(NotAllowedError) 같은 상태가 된다
      · 페이지 언어가 English 이고 P.audioEn 이 있으면 영어 파일을 쓴다(없으면 P.audio 그대로)
-     · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
+     · 재생/일시정지·스크럽·1×/2×/4× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
   try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && (W.U3DLang && W.U3DLang.cur) === 'en') audioSrc = P.audioEn; } catch (e) {}
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
@@ -89,12 +94,13 @@
       audio = new Audio();
       audio.preload = NARR ? 'none' : 'auto';
       audio.setAttribute('playsinline', '');
+      audio.preservesPitch = audio.mozPreservesPitch = audio.webkitPreservesPitch = true;   /* 배속을 올려도 목소리 높이는 그대로 */
       audio.src = audioSrc;
       if (!NARR) audio.load();
       W.__U3D_AUDIO = audio;
     } catch (e) { audio = null; }
   }
-  function rateNow() { var h = hook(); return (h && +h.rate === 2) ? 2 : 1; }
+  function rateNow() { var h = hook(); return okRate(h && h.rate); }
   function paintSound() {
     var need = !!(audio && soundOn && audioBlocked && !audioDead), h = hook();
     /* 안내는 영상이 소리 없이 돌기 시작한 뒤 한 번, 6초 */
@@ -203,13 +209,13 @@
     if (cleanBtn) cleanBtn.setAttribute('aria-pressed', cleanState ? 'true' : 'false');
   }
   function setRate(r, save) {
-    r = (+r === 2) ? 2 : 1;
+    r = okRate(r);
     var h = hook();
     if (h && 'rate' in h) h.rate = r;
     rateBtn.textContent = r + '×';
     rateBtn.setAttribute('data-rate', String(r));
-    rateBtn.setAttribute('aria-label', '재생 속도 ' + (r === 2 ? '2배' : '1배') + ' (누르면 ' + (r === 2 ? '1배' : '2배') + ')');
-    rateBtn.setAttribute('aria-pressed', r === 2 ? 'true' : 'false');
+    rateBtn.setAttribute('aria-label', '재생 속도 ' + r + '배 (누르면 ' + nextRate(r) + '배)');
+    rateBtn.setAttribute('aria-pressed', r !== 1 ? 'true' : 'false');
     rateBtn.title = '재생 속도 ' + r + '×';
     if (audio && !audioDead) { try { audio.playbackRate = r; } catch (e) {} }
     if (save) { try { sessionStorage.setItem('u3d_rate', String(r)); } catch (e) {} }
@@ -229,11 +235,11 @@
     }
   });
 
-  /* ── 배속 1× / 2× ── */
+  /* ── 배속 1× → 2× → 4× → 1× ── */
   rateBtn.addEventListener('click', function () {
     var h = hook();
     if (!h) return;
-    setRate((+h.rate === 2) ? 1 : 2, true);
+    setRate(nextRate(h.rate), true);
   });
 
   /* ── 자막 / 클린 ── */
@@ -351,7 +357,7 @@
     if (!hinted && waiting() && !audioDead) paintSound();
     /* 소리의 켜짐·멈춤을 영상에 맞춘다 */
     if (audio && !audioDead) {
-      var r = (+h.rate === 2) ? 2 : 1;
+      var r = okRate(h.rate);
       if (audio.playbackRate !== r) { try { audio.playbackRate = r; } catch (e) {} }
       if (!soundOn || audioBlocked) {
         if (!audio.paused) { try { audio.pause(); } catch (e) {} }

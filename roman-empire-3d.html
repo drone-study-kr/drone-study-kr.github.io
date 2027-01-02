@@ -35,7 +35,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden}
 <script src="assets/usannote-3d/film-sea.js?v=1.2"></script>
 <script src="assets/usan-world/motion.js?v=1.2"></script>
 <script src="assets/usannote-3d/film-walk.js?v=1.1"></script>
-<script src="assets/usan-world/steady.js?v=1.3"></script>
+<script src="assets/usan-world/steady.js?v=1.4"></script>
 <script src="assets/usan-world/trail.js?v=1.3"></script>
 <script src="assets/usannote-3d/film-steady.js?v=1.0"></script>
 <script src="assets/usannote-3d/lang.js?v=1.4" data-film="roman"></script>
@@ -1055,7 +1055,7 @@ return render;
 /* ============================================================
    7 · TRANSPORT
    ============================================================ */
-var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x) — 전송 계층만 추가 */
+var RATE=1;/* 2026-12-29 웹 배포: 배속(1x/2x/4x) — 전송 계층만 추가 */
 function tick(now){
   if(!playing||!renderFn)return;
   var a=window.__U3D_CLOCK?window.__U3D_CLOCK(clockT):null;   /* 나레이션이 나오는 동안은 audio.currentTime 이 영상의 시계다(player.js, 규격 A04) */
@@ -1065,7 +1065,7 @@ function tick(now){
 }
 function toggle(){if(!renderFn)return;if(playing){playing=false;return;}if(clockT>=DUR)clockT=0;playing=true;lastNow=performance.now();requestAnimationFrame(tick);}
 function jump(t){if(!renderFn)return;clockT=clamp(t,0,DUR);if(!playing)renderFn(clockT);}
-window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=((+v===2)?2:1);},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
+window.__U3D={get time(){return clockT;},get duration(){return window.__DURATION||0;},get playing(){return playing;},get rate(){return RATE;},set rate(v){RATE=(+v===2||+v===4)?+v:1;},toggle:toggle};/* 2026-12-29 웹 배포 훅 — 읽기/배속/토글만 */
 addEventListener('keydown',function(e){if(!renderFn)return;var k=e.key,I=window.__INFO;
   if(e.code==='Space'||k===' '){e.preventDefault();if(!e.repeat)toggle();}
   else if(k==='ArrowRight')jump(clockT+(e.shiftKey?1/30:5));else if(k==='ArrowLeft')jump(clockT-(e.shiftKey?1/30:5));
@@ -1133,8 +1133,8 @@ if(document.readyState==='loading')addEventListener('DOMContentLoaded',start);el
   <button type="button" id="u3dSoundHint">소리를 켜려면 여기를 탭하세요</button>
 </div>
 <script>window.__U3D_PAGE={"liveClean":true,"langs":null,"audio":"audio/roman-3d/roman-empire-3d.mp3","audioEn":"audio/roman-3d/roman-empire-3d-en.mp3"};</script>
-<script src="assets/usannote-3d/player.js?v=1.5"></script>
-<script src="assets/page-i18n.js?v=1.2"></script>
+<script src="assets/usannote-3d/player.js?v=1.6"></script>
+<script src="assets/page-i18n.js?v=1.3"></script>
 <script src="assets/films/usn-films.js?v=1.5.1" data-set="rome" data-work="roman-empire-map" defer></script>
 <script src="assets/usannote-ask.js?v=1.0.1" defer></script>
 </body>

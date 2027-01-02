@@ -116,7 +116,7 @@ function make(){ gate=TG.create(box,cfg(1),{quality:false,scope:box,lang:root.ge
   bar.querySelector('.utg-play').addEventListener('click',function(e){ e.stopImmediatePropagation(); toggle(); },true);
   gate.on('tick',function(s){ if(!D[S.i]||S.load) return; P[S.i]=s.pct; gate.rate=rate()*slow(); apply(); skipText(); press(); }); }
 function slow(){ var H=window.USAN_DFX; return H&&H.slow&&on(S.i)&&!narr(S.i)?H.slow(S.i,pct(S.i),DUR[S.i]):1; }   /* 하이라이트 연출이 보일 시간을 준다 */
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 /* 장면이 바뀔 때: 끝까지 본 장면은 열린 채로, 보다 만 장면은 처음부터 */
 function enter(i){ var old=S.i; if(D[old]&&old!==i){ if(pct(old)<100){ P[old]=0; } P['g'+old]=0; flat(old,null); } S.i=i; S.sig=''; S.started=false; root.classList.toggle('dg-on',!!D[i]&&!root.classList.contains('mv-explore')&&!PREVIEW); if(!D[i]){ if(gate) gate.pause(); root.classList.remove('dg-pre'); return; }
   if(narrating()) P[i]=100; S.load=true; gate.setConfig(cfg(i)); gate.seek(pct(i)); S.load=false; svg.classList.add('dg-cut'); apply(true); setTimeout(function(){ svg.classList.remove('dg-cut'); },60); skipText(); pos(); }

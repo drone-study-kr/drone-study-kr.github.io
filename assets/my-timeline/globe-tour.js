@@ -17,7 +17,7 @@
   if (W.USN_TOUR || /[?&](clean|notext|still)\b/.test(location.search)) return;
   var ME = (D.currentScript && D.currentScript.src) || new URL('/assets/my-timeline/globe-tour.js', location.href).href;
   var BASE = new URL('./', ME).href, VER = new URL(ME).search;
-  var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], SPEED = [1, 1.5, 2, 0.5];
+  var LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], SPEED = [1, 1.5, 2, 4, 0.5];
   var T = {
     mine: ['내 연표', 'My timeline', 'マイ年表', '我的年表', '我的年表'],
     sw: ['내 연표 재생', 'Play my timeline', 'マイ年表を再生', '播放我的年表', '播放我的年表'],

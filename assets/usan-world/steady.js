@@ -135,15 +135,16 @@ function stand(T, o, h, x, z, yaw, L, W) { var g = ground(h, x, z, yaw, L, W), u
 
 /* ═ 비켜 앉기(지도) ═ 해안을 피하려고 길에서 비켜난 양 (x, y)를 부드럽게 따라간다. 자리를 매 장 새로 찾으면 순간 이동이 되기 때문이다.
    B 저장소 · id 부대 · t 지금(초) · px 화면 1px 의 크기(x, y 와 같은 단위). 가까우면 1초에 v px 까지 미끄러지고, 36px 보다 멀면 옅어졌다가 새 자리에서 다시 나타난다.
-   오래(.4초) 안 불렸거나 되감으면 바로 그 자리에서 시작한다. 돌려주는 값 { x, y, a 짙기 } */
+   오래(.4초) 안 불렸거나 되감으면 바로 그 자리에서 시작한다. 돌려주는 값 { x, y, a 짙기 }
+   4배속에서는 길이 그만큼 빨리 흐르므로 따라가는 걸음도 두 배로 잰다(USAN_RATE 는 지도 엔진이 적는다). 2배속까지는 그대로다 */
 function seat(B, id, t, x, y, px, v) {
   var q = B[id], dt, d, k; if (!q || t < q.t || t - q.t > .4) return B[id] = { x: x, y: y, a: 1, t: t };
-  dt = Math.min(t - q.t, .05); q.t = t; d = Math.hypot(x - q.x, y - q.y) / (px || 1e-9); if (q.out || d > 36) { q.out = 1; q.a -= dt / .20; if (q.a <= 0) { q.vx = q.vy = 0; q.x = x; q.y = y; q.a = 0; q.out = 0; } return q; }
+  dt = Math.min(t - q.t, .05) * Math.max(1, (root.USAN_RATE || 1) / 2); q.t = t; d = Math.hypot(x - q.x, y - q.y) / (px || 1e-9); if (q.out || d > 36) { q.out = 1; q.a -= dt / .20; if (q.a <= 0) { q.vx = q.vy = 0; q.x = x; q.y = y; q.a = 0; q.out = 0; } return q; }
   /* 바라는 빠르기로 천천히 붙는다(급출발 · 급정지 없음) */ var m = v || 70, w = d > 1e-4 ? Math.min(4 * d, m) / d : 0, e = Math.min(1, dt * 7); q.vx = (q.vx || 0) + ((x - q.x) * w - (q.vx || 0)) * e; q.vy = (q.vy || 0) + ((y - q.y) * w - (q.vy || 0)) * e; q.x += q.vx * dt; q.y += q.vy * dt; q.a = Math.min(1, q.a + dt / .25); return q;
 }
 /* 길의 방향을 미리 고르게: H[i] 는 표본 i 에서의 방향(라디안, 이어진 값) */
 function smoothHead(H, h) { return softFree(unwrap(H.slice()), h || 3, 2); }
 
-root.USAN_STEADY = { version: '1.3', seat: seat, smoothHead: smoothHead, ground: ground, stand: stand, KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
+root.USAN_STEADY = { version: '1.4', seat: seat, smoothHead: smoothHead, ground: ground, stand: stand, KIND: KIND, near: near, unwrap: unwrap, mix: mix, turn: turn, ease: ease, sway: sway, soft: soft, softFree: softFree, even: even, sample: sample, lane: lane, glide: glide, film: { lanes: lanes, space: space, code: code, patch: patch } };
 if (typeof module !== 'undefined' && module.exports) module.exports = root.USAN_STEADY;
 })(typeof window !== 'undefined' ? window : this);

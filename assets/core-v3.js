@@ -2798,13 +2798,15 @@ body #dock #dockCollapseBtn{ display:inline-flex !important; align-items:center;
 .hyb-seg4 button{ min-width:0; padding:0 4px; }
 .hyb-seg5{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:5px; width:100%; }
 .hyb-seg5 button{ min-width:0; padding:0 2px; font-size:11.5px; }
+.hyb-seg6{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:5px; width:100%; }
+.hyb-seg6 button{ min-width:0; padding:0 2px; font-size:11.5px; }
 .hyb-seg3{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; width:100%; }
 .hyb-seg3 button{ min-width:0; padding:0 4px; }
 .hyb-row > .hyb-btn-wide{ flex:1 1 auto; min-height:44px; }
 .hyb-sep{ height:1px; margin:12px 0 2px; background:rgba(242,239,230,.10); }
 .hyb-set .hyb-sub{ margin:12px 0 2px; font-size:11.5px; font-weight:900; color:#ffd780; letter-spacing:.04em; }
 .hyb-row .hyb-seg{ flex:1 1 auto; justify-content:flex-end; }
-.hyb-row .hyb-seg4, .hyb-row .hyb-seg3, .hyb-row .hyb-seg5{ flex:1 1 100%; }
+.hyb-row .hyb-seg4, .hyb-row .hyb-seg3, .hyb-row .hyb-seg5, .hyb-row .hyb-seg6{ flex:1 1 100%; }
 .hyb-set-b{ padding-bottom:16px; }
 
 /* ══════════════════════════════════════════════════════════════════
@@ -5094,7 +5096,7 @@ function close(){ if(S.gate) return; S.gate=true; S.step=-1; S.cam=true; sync();
 function legendBack(){ USN.legend(ROME.scene(SC).legend); }
 /* 2D 지도 영토 */
 function terr2(){ var pre=S.scene===SC&&S.gate; Array.prototype.forEach.call(svg.querySelectorAll('[data-region]'),function(e){ var n=e.getAttribute('data-region'); e.classList.toggle('sg-r',pre); var o=!!ANCH[n]&&keyOf(n)!=='buf'; e.classList.toggle('sg-o',pre&&o); e.classList.toggle('sg-p',pre&&o&&USAN_STAGE.passed(n)>.5); }); }
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 function seek(p){ S.p=clamp(p,0,1); S.started=true; if(S.p<GEND) close(); else open(); S.dirty=true; tick(); }
 function toggle(){ if(S.p>=1){ restart(); return; } S.playing=!S.playing; S.started=true; S.hold=false; paint(); }
 function restart(){ S.p=0; close(); S.cam=true; S.playing=true; S.dirty=true; tick(); }
@@ -5143,7 +5145,7 @@ MOD.push({ id:'clock', when:function(EP,has){ return !!(EP.audio&&EP.audio.clock
 'use strict';
 var el=document.getElementById('docentAudio'); if(!el) return;
 var DUR=EP.audio.clock;
-var real=new Audio(); real.preload='auto'; real.setAttribute('playsinline','');
+var real=new Audio(); real.preload='auto'; real.setAttribute('playsinline',''); real.preservesPitch=real.mozPreservesPitch=real.webkitPreservesPitch=true;
 var V={src:'',i:-1,t:0,dur:NaN,paused:true,ended:false,rate:1,muted:true,vol:1,wait:0,bad:false}, last=0, said=0, loaded='';
 function fire(n){ try{ el.dispatchEvent(new Event(n)); }catch(e){} }
 function voice(){ return !V.muted&&!V.bad; }
@@ -5976,12 +5978,13 @@ function dRecover(){
   return true;
 }
 function dIdOf(i){ var n = i + 1; return (n < 10 ? '0' : '') + n; }
-var RATES = [1, 1.25, 1.5, 1.75, 2], dRate = 1;
+var RATES = [1, 1.25, 1.5, 1.75, 2, 4], dRate = 1;
 try { var rr = parseFloat(localStorage.getItem('docent_rate')); if (RATES.indexOf(rr) >= 0) dRate = rr; } catch (e) {}
 function rateLabel(r){ return (Math.round(r * 100) % 100 === 0 ? r.toFixed(1) : String(r)) + '×'; }
 function applyRate(){
   try { localStorage.setItem('docent_rate', String(dRate)); } catch (e) {}
-  if (dAudio){ dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate; }
+  window.USAN_RATE = dRate;
+  if (dAudio){ dAudio.preservesPitch = dAudio.mozPreservesPitch = dAudio.webkitPreservesPitch = true; dAudio.defaultPlaybackRate = dRate; dAudio.playbackRate = dRate; }   /* 배속을 올려도 목소리 높이는 그대로 */
   $$('.drate').forEach(function(b){
     b.textContent = rateLabel(dRate);
     b.setAttribute('aria-label', '재생 속도 ' + rateLabel(dRate) + ' — 누르면 다음 배속');
@@ -6707,7 +6710,7 @@ function make(){ gate=TG.create(box,cfg(D[1]?1:0),{quality:false,scope:box,lang:
   bar.querySelector('.utg-play').addEventListener('click',function(e){ e.stopImmediatePropagation(); toggle(); },true);
   gate.on('tick',function(s){ if(!D[S.i]||S.load) return; P[S.i]=s.pct; gate.rate=rate()*slow(); apply(); skipText(); press(); }); }
 function slow(){ var H=window.USAN_DFX; return H&&H.slow&&on(S.i)&&!narr(S.i)?H.slow(S.i,pct(S.i),DUR[S.i]):1; }   /* 하이라이트 연출이 보일 시간을 준다 */
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 /* 장면이 바뀔 때: 끝까지 본 장면은 열린 채로, 보다 만 장면은 처음부터 */
 function enter(i){ var old=S.i; if(D[old]&&old!==i){ if(pct(old)<100){ P[old]=0; } P['g'+old]=0; flat(old,null); } S.i=i; S.sig=''; S.started=false; root.classList.toggle('dg-on',!!D[i]&&!root.classList.contains('mv-explore')&&!PREVIEW); if(!D[i]){ if(gate) gate.pause(); root.classList.remove('dg-pre'); return; }
   if(narrating()) P[i]=100; S.load=true; gate.setConfig(cfg(i)); gate.seek(pct(i)); S.load=false; svg.classList.add('dg-cut'); apply(true); setTimeout(function(){ svg.classList.remove('dg-cut'); },60); skipText(); pos(); }
@@ -6927,7 +6930,7 @@ function make(){
   bar.querySelector('.utg-play').addEventListener('click', function(e){ e.stopImmediatePropagation(); toggle(); }, true);
   gate.on('tick', function(s){ if (S.i < 0 || S.load) return; P[S.i] = s.pct; var H = window.USAN_DFX; gate.rate = rate() * (H && H.slow && on(S.i) ? H.slow(S.i, pct(S.i), line(S.i).dur) : 1); /* 컷신이 보일 시간을 준다 */ apply(); skipText(); press(); });
 }
-function rate(){ var r = 1; try { r = parseFloat(localStorage.getItem('docent_rate')) || 1; } catch (e) {} return clamp(r, .5, 2); }
+function rate(){ var r = 1; try { r = parseFloat(localStorage.getItem('docent_rate')) || 1; } catch (e) {} return clamp(r, .5, 4); }
 function enter(i){
   var old = S.i; if (old >= 0 && old !== i && pct(old) < 100) P[old] = 0;
   S.i = i; S.k = -2; S.lab = ''; S.started = false; root.classList.toggle('dg-on', !explore());
@@ -7046,7 +7049,7 @@ function name(i,k){ return each(function(l){ return bare(full(i,l).pins[k].name)
 function cfg(i){ var q=D[i].pins, C=['#2fd6b0','#e3b85c','#f08a4b','#ff6f61','#b79bff']; return {duration:DUR, phases:q.map(function(z,k){ return {endPct:k<q.length-1?SH.W*(k+1):100,name:name(i,k),color:C[k%5]}; }), steps:[{atPct:0,date:'',text:''}]}; }
 function press(){ var g=doc.getElementById('gvPlay'); if(g&&S.i>=0&&!narrating()){ var w=gate.S.playing&&on(S.i)?'true':'false'; if(g.getAttribute('aria-pressed')!==w) g.setAttribute('aria-pressed',w); } }
 function toggle(){ S.started=true; if(pct(S.i)>=100) P[S.i]=0; G[S.i]=1; gate.toggle(); press(); }
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 function make(){ gate=TG.create(box,cfg(0),{quality:false,scope:box,lang:lang(),caption:false}); gate.renderer=function(){}; bar=gate.bar; bar.id='dgBar'; gate.el.style.display='none';
   gate.on('tick',function(s){ if(S.i<0||S.load) return; var was=pct(S.i); P[S.i]=s.pct; if(s.pct>=OPEN&&was<OPEN) X[S.i]=now(); if(s.pct<OPEN) X[S.i]=0; gate.rate=rate(); apply(); press(); }); }
 /* 장면이 바뀔 때: 끝까지 본 장면은 열린 채로, 보다 만 장면은 처음부터 */
@@ -7242,7 +7245,7 @@ function apply(force){ var i=S.i; if(!D[i]||!S.ready) return; flat(); var p=pct(
 function cfg(i){ var d=D[i]; return {duration:d.dur, phases:d.phases.map(function(f){ return {endPct:f[0],name:obj(f[1])}; }), steps:d.steps.map(function(s){ return {atPct:s[0],date:obj(s[1]),text:obj(s[2])}; })}; }
 function obj(a){ var o={}; LG.forEach(function(l,k){ o[l]=a[k]; }); return o; }
 function slowed(){ var H=window.USAN_DFX; return H&&H.slow&&D[S.i]?H.slow(S.i,pct(S.i),D[S.i].dur):1; }   /* 하이라이트 연출이 보일 시간을 준다 */
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 function press(){ var g=doc.getElementById('gvPlay'); if(g&&D[S.i]&&!has('mv-explore')&&!narrating()){ var w=gate.S.playing?'true':'false'; if(g.getAttribute('aria-pressed')!==w) g.setAttribute('aria-pressed',w); } }
 function toggle(){ S.started=true; if(pct(S.i)>=100) P[S.i]=0; G[S.i]=1; gate.toggle(); press(); }
 function make(){ gate=TG.create(box,cfg(0),{quality:false,scope:box,lang:lang()}); gate.renderer=function(){}; bar=gate.bar; bar.id='dgBar'; gate.el.style.display='none'; box.appendChild(bar);
@@ -15209,8 +15212,8 @@ function initVol(){
 }
 
 /* ───────── 재생 속도 ───────── */
-var RATE_LABEL = { '1': '1.0×', '1.25': '1.25×', '1.5': '1.5×', '1.75': '1.75×', '2': '2.0×' };
-var RATE_VALS = ['1', '1.25', '1.5', '1.75', '2'];
+var RATE_LABEL = { '1': '1.0×', '1.25': '1.25×', '1.5': '1.5×', '1.75': '1.75×', '2': '2.0×', '4': '4.0×' };
+var RATE_VALS = ['1', '1.25', '1.5', '1.75', '2', '4'];
 function curRate(){ var b = $('#docentRateBtn'); var t = b ? b.textContent.trim() : '1.0×'; for (var k in RATE_LABEL) if (RATE_LABEL[k] === t) return k; return '1'; }
 function setRate(v){
   var b = $('#docentRateBtn'); if (!b) return;
@@ -15754,7 +15757,7 @@ function build(){
       '<h3 id="hybHSnd"></h3>' +
       '<div class="hyb-row"><span id="hybLSnd"></span><button type="button" class="hyb-sw" id="hybSound" role="switch" aria-checked="false" aria-labelledby="hybLSnd"></button></div>' +
       '<div class="hyb-row"><span id="hybLVol"></span><input type="range" id="hybVol" min="0" max="100" step="5" aria-labelledby="hybLVol"><output id="hybVolVal">100%</output></div>' +
-      '<div class="hyb-row col"><span id="hybLRate"></span>' + segHtml('hybRateSeg', 'hyb-seg5', [['1','1×'],['1.25','1.25×'],['1.5','1.5×'],['1.75','1.75×'],['2','2×']]) + '</div>' +
+      '<div class="hyb-row col"><span id="hybLRate"></span>' + segHtml('hybRateSeg', 'hyb-seg6', [['1','1×'],['1.25','1.25×'],['1.5','1.5×'],['1.75','1.75×'],['2','2×'],['4','4×']]) + '</div>' +
 
       '<h3 id="hybHTheme"></h3>' +
       '<div class="hyb-row col"><span id="hybLTheme"></span>' + segHtml('hybThemeSeg', 'hyb-seg4', [['navy',''],['ivory',''],['dark',''],['sepia','']]) + '</div>' +
@@ -16975,9 +16978,11 @@ var COMMON={"닫기":["Close","閉じる","关闭","關閉"],
 "일시정지 (Space)":["Pause (Space)","一時停止 (Space)","暂停 (Space)","暫停 (Space)"],
 "재생 속도 1배":["Speed 1×","再生速度 1倍","播放速度 1倍","播放速度 1倍"],
 "재생 속도 1배 (누르면 2배)":["Speed 1× (tap for 2×)","再生速度 1倍 (押すと2倍)","播放速度 1倍 (点按切换为2倍)","播放速度 1倍 (點按切換為2倍)"],
-"재생 속도 2배 (누르면 1배)":["Speed 2× (tap for 1×)","再生速度 2倍 (押すと1倍)","播放速度 2倍 (点按切换为1倍)","播放速度 2倍 (點按切換為1倍)"],
+"재생 속도 2배 (누르면 4배)":["Speed 2× (tap for 4×)","再生速度 2倍 (押すと4倍)","播放速度 2倍 (点按切换为4倍)","播放速度 2倍 (點按切換為4倍)"],
+"재생 속도 4배 (누르면 1배)":["Speed 4× (tap for 1×)","再生速度 4倍 (押すと1倍)","播放速度 4倍 (点按切换为1倍)","播放速度 4倍 (點按切換為1倍)"],
 "재생 속도 1×":["Speed 1×","再生速度 1×","播放速度 1×","播放速度 1×"],
 "재생 속도 2×":["Speed 2×","再生速度 2×","播放速度 2×","播放速度 2×"],
+"재생 속도 4×":["Speed 4×","再生速度 4×","播放速度 4×","播放速度 4×"],
 "자막":["Captions","字幕","字幕","字幕"],
 "자막 화면 (C)":["Caption view (C)","字幕表示 (C)","字幕画面 (C)","字幕畫面 (C)"],
 "클린":["Clean","クリーン","纯净","純淨"],

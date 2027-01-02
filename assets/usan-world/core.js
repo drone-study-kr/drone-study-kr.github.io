@@ -53,7 +53,7 @@ function alive(cv, spread) {
 
 /* ═ 3. 음성 시계 ═ 해설이 나오는 동안에는 음성이 기준이다. 음성 시각은 기기에 따라 띄엄띄엄 바뀌므로 사이를 이어 주고, 벌어지면 바로 맞춘다 */
 function audioClock() {
-  var last = null; return { stop: function () { last = null; }, read: function (a, ms) { var c = a.currentTime, t = last == null ? c : last + ms / 1000 * (a.playbackRate || 1); return last = Math.abs(t - c) > .25 || a.readyState < 3 || a.seeking ? c : t + (c - t) * .12; } };
+  var last = null; return { stop: function () { last = null; }, read: function (a, ms) { var c = a.currentTime, t = last == null ? c : last + ms / 1000 * (a.playbackRate || 1); return last = Math.abs(t - c) > .25 * Math.max(1, (a.playbackRate || 1) / 2) || a.readyState < 3 || a.seeking ? c : t + (c - t) * .12; } };
 }
 
 /* ═ 4. 공용 무대 ═ surface:'root' 팩이 쓴다. 캔버스·깊이·렌더러 한 벌, 배율 1.5 이하, 느리면 배율부터 낮춘다 */

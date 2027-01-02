@@ -243,7 +243,7 @@ function close(){ if(S.gate) return; S.gate=true; S.step=-1; S.cam=true; sync();
 function legendBack(){ var lg=doc.getElementById('legend'); if(!lg) return; Array.prototype.forEach.call(lg.querySelectorAll('.li'),function(e){ e.remove(); }); ROME.scene(SC).legend.forEach(function(l){ var s=doc.createElement('span'); s.className='li '+l[0]; s.style.setProperty('--fc','var(--'+l[0]+')'); s.innerHTML='<i class="sw"></i>'; s.appendChild(doc.createTextNode(l[1])); lg.insertBefore(s,lg.lastElementChild); }); }
 /* 2D 지도 영토 */
 function terr2(){ var pre=S.scene===SC&&S.gate; Array.prototype.forEach.call(svg.querySelectorAll('[data-region]'),function(e){ var n=e.getAttribute('data-region'); e.classList.toggle('sg-r',pre); var o=!!ANCH[n]&&keyOf(n)!=='buf'; e.classList.toggle('sg-o',pre&&o); e.classList.toggle('sg-p',pre&&o&&USAN_STAGE.passed(n)>.5); }); }
-function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,2); }
+function rate(){ var r=1; try{ r=parseFloat(localStorage.getItem('docent_rate'))||1; }catch(e){} return clamp(r,.5,4); }
 function seek(p){ S.p=clamp(p,0,1); S.started=true; if(S.p<GEND) close(); else open(); S.dirty=true; tick(); }
 function toggle(){ if(S.p>=1){ restart(); return; } S.playing=!S.playing; S.started=true; S.hold=false; paint(); }
 function restart(){ S.p=0; close(); S.cam=true; S.playing=true; S.dirty=true; tick(); }
