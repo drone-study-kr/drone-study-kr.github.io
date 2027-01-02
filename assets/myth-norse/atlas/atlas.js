@@ -1,7 +1,8 @@
-/* 아홉 세계 대지도 · 화면 v1.0 — 공용 지도 엔진 + 꽂는 확장(fx.js) + 글(atlas.json, ../norse.json). 사실 문장은 JSON 두 곳에만 있다 */
+/* 아홉 세계 대지도 · 화면 v1.1 — 공용 지도 엔진 + 꽂는 확장(fx.js) + 글(atlas.json, ../norse.json). 사실 문장은 JSON 두 곳에만 있다 */
 import { createMap } from '../../usan-world/webgl-map-core.js?v=1.1';
-import { norse } from './fx.js?v=1.0';
-const $ = i => document.getElementById(i), RT = document.documentElement, Q = new URLSearchParams(location.search), HERE = new URL('.', import.meta.url).href, VER = '?v=1.0', IC = '../myth-icons/myth-icons.svg?v=0.1#';
+import { norse } from './fx.js?v=1.1';
+import { nap } from './sleep.js?v=1.0';
+const $ = i => document.getElementById(i), RT = document.documentElement, Q = new URLSearchParams(location.search), HERE = new URL('.', import.meta.url).href, VER = '?v=1.1', IC = '../myth-icons/myth-icons.svg?v=0.1#';
 const LG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], NAMES = ['한국어', 'English', '日本語', '繁體中文', '简体中文'], calm = matchMedia('(prefers-reduced-motion:reduce)');
 const TX = {
   about: ['출처', 'Sources', '出典', '出處', '出处'], lang: ['언어', 'Language', '言語', '語言', '语言'], all: ['전체 지도', 'Whole map', '全体図', '完整地圖', '完整地图'], prev: ['이전 장면', 'Previous scene', '前の場面', '上一幕', '上一幕'], next: ['다음 장면', 'Next scene', '次の場面', '下一幕', '下一幕'], play: ['장면 재생', 'Play scenes', '場面を再生', '播放場景', '播放场景'], stop: ['멈춤', 'Pause', '一時停止', '暫停', '暂停'], zin: ['확대', 'Zoom in', '拡大', '放大', '放大'], zout: ['축소', 'Zoom out', '縮小', '縮小', '缩小'],
@@ -11,10 +12,10 @@ const TX = {
   wait: ['아홉 세계를 펼치는 중입니다.', 'Unfolding the nine worlds.', '九つの世界を広げています。', '正在展開九個世界。', '正在展开九个世界。'], err: ['지도를 열지 못했습니다. 새로 고쳐 주세요. 계속 열리지 않으면 이 기기가 3D 그래픽(WebGL 2)을 지원하지 않는 것입니다.', 'The map could not be opened. Please refresh. If it still fails, this device does not support 3D graphics (WebGL 2).', '地図を開けませんでした。再読み込みしてください。それでも開かない場合、この端末は3Dグラフィックス（WebGL 2）に対応していません。', '無法開啟地圖，請重新整理。若仍無法開啟，表示此裝置不支援3D圖形（WebGL 2）。', '无法打开地图，请刷新页面。如果仍无法打开，说明此设备不支持3D图形（WebGL 2）。']
 };
 const I = (d, f) => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' + d + '" ' + (f ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"') + '/></svg>';
-const SVG = { all: I('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'), prev: I('M15 5l-7 7 7 7'), next: I('M9 5l7 7-7 7'), zin: I('M12 5v14M5 12h14'), zout: I('M5 12h14'), play: I('M7 4.5v15L20 12z', 1), stop: I('M7 5h4v14H7zM13 5h4v14h-4z', 1) };
+const SVG = { all: I('M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5'), prev: I('M15 5l-7 7 7 7'), next: I('M9 5l7 7-7 7'), zin: I('M12 5v14M5 12h14'), zout: I('M5 12h14'), play: I('M7 4.5v15L20 12z', 1), stop: I('M7 5h4v14H7zM13 5h4v14h-4z', 1), moon: I('M20 14.6A8.4 8.4 0 0 1 9.4 4a8.4 8.4 0 1 0 10.6 10.6Z') };
 const clean = /[?&]clean\b/.test(location.search), still = Q.has('t') ? Math.max(0, Math.min(100, +Q.get('t') || 0)) : null, mobile = Q.has('mobile') ? Q.get('mobile') === '1' : matchMedia('(pointer:coarse)').matches; if (clean) RT.classList.add('clean');
 let li = (() => { let q = (Q.get('lang') || '').toLowerCase(); if (!q) try { q = (localStorage.getItem('usan_lang') || '').toLowerCase(); } catch (e) {} return Math.max(0, LG.findIndex(l => l.toLowerCase() === q)); })();
-let N, A, map, nx, by = {}, pick = null, pct = still || 0, playing = false, last = 0, more = false, said = null; const t = k => TX[k][li], v = o => o[LG[li]], fill = (s, n) => s.replace('{n}', n);
+let Z = null, N, A, map, nx, by = {}, pick = null, pct = still || 0, playing = false, last = 0, more = false, said = null; const t = k => TX[k][li], v = o => o[LG[li]], fill = (s, n) => s.replace('{n}', n);
 const el = (n, c, s) => { const e = document.createElement(n); if (c) e.className = c; if (s != null) e.textContent = s; return e; };
 RT.lang = LG[li]; $('msg').textContent = t('wait'); 
 
@@ -40,10 +41,10 @@ function tags() {
   nx.clear(); WHO.length = 0;
   for (const w of N.worlds) { const top = w.kind === 'world', b = el('button', 'tg ' + (top ? 'world' : 'place'), ''), n = el('span', '', v(w.name)); b.type = 'button'; b.append(n); if (w.disputed) { b.append(el('small')); b.lastChild.append(el('span', 'dsp', t('disp'))); } b.onclick = () => choose(w.id); nx.tag({ id: w.id, el: b, ll: A.seats[w.id], h: w.id === 'yggdrasil' ? 7.2 : w.id === 'valhalla' ? 1.3 : .5, mid: top, up: !top, min: w.id === 'valhalla' ? 24 : w.id === 'yggdrasil' ? 7 : 0, max: top ? 190 : 1e9, pr: top ? 2 : w.id === 'valhalla' ? 3 : 2.5 }); }
   for (const p of A.places) { const b = el('button', 'tg place'); b.type = 'button'; b.append(el('span', '', v(p.name))); b.onclick = () => choose(p.id); nx.tag({ id: p.id, el: b, ll: p.ll, h: p.h, up: true, min: [0, 11, 21, 46][p.level], pr: 3 + p.level }); }
-  for (let i = 0; i < 5; i++) { const e = el('span', 'tg who'); WHO.push(nx.tag({ el: e, up: true, show: false, pr: 1 })); } reserve();
+  for (let i = 0; i < 7; i++) { const e = el('span', 'tg who'); WHO.push(nx.tag({ el: e, up: true, show: false, pr: 1 })); } reserve();
 }
 function who() { const H = nx.heads(); WHO.forEach((w, i) => { const h = H[i]; w.show = !!h && h.on && !!A.moverNames[h.id]; if (!w.show) return; const s = v(A.moverNames[h.id]); if (w.el.textContent !== s) { w.el.textContent = s; w.w = 0; } w.at.copy(nx.pos(h.p, h.h)); }); }
-function reserve() { const r = e => { const b = e.getBoundingClientRect(); return b.width ? [b.left - 4, b.top - 4, b.right + 4, b.bottom + 4] : null; }; nx.reserve([$('panel'), $('h1'), $('about'), $('lang'), document.querySelector('.usn-wm'), $('cap')].map(r).filter(Boolean)); }
+function reserve() { const r = e => { const b = e.getBoundingClientRect(); return b.width ? [b.left - 4, b.top - 4, b.right + 4, b.bottom + 4] : null; }; nx.reserve([$('panel'), $('h1'), $('sleep'), $('about'), $('lang'), document.querySelector('.usn-wm'), $('cap')].map(r).filter(Boolean)); }
 /* 지도의 한가운데를 설명 판이 가리지 않는 자리로 옮긴다 */
 function seat() { const W = innerWidth, H = innerHeight, b = $('panel').getBoundingClientRect(), p = nx.pad; p.t = 52; p.l = p.r = p.b = 0; if (!clean && b.width) { if (b.width > W * .8) p.b = Math.min(H - b.top, 300); else p.l = b.right * (H < 521 ? 1 : W < 1700 ? .84 : .5); } nx.measure(); reserve(); }
 
@@ -55,10 +56,10 @@ function go(i) { halt(); show(i); }
 function halt() { if (playing) { playing = false; btn(); } }
 function play() { if (playing) return halt(); playing = true; pick = null; if (!map.scene || (map.scene === N.scenes.length && pct >= 99.9)) show(1); else { if (nx.manual) nx.home(); panel(); } btn(); }
 function jump(d) { const n = map.scene + d; go(n < 0 ? N.scenes.length : n > N.scenes.length ? 0 : n); }
-function url() { const p = new URLSearchParams(); p.set('lang', LG[li].toLowerCase()); if (map.scene) p.set('scene', map.scene); if (pick) p.set('place', pick); for (const k of ['t', 'clean', 'mobile', 'dpr']) if (Q.has(k)) p.set(k, Q.get(k)); history.replaceState(history.state, '', '?' + p); }
+function url() { const p = new URLSearchParams(); p.set('lang', LG[li].toLowerCase()); if (map.scene) p.set('scene', map.scene); if (pick) p.set('place', pick); if (Z && Z.on) { p.set('sleep', 1); p.set('min', Z.min); } for (const k of ['t', 'clean', 'mobile', 'dpr']) if (Q.has(k)) p.set(k, Q.get(k)); history.replaceState(history.state, '', '?' + p); }
 
 function words() {
-  RT.lang = LG[li]; document.title = v(A.title) + ' | usannote.com'; $('h1').textContent = v(A.title); $('about').textContent = t('about');
+  RT.lang = LG[li]; document.title = v(A.title) + ' | usannote.com'; $('h1').textContent = v(A.title); $('about').textContent = t('about'); if (Z) Z.words();
   for (const [id, k] of [['all', 'all'], ['prev', 'prev'], ['next', 'next'], ['in', 'zin'], ['out', 'zout']]) { $(id).innerHTML = SVG[k]; $(id).setAttribute('aria-label', t(k)); $(id).title = t(k); } btn(); $('map').setAttribute('aria-label', v(A.title));
   $('line').setAttribute('aria-label', t('scenes')); $('line').replaceChildren(...N.scenes.map((s, i) => { const b = el('button', '', i + 1), k = el('i'); k.append(el('b')); b.type = 'button'; b.append(k); b.setAttribute('aria-label', fill(t('scene'), i + 1) + ': ' + v(s.title)); b.onclick = () => { if (playing) { show(i + 1); return; } go(i + 1); play(); }; return b; }));
   const s = document.createElement('usn-select'); s.setAttribute('aria-label', t('lang')); LG.forEach((l, i) => { const o = new Option(NAMES[i], l); o.lang = l; if (i === li) { o.selected = true; o.setAttribute('selected', ''); } s.append(o); }); s.addEventListener('change', () => { li = LG.indexOf(s.value); try { localStorage.setItem('usan_lang', LG[li]); } catch (e) {} words(); tags(); panel(); bars(); seat(); url(); }); $('lang').replaceChildren(s);
@@ -67,9 +68,9 @@ function words() {
 }
 
 let skip = 0; function frame(ts) {
-  requestAnimationFrame(frame); if (document.hidden) { last = ts; return; } const dt = Math.min(.1, (ts - last) / 1000); if (!playing && !nx.manual && (skip ^= 1)) return; last = ts;
+  requestAnimationFrame(frame); if (document.hidden) { last = ts; return; } const dt = Math.min(.1, (ts - last) / 1000); if (Z.on ? Z.skip(ts - last) : !playing && !nx.manual && (skip ^= 1)) return; last = ts;
   if (playing) { pct += dt / map.pack.scenes[map.scene].dur * 100; if (pct >= 100) { if (map.scene < N.scenes.length) show(map.scene + 1); else { pct = 100; halt(); } } caption(); bars(); }
-  who(); map.update(pct, { dt, playing: still == null, force: true });
+  who(); if (Z.on) Z.tick(); map.update(pct, { dt, playing: still == null, force: true });
 }
 
 try {
@@ -78,10 +79,12 @@ try {
   map = await createMap($('map'), { key: 'norse', data: HERE, scene: 0, mobile, still: still != null, keep: Q.get('keep') === '1', dpr: Q.has('dpr') ? +Q.get('dpr') : 0 }); map.plug(plug); nx = map.norse; map.canvas().setAttribute('aria-label', v(A.title));
   document.querySelector('.usn-wm').style.setProperty('--usn-cat', '#84709A'); window.UsanLogoLive.mount($('umb'), { bare: true });
   words(); tags(); const n = Math.floor(+Q.get('scene') || 0), w = Q.get('place'); if (n >= 1 && n <= N.scenes.length) map.show(n); nx.sync(); panel(); bars(); seat(); if (by[w]) { choose(w); } if (Q.has('at')) { const a = Q.get('at').split(',').map(Number); nx.goto(a[0], a[1], a[2], a[2] * .7, 1); pick = null; }
-  nx.onManual(() => bars()); bars(); $('all').onclick = () => { halt(); if (map.scene === 0) { pick = null; panel(); nx.home(); bars(); url(); } else go(0); }; $('prev').onclick = () => jump(-1); $('next').onclick = () => jump(1); $('play').onclick = play; $('in').onclick = () => nx.zoom(.66); $('out').onclick = () => nx.zoom(1.5);
+  Z = nap({ nx, by, $, el, clean, calm, lang: () => li, tour: A.tour, moon: SVG.moon, name: id => v(by[id].name) + (by[id].disputed ? ' · ' + t('disp') : ''), close: () => t('close'), halt, before() { halt(); show(0); }, after() { last = performance.now(); seat(); panel(); bars(); }, url });
+  Z.words(); nx.onManual(() => bars()); bars(); $('all').onclick = () => { halt(); if (map.scene === 0) { pick = null; panel(); nx.home(); bars(); url(); } else go(0); }; $('prev').onclick = () => jump(-1); $('next').onclick = () => jump(1); $('play').onclick = play; $('in').onclick = () => nx.zoom(.66); $('out').onclick = () => nx.zoom(1.5);
   $('more').onclick = () => { more = !more; $('panel').classList.toggle('more', more); panel(); seat(); }; $('about').onclick = () => { halt(); $('dlg').showModal(); }; $('dx').onclick = () => $('dlg').close(); $('dlg').addEventListener('click', e => { if (e.target === $('dlg')) $('dlg').close(); });
-  document.addEventListener('keydown', e => { if ($('dlg').open || e.target.closest('usn-select,.txt') || e.altKey || e.ctrlKey || e.metaKey) return; const k = { ArrowLeft: () => nx.pan(-.12, 0), ArrowRight: () => nx.pan(.12, 0), ArrowUp: () => nx.pan(0, .09), ArrowDown: () => nx.pan(0, -.09), '+': () => nx.zoom(.8), '=': () => nx.zoom(.8), '-': () => nx.zoom(1.25), '0': () => $('all').click() }[e.key]; if (k) { e.preventDefault(); k(); } });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); }); addEventListener('resize', () => requestAnimationFrame(seat));
+  document.addEventListener('keydown', e => { if (Z.on) return Z.key(e); if (document.querySelector('dialog[open]') || e.target.closest('usn-select,.txt') || e.altKey || e.ctrlKey || e.metaKey) return; const k = { ArrowLeft: () => nx.pan(-.12, 0), ArrowRight: () => nx.pan(.12, 0), ArrowUp: () => nx.pan(0, .09), ArrowDown: () => nx.pan(0, -.09), '+': () => nx.zoom(.8), '=': () => nx.zoom(.8), '-': () => nx.zoom(1.25), '0': () => $('all').click() }[e.key]; if (k) { e.preventDefault(); k(); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) halt(); else Z.back(); }); addEventListener('resize', () => requestAnimationFrame(() => { if (!Z.on) seat(); }));
   (window.__FONTS || []).forEach(f => new FontFace(f.family, 'url(' + f.src + ')', { weight: f.weight, display: 'swap' }).load().then(x => { document.fonts.add(x); nx.measure(); reserve(); }).catch(() => {}));
-  Object.assign(window, { __map: map, __seek: p => { pct = p; caption(); bars(); who(); map.update(pct, { force: true }); }, __go: i => show(i) }); $('msg').classList.add('off'); requestAnimationFrame(ts => { last = ts; frame(ts); RT.dataset.ready = '1'; });
+  Object.assign(window, { __map: map, __seek: p => { pct = p; caption(); bars(); who(); map.update(pct, { force: true }); }, __go: i => show(i), __nap: Z });
+  if (Q.get('sleep') === '1') Z.start(Q.has('min') ? Math.max(0, +Q.get('min') || 0) : 30); $('msg').classList.add('off'); requestAnimationFrame(ts => { last = ts; frame(ts); RT.dataset.ready = '1'; });
 } catch (e) { console.error(e); $('msg').textContent = t('err'); }

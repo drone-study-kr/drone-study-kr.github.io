@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0B0A12">
 <title>북유럽 신화: 아홉 세계 대지도 (시범) | usannote.com</title>
 <!-- 시범 화면. 홈·사이트맵·검색에 연결하지 않는다. 규격은 docs/MYTH_NORSE_SPEC.md 8장
-     ?lang=ko|en|ja|zh-tw|zh-cn · ?scene=1~8 · ?t=0~100 멈춘 그림 · ?at=경도,위도,반폭(도) · ?clean=1 조작 단추 없는 촬영 화면 · ?mobile=1 가벼운 자료
+     ?lang=ko|en|ja|zh-tw|zh-cn · ?scene=1~8 · ?t=0~100 멈춘 그림 · ?at=경도,위도,반폭(도) · ?clean=1 조작 단추 없는 촬영 화면 · ?mobile=1 가벼운 자료 · ?sleep=1 수면 모드(&min=15|30|60|0)
      로딩 화면(usannote-loader.js)은 부르지 않는다 -->
 <script src="../shell/usn-back.js?v=1.1"></script>
 <script src="../shell/usn-head.js?v=1.9"></script>
@@ -100,17 +100,28 @@ dialog::backdrop{background:rgba(12,8,18,.72)}
 .dh h2{margin:0;font:600 19px/1.4 var(--serif)} .dh button{min-width:44px;min-height:44px;font-size:22px;line-height:1}
 .db{padding:16px 20px 20px;font-size:15px} .db h3{margin:18px 0 8px;font:600 16px/1.4 var(--serif)} .db h3:first-child{margin-top:0} .db p{margin:0 0 8px} .db ul{margin:0;padding:0;list-style:none;display:grid;gap:12px} .db a{color:var(--gold);text-underline-offset:3px} .db small{display:block;font-size:13px;color:var(--dim)}
 
+/* 수면 모드: 조작 단추와 글이 모두 물러난다 */
+#sleep{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px} #sleep svg{width:19px;height:19px}
+@media (max-width:479px){#sleep span{display:none} header{gap:0} header button,#lang usn-select{padding:0 8px}}
+header,#panel{transition:opacity .6s ease,visibility .6s}
+#zz{position:fixed;inset:0;z-index:5;cursor:none;touch-action:none} #zz.show{cursor:auto}
+#zdim{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
+#zbar{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:max(12px,var(--sr));display:flex;align-items:center;gap:12px;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s} #zz.show #zbar{opacity:1;visibility:visible}
+#zleft{font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums;text-shadow:0 1px 6px #0B0A12} #zend{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:8px;background:rgba(27,21,38,.82);font-size:15px;font-weight:600}
+#znm{position:absolute;left:24px;right:24px;bottom:max(13dvh,76px);margin:0;text-align:center;font:600 20px/1.4 var(--serif);letter-spacing:.02em;color:#D9D2E2;opacity:0;transition:opacity 3.5s ease;text-shadow:0 0 12px #0B0A12,0 1px 4px #0B0A12;pointer-events:none} #znm.on{opacity:.58}
+html.zz :is(header,#panel,#cap){opacity:0;visibility:hidden;transition:opacity 1.2s ease,visibility 1.2s} html.zz .tg{opacity:0!important;visibility:hidden!important}
+#zd{width:min(420px,calc(100vw - 24px))} .mins{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0 14px} .mins button{min-height:46px;border:1px solid var(--line);border-radius:8px;font-size:15px;font-weight:600} .mins button[aria-checked=true]{border-color:var(--gold);color:var(--gold)} #zgo{width:100%;min-height:48px;border-radius:8px;background:var(--ink);color:#1F1829;font-weight:600}
 html.clean :is(header button,#lang,#panel){display:none!important}
 @media (max-width:560px){.tg.world{font-size:17px;padding:3px 5px;letter-spacing:.03em} .tg.place{font-size:13px}}
 :root:lang(ja) :is(h1,h2){word-break:keep-all;overflow-wrap:anywhere}
 :root:lang(ja) .tg.world{font-size:21px;letter-spacing:.02em}
 @media (max-width:560px),(max-height:480px){:root:lang(ja) .tg.world{font-size:14px;letter-spacing:0;padding:3px 4px}}
-@media (prefers-reduced-motion:reduce){.tg,#msg{transition:none}}
+@media (prefers-reduced-motion:reduce){.tg,#msg,#znm,#zbar,header,#panel{transition:none!important}}
 </style>
 </head>
 <body>
 <main id="map" tabindex="-1"></main>
-<header><h1 id="h1"></h1><button type="button" id="about"></button><div id="lang"></div></header>
+<header><h1 id="h1"></h1><button type="button" id="sleep"></button><button type="button" id="about"></button><div id="lang"></div></header>
 <section id="panel">
   <div class="top"><svg aria-hidden="true" focusable="false"><use id="ico"></use></svg><div><h2 id="ttl"></h2><p id="sub"></p></div><button type="button" id="more" aria-expanded="false"></button></div>
   <div class="txt" id="txt" tabindex="0" aria-live="polite"></div>
@@ -119,9 +130,11 @@ html.clean :is(header button,#lang,#panel){display:none!important}
 </section>
 <p id="cap" hidden></p>
 <p id="msg"></p>
+<div id="zz" data-usn-modal="sleep" hidden><div id="zdim"></div><p id="znm"></p><div id="zbar"><span id="zleft"></span><button type="button" id="zend" data-usn-close></button></div></div>
+<dialog id="zd" aria-labelledby="zt"><div class="dh"><h2 id="zt"></h2><button type="button" data-usn-close id="zx">×</button></div><div class="db"><p id="zp"></p><div class="mins" id="mins" role="radiogroup"></div><button type="button" id="zgo"></button></div></dialog>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><h2 id="dt"></h2><button type="button" data-usn-close id="dx">×</button></div><div class="db" id="db"></div></dialog>
 <span class="usn-wm" aria-hidden="true"><span class="usn-umb" id="umb"></span><b>usannote.com</b></span>
 <script src="../usannote-logo-live.js?v=3.1.1"></script>
-<script type="module" src="atlas/atlas.js?v=1.0"></script>
+<script type="module" src="atlas/atlas.js?v=1.1"></script>
 </body>
 </html>
