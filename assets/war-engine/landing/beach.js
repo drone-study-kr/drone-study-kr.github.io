@@ -969,7 +969,7 @@ export default {
             if (BR) BR.q.visible = false;
           } else {
             SQ.update(t, G, wl(t), P);
-            if (BR) BR.update(t, SQ.muzzle);
+            if (BR) BR.update(t, SQ.muzzle, eye);
             for (const m of SQ.muzzle)
               for (let k = 0; k < m.hit.length; k++) {
                 const a = t - m.hit[k];

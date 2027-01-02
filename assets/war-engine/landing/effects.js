@@ -308,18 +308,18 @@ export function effects(C, ground) {
               y = v * age - G * age * age;
             if (y < 0) continue;
             P.put(
-              x + 0.16 * age * k * (0.3 + hash(j, k)) * 0.4,
+              x + (hash(j, k) - 0.35) * age * (0.35 + 0.16 * k),
               g + 0.05 + y,
-              z + 0.24 * age * k * 0.4,
-              0.045 + 0.11 * age + 0.006 * k,
-              0.85 * ss(0.6, 0.1, age),
+              z + (hash(k, j + 1) - 0.3) * age * (0.35 + 0.16 * k),
+              0.05 + 0.13 * age + 0.006 * k,
+              0.46 * ss(0.6, 0.08, age) * (0.6 + 0.6 * hash(k, j + 2)),
               j + k * 1.7,
               3,
               0,
-              0.25 * tone,
-              0.2 * tone,
-              0.135 * tone,
-              2.6,
+              0.34 * tone,
+              0.275 * tone,
+              0.19 * tone,
+              1.7,
             );
           }
         P.put(

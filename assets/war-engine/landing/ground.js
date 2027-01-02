@@ -107,7 +107,8 @@ export function terrain(C, o) {
   m.metalnessNode = float(0);
   /* 젖은 모래톱(o.shore): 물러간 파도가 남긴 얇은 물막, 고인 물, 물결 자국, 밀려온 거품 줄, 그을린 자리. 물막에는 바다와 같은 거울상(병사 · 상륙정 · 장애물)이 비친다 */
   let calm = float(0),
-    slope = null;
+    slope = null,
+    hide = float(1);
   if (o.shore) {
     const S = o.shore,
       x = p.x,
@@ -194,20 +195,20 @@ export function terrain(C, o) {
     const vx = normalize(vec2(look.x, look.z).add(1e-4)).toVar(),
       tilt = slope.add(n.xz.mul(0.5)).add(nn.xy.sub(0.5).mul(0.07)).toVar(),
       bend = vec2(
-        tilt.x.mul(vx.y).sub(tilt.y.mul(vx.x)).mul(0.17),
-        tilt.x.mul(vx.x).add(tilt.y.mul(vx.y)).mul(0.36),
+        tilt.x.mul(vx.y).sub(tilt.y.mul(vx.x)).mul(0.07),
+        tilt.x.mul(vx.x).add(tilt.y.mul(vx.y)).mul(0.15),
       ).toVar();
     const scatter = clamp(length(tilt).mul(4.6).add(fo.mul(0.4)), 0, 1).toVar();
     const c4 = U.mvp.mul(vec4(p, 1)),
       q = vec2(c4.x.div(c4.w).mul(0.5).add(0.5), c4.y.div(c4.w).mul(-0.5).add(0.5)).add(bend),
       nv = clamp(normalize(cameraPosition.sub(p)).y, 0.02, 1),
       F = pow(nv.oneMinus(), 5).mul(0.95).add(0.03),
-      lv = mix(4.6, 2.5, w).add(scatter.mul(1.5)).toVar(),
+      lv = mix(4.4, 1.7, w).add(scatter.mul(0.9)).toVar(),
       tap = (o) => S.mirror.sample(clamp(q.add(vec2(0, o)), 0.001, 0.999)).level(lv),
       mr = tap(0.006).add(tap(-0.011)).mul(0.5).toVar(),
       mk = clamp(mr.a, 0, 1)
         .mul(U.mirror)
-        .mul(w.mul(0.64).add(old.mul(0.1)).mul(scatter.mul(0.62).oneMinus()))
+        .mul(w.mul(0.92).add(old.mul(0.12)).mul(scatter.mul(0.45).oneMinus()))
         .mul(fo.oneMinus())
         .toVar();
     m.emissiveNode = mix(
@@ -218,12 +219,15 @@ export function terrain(C, o) {
       .mul(F)
       .mul(mk);
     m.aoNode = mk.mul(0.9).oneMinus();
+    /* 비친 병사와 배는 그 자리에 맺힐 햇빛 윤기도 가린다. 물결에 끊긴 어두운 상이 남는다 */
+    hide = mk.mul(0.68).oneMinus().toVar();
+    m.emissiveNode = m.emissiveNode.div(hide);
     m.colorNode = col;
     m.roughnessNode = clamp(r.add(scatter.mul(0.1)), 0.16, 1);
   }
   /* 낮은 해와 포화가 물막에서 한 덩어리로 하얗게 타지 않게 밝은 끝만 눌러 결을 남긴다 */
   const lit = o.shore
-    ? output.rgb.div(tmax(tmax(output.r, output.g), output.b).sub(0.62).max(0).mul(0.85).add(1))
+    ? output.rgb.mul(hide).div(tmax(tmax(output.r, output.g), output.b).sub(0.62).max(0).mul(0.85).add(1))
     : output.rgb;
   if (U.a0) m.outputNode = vec4(lit, U.oa);
   const d = nn.xy

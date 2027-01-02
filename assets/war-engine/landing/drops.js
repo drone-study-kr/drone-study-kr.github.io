@@ -35,6 +35,11 @@ export function drops(C, N = 1500) {
   /* 세로축을 나는 방향으로 눕혀 늘인다 */
   const put = (L, x, y, z, r, vx, vy, vz, stretch, shade, spin) => {
     if (L.n >= N || r <= 0) return;
+    /* 렌즈 바로 앞의 방울은 자갈처럼 커 보인다 */
+    const e = C.cam.position,
+      far = Math.hypot(x - e.x, y - e.y, z - e.z);
+    if (far < 0.5) return;
+    r *= Math.min(1, 0.35 + far * 0.45);
     const v = Math.hypot(vx, vy, vz) || 1,
       ux = vx / v,
       uy = vy / v,
