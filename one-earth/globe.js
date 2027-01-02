@@ -151,6 +151,7 @@ alb=mix(alb,alb*.78+L.rgb*mix(.062,.13,uColor),L.a*uTint*la);alb*=1.-.42*uSelK*(
     G.horizon = function (v) { var q = cam.position; var x = q.x - v.x, y = q.y - v.y, z = q.z - v.z; return (v.x * x + v.y * y + v.z * z) / Math.sqrt(x * x + y * y + z * z) / v.length(); };
     G.ground = function (x, y) { var t = Math.tan(FOV * RAD / 2), s = (x / W * 2 - 1) * t * W / H + U.uOff.value.x, u = (1 - y / H * 2) * t + U.uOff.value.y, r = new T.Vector3().copy(U.uZ.value).addScaledVector(U.uX.value, s).addScaledVector(U.uY.value, u).normalize(), b = cam.position.dot(r), c = cam.position.lengthSq() - 1, h = b * b - c; if (h < 0 || b > 0) return null; r.multiplyScalar(-b - Math.sqrt(h)).add(cam.position).normalize(); return { lat: Math.asin(r.y) / RAD, lon: Math.atan2(-r.z, r.x) / RAD }; };
     /* 누른 자리의 나라. 작은 섬과 해안을 놓치지 않게 둘레 12화소까지 살핀다 */
+    /* 화면의 그 점이 물인가. 그림을 아직 못 읽었으면 null */ G.wet = function (x, y) { var g = idPix && G.ground(x, y); return g ? !idPix[clamp(Math.floor((90 - g.lat) / 180 * 2048), 0, 2047) * 4096 + Math.floor((g.lon + 180) / 360 * 4096) % 4096] : null; };
     G.country = function (x, y) { if (!idPix) return null; for (var r = 0; r <= 12; r += 4) for (var a = 0; a < (r ? 8 : 1); a++) { var g = G.ground(x + Math.cos(a * PI / 4) * r, y + Math.sin(a * PI / 4) * r); if (!g) continue; var v = idPix[clamp(Math.floor((90 - g.lat) / 180 * 2048), 0, 2047) * 4096 + Math.floor((g.lon + 180) / 360 * 4096) % 4096]; if (v) return IDS[v - 1]; } return null; };
     /* 날아가기: 먼 곳으로 갈수록 가운데에서 조금 떠오른다 */
     G.fly = function (to, ms, done) {
