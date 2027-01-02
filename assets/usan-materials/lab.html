@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0d12">
+<title>공용 PBR 재질 견본 — 우산노트</title>
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-bv6.svg">
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}
+html,body{margin:0;height:100%;background:#0b0d12;color:#ece7db;overflow:hidden;font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR","Hiragino Sans","PingFang TC","PingFang SC","Microsoft YaHei",sans-serif}
+#app{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100%}
+#st{position:relative;min-height:0;touch-action:none}
+#st canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#msg{position:absolute;left:12px;top:12px;margin:0;font-size:13px;line-height:1.5;color:#c9c3b2;text-shadow:0 1px 3px #000;max-width:calc(100% - 24px)}
+#pan{background:#12151c;border-top:1px solid #2a2f3a;padding:10px max(12px,env(safe-area-inset-right)) calc(44px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:grid;gap:8px}
+.row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.row::-webkit-scrollbar{display:none}
+button{all:unset;box-sizing:border-box;cursor:pointer;flex:none;min-height:44px;padding:0 13px;border:1px solid #2a2f3a;border-radius:8px;font-size:13.5px;white-space:nowrap}
+button:active{opacity:.78}button:focus-visible{outline:2px solid #d9b46a;outline-offset:2px}button[aria-pressed=true]{border-color:#d9b46a;color:#f5dca6;background:#2b2415}button:disabled{opacity:.45}
+table{border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;width:100%}th,td{text-align:right;padding:4px 6px;border-bottom:1px solid #2a2f3a}th:first-child,td:first-child{text-align:left}
+#sign{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:6px;text-decoration:none;color:rgba(211,215,222,.5);font-size:13px;font-weight:700;pointer-events:none}
+#sign span{width:2.667em;height:2.333em;--usan-line:rgba(211,215,222,.55);color:rgba(211,215,222,.55)}
+.clean #pan,.clean #msg,.clean #sign{display:none}
+@media (orientation:landscape) and (max-height:560px){#app{grid-template:minmax(0,1fr)/minmax(0,1fr) 300px}#pan{border:0;border-left:1px solid #2a2f3a;overflow-y:auto;align-content:start}.row{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="app"><div id="st" role="img"><p id="msg" role="status"></p></div>
+<div id="pan"><div class="row" id="vw" role="group"></div><div class="row" id="cl" role="group"></div><div class="row" id="tr" role="group"></div><div class="row" id="fo" role="group"></div><div id="tb"></div></div></div>
+<a id="sign" href="https://usannote.com/"><span data-usan-logo-live='{"bare":true,"once":"usan-materials"}'></span>usannote.com</a>
+<script src="../usannote-logo-live.js?v=3.1.1" defer></script>
+<script type="module">
+/* 견본과 성능 재기. 주소: ?view=kinds|normandy|sail|roman|egypt|hulao|gate|arcade|pier|land|bench &tier=low|medium|high|cinematic &lang= &clean=1 &bench=1 &climate=none|temperate|monsoon|coast|desert|plain */
+import * as THREE from '../usan-world/vendor/three-r188/three.js';
+import { create, TIERS, KINDS, CLIMATES, pickTier, reads, honoursAniso } from './index.js';
+import { makeStage, VIEWS } from './stage.js';
+const $ = i => document.getElementById(i), Q = new URLSearchParams(location.search), LG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
+const W = { title: ['공용 PBR 재질 견본', 'Shared PBR materials', '共用PBR素材見本', '共用PBR材質樣本', '共用PBR材质样本'], kinds: ['재질 8종', '8 materials', '素材8種', '8種材質', '8种材质'], normandy: ['노르망디 농가', 'Norman farmhouse', 'ノルマンディーの農家', '諾曼第農舍', '诺曼底农舍'], sail: ['항구 상관', 'Port house', '港の商館', '港口商館', '港口商馆'], roman: ['로마 벽돌집', 'Roman brick house', 'ローマの煉瓦造り', '羅馬磚房', '罗马砖房'], egypt: ['이집트 탑문', 'Egyptian pylon', 'エジプトの塔門', '埃及塔門', '埃及塔门'], hulao: ['관문 성벽', 'Gate wall', '関門の城壁', '關隘城牆', '关隘城墙'], pier: ['나루터 염분', 'Salt on a pier', '桟橋の塩', '碼頭鹽分', '码头盐分'], gate: ['성문', 'Fortress gate', '城門', '城門', '城门'], arcade: ['아치 곡률', 'Arch curvature', 'アーチの曲面', '拱券曲面', '拱券曲面'],
+  c_none: ['기후 끔', 'No climate', '気候なし', '關閉氣候', '关闭气候'], c_temperate: ['온대', 'Temperate', '温帯', '溫帶', '温带'], c_monsoon: ['장마', 'Monsoon', '梅雨', '梅雨', '梅雨'], c_coast: ['바닷가', 'Coast', '海辺', '海岸', '海岸'], c_desert: ['사막', 'Desert', '砂漠', '沙漠', '沙漠'], c_plain: ['마른 들', 'Dry plain', '乾いた平原', '乾燥平原', '干燥平原'], land: ['지형 섞기', 'Terrain blend', '地形の混合', '地形混合', '地形混合'], bench: ['측정 장면', 'Test scene', '測定シーン', '測試場景', '测试场景'],
+  run: ['이 기기에서 성능 재기', 'Measure this device', 'この端末で性能を測る', '在此裝置上測量效能', '在此设备上测量性能'], load: ['재질을 내려받는 중입니다', 'Loading materials', '素材を読み込んでいます', '正在下載材質', '正在下载材质'], ms: ['한 장(ms)', 'Frame (ms)', '1枚 (ms)', '每幀 (ms)', '每帧 (ms)'], mem: ['그림 메모리(MB)', 'Texture memory (MB)', 'テクスチャ (MB)', '貼圖記憶體 (MB)', '贴图内存 (MB)'], tier: ['등급', 'Tier', '段階', '等級', '等级'], soft: ['그래픽카드 없이 그리고 있어 실제 기기보다 훨씬 느립니다', 'No GPU here, so this is far slower than a real device', 'GPUなしの描画のため実機よりずっと遅い値です', '目前沒有顯示卡，數值遠比實機慢', '当前没有显卡，数值远比真机慢'], nogl: ['이 브라우저는 WebGL 2를 지원하지 않습니다', 'This browser does not support WebGL 2', 'このブラウザーは WebGL 2 に対応していません', '此瀏覽器不支援 WebGL 2', '此浏览器不支持 WebGL 2'] };
+const pick = l => { l = (l || '').toLowerCase(); return /^ko/.test(l) ? 0 : /^ja/.test(l) ? 2 : /^zh/.test(l) ? /tw|hk|hant/.test(l) ? 3 : 4 : 1; }; let li = pick(Q.get('lang') || navigator.language); const t = k => W[k][li];
+document.documentElement.classList.toggle('clean', Q.get('clean') === '1');
+let R, um, st, tier = pickTier(Q.get('tier')), view = VIEWS.includes(Q.get('view')) ? Q.get('view') : 'kinds', clim = CLIMATES[Q.get('climate')] ? Q.get('climate') : 'temperate', busy = false, raf = 0, last = null, soft = false, aniso = 'auto', keepsAniso = true; const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const seg = (id, list, cur, fn) => { $(id).textContent = ''; for (const [k, s] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s; b.disabled = busy; if (cur !== undefined) b.setAttribute('aria-pressed', k === cur); b.onclick = () => fn(k); $(id).append(b); } };
+function ui() { document.documentElement.lang = LG[li]; document.title = t('title') + ' — ' + (li ? 'Usan Note' : '우산노트'); $('st').setAttribute('aria-label', t(view)); seg('vw', VIEWS.map(v => [v, t(v)]), view, async v => { view = v; if (clim !== 'none') um.climate(clim, seat(v)); st.show(v, opts()); ui(); wake(); }); seg('cl', Object.keys(CLIMATES).map(k => [k, t('c_' + k)]), clim, k => { clim = k; um.climate(k, seat(view)); st.show(view, opts()); ui(); wake(); }); seg('tr', Object.keys(TIERS).map(k => [k, k]), tier, async k => { tier = k; await open(); }); seg('fo', [['run', t('run')], ...['한', 'EN', '日', '繁', '简'].map((s, i) => [i, s])], li, k => { if (k === 'run') bench(); else { li = k; ui(); } }); }
+/* 장면마다 다른 물높이와 땅 */ const seat = v => v === 'pier' ? { water: .15, splash: 1.5, ...(clim === 'none' ? {} : { salt: 1 }) } : v === 'land' ? { water: -1.55 } : {};
+const opts = () => { const o = {}; if (Q.get('cam')) o.cam = Q.get('cam').split(',').map(Number); for (const k of ['bevel', 'reveal']) if (Q.get(k)) o[k] = +Q.get(k); if (Q.get('wear')) o.wear = Q.get('wear'); return o; };
+function size() { const r = $('st').getBoundingClientRect(); R.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5)); R.setSize(r.width, r.height, false); st && st.size(r.width, r.height); wake(); }
+async function open(k = tier, kinds = KINDS) { busy = true; ui(); $('msg').textContent = t('load'); if (st) st.dispose(); if (um) um.dispose(); um = await create(THREE, { tier: k, aniso, set: JSON.parse(Q.get('set') || '{}'), climate: clim === 'none' ? null : clim }).load(kinds); if (clim !== 'none') um.climate(clim, seat(view)); st = makeStage(THREE, R, um); st.show(view, opts()); busy = false; $('msg').textContent = Q.get('clean') === '1' ? '' : (soft ? t('soft') : ''); size(); ui(); }
+const draw = now => { um.update(now / 1000); R.render(st.scene, st.cam); };
+function loop(now) { raf = 0; if (busy || document.hidden) return; draw(now); if (!calm && !soft && (view === 'land' || view === 'kinds' || view === 'bench')) wake(); } const wake = () => { if (!raf) raf = requestAnimationFrame(loop); };
+/* 등급마다 같은 장면을 그려 한 장의 시간을 잰다. 그리기가 끝날 때까지 기다리려고 점 하나를 읽는다 */
+async function bench(n = soft ? 5 : 90) {
+  busy = true; const was = tier, v = view, rows = []; view = 'bench'; const px = new Uint8Array(4), gl = R.getContext();
+  for (const k of Object.keys(TIERS)) { const t0 = performance.now(); tier = k; await open(k); busy = true; const t1 = performance.now(); draw(0); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); const t2 = performance.now(), a = []; for (let i = 0; i < n; i++) { await new Promise(requestAnimationFrame); const s = performance.now(); draw(i * 16); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); a.push(performance.now() - s); } a.sort((x, y) => x - y); rows.push({ tier: k, ms: +a[a.length >> 1].toFixed(1), p95: +a[Math.floor(a.length * .95)].toFixed(1), load: Math.round(t1 - t0), first: Math.round(t2 - t1), mem: um.stats().textureMB, reads: reads(k), calls: R.info.render.calls, tris: R.info.render.triangles });
+    /* 견주기: 같은 장면을 그림 없는 three 기본 재질로 */ if (k === 'CINEMATIC') { const plain = new THREE.MeshStandardMaterial({ color: 0x9a8a70, roughness: .9 }); st.scene.overrideMaterial = plain; const b = []; for (let i = 0; i < n; i++) { const s = performance.now(); draw(i * 16); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); b.push(performance.now() - s); } st.scene.overrideMaterial = null; plain.dispose(); b.sort((x, y) => x - y); rows.unshift({ tier: 'three', ms: +b[b.length >> 1].toFixed(1), p95: +b[Math.floor(b.length * .95)].toFixed(1), load: 0, first: 0, mem: 0, reads: 0, calls: R.info.render.calls, tris: R.info.render.triangles }); } }
+  const d = gl.getExtension('WEBGL_debug_renderer_info'); last = { device: d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : '', soft, gradAniso: keepsAniso, size: [R.domElement.width, R.domElement.height], rows };
+  $('tb').innerHTML = `<table><tr><th>${t('tier')}</th><th>${t('ms')}</th><th>p95</th><th>${t('mem')}</th></tr>${rows.map(r => `<tr><td>${r.tier}</td><td>${r.ms}</td><td>${r.p95}</td><td>${r.mem}</td></tr>`).join('')}</table>`; tier = was; view = v; await open(); return last;
+}
+try { R = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: Q.get('clean') === '1' }); } catch (e) { $('msg').textContent = t('nogl'); }
+if (R) { R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = .92; R.shadowMap.enabled = true; $('st').prepend(R.domElement); const gl = R.getContext(), d = gl.getExtension('WEBGL_debug_renderer_info'); soft = /swiftshader|llvmpipe|software|basic render/i.test(d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : ''); keepsAniso = honoursAniso(THREE, R); if (!keepsAniso && Q.get('aniso') !== 'auto') aniso = 'manual';
+  R.domElement.addEventListener('webglcontextlost', e => e.preventDefault()); R.domElement.addEventListener('webglcontextrestored', () => location.reload()); await open(); addEventListener('resize', size); document.addEventListener('visibilitychange', wake);
+  let p = null, az = 0; $('st').onpointerdown = e => { p = e.clientX; $('st').setPointerCapture(e.pointerId); }; $('st').onpointermove = e => { if (p === null || busy) return; const a = (p - e.clientX) * .005; p = e.clientX; az += a; st.cam.position.applyAxisAngle(new THREE.Vector3(0, 1, 0), a); st.cam.rotateOnWorldAxis(new THREE.Vector3(0, 1, 0), a); wake(); }; $('st').onpointerup = $('st').onpointercancel = () => { p = null; };
+  window.LAB = { ready: true, bench, show: (v, o) => { view = v; if ((!o || !o.climate) && clim !== 'none') um.climate(clim, seat(v)); st.show(v, o || {}); draw(3000); }, open, get um() { return um; }, get stage() { return st; }, draw: () => draw(3000), renderer: R }; draw(3000); if (Q.get('bench') === '1') bench(); }
+</script>
+</body>
+</html>
