@@ -27,6 +27,7 @@ WORLD = ['../../../assets/discovery-3d-embed/relief-4k.webp', [-180, -60, 180, 8
 # ── 편마다 정하는 그림 ──
 #  box 자세히 보는 범위 · relief 이미 있는 기복 그림, 없으면 세계 기복(8192px)에서 잘라 굽는다 · span 카메라 세로 반폭의 아랫값(도), '장면'으로 따로
 #  unit 부대마다 [땅, 바다]. 한 칸에 여러 종류를 적으면 차례로 뒤따른다(lag 는 선두에서 물러난 px). None 은 화살촉만(역병처럼 무리가 움직이지 않는 길, 강과 호수)
+#  fall 핀의 날짜가 어느 길이 닿은 때인지 정한다(평양은 선조가 지날 때가 아니라 고니시가 들어간 6월 15일)
 #  stay 끝에 전체를 보러 물러나지 않는 장면(좁은 바다의 싸움)
 #  room 해안에 붙은 모식 항로를 바다 쪽으로 물릴 거리(도). 스펙의 길은 고치지 않고 그림에서만 물린다
 #  by 길 하나만 바꿀 때 · sites 유적 [종류, 장소, 장면…]. 길 번호를 더 적으면 그 길이 끝난 뒤에 세운다
@@ -44,7 +45,7 @@ WORKS = {
                         by={'r3-2': [None, {'k': 'galley', 'cols': 1, 'rows': 2, 'px': 32, 'gap': 1.2}], 'r3-3': [None, {'k': 'cog', 'cols': 1, 'rows': 2, 'px': 26}], 'r7-2': [None, {'k': 'cog', 'cols': 1, 'rows': 2, 'px': 22}], 'r8-2': [None, None]},   # r8-2 는 몇 km 라 배를 그릴 바다가 없다
                         seas=[at('black'), at('med'), at('caspian'), at('atl'), at('north'), at('baltic'), at('red')],
                         sites=[['graves', 'karadjigach', 1], ['trebuchet', 'caffa', 2], ['hagia', 'constantinople', 3], ['citadel', 'cairo', 4], ['notredame', 'paris', 5]]),
-    'imjin': dict(box=[122, 32.6, 131.6, 43.4], stay=[3, 7, 8], relief=('../../../assets/3d-lite/relief/korea.aadd4894.webp', [108, 24, 150, 54]), span={'': .62, '3': .20, '7': .11, '8': .26, '6': .30, '1': .40},
+    'imjin': dict(box=[122, 32.6, 131.6, 43.4], stay=[3, 7, 8], fall={'2.pyongyang': 'r2-3'}, relief=('../../../assets/3d-lite/relief/korea.aadd4894.webp', [108, 24, 150, 54]), span={'': .62, '3': .20, '7': .11, '8': .26, '6': .30, '1': .40},
                   unit={'konishi': [{'k': 'ashi', 'rows': 5}, [{'k': 'atake'}, {'k': 'seki', 'cols': 2, 'rows': 2, 'lag': 52}]], 'kato': [[{'k': 'ashi', 'rows': 4}, {'k': 'cav', 'rows': 2, 'lag': 74}], None], 'jarmy': [{'k': 'ashi', 'rows': 5}, None], 'jnavy': [None, [{'k': 'atake'}, {'k': 'seki', 'cols': 2, 'rows': 2, 'lag': 48}]],
                         'king': [{'k': 'walk', 'cols': 2, 'rows': 3}, None], 'yi': [None, {'k': 'panok', 'cols': 2, 'rows': 2}], 'won': [None, {'k': 'panok', 'cols': 2, 'rows': 2, 'px': 34}], 'ming': [[{'k': 'cav', 'rows': 2}, {'k': 'inf', 'rows': 4, 'lag': 60}], None], 'allied': [None, {'k': 'panok', 'cols': 2, 'rows': 2, 'px': 32}]},
                   by={'r3-3': [None, [{'k': 'turtle', 'px': 38}, {'k': 'panok', 'cols': 3, 'rows': 2, 'px': 34, 'lag': 40, 'lat': .7}]], 'r3-4': [None, {'k': 'seki', 'cols': 2, 'rows': 2, 'px': 26}], 'r3-2': [None, [{'k': 'atake', 'px': 40}, {'k': 'seki', 'cols': 2, 'rows': 2, 'px': 32, 'lag': 44}]],
@@ -339,7 +340,7 @@ def build(key):
                     if dist > max(.06, .012 * cu[-1], 1.15 * W.get('room', 0) if r['mode'] == 'sea' else 0): continue
                     c = a + (b - a) * f / cu[-1] - 1
                 best = c if best is None else min(best, c)
-            t.append(best)
+            arrive = W.get('fall', {}).get(f"{n}.{p['place']}"); t.append(next(q['k'][1][0] for r, q in zip(s['routes'], routes) if r['id'] == arrive) - .5 if arrive else best)
         for i, v in enumerate(t):
             if v is None and all(x is None for x in t[i:]): t[i] = (t[i - 1] if i else 0) + (text_end(s, dur) - (t[i - 1] if i else 0)) / (len(t) - i + (i > 0)) if i else 4
             elif v is None:
