@@ -12,6 +12,7 @@
   자막    5개국어 빈칸, 언어 섞임, 약어·숫자, 언어별 숫자 불일치, 타임코드 겹침
   음성    MP3 존재, 0바이트, 무음, 장면 길이 불일치, 라우드니스(-14 LUFS / -1.5 dBTP)
   해안선  이중 해안선(M06): 영토 테두리가 해안선에서 벗어난 길이와 선 높이
+  병사    끼임·떨림·튐(M07): 지도가 적는 병사의 화면 자리를 1초에 30장씩 잰다(scripts/troop_qa.py)
   연표    연도·좌표·스포·5개국어·받아쓰기(T03~T09). 규칙 자료는 scripts/qa_rules/timeline_checks.json 한 곳이며 한 줄씩 더한다
 
 쓰는 법
@@ -34,7 +35,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
+import play_qa as PLAY, route_qa as ROUTE, troop_qa as TROOP, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · M07 병사 대열 · S38 여러 화면
 import usan_engine_qa as EQA                                     # F01~F10 · G01~G15 · GUARD · 출고 전 V02
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
@@ -96,6 +97,7 @@ SPEC = {
     'M04': ('유적은 화면에 들어온 뒤 2초 안에 완공', r'^M04'),
     'M05': ('이어지는 이동 경로는 한 점에서 만나고, 그린 선이 끊기거나 묻히지 않으며, 화살촉은 나아가는 쪽을 향함(scripts/route_qa.py)', r'^M05'),
     'M06': ('지도의 해안선은 한 줄: 영토 도형이 해안선(geo.land)과 같고, 해안선·국경·영토 면의 높이가 같음(scripts/align_coast.py)', r'^M06'),
+    'M07': ('지도의 병사 대열: 몸이 겹친 병사 0(적과도, 제 편과도), 떠는 병사 0, 한 장에 튀는 거리 4px 이하, 공용 모듈 USAN_TROOPS 사용(scripts/troop_qa.py)', r'^M07'),
     'S01': ('위쪽 조작: 접힌 ⚙(바로 왼쪽에 🔍) → 홈 가로 한 줄 · 지도(칸 6개, 위쪽 캡슐에 화면 전환 단추 없음 · 서명 옆 [전체화면][화면 회전])와 명작관·스페셜(4×2 칸)은 보조 옵션 줄이 있는 패널', r'^우측 상단|^S01'),
     'S02': ('usannote.com 서명 보임', r'usannote\.com 워터마크'),
     'S03': ('네이티브 select 0개', r'^S03'),
@@ -2410,6 +2412,21 @@ async def view_spec(pw, args, R, base, pg):
           'S38 여러 화면 위반 %d건' % len(red) if red else 'S38 여러 화면 확인 필요 %d건' % len(yel) if yel else 'S38 여섯 화면에서 넘침·겹침·검은 여백·시야 왜곡 0', '태블릿 · 폴드 · 노트북 · 와이드 PC', red + yel)
 
 
+async def troop_spec(pw, args, R, base, pg):
+    """M07 움직임. 전투와 행군마다 병사의 자리를 1초에 30장씩 3초 동안 읽어 끼임·떨림·튐을 잰다. --spec 은 장면마다 맞붙은 때만"""
+    bad, yel, n, men = await TROOP.page_scan(pw, base, pg['path'], args.chrome, quick=args.spec)
+    if bad or yel or n:
+        R.add('규격', RED if bad else YEL if yel else GRN, '%s (%s)' % (pg['name'], pg['path']), 'M07 병사가 끼거나 떨거나 튐 %d곳' % len(bad) if bad else 'M07 병사의 자리를 읽지 못함 %d건' % len(yel) if yel else 'M07 병사 대열: %d곳에서 병사 %s명, 끼임·떨림·튐 0' % (n, format(men, ',')), '자리와 간격은 assets/usan-world/troops.js 가 정합니다. 처방은 docs/USAN_STEADY.md 8절.', bad or yel)
+
+
+def troop_static(R, root, pages):
+    """M07 코드. 공용 병사 모듈을 부르는지, 병사마다 다른 박자로 흔드는 식이 없는지"""
+    name = {os.path.basename(p['path']): '%s (%s)' % (p['name'], p['path']) for p in pages if p['kind'] == 'map'}
+    for k, rows in TROOP.data_check(root).items():
+        if rows and (k in name or k.startswith('assets/')):
+            R.add('규격', RED, name.get(k, '사이트 전체'), 'M07 병사 코드 위반 %d건' % len(rows), '새 병사는 USAN_TROOPS 로 세웁니다.', ['%s %s' % (k, x) for x in rows])
+
+
 def route_static(R, root, pages):
     """M05 좌표. 이어지는 길의 끝점과 다음 길의 시작점이 한 점인지 파일로 본다"""
     name = {os.path.basename(p['path'])[:-5]: '%s (%s)' % (p['name'], p['path']) for p in pages if p['kind'] == 'map'}
@@ -3957,7 +3974,7 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  사용자 커스텀 %s' % pg['path'], flush=True)
 
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, troop_spec, 'M07', '병사 대열을', 2400) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -5491,6 +5508,7 @@ def run(args):
         check_timeline(R, root, pages)
         coast_static(R, root, pages)
         route_static(R, root, pages)
+        troop_static(R, root, pages)
     if args.timeline:
         if srv:
             srv.shutdown()
@@ -5576,6 +5594,7 @@ def run(args):
         asyncio.run(fpv_spec(args, R, base, root))
         asyncio.run(leak_spec(args, R, base, root))
     route_static(R, root, pages)
+    troop_static(R, root, pages)
     print('③ 자막', flush=True)
     subs = check_subs(R, root, pages, store)
     coast_static(R, root, pages)
@@ -5808,7 +5827,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('M07 판정', TROOP.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)

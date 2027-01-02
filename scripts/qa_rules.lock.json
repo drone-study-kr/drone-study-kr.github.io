@@ -78,6 +78,7 @@
     "M04": "7e2cc6c132e0aba4",
     "M05": "0d982774f0b3762d",
     "M06": "5228e2c4c9ccc0dd",
+    "M07": "0ca7d4d1dfc4b9c2",
     "P01": "0fb5dc714a556069",
     "P02": "0ccbd4b106315125",
     "P03": "cf62d61df67274ce",
@@ -135,7 +136,7 @@
     "V03": "1a823dba1ca1348d",
     "W03": "08c83946df96345c"
    },
-   "sha": "dee020f4cffb7dd23f342e9c6bb17aac0d547ed1f17be1c0862e29255d9542da"
+   "sha": "7ba860e240bc3c5d304987053d85140739ec4a2ebcdb9bd0a78b360bcfa9c753"
   },
   "engine.consts": {
    "kind": "consts",
@@ -416,6 +417,7 @@
     "M04": "bc32cd03a997c2ab",
     "M05": "912beb565f444ae2",
     "M06": "308e4616e7679289",
+    "M07": "237bebf108b6c9d1",
     "P01": "f0863bb45ed58f59",
     "P02": "c4783a182c232f40",
     "P03": "b3df76cd02f36cab",
@@ -473,13 +475,13 @@
     "V03": "c7d016895f26c6b6",
     "W03": "717d996b553fafc1"
    },
-   "sha": "30fcbb5d7fbf6630b61e1bcb40de7db5280658145886b8b52fb32e64a1cf3fa9"
+   "sha": "c9b153e3459ac4b73d983fe47afafca388c3df0dcd56fcda1f3b224201bf553f"
   }
  },
- "blocks_sha": "904be43846c22e9c3d33da2388f1bbf1606ac8644d9dc143c6eaf2db627b1915",
+ "blocks_sha": "de5fe21a2ca29ea639a79193711c3249c91c36ec4543e2743b07dfe2b9dee2cc",
  "files": {
-  "CLAUDE.md": "58a007136b07fab4b90e536370403c8ef44e40510bd7d37482ef1b4ca11e2ecf",
-  "scripts/usan_qa.py": "b13a8ae9079f2fba3eb6563ba88f60b45d7bb8e5793b82052fade254db7f8fec"
+  "CLAUDE.md": "575a7fa1b5475309c8d000ee99e17f7a0a1d58bb0986c92cb159993da301bde5",
+  "scripts/usan_qa.py": "0352daed1d15486a5fc4252d5ce3034c730a55d2baf5bbfade21374fb139f32a"
  },
  "history": [
   {
@@ -954,53 +956,59 @@
   },
   {
    "action": "update",
-   "at": "2027-01-02 12:39:08 KST",
+   "at": "2027-01-02 15:09:55 KST",
    "changes": [
     {
      "block": "claude.spec",
-     "id": "C02",
+     "id": "M07",
      "kind": "added",
-     "text": "규칙 C02 추가"
-    },
-    {
-     "block": "claude.spec",
-     "id": "V03",
-     "kind": "added",
-     "text": "규칙 V03 추가"
+     "text": "규칙 M07 추가"
     },
     {
      "block": "qa.spec",
-     "id": "C02",
+     "id": "M07",
      "kind": "added",
-     "text": "규칙 C02 추가"
-    },
-    {
-     "block": "qa.spec",
-     "id": "V03",
-     "kind": "added",
-     "text": "규칙 V03 추가"
+     "text": "규칙 M07 추가"
     }
    ],
-   "new": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
+   "new": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
-   "reason": "비주얼 아이덴티티 v1.0 보강: 포인트 색·재생 바 색 C02, 썸네일·영상·쇼츠 자동 검수 V03 추가. 2027-01-02 사람의 요청(자동 검수 추가)"
+   "reason": "M07 병사 대열 규격 추가(끼임·떨림·튐 0): 사람이 로마 지도 영상을 보고 고치고 QA에도 넣으라고 요청(2027-01-02)"
   },
   {
    "action": "update",
-   "at": "2027-01-02 13:08:08 KST",
+   "at": "2027-01-02 17:54:27 KST",
    "changes": [
     {
      "block": "claude.spec",
      "id": "C02",
-     "kind": "changed",
-     "text": "규칙 C02 문구·정규식 변경"
+     "kind": "added",
+     "text": "규칙 C02 추가"
+    },
+    {
+     "block": "claude.spec",
+     "id": "V03",
+     "kind": "added",
+     "text": "규칙 V03 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "C02",
+     "kind": "added",
+     "text": "규칙 C02 추가"
+    },
+    {
+     "block": "qa.spec",
+     "id": "V03",
+     "kind": "added",
+     "text": "규칙 V03 추가"
     }
    ],
-   "new": "904be43846c22e9c3d33da2388f1bbf1606ac8644d9dc143c6eaf2db627b1915",
-   "prev": "ca1559c43c03b6f8c1b9b09da6c0207f2adee01f8ccf656e3ee29aa767ab553c",
-   "reason": "C02 보강: 재생 바·자세히 보기 연표·미리보기 막대를 흰색 30% 섞은 연한 톤으로, 통합 연표 이름표도 같은 톤. 2027-01-02 13:02 사람의 요청"
+   "new": "de5fe21a2ca29ea639a79193711c3249c91c36ec4543e2743b07dfe2b9dee2cc",
+   "prev": "546ea1ccb24b5d8db6b215ba53efab070bcfc3a74a8804240c23942f70f8478e",
+   "reason": "최신 main(M07)과 합친 뒤 다시 잠금: 이 가지의 C02·V03 추가만 반영(2027-01-02 12:39·13:08 사람의 요청으로 넣은 규격). 삭제·완화 없음"
   }
  ],
- "updated_at": "2027-01-02 13:08:08 KST",
+ "updated_at": "2027-01-02 17:54:27 KST",
  "version": 1
 }
