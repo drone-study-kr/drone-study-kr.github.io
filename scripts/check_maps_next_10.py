@@ -6,7 +6,7 @@
   N02  좌표: [경도, 위도] 차례, 소수 3자리 이상(파일에 적힌 글자로 센다), 길의 끝점 = 핀 또는 그 핀의 정박·상륙점
   N03  해안선: 육군의 길이 바다를, 함대의 길이 육지를 지나지 않는다(Natural Earth 1:10m, 허용 0건)
        강을 다니는 배(river), 배를 육지로 옮긴 일(portage), 호수의 배(lake)는 따로 표시하고 건수를 센다
-  N04  경로 과밀: 한 장면에서 동시에 켜지는 길 4개 이하(S41)
+  N04  경로 과밀: 한 장면에서 동시에 켜지는 길 4개 이하, 나란히 겹치는 길 0(S41)
   N05  근거: certainty 가 estimated 인 값에는 출처가 있고, 출처 번호는 모두 sources 에 있다
   N06  연도: 시작 <= 종료, 핀의 해가 장면의 해 안에 있다
 
@@ -29,6 +29,7 @@ LAND_MODES, SEA_MODES, FREE_MODES = {'land'}, {'sea'}, {'river', 'portage', 'lak
 UNITS = {                 # 수 뒤에 붙는 말
     'people': ['명', '', '人', '人', '人'], 'ships': ['척', ' ships', '隻', '艘', '艘'], 'months': ['개월', ' months', 'か月', '個月', '个月'],
     'days': ['일', ' days', '日', '天', '天'], 'elephants': ['마리', ' elephants', '頭', '頭', '头'], 'horses': ['마리', ' horses', '頭', '匹', '匹'],
+    'graves': ['기', '', '基', '座', '座'], 'years': ['년', ' years', '年', '年', '年'], 'guns': ['문', ' guns', '門', '門', '门'],
     'km': ['km', ' km', 'km', '公里', '公里'], 'percent': ['%', '%', '%', '%', '%'], 'pounds': ['파운드', ' pounds', 'ポンド', '磅', '磅'], 'voyages': ['회', ' voyages', '回', '次', '次']}
 CLICHE = r'전환점|역사를 바꾼|새로운 시대를 열|turning point|changed history|new era|転換点|歴史を変え|轉捩點|转折点|改變歷史|改变历史'
 
@@ -50,6 +51,7 @@ def coast_file():
 def coast():
     """[(도형, 준비된 도형)] 과 STRtree"""
     from shapely import STRtree
+    from shapely.affinity import translate
     from shapely.geometry import Polygon
     t = json.load(open(coast_file()))
     (sx, sy), (tx, ty) = t['transform']['scale'], t['transform']['translate']
@@ -65,13 +67,21 @@ def coast():
         for i in ids:
             a = arcs[i] if i >= 0 else arcs[~i][::-1]
             r += a[1:] if r else a
-        return r
+        # 날짜변경선을 넘는 땅(러시아 동쪽 끝, 피지)은 이어 편다. 그대로 두면 지구를 가로지르는 가짜 육지 띠가 생긴다
+        o, k = [r[0]], 0
+        for (x0, _), (x, y) in zip(r, r[1:]):
+            k += 360 if x - x0 < -180 else -360 if x - x0 > 180 else 0
+            o.append((x + k, y))
+        return o if k == 0 else r
     polys = []
     for g in t['objects']['land']['geometries']:
         for p in (g['arcs'] if g['type'] == 'MultiPolygon' else [g['arcs']]):
             rs = [ring(x) for x in p]
             q = Polygon(rs[0], [h for h in rs[1:] if len(h) > 3])
-            polys += [x for x in (getattr(q if q.is_valid else q.buffer(0), 'geoms', None) or [q if q.is_valid else q.buffer(0)]) if not x.is_empty]
+            q = q if q.is_valid else q.buffer(0)
+            for x in getattr(q, 'geoms', None) or [q]:
+                if not x.is_empty:
+                    polys += [x] + [translate(x, d) for d in (-360, 360) if x.bounds[0] + d < 180 and x.bounds[2] + d > -180 and (x.bounds[0] < -180.01 or x.bounds[2] > 180.01)]
     return polys, STRtree(polys)
 
 
@@ -117,6 +127,21 @@ def zh_sets():
 def active_max(routes):
     ts = {r['t'][0] for r in routes}
     return max([sum(r['t'][0] <= t < r['t'][1] for r in routes) for t in ts] or [0])
+
+
+def overlaps(routes):
+    """동시에 켜져 있으면서 나란히 겹치는 길의 짝(S41: 하나만 그린다). 짧은 길의 절반, 100 km 넘게 10 km 안에서 겹치면 걸린다"""
+    from shapely.geometry import LineString
+    length = lambda g: sum(km(p, q) for x in (getattr(g, 'geoms', None) or [g]) if x.geom_type == 'LineString' for p, q in zip(x.coords, x.coords[1:]))
+    out = []
+    for i, a in enumerate(routes):
+        for b in routes[i + 1:]:
+            if a['t'][0] < b['t'][1] and b['t'][0] < a['t'][1]:
+                A, B = sorted((LineString(a['path']), LineString(b['path'])), key=length)
+                n = length(A.intersection(B.buffer(.1)))
+                if n > 100 and n > length(A) / 2:
+                    out.append((a['id'], b['id'], n))
+    return out
 
 
 def estimated(o):
@@ -185,8 +210,10 @@ def check(raw):
                 say('N06', '%s: 핀 %s 의 해 %d 가 장면 밖' % (n, p['place'], p['date']['y']))
         if active_max(s['routes']) > MAX_ACTIVE:
             say('N04', '%s: 동시 경로 %d개' % (n, active_max(s['routes'])))
+        for a_, b_, n_ in overlaps(s['routes']):
+            say('N04', '%s: 동시에 겹치는 길 %s · %s (%.0f km)' % (n, a_, b_, n_))
         for r in s['routes']:
-            at, end = '%s 경로 %s' % (n, r['id']), {}
+            at = '%s 경로 %s' % (n, r['id'])
             if r['mode'] not in LAND_MODES | SEA_MODES | FREE_MODES:
                 say('N01', '%s: mode %s' % (at, r['mode'])); continue
             if r['unit'] not in d['units'] or not 0 <= r['t'][0] < r['t'][1] <= 100:
@@ -267,11 +294,12 @@ def selftest():
     rome, tunis, paris, sea, sea2 = [12.4841, 41.8921], [9.8121, 36.6121], [2.3521, 48.8561], [5.1231, 40.1231], [6.1231, 40.1231]
     has = lambda d, c, raw=None: any(b.startswith(c) for b in check(raw or json.dumps(d)))
     five = mk('land', rome, [12.5841, 41.9921]); five['scenes'][0]['routes'] *= 5
+    twin = mk('sea', sea, [8.0123, 40.1231]); twin['scenes'][0]['routes'] *= 2
     est = mk('sea', sea, sea2); est['places']['a']['certainty'] = 'estimated'
     blank = mk('sea', sea, sea2); blank['title']['ja'] = ''
     num_ = mk('sea', sea, sea2); num_['title']['en'] = '20K men'
     T = [('정상 뱃길', not check(json.dumps(mk('sea', sea, sea2)))), ('정상 행군', not check(json.dumps(mk('land', paris, [3.1231, 47.1231])))), ('바다 위 육군', has(mk('land', rome, tunis), 'N03')),
-         ('육지 위 함대', has(mk('sea', paris, [3.1231, 47.1231]), 'N03')), ('경로 5개', has(five, 'N04')), ('출처 없는 추정', has(est, 'N05')), ('빈칸', has(blank, 'N01')), ('축약', has(num_, 'N01')),
+         ('육지 위 함대', has(mk('sea', paris, [3.1231, 47.1231]), 'N03')), ('경로 5개', has(five, 'N04')), ('겹친 길', has(twin, 'N04')), ('날짜변경선 가짜 육지', off_coast([[-20.0, -16.5], [-10.0, -16.5]], 'sea') == 0), ('출처 없는 추정', has(est, 'N05')), ('빈칸', has(blank, 'N01')), ('축약', has(num_, 'N01')),
          ('소수 2자리', has(None, 'N02', json.dumps(mk('sea', sea, sea2)).replace('5.1231', '5.12')))]
     for n, ok in T:
         print('🟢' if ok else '🔴', n)
