@@ -12,6 +12,7 @@
 | 1. 한니발 전쟁 — 알프스에서 자마까지 | 8 | 18 | 2 | 25 | 4 |
 | 2. 나폴레옹 전쟁 — 이탈리아에서 세인트헬레나까지 | 10 | 36 | 2 | 14 | 4 |
 | 3. 흑사병의 길 1338~1377 | 8 | 20 | 2 | 33 | 5 |
+| 4. 바이킹의 바닷길 — 린디스판에서 빈란드까지 | 8 | 28 | 2 | 40 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -268,3 +269,107 @@
 9. C. de Lorme의 복장에 관한 17세기 기록; M. M. Ruisinger, NTM 28 (2020) — 문헌
 10. K. R. Dean et al., Human ectoparasites and the spread of plague in Europe, PNAS 115(6) (2018) <https://doi.org/10.1073/pnas.1715640115> — 문헌
 11. Z. Blažina Tomić & V. Blažina, Expelling the Plague: The Health Office and the Implementation of Quarantine in Dubrovnik, 1377–1533 (2015) — 문헌
+
+## 4. 바이킹의 바닷길 — 린디스판에서 빈란드까지 · The Viking Sea Roads — From Lindisfarne to Vinland · ヴァイキングの海の道 — リンディスファーンからヴィンランドまで · 維京人的海路 — 從林迪斯法恩到文蘭 · 维京人的海路 — 从林迪斯法恩到文兰
+
+### 수정 · Corrections
+
+**4-1** [12]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 바이킹은 뿔 달린 투구를 썼다. | 바이킹 시대의 뿔 투구는 나온 적이 없다. 이 모습은 19세기 오페라 무대 의상에서 퍼졌다. 모형에도 뿔을 달지 않는다. |
+| English | Vikings wore horned helmets. | No horned helmet of the Viking Age has been found. The image spread from nineteenth-century opera costumes, and our models carry no horns. |
+| 日本語 | ヴァイキングは角つき兜をかぶった。 | ヴァイキング時代の角つき兜は出土していない。この姿は十九世紀のオペラ衣装から広まった。模型にも角をつけない。 |
+| 繁體中文 | 維京人戴著有角的頭盔。 | 維京時代從未出土過有角頭盔，此形象源自19世紀歌劇服裝。本作模型亦不加角。 |
+| 简体中文 | 维京人戴着有角的头盔。 | 维京时代从未出土过有角头盔，此形象源自19世纪歌剧服装。本作模型也不加角。 |
+
+**4-2** [1]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 793년 린디스판 습격이 잉글랜드에서 기록된 첫 접촉이다. | 『앵글로색슨 연대기』는 789년 무렵 포틀랜드에 온 배 세 척과 왕의 관리가 죽은 일을 먼저 적었다. |
+| English | The raid on Lindisfarne in 793 was the first recorded contact in England. | The Anglo-Saxon Chronicle records an earlier case: three ships at Portland around 789 and the killing of the king’s reeve. |
+| 日本語 | 793年のリンディスファーン襲撃がイングランドで記録された最初の接触である。 | 『アングロ・サクソン年代記』は、789年頃ポートランドに来た三隻の船と王の役人の殺害を先に記している。 |
+| 繁體中文 | 793年林迪斯法恩遇襲是英格蘭首次有記載的接觸。 | 《盎格魯－撒克遜編年史》更早記載了789年前後三艘船抵達波特蘭、國王官員遇害一事。 |
+| 简体中文 | 793年林迪斯法恩遇袭是英格兰首次有记载的接触。 | 《盎格鲁－撒克逊编年史》更早记载了789年前后三艘船抵达波特兰、国王官员遇害一事。 |
+
+**4-3** [추정] [3] [4]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 845년 파리를 친 우두머리는 전설의 라그나르 로드브로크다. | 당대 기록의 이름은 레긴헤루스이며, 전설의 인물과 같은 사람인지는 확인되지 않는다. 지도에는 이름을 적지 않는다. |
+| English | The leader at Paris in 845 was the legendary Ragnar Lothbrok. | Sources of the time call him Reginherus. Whether he is the man of legend is unproven, so the map leaves him unnamed. |
+| 日本語 | 845年にパリを襲った首領は伝説のラグナル・ロズブロークである。 | 当時の記録の名はレギンヘルスで、伝説の人物と同じ人かは確かめられていない。地図には名を記さない。 |
+| 繁體中文 | 845年進攻巴黎的首領就是傳說中的朗納爾·洛德布羅克。 | 當時文獻稱其為雷金赫魯斯，是否即傳說人物無從證實，故圖上不標其名。 |
+| 简体中文 | 845年进攻巴黎的首领就是传说中的朗纳尔·洛德布罗克。 | 当时文献称其为雷金赫鲁斯，是否即传说人物无从证实，故图上不标其名。 |
+
+**4-4** [13]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 바이킹이 아메리카에 간 해는 1000년이다. | 첫 항해의 해는 사가로만 전해 확정할 수 없다. 확인된 해는 랑스오메도스에서 나무를 벤 1021년이다. |
+| English | The Vikings reached America in the year 1000. | The year of the first voyage rests on sagas alone. The one confirmed date is 1021, when wood was cut at L’Anse aux Meadows. |
+| 日本語 | ヴァイキングがアメリカに着いたのは1000年である。 | 最初の航海の年はサガだけが伝え、確定できない。確かめられた年はランス・オ・メドーで木が切られた1021年である。 |
+| 繁體中文 | 維京人在1000年抵達美洲。 | 首航年份僅見於薩迦，無法確定。經證實的年份是蘭塞奧茲牧草地伐木的1021年。 |
+| 简体中文 | 维京人在1000年抵达美洲。 | 首航年份仅见于萨迦，无法确定。经证实的年份是兰塞奥兹牧草地伐木的1021年。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 위치 | 노르웨이 서해안 / Western Norway / ノルウェー西海岸 / 挪威西海岸 / 挪威西海岸 | 5.277, 59.352 | [1] |
+| 위치 | 로바티강 상류 / Upper Lovat / ロヴァチ川上流 / 洛瓦季河上游 / 洛瓦季河上游 | 30.52, 56.34 | [5] |
+| 위치 | 이스트앵글리아 / East Anglia / イースト・アングリア / 東盎格利亞 / 东盎格利亚 | 1.155, 52.057 | [1] |
+| 위치 | 송네피오르 어귀 / Mouth of the Sognefjord / ソグネフィヨルド河口 / 松恩峽灣口 / 松恩峡湾口 | 4.83, 61.08 | [11] |
+| 연대 | 포틀랜드 / Portland / ポートランド / 波特蘭 / 波特兰 | AD 789 | [1] |
+| 경로 | 노르웨이의 습격선 / Norwegian raiders / ノルウェーの襲撃船 / 挪威襲擊船隊 / 挪威袭击船队 | 노르웨이 서해안 → 포틀랜드 | [1] |
+| 경로 | 노르웨이의 습격선 / Norwegian raiders / ノルウェーの襲撃船 / 挪威襲擊船隊 / 挪威袭击船队 | 노르웨이 서해안 → 린디스판 | [1] |
+| 경로 | 노르웨이의 습격선 / Norwegian raiders / ノルウェーの襲撃船 / 挪威襲擊船隊 / 挪威袭击船队 | 노르웨이 서해안 → 아이오나섬 | [2] |
+| 경로 | 노르웨이의 습격선 / Norwegian raiders / ノルウェーの襲撃船 / 挪威襲擊船隊 / 挪威袭击船队 | 아이오나섬 → 더블린 | [2] |
+| 경로 | 덴마크의 선단 / Danish fleet / デンマークの船団 / 丹麥船隊 / 丹麦船队 | 리베 → 센강 어귀 | [3] |
+| 연대 | 스타라야 라도가 / Staraya Ladoga / スタラヤ・ラドガ / 舊拉多加 / 旧拉多加 | AD 862 | [5] |
+| 연대 | 노브고로드 / Novgorod / ノヴゴロド / 諾夫哥羅德 / 诺夫哥罗德 | AD 862 | [5] |
+| 연대 | 키예프 / Kyiv / キーウ / 基輔 / 基辅 | AD 882 | [5] |
+| 수치 | 860년에 나타난 배(후대 기록) / Ships in 860 (later accounts) / 860年に現れた船(後の記録) / 860年出現的船隻（後世記載） / 860年出现的船只（后世记载） | 200척 | [7] |
+| 경로 | 루스의 배 / Boats of the Rus / ルーシの舟 / 羅斯人的船隻 / 罗斯人的船只 | 네바강 어귀 → 로바티강 상류 | [5] |
+| 경로 | 루스의 배 / Boats of the Rus / ルーシの舟 / 羅斯人的船隻 / 罗斯人的船只 | 로바티강 상류 → 그뇨즈도보 | [5] |
+| 경로 | 루스의 배 / Boats of the Rus / ルーシの舟 / 羅斯人的船隻 / 罗斯人的船只 | 그뇨즈도보 → 드니프로강 어귀 | [6] |
+| 경로 | 루스의 배 / Boats of the Rus / ルーシの舟 / 羅斯人的船隻 / 罗斯人的船只 | 드니프로강 어귀 → 콘스탄티노폴리스 | [6] |
+| 연대 | 이스트앵글리아 / East Anglia / イースト・アングリア / 東盎格利亞 / 东盎格利亚 | AD 865 | [1] |
+| 연대 | 에딩턴 / Edington / エディントン / 愛丁頓 / 爱丁顿 | AD 878.5 | [1] |
+| 경로 | 이교도 대군세 / Great Heathen Army / 大異教徒軍 / 異教徒大軍 / 异教徒大军 | 리베 → 이스트앵글리아 | [1] |
+| 경로 | 이교도 대군세 / Great Heathen Army / 大異教徒軍 / 異教徒大軍 / 异教徒大军 | 렙턴 → 에딩턴 | [1] |
+| 연대 | 페로 제도 / Faroe Islands / フェロー諸島 / 法羅群島 / 法罗群岛 | AD 874 | [8] |
+| 연대 | 레이캬비크 / Reykjavík / レイキャヴィーク / 雷克雅維克 / 雷克雅未克 | AD 874 | [8] |
+| 연대 | 싱벨리르 / Þingvellir / シングヴェトリル / 辛格韋德利 / 辛格韦德利 | AD 930 | [8] |
+| 경로 | 이주민의 배 / Settlers’ ships / 移住者の船 / 移民船隊 / 移民船队 | 노르웨이 서해안 → 페로 제도 | [8] |
+| 경로 | 이주민의 배 / Settlers’ ships / 移住者の船 / 移民船隊 / 移民船队 | 페로 제도 → 레이캬비크 | [8] |
+| 연대 | 생클레르쉬르에프트 / Saint-Clair-sur-Epte / サン・クレール・シュル・エプト / 埃普特河畔聖克萊爾 / 埃普特河畔圣克莱尔 | AD 911 | [10] |
+| 연대 | 루앙 / Rouen / ルーアン / 盧昂 / 鲁昂 | AD 911 | [10] |
+| 경로 | 덴마크의 선단 / Danish fleet / デンマークの船団 / 丹麥船隊 / 丹麦船队 | 파리 → 루앙 | [10] |
+| 연대 | 브레이다피외르뒤르 / Breiðafjörður / ブレイザフィヨルズル / 布雷扎灣 / 布雷扎湾 | AD 985 | [8] |
+| 연대 | 브라타흘리드 / Brattahlíð / ブラッタフリーズ / 布拉塔利德 / 布拉塔利德 | AD 985 | [8] |
+| 수치 | 그린란드로 떠난 배 / Ships that left for Greenland / グリーンランドへ発った船 / 駛向格陵蘭的船隻 / 驶向格陵兰的船只 | 25척 | [9] |
+| 수치 | 그린란드에 닿은 배 / Ships that arrived / 着いた船 / 抵達的船隻 / 抵达的船只 | 14척 | [9] |
+| 경로 | 이주민의 배 / Settlers’ ships / 移住者の船 / 移民船隊 / 移民船队 | 브레이다피외르뒤르 → 브라타흘리드 | [8] |
+| 경로 | 이주민의 배 / Settlers’ ships / 移住者の船 / 移民船隊 / 移民船队 | 브라타흘리드 → 랑스오메도스 | [9] |
+| 연대 | 오크니 / Orkney / オークニー / 奧克尼 / 奥克尼 | AD 1066.9 | [11] |
+| 수치 | 노르웨이 함대 / Norwegian fleet / ノルウェーの艦隊 / 挪威艦隊 / 挪威舰队 | 300척 | [1] |
+| 경로 | 하랄 하르드라다의 군대 / Harald Hardrada’s army / ハーラル苛烈王の軍 / 哈拉爾·哈德拉達軍 / 哈拉尔·哈德拉达军 | 송네피오르 어귀 → 험버강 어귀 | [11] |
+
+### 출처 · Sources
+
+1. The Anglo-Saxon Chronicle, 789(787)·793·865–878·1066년 <https://avalon.law.yale.edu/medieval/angsaxintro.asp> — 문헌
+2. The Annals of Ulster, 795·841년 — 문헌
+3. Annals of St-Bertin, 845년(medievalists.net에 실린 번역) <https://www.medievalists.net/?p=109756> — 웹 확인
+4. Siege of Paris (845) — 레긴헤루스와 라그나르의 동일성 논의 <https://en.wikipedia.org/wiki/Siege_of_Paris_(845)> — 웹 확인
+5. Povest’ vremennykh let(원초 연대기), 862·882년 — 문헌
+6. Constantine VII, De Administrando Imperio 9장(드니프로 뱃길) — 문헌
+7. Photius, Homilies 3–4(860년); 200척은 원초 연대기와 후대 그리스 연대기 — 문헌
+8. Íslendingabók; Landnámabók — 문헌
+9. Grænlendinga saga; Eiríks saga rauða — 문헌
+10. Dudo of Saint-Quentin, Historia Normannorum; 918년 샤를 3세의 문서 — 문헌
+11. Snorri Sturluson, Heimskringla; K. DeVries, The Norwegian Invasion of England in 1066 (1999) — 문헌
+12. R. Frank, The Invention of the Viking Horned Helmet (2000) — 문헌
+13. M. Kuitems et al., Evidence for European presence in the Americas in AD 1021, Nature 601 (2021) <https://doi.org/10.1038/s41586-021-03972-8> — 문헌

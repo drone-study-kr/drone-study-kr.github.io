@@ -1,0 +1,568 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "vikings",
+ "no": 4,
+ "status": "draft",
+ "title": {
+  "ko": "바이킹의 바닷길 — 린디스판에서 빈란드까지",
+  "en": "The Viking Sea Roads — From Lindisfarne to Vinland",
+  "ja": "ヴァイキングの海の道 — リンディスファーンからヴィンランドまで",
+  "zh-TW": "維京人的海路 — 從林迪斯法恩到文蘭",
+  "zh-CN": "维京人的海路 — 从林迪斯法恩到文兰"
+ },
+ "years": [789, 1066],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-63, 39, 37, 67],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "nor": {
+   "name": {"ko": "노르드인", "en": "Norse", "ja": "ノルド人", "zh-TW": "諾斯人", "zh-CN": "诺斯人"},
+   "color": "#5B9BE6"
+  },
+  "eng": {
+   "name": {"ko": "잉글랜드", "en": "England", "ja": "イングランド", "zh-TW": "英格蘭", "zh-CN": "英格兰"},
+   "color": "#D9655B"
+  },
+  "nmd": {
+   "name": {"ko": "노르망디", "en": "Normandy", "ja": "ノルマンディー", "zh-TW": "諾曼第", "zh-CN": "诺曼底"},
+   "color": "#E0A458"
+  }
+ },
+ "units": {
+  "raid": {
+   "name": {"ko": "노르웨이의 습격선", "en": "Norwegian raiders", "ja": "ノルウェーの襲撃船", "zh-TW": "挪威襲擊船隊", "zh-CN": "挪威袭击船队"},
+   "faction": "nor"
+  },
+  "dane": {
+   "name": {"ko": "덴마크의 선단", "en": "Danish fleet", "ja": "デンマークの船団", "zh-TW": "丹麥船隊", "zh-CN": "丹麦船队"},
+   "faction": "nor"
+  },
+  "rus": {
+   "name": {"ko": "루스의 배", "en": "Boats of the Rus", "ja": "ルーシの舟", "zh-TW": "羅斯人的船隻", "zh-CN": "罗斯人的船只"},
+   "faction": "nor"
+  },
+  "heath": {
+   "name": {"ko": "이교도 대군세", "en": "Great Heathen Army", "ja": "大異教徒軍", "zh-TW": "異教徒大軍", "zh-CN": "异教徒大军"},
+   "faction": "nor"
+  },
+  "settle": {
+   "name": {"ko": "이주민의 배", "en": "Settlers’ ships", "ja": "移住者の船", "zh-TW": "移民船隊", "zh-CN": "移民船队"},
+   "faction": "nor"
+  },
+  "harald": {
+   "name": {"ko": "하랄 하르드라다의 군대", "en": "Harald Hardrada’s army", "ja": "ハーラル苛烈王の軍", "zh-TW": "哈拉爾·哈德拉達軍", "zh-CN": "哈拉尔·哈德拉达军"},
+   "faction": "nor"
+  },
+  "harold": {
+   "name": {"ko": "해럴드의 군대", "en": "Harold’s army", "ja": "ハロルドの軍", "zh-TW": "哈羅德軍", "zh-CN": "哈罗德军"},
+   "faction": "eng"
+  },
+  "will": {
+   "name": {"ko": "윌리엄의 군대", "en": "William’s army", "ja": "ウィリアムの軍", "zh-TW": "威廉軍", "zh-CN": "威廉军"},
+   "faction": "nmd"
+  }
+ },
+ "places": {
+  "hordaland": {
+   "name": {"ko": "노르웨이 서해안", "en": "Western Norway", "ja": "ノルウェー西海岸", "zh-TW": "挪威西海岸", "zh-CN": "挪威西海岸"},
+   "ll": [5.277,59.352],
+   "kind": "port",
+   "certainty": "estimated",
+   "source": ["asc"],
+   "anchor": [5.277,59.352]
+  },
+  "portland": {
+   "name": {"ko": "포틀랜드", "en": "Portland", "ja": "ポートランド", "zh-TW": "波特蘭", "zh-CN": "波特兰"},
+   "ll": [-2.445,50.550],
+   "kind": "port",
+   "anchor": [-2.3947,50.5178]
+  },
+  "lindisfarne": {
+   "name": {"ko": "린디스판", "en": "Lindisfarne", "ja": "リンディスファーン", "zh-TW": "林迪斯法恩", "zh-CN": "林迪斯法恩"},
+   "ll": [-1.801,55.680],
+   "kind": "battle",
+   "anchor": [-1.801,55.680]
+  },
+  "iona": {
+   "name": {"ko": "아이오나섬", "en": "Iona", "ja": "アイオナ島", "zh-TW": "艾奧納島", "zh-CN": "艾奥纳岛"},
+   "ll": [-6.392,56.334],
+   "kind": "port",
+   "anchor": [-6.392,56.334]
+  },
+  "dublin": {
+   "name": {"ko": "더블린", "en": "Dublin", "ja": "ダブリン", "zh-TW": "都柏林", "zh-CN": "都柏林"},
+   "ll": [-6.260,53.346],
+   "kind": "port",
+   "anchor": [-6.0588,53.3179]
+  },
+  "ribe": {
+   "name": {"ko": "리베", "en": "Ribe", "ja": "リーベ", "zh-TW": "里伯", "zh-CN": "里伯"},
+   "ll": [8.767,55.328],
+   "kind": "port",
+   "anchor": [8.6083,55.3203]
+  },
+  "seine": {
+   "name": {"ko": "센강 어귀", "en": "Mouth of the Seine", "ja": "セーヌ川河口", "zh-TW": "塞納河口", "zh-CN": "塞纳河口"},
+   "ll": [0.100,49.460],
+   "kind": "port",
+   "anchor": [0.040,49.450]
+  },
+  "rouen": {
+   "name": {"ko": "루앙", "en": "Rouen", "ja": "ルーアン", "zh-TW": "盧昂", "zh-CN": "鲁昂"},
+   "ll": [1.093,49.443],
+   "kind": "city"
+  },
+  "paris": {
+   "name": {"ko": "파리", "en": "Paris", "ja": "パリ", "zh-TW": "巴黎", "zh-CN": "巴黎"},
+   "ll": [2.347,48.855],
+   "kind": "battle"
+  },
+  "malaren": {
+   "name": {"ko": "멜라렌호의 바닷길 어귀", "en": "Outlet of Lake Mälaren", "ja": "メーラレン湖の出口", "zh-TW": "梅拉倫湖出海口", "zh-CN": "梅拉伦湖出海口"},
+   "ll": [18.900,59.300],
+   "kind": "port",
+   "anchor": [18.900,59.300]
+  },
+  "birka": {
+   "name": {"ko": "비르카", "en": "Birka", "ja": "ビルカ", "zh-TW": "比爾卡", "zh-CN": "比尔卡"},
+   "ll": [17.545,59.335],
+   "kind": "port"
+  },
+  "neva": {
+   "name": {"ko": "네바강 어귀", "en": "Mouth of the Neva", "ja": "ネヴァ川河口", "zh-TW": "涅瓦河口", "zh-CN": "涅瓦河口"},
+   "ll": [30.200,59.930],
+   "kind": "port",
+   "anchor": [29.900,59.950]
+  },
+  "ladoga": {
+   "name": {"ko": "스타라야 라도가", "en": "Staraya Ladoga", "ja": "スタラヤ・ラドガ", "zh-TW": "舊拉多加", "zh-CN": "旧拉多加"},
+   "ll": [32.298,59.998],
+   "kind": "port",
+   "anchor": [32.298,59.998]
+  },
+  "novgorod": {
+   "name": {"ko": "노브고로드", "en": "Novgorod", "ja": "ノヴゴロド", "zh-TW": "諾夫哥羅德", "zh-CN": "诺夫哥罗德"},
+   "ll": [31.276,58.521],
+   "kind": "city"
+  },
+  "lovat": {
+   "name": {"ko": "로바티강 상류", "en": "Upper Lovat", "ja": "ロヴァチ川上流", "zh-TW": "洛瓦季河上游", "zh-CN": "洛瓦季河上游"},
+   "ll": [30.520,56.340],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["pvl"]
+  },
+  "gnezdovo": {
+   "name": {"ko": "그뇨즈도보", "en": "Gnezdovo", "ja": "グニョズドヴォ", "zh-TW": "格涅茲多沃", "zh-CN": "格涅兹多沃"},
+   "ll": [31.870,54.785],
+   "kind": "port"
+  },
+  "kyiv": {
+   "name": {"ko": "키예프", "en": "Kyiv", "ja": "キーウ", "zh-TW": "基輔", "zh-CN": "基辅"},
+   "ll": [30.523,50.450],
+   "kind": "city"
+  },
+  "dnieper": {
+   "name": {"ko": "드니프로강 어귀", "en": "Mouth of the Dnieper", "ja": "ドニプロ川河口", "zh-TW": "第聶伯河口", "zh-CN": "第聂伯河口"},
+   "ll": [31.500,46.600],
+   "kind": "port",
+   "anchor": [31.480,46.520]
+  },
+  "constantinople": {
+   "name": {"ko": "콘스탄티노폴리스", "en": "Constantinople", "ja": "コンスタンティノープル", "zh-TW": "君士坦丁堡", "zh-CN": "君士坦丁堡"},
+   "ll": [28.970,41.010],
+   "kind": "capital",
+   "anchor": [28.9655,40.952]
+  },
+  "eastanglia": {
+   "name": {"ko": "이스트앵글리아", "en": "East Anglia", "ja": "イースト・アングリア", "zh-TW": "東盎格利亞", "zh-CN": "东盎格利亚"},
+   "ll": [1.155,52.057],
+   "kind": "port",
+   "certainty": "estimated",
+   "source": ["asc"],
+   "anchor": [1.3364,51.8896]
+  },
+  "york": {
+   "name": {"ko": "요크", "en": "York", "ja": "ヨーク", "zh-TW": "約克", "zh-CN": "约克"},
+   "ll": [-1.082,53.959],
+   "kind": "battle"
+  },
+  "repton": {
+   "name": {"ko": "렙턴", "en": "Repton", "ja": "レプトン", "zh-TW": "雷普頓", "zh-CN": "雷普顿"},
+   "ll": [-1.551,52.841],
+   "kind": "city"
+  },
+  "chippenham": {
+   "name": {"ko": "치퍼넘", "en": "Chippenham", "ja": "チッペナム", "zh-TW": "奇彭納姆", "zh-CN": "奇彭纳姆"},
+   "ll": [-2.120,51.458],
+   "kind": "city"
+  },
+  "edington": {
+   "name": {"ko": "에딩턴", "en": "Edington", "ja": "エディントン", "zh-TW": "愛丁頓", "zh-CN": "爱丁顿"},
+   "ll": [-2.105,51.276],
+   "kind": "battle"
+  },
+  "faroe": {
+   "name": {"ko": "페로 제도", "en": "Faroe Islands", "ja": "フェロー諸島", "zh-TW": "法羅群島", "zh-CN": "法罗群岛"},
+   "ll": [-6.771,62.011],
+   "kind": "port",
+   "anchor": [-6.6576,62.011]
+  },
+  "reykjavik": {
+   "name": {"ko": "레이캬비크", "en": "Reykjavík", "ja": "レイキャヴィーク", "zh-TW": "雷克雅維克", "zh-CN": "雷克雅未克"},
+   "ll": [-21.942,64.147],
+   "kind": "port",
+   "anchor": [-21.9759,64.2152]
+  },
+  "thingvellir": {
+   "name": {"ko": "싱벨리르", "en": "Þingvellir", "ja": "シングヴェトリル", "zh-TW": "辛格韋德利", "zh-CN": "辛格韦德利"},
+   "ll": [-21.130,64.256],
+   "kind": "city"
+  },
+  "epte": {
+   "name": {"ko": "생클레르쉬르에프트", "en": "Saint-Clair-sur-Epte", "ja": "サン・クレール・シュル・エプト", "zh-TW": "埃普特河畔聖克萊爾", "zh-CN": "埃普特河畔圣克莱尔"},
+   "ll": [1.683,49.202],
+   "kind": "city"
+  },
+  "breidafjordur": {
+   "name": {"ko": "브레이다피외르뒤르", "en": "Breiðafjörður", "ja": "ブレイザフィヨルズル", "zh-TW": "布雷扎灣", "zh-CN": "布雷扎湾"},
+   "ll": [-22.726,65.075],
+   "kind": "port",
+   "anchor": [-22.7324,65.1252]
+  },
+  "brattahlid": {
+   "name": {"ko": "브라타흘리드", "en": "Brattahlíð", "ja": "ブラッタフリーズ", "zh-TW": "布拉塔利德", "zh-CN": "布拉塔利德"},
+   "ll": [-45.515,61.152],
+   "kind": "port",
+   "anchor": [-45.5073,61.1575]
+  },
+  "lanse": {
+   "name": {"ko": "랑스오메도스", "en": "L’Anse aux Meadows", "ja": "ランス・オ・メドー", "zh-TW": "蘭塞奧茲牧草地", "zh-CN": "兰塞奥兹牧草地"},
+   "ll": [-55.533,51.596],
+   "kind": "port",
+   "anchor": [-55.5533,51.6455]
+  },
+  "solund": {
+   "name": {"ko": "송네피오르 어귀", "en": "Mouth of the Sognefjord", "ja": "ソグネフィヨルド河口", "zh-TW": "松恩峽灣口", "zh-CN": "松恩峡湾口"},
+   "ll": [4.830,61.080],
+   "kind": "port",
+   "certainty": "estimated",
+   "source": ["heims"],
+   "anchor": [4.830,61.080]
+  },
+  "orkney": {
+   "name": {"ko": "오크니", "en": "Orkney", "ja": "オークニー", "zh-TW": "奧克尼", "zh-CN": "奥克尼"},
+   "ll": [-2.961,58.981],
+   "kind": "port",
+   "anchor": [-2.9435,59.060]
+  },
+  "humber": {
+   "name": {"ko": "험버강 어귀", "en": "Mouth of the Humber", "ja": "ハンバー川河口", "zh-TW": "亨伯河口", "zh-CN": "亨伯河口"},
+   "ll": [0.150,53.530],
+   "kind": "port",
+   "anchor": [0.150,53.530]
+  },
+  "riccall": {
+   "name": {"ko": "리콜", "en": "Riccall", "ja": "リッコール", "zh-TW": "里科爾", "zh-CN": "里科尔"},
+   "ll": [-1.058,53.833],
+   "kind": "port"
+  },
+  "stamford": {
+   "name": {"ko": "스탬퍼드 브리지", "en": "Stamford Bridge", "ja": "スタンフォード・ブリッジ", "zh-TW": "斯坦福橋", "zh-CN": "斯坦福桥"},
+   "ll": [-0.913,53.990],
+   "kind": "battle"
+  },
+  "london": {
+   "name": {"ko": "런던", "en": "London", "ja": "ロンドン", "zh-TW": "倫敦", "zh-CN": "伦敦"},
+   "ll": [-0.118,51.509],
+   "kind": "capital"
+  },
+  "valery": {
+   "name": {"ko": "생발레리", "en": "Saint-Valery", "ja": "サン・ヴァレリー", "zh-TW": "聖瓦萊里", "zh-CN": "圣瓦莱里"},
+   "ll": [1.630,50.186],
+   "kind": "port",
+   "anchor": [1.4964,50.2589]
+  },
+  "pevensey": {
+   "name": {"ko": "페번시", "en": "Pevensey", "ja": "ペヴェンジー", "zh-TW": "佩文西", "zh-CN": "佩文西"},
+   "ll": [0.338,50.820],
+   "kind": "port",
+   "anchor": [0.3882,50.7719]
+  },
+  "hastings": {
+   "name": {"ko": "헤이스팅스 전장(배틀)", "en": "Hastings battlefield (Battle)", "ja": "ヘイスティングズの戦場(バトル)", "zh-TW": "黑斯廷斯戰場（巴特爾）", "zh-CN": "黑斯廷斯战场（巴特尔）"},
+   "ll": [0.488,50.914],
+   "kind": "battle"
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [789, 795],
+   "title": {"ko": "수도원에 닿은 배", "en": "Ships at the Monastery", "ja": "修道院に着いた船", "zh-TW": "駛向修道院的船", "zh-CN": "驶向修道院的船"},
+   "text": {
+    "ko": "789년 무렵 포틀랜드에 낯선 배 세 척이 닿았다. 793년 6월 8일에는 린디스판 수도원이, 2년 뒤에는 아이오나가 털렸다.",
+    "en": "Around 789 three strange ships put in at Portland. On 8 June 793 raiders plundered the monastery of Lindisfarne, and two years later Iona.",
+    "ja": "789年頃、ポートランドに見知らぬ船が三隻着いた。793年六月八日にはリンディスファーン修道院が、二年後にはアイオナが襲われた。",
+    "zh-TW": "789年前後，三艘陌生船隻抵達波特蘭。793年6月8日林迪斯法恩修道院遭劫，兩年後輪到艾奧納。",
+    "zh-CN": "789年前后，三艘陌生船只抵达波特兰。793年6月8日林迪斯法恩修道院遭劫，两年后轮到艾奥纳。"
+   },
+   "camera": {
+    "center": [-0.756,55.109],
+    "span": 16.07
+   },
+   "pins": [
+    {"place": "portland", "date": {"y": 789}, "certainty": "estimated", "source": ["asc"]},
+    {"place": "lindisfarne", "date": {"y": 793, "m": 6, "d": 8}},
+    {"place": "iona", "date": {"y": 795}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "raid", "mode": "sea", "from": "hordaland", "to": "portland", "t": [0, 28], "certainty": "estimated", "source": ["asc"], "path": [[5.277,59.352],[5.3457,59.2679],[5.3247,59.1627],[4.3519,57.1908],[3.3791,55.2189],[2.4063,53.2469],[1.4335,51.275],[1.4335,51.1909],[1.3704,51.1067],[1.0548,50.9595],[0.9917,50.8964],[0.3187,50.7702],[0.2766,50.7281],[-0.9223,50.7071],[-1.1116,50.644],[-1.1537,50.6019],[-1.1747,50.5809],[-1.322,50.5599],[-2.3947,50.5178]]},
+    {"id": "r1-2", "unit": "raid", "mode": "sea", "from": "hordaland", "to": "lindisfarne", "t": [32, 58], "certainty": "estimated", "source": ["asc"], "path": [[5.277,59.352],[5.1885,59.4402],[5.1443,59.3959],[5.100,59.3959],[3.3747,58.4669],[1.6495,57.5379],[-0.0758,56.609],[-1.801,55.680]], "jump": true},
+    {"id": "r1-3", "unit": "raid", "mode": "sea", "from": "hordaland", "to": "iona", "t": [62, 90], "certainty": "estimated", "source": ["ulster"], "path": [[5.277,59.352],[5.2297,59.3993],[5.2179,59.4111],[5.2061,59.4229],[3.5649,59.4783],[1.9237,59.5337],[0.2824,59.5892],[-1.3588,59.6446],[-3.000,59.700],[-4.113,59.2678],[-5.226,58.8356],[-6.4768,57.7968],[-6.6888,57.6696],[-6.8584,57.4788],[-6.8372,57.2456],[-6.710,57.0548],[-6.392,56.7368],[-6.3708,56.6732],[-6.4132,56.5884],[-6.392,56.334]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [841, 845],
+   "title": {"ko": "강을 거슬러 파리로", "en": "Up the River to Paris", "ja": "川をさかのぼりパリへ", "zh-TW": "溯河直抵巴黎", "zh-CN": "溯河直抵巴黎"},
+   "text": {
+    "ko": "더블린에 겨울을 나는 진지가 섰다. 845년 3월에는 120척이 센강을 거슬러 파리에 닿았고, 샤를 2세가 은을 주어 물러가게 했다.",
+    "en": "A winter camp rose at Dublin. In March 845 a fleet of 120 ships rowed up the Seine to Paris, and Charles the Bald paid silver to send it away.",
+    "ja": "ダブリンに越冬の陣地が築かれた。845年三月には120隻がセーヌ川をさかのぼってパリに達し、シャルル二世が銀を払って退かせた。",
+    "zh-TW": "都柏林建起越冬營地。845年3月，120艘船溯塞納河抵達巴黎，查理二世付銀請其退去。",
+    "zh-CN": "都柏林建起越冬营地。845年3月，120艘船溯塞纳河抵达巴黎，查理二世付银请其退去。"
+   },
+   "camera": {
+    "center": [1.014,52.594],
+    "span": 18.99
+   },
+   "pins": [
+    {"place": "dublin", "date": {"y": 841}},
+    {"place": "rouen", "date": {"y": 845, "m": 3}},
+    {"place": "paris", "date": {"y": 845, "m": 3, "d": 28}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "raid", "mode": "sea", "from": "iona", "to": "dublin", "t": [0, 30], "certainty": "estimated", "source": ["ulster"], "path": [[-6.392,56.334],[-6.5805,55.7119],[-6.5805,55.6554],[-6.3731,55.448],[-6.1658,55.3915],[-5.9773,55.2218],[-5.6191,54.8448],[-5.4872,54.7128],[-5.3929,54.5809],[-5.3552,54.4678],[-5.4118,54.317],[-6.0588,53.3179]]},
+    {"id": "r2-2", "unit": "dane", "mode": "sea", "from": "ribe", "to": "seine", "t": [20, 55], "certainty": "estimated", "source": ["bertin"], "path": [[8.6083,55.3203],[8.2578,55.1752],[6.9726,54.3962],[5.6873,53.6173],[5.142,53.5394],[3.9347,52.9163],[2.7273,52.2931],[1.6758,51.2416],[0.6242,50.190],[0.1568,49.8784],[0.0789,49.8005],[0.0789,49.7226],[0.040,49.450]]},
+    {"id": "r2-3", "unit": "dane", "mode": "river", "from": "seine", "to": "paris", "t": [60, 92], "path": [[0.040,49.450],[0.520,49.430],[1.093,49.443],[1.410,49.240],[1.720,48.990],[2.090,48.990],[2.230,48.860],[2.347,48.855]]}
+   ],
+   "figures": [
+    {"label": {"ko": "센강에 들어온 배", "en": "Ships entering the Seine", "ja": "セーヌ川に入った船", "zh-TW": "駛入塞納河的船隻", "zh-CN": "驶入塞纳河的船只"}, "n": 120, "unit": "ships", "certainty": "confirmed", "source": ["bertin"]},
+    {"label": {"ko": "물러가는 값으로 준 은", "en": "Silver paid for withdrawal", "ja": "撤退の代価として払った銀", "zh-TW": "換取退兵的白銀", "zh-CN": "换取退兵的白银"}, "n": 7000, "unit": "pounds", "certainty": "confirmed", "source": ["bertin"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [860, 882],
+   "title": {"ko": "강을 따라 남쪽 제국으로", "en": "Down the Rivers to the Southern Empire", "ja": "川を下り南の帝国へ", "zh-TW": "順河而下，直抵南方帝國", "zh-CN": "顺河而下，直抵南方帝国"},
+   "text": {
+    "ko": "스웨덴에서 온 루스는 강과 강 사이에서 배를 끌며 노브고로드와 키예프를 이었다. 860년에는 콘스탄티노폴리스 앞바다에 나타났다.",
+    "en": "The Rus, coming from Sweden, hauled boats between rivers and linked Novgorod with Kyiv. In 860 they appeared off Constantinople.",
+    "ja": "スウェーデンから来たルーシは川と川の間で舟を引き、ノヴゴロドとキーウを結んだ。860年にはコンスタンティノープルの沖に現れた。",
+    "zh-TW": "來自瑞典的羅斯人在河流之間拖船，連結諾夫哥羅德與基輔。860年，他們出現在君士坦丁堡外海。",
+    "zh-CN": "来自瑞典的罗斯人在河流之间拖船，连接诺夫哥罗德与基辅。860年，他们出现在君士坦丁堡外海。"
+   },
+   "camera": {
+    "center": [26.297,50.561],
+    "span": 33.63
+   },
+   "pins": [
+    {"place": "birka", "date": {"y": 860}},
+    {"place": "ladoga", "date": {"y": 862}, "certainty": "estimated", "source": ["pvl"]},
+    {"place": "novgorod", "date": {"y": 862}, "certainty": "estimated", "source": ["pvl"]},
+    {"place": "kyiv", "date": {"y": 882}, "certainty": "estimated", "source": ["pvl"]},
+    {"place": "constantinople", "date": {"y": 860, "m": 6, "d": 18}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "rus", "mode": "river", "from": "birka", "to": "malaren", "t": [0, 6], "path": [[17.545,59.335],[18.060,59.325],[18.900,59.300]]},
+    {"id": "r3-2", "unit": "rus", "mode": "sea", "from": "malaren", "to": "neva", "t": [6, 16], "path": [[18.900,59.300],[20.5359,59.3141],[22.1718,59.3282],[23.8077,59.3423],[24.0615,59.4692],[24.400,59.5115],[24.6115,59.5115],[24.7385,59.5538],[24.7808,59.5962],[24.8231,59.5962],[25.500,59.7231],[26.9808,59.8077],[28.4615,59.8923],[29.0962,60.0615],[29.6462,60.0615],[29.7731,60.0615],[29.900,59.950]]},
+    {"id": "r3-3", "unit": "rus", "mode": "river", "from": "neva", "to": "lovat", "t": [17, 36], "certainty": "estimated", "source": ["pvl"], "path": [[29.900,59.950],[30.960,59.940],[32.300,60.170],[32.298,59.998],[31.680,59.050],[31.276,58.521],[31.300,57.990],[30.520,56.340]]},
+    {"id": "r3-4", "unit": "rus", "mode": "portage", "from": "lovat", "to": "gnezdovo", "t": [38, 48], "certainty": "estimated", "source": ["pvl"], "path": [[30.520,56.340],[31.200,55.600],[31.870,54.785]]},
+    {"id": "r3-5", "unit": "rus", "mode": "river", "from": "gnezdovo", "to": "dnieper", "t": [50, 76], "certainty": "estimated", "source": ["dai"], "path": [[31.870,54.785],[30.350,53.900],[30.990,52.300],[30.523,50.450],[32.060,49.440],[34.000,49.000],[35.050,48.460],[34.600,47.500],[32.600,46.630],[31.480,46.520]]},
+    {"id": "r3-6", "unit": "rus", "mode": "sea", "from": "dnieper", "to": "constantinople", "t": [78, 96], "certainty": "estimated", "source": ["dai"], "path": [[31.480,46.520],[30.705,44.7767],[29.930,43.0333],[29.155,41.290],[29.1068,41.2096],[29.0716,41.1634],[29.0628,41.1524],[29.076,41.1326],[29.0782,41.1304],[29.0672,41.115],[29.060,41.110],[29.0607,41.1066],[29.0585,41.0956],[29.0453,41.0648],[29.0233,41.0406],[29.0101,41.034],[29.0079,41.034],[29.0013,41.0274],[28.9859,40.9768],[28.9655,40.952]]}
+   ],
+   "figures": [
+    {"label": {"ko": "860년에 나타난 배(후대 기록)", "en": "Ships in 860 (later accounts)", "ja": "860年に現れた船(後の記録)", "zh-TW": "860年出現的船隻（後世記載）", "zh-CN": "860年出现的船只（后世记载）"}, "n": 200, "unit": "ships", "certainty": "estimated", "source": ["photius"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [865, 878],
+   "title": {"ko": "잉글랜드를 가로지른 대군세", "en": "The Great Army across England", "ja": "イングランドを横切る大軍", "zh-TW": "橫掃英格蘭的大軍", "zh-CN": "横扫英格兰的大军"},
+   "text": {
+    "ko": "이스트앵글리아에 내린 군대가 요크를 차지하고 렙턴에서 겨울을 났다. 878년 앨프레드가 에딩턴에서 구트룸을 이겼다.",
+    "en": "An army landed in East Anglia, took York and wintered at Repton. In 878 Alfred beat Guthrum at Edington.",
+    "ja": "イースト・アングリアに上陸した軍はヨークを取り、レプトンで冬を越した。878年、アルフレッドがエディントンでグスルムを破った。",
+    "zh-TW": "大軍登陸東盎格利亞，奪取約克，在雷普頓過冬。878年，阿佛烈在愛丁頓擊敗古思倫。",
+    "zh-CN": "大军登陆东盎格利亚，夺取约克，在雷普顿过冬。878年，阿尔弗雷德在爱丁顿击败古思伦。"
+   },
+   "camera": {
+    "center": [3.244,53.298],
+    "span": 13.41
+   },
+   "pins": [
+    {"place": "eastanglia", "date": {"y": 865}, "certainty": "estimated", "source": ["asc"]},
+    {"place": "york", "date": {"y": 866, "m": 11, "d": 1}},
+    {"place": "repton", "date": {"y": 873}},
+    {"place": "chippenham", "date": {"y": 878, "m": 1}},
+    {"place": "edington", "date": {"y": 878, "m": 5}, "certainty": "estimated", "source": ["asc"]}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "heath", "mode": "sea", "from": "ribe", "to": "eastanglia", "t": [0, 18], "certainty": "estimated", "source": ["asc"], "path": [[8.6083,55.3203],[6.9666,54.7166],[5.3249,54.113],[3.6832,53.5093],[2.0305,52.2532],[1.700,51.9888],[1.6339,51.9227],[1.3364,51.8896]]},
+    {"id": "r4-2", "unit": "heath", "mode": "land", "from": "eastanglia", "to": "york", "t": [22, 42], "path": [[1.155,52.057],[0.747,52.413],[-0.540,53.235],[-1.082,53.959]]},
+    {"id": "r4-3", "unit": "heath", "mode": "land", "from": "york", "to": "repton", "t": [46, 60], "path": [[-1.082,53.959],[-1.150,52.955],[-1.551,52.841]]},
+    {"id": "r4-4", "unit": "heath", "mode": "land", "from": "repton", "to": "edington", "t": [64, 95], "certainty": "estimated", "source": ["asc"], "path": [[-1.551,52.841],[0.120,52.205],[-0.970,51.455],[-2.120,51.458],[-2.105,51.276]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 5,
+   "years": [874, 930],
+   "title": {"ko": "얼음과 불의 땅", "en": "A Land of Ice and Fire", "ja": "氷と火の大地", "zh-TW": "冰與火之地", "zh-CN": "冰与火之地"},
+   "text": {
+    "ko": "노르웨이를 떠난 사람들이 페로 제도를 지나 아이슬란드에 자리 잡았다. 930년 싱벨리르에서 모두의 회의 알싱이 열렸다.",
+    "en": "People leaving Norway passed the Faroes and settled Iceland. In 930 the Althing, an assembly for the whole island, met at Þingvellir.",
+    "ja": "ノルウェーを離れた人々はフェロー諸島を経てアイスランドに住みついた。930年、シングヴェトリルで全島の集会アルシングが開かれた。",
+    "zh-TW": "離開挪威的人們途經法羅群島，定居冰島。930年，全島集會「阿爾庭」在辛格韋德利召開。",
+    "zh-CN": "离开挪威的人们途经法罗群岛，定居冰岛。930年，全岛集会“阿尔庭”在辛格韦德利召开。"
+   },
+   "camera": {
+    "center": [-8.883,61.690],
+    "span": 35.54
+   },
+   "pins": [
+    {"place": "faroe", "date": {"y": 874}, "certainty": "estimated", "source": ["islend"]},
+    {"place": "reykjavik", "date": {"y": 874}, "certainty": "estimated", "source": ["islend"]},
+    {"place": "thingvellir", "date": {"y": 930}, "certainty": "estimated", "source": ["islend"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "settle", "mode": "sea", "from": "hordaland", "to": "faroe", "t": [0, 35], "certainty": "estimated", "source": ["islend"], "path": [[5.277,59.352],[5.277,59.352],[5.3054,59.3236],[5.3338,59.2668],[5.3338,59.1815],[5.277,59.1247],[3.5058,59.1247],[1.7345,59.1247],[-0.0367,59.1247],[-1.6919,59.8463],[-3.3472,60.5678],[-5.0024,61.2894],[-6.6576,62.011]]},
+    {"id": "r5-2", "unit": "settle", "mode": "sea", "from": "faroe", "to": "reykjavik", "t": [40, 85], "certainty": "estimated", "source": ["islend"], "path": [[-6.6576,62.011],[-6.3615,62.085],[-6.1395,62.3071],[-6.5096,62.5291],[-8.508,62.6076],[-10.5064,62.6861],[-12.5048,62.7645],[-14.5032,62.843],[-16.5016,62.9215],[-18.500,63.000],[-20.0333,63.200],[-21.5667,63.400],[-23.100,63.600],[-22.8416,64.0117],[-22.8212,64.1037],[-22.8007,64.1548],[-22.7496,64.1956],[-22.5963,64.2059],[-21.9759,64.2152]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [885, 911],
+   "title": {"ko": "센강의 새 이웃", "en": "New Neighbours on the Seine", "ja": "セーヌの新しい隣人", "zh-TW": "塞納河畔的新鄰居", "zh-CN": "塞纳河畔的新邻居"},
+   "text": {
+    "ko": "885년 겨울부터 한 해 가까이 파리가 포위됐다. 911년 샤를 3세는 롤로에게 루앙 둘레의 땅을 주고 강어귀를 지키게 했다.",
+    "en": "From the winter of 885 Paris was under siege for nearly a year. In 911 Charles the Simple granted Rollo land around Rouen to guard the river mouth.",
+    "ja": "885年の冬から一年近くパリが包囲された。911年、シャルル三世はロロにルーアン周辺の土地を与え、河口を守らせた。",
+    "zh-TW": "885年冬起，巴黎被圍近一年。911年，查理三世將盧昂一帶賜予羅洛，命其守衛河口。",
+    "zh-CN": "885年冬起，巴黎被围近一年。911年，查理三世将鲁昂一带赐予罗洛，命其守卫河口。"
+   },
+   "camera": {
+    "center": [1.720,49.149],
+    "span": 1.88
+   },
+   "pins": [
+    {"place": "paris", "date": {"y": 885, "m": 11}},
+    {"place": "epte", "date": {"y": 911}, "certainty": "estimated", "source": ["dudo"]},
+    {"place": "rouen", "date": {"y": 911}, "certainty": "estimated", "source": ["dudo"]}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "dane", "mode": "river", "from": "rouen", "to": "paris", "t": [5, 50], "path": [[1.093,49.443],[1.410,49.240],[1.720,48.990],[2.090,48.990],[2.230,48.860],[2.347,48.855]], "jump": true},
+    {"id": "r6-2", "unit": "dane", "mode": "land", "from": "paris", "to": "rouen", "t": [60, 90], "certainty": "estimated", "source": ["dudo"], "path": [[2.347,48.855],[1.683,49.202],[1.093,49.443]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [985, 1021],
+   "title": {"ko": "바다 건너 빈란드", "en": "Vinland across the Ocean", "ja": "海の向こうのヴィンランド", "zh-TW": "大洋彼岸的文蘭", "zh-CN": "大洋彼岸的文兰"},
+   "text": {
+    "ko": "붉은 머리 에이리크를 따라 25척이 그린란드로 떠나 14척이 닿았다고 전한다. 랑스오메도스에서는 1021년에 쇠 연장으로 벤 나무가 나왔다.",
+    "en": "Twenty-five ships are said to have followed Erik the Red to Greenland, and fourteen arrived. At L’Anse aux Meadows, wood was cut with metal tools in 1021.",
+    "ja": "赤毛のエイリークに従い25隻がグリーンランドへ発ち、14隻が着いたと伝わる。ランス・オ・メドーでは1021年に鉄の道具で切られた木が見つかった。",
+    "zh-TW": "相傳25艘船隨紅髮艾瑞克前往格陵蘭，14艘抵達。蘭塞奧茲牧草地出土了1021年以鐵器砍伐的木材。",
+    "zh-CN": "相传25艘船随红发埃里克前往格陵兰，14艘抵达。兰塞奥兹牧草地出土了1021年用铁器砍伐的木材。"
+   },
+   "camera": {
+    "center": [-42.113,58.448],
+    "span": 48.47
+   },
+   "pins": [
+    {"place": "breidafjordur", "date": {"y": 985}, "certainty": "estimated", "source": ["islend"]},
+    {"place": "brattahlid", "date": {"y": 985}, "certainty": "estimated", "source": ["islend"]},
+    {"place": "lanse", "date": {"y": 1021}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "settle", "mode": "sea", "from": "breidafjordur", "to": "brattahlid", "t": [0, 38], "certainty": "estimated", "source": ["islend"], "path": [[-22.7324,65.1252],[-23.6243,65.2223],[-25.2182,64.9167],[-26.8122,64.6112],[-28.4061,64.3056],[-30.000,64.000],[-31.8333,63.2167],[-33.6667,62.4333],[-35.500,61.650],[-37.3333,60.8667],[-39.1667,60.0833],[-41.000,59.300],[-42.3586,59.5414],[-43.7173,59.7829],[-43.9169,59.7894],[-44.0392,59.8022],[-44.0972,59.8022],[-44.271,59.8666],[-44.3418,59.8666],[-44.8956,60.0212],[-44.9535,60.0276],[-45.0823,60.0598],[-45.1403,60.0662],[-45.1725,60.0791],[-45.2884,60.1306],[-45.3077,60.1371],[-45.3785,60.1821],[-45.4043,60.1821],[-46.1705,60.6393],[-46.2092,60.6715],[-46.2156,60.6779],[-46.2285,60.7617],[-46.222,60.781],[-46.1898,60.826],[-46.0932,60.9097],[-46.0353,60.9097],[-45.9773,60.9162],[-45.8679,60.9484],[-45.7777,60.9548],[-45.6683,60.9935],[-45.6425,60.9999],[-45.4944,61.090],[-45.488,61.0965],[-45.4815,61.1029],[-45.4751,61.1094],[-45.5073,61.1575]], "jump": true},
+    {"id": "r7-2", "unit": "settle", "mode": "sea", "from": "brattahlid", "to": "lanse", "t": [45, 92], "certainty": "estimated", "source": ["saga"], "path": [[-45.5073,61.1575],[-45.4762,61.1109],[-45.4995,61.0876],[-45.6161,61.0176],[-45.6549,60.9943],[-45.7715,60.9555],[-46.0356,60.9089],[-46.292,60.8545],[-46.4552,60.8079],[-46.9913,60.6758],[-47.7139,60.6758],[-47.9004,60.6758],[-48.8094,60.7768],[-50.6547,62.5384],[-52.500,64.300],[-54.250,64.550],[-56.000,64.800],[-57.750,65.050],[-59.500,65.300],[-60.1667,63.8667],[-60.8333,62.4333],[-61.500,61.000],[-60.1667,59.1667],[-58.8333,57.3333],[-57.500,55.500],[-55.8356,53.7655],[-55.6604,53.5903],[-55.5903,53.4851],[-55.4501,52.2237],[-55.4851,52.0485],[-55.5552,51.9784],[-55.5533,51.6455]]}
+   ],
+   "figures": [
+    {"label": {"ko": "그린란드로 떠난 배", "en": "Ships that left for Greenland", "ja": "グリーンランドへ発った船", "zh-TW": "駛向格陵蘭的船隻", "zh-CN": "驶向格陵兰的船只"}, "n": 25, "unit": "ships", "certainty": "estimated", "source": ["saga"]},
+    {"label": {"ko": "그린란드에 닿은 배", "en": "Ships that arrived", "ja": "着いた船", "zh-TW": "抵達的船隻", "zh-CN": "抵达的船只"}, "n": 14, "unit": "ships", "certainty": "estimated", "source": ["saga"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [1066, 1066],
+   "title": {"ko": "세 왕의 가을", "en": "Autumn of Three Kings", "ja": "三人の王の秋", "zh-TW": "三王之秋", "zh-CN": "三王之秋"},
+   "text": {
+    "ko": "9월 25일 해럴드가 스탬퍼드 브리지에서 노르웨이 왕 하랄을 이겼다. 사흘 뒤 윌리엄이 페번시에 내렸고, 해럴드는 남쪽으로 달려가 10월 14일 헤이스팅스에서 쓰러졌다.",
+    "en": "On 25 September Harold beat Harald of Norway at Stamford Bridge. Three days later William landed at Pevensey. Harold raced south and fell at Hastings on 14 October.",
+    "ja": "九月二十五日、ハロルドはスタンフォード・ブリッジでノルウェー王ハーラルを破った。三日後ウィリアムがペヴェンジーに上陸し、南へ急いだハロルドは十月十四日ヘイスティングズで倒れた。",
+    "zh-TW": "9月25日，哈羅德在斯坦福橋擊敗挪威王哈拉爾。三天後威廉登陸佩文西，哈羅德疾馳南下，10月14日在黑斯廷斯陣亡。",
+    "zh-CN": "9月25日，哈罗德在斯坦福桥击败挪威王哈拉尔。三天后威廉登陆佩文西，哈罗德疾驰南下，10月14日在黑斯廷斯阵亡。"
+   },
+   "camera": {
+    "center": [0.935,55.669],
+    "span": 18.94
+   },
+   "pins": [
+    {"place": "orkney", "date": {"y": 1066, "m": 9}, "certainty": "estimated", "source": ["heims"]},
+    {"place": "riccall", "date": {"y": 1066, "m": 9}},
+    {"place": "stamford", "date": {"y": 1066, "m": 9, "d": 25}},
+    {"place": "pevensey", "date": {"y": 1066, "m": 9, "d": 28}},
+    {"place": "hastings", "date": {"y": 1066, "m": 10, "d": 14}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "harald", "mode": "sea", "from": "solund", "to": "humber", "t": [0, 20], "certainty": "estimated", "source": ["heims"], "path": [[4.830,61.080],[4.724,60.9327],[2.9809,60.2967],[1.2377,59.6607],[-0.5054,59.0247],[-2.2722,58.8127],[-2.6255,58.8127],[-2.6962,58.8833],[-2.6962,58.954],[-2.7668,59.0247],[-2.9435,59.060],[-2.7308,59.0175],[-2.667,58.9749],[-1.6886,57.8902],[-1.125,56.4333],[-0.5613,54.9763],[-0.221,54.317],[-0.0722,54.1681],[-0.0296,54.1043],[0.1193,53.7002],[0.1405,53.6789],[0.1618,53.6576],[0.1831,53.6151],[0.1618,53.5938],[0.150,53.530]]},
+    {"id": "r8-2", "unit": "harald", "mode": "river", "from": "humber", "to": "riccall", "t": [20, 27], "path": [[0.150,53.530],[-0.280,53.700],[-0.700,53.710],[-0.930,53.730],[-1.058,53.833]]},
+    {"id": "r8-3", "unit": "harald", "mode": "land", "from": "riccall", "to": "stamford", "t": [28, 40], "path": [[-1.058,53.833],[-1.082,53.959],[-0.913,53.990]]},
+    {"id": "r8-4", "unit": "harold", "mode": "land", "from": "london", "to": "stamford", "t": [24, 45], "path": [[-0.118,51.509],[-0.240,52.573],[-1.300,53.690],[-1.082,53.959],[-0.913,53.990]]},
+    {"id": "r8-5", "unit": "will", "mode": "sea", "from": "valery", "to": "pevensey", "t": [50, 62], "path": [[1.4964,50.2589],[0.3882,50.7719]]},
+    {"id": "r8-6", "unit": "harold", "mode": "land", "from": "stamford", "to": "hastings", "t": [55, 90], "path": [[-0.913,53.990],[-1.300,53.690],[-0.240,52.573],[-0.118,51.509],[0.488,50.914]]}
+   ],
+   "figures": [
+    {"label": {"ko": "노르웨이 함대", "en": "Norwegian fleet", "ja": "ノルウェーの艦隊", "zh-TW": "挪威艦隊", "zh-CN": "挪威舰队"}, "n": 300, "unit": "ships", "certainty": "estimated", "source": ["asc"]},
+    {"label": {"ko": "살아서 돌아간 배", "en": "Ships that sailed home", "ja": "生きて帰った船", "zh-TW": "倖存返航的船隻", "zh-CN": "幸存返航的船只"}, "n": 24, "unit": "ships", "certainty": "confirmed", "source": ["asc"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "바이킹은 뿔 달린 투구를 썼다.", "en": "Vikings wore horned helmets.", "ja": "ヴァイキングは角つき兜をかぶった。", "zh-TW": "維京人戴著有角的頭盔。", "zh-CN": "维京人戴着有角的头盔。"}, "adopted": {"ko": "바이킹 시대의 뿔 투구는 나온 적이 없다. 이 모습은 19세기 오페라 무대 의상에서 퍼졌다. 모형에도 뿔을 달지 않는다.", "en": "No horned helmet of the Viking Age has been found. The image spread from nineteenth-century opera costumes, and our models carry no horns.", "ja": "ヴァイキング時代の角つき兜は出土していない。この姿は十九世紀のオペラ衣装から広まった。模型にも角をつけない。", "zh-TW": "維京時代從未出土過有角頭盔，此形象源自19世紀歌劇服裝。本作模型亦不加角。", "zh-CN": "维京时代从未出土过有角头盔，此形象源自19世纪歌剧服装。本作模型也不加角。"}, "certainty": "confirmed", "source": ["helmet"]},
+  {"claim": {"ko": "793년 린디스판 습격이 잉글랜드에서 기록된 첫 접촉이다.", "en": "The raid on Lindisfarne in 793 was the first recorded contact in England.", "ja": "793年のリンディスファーン襲撃がイングランドで記録された最初の接触である。", "zh-TW": "793年林迪斯法恩遇襲是英格蘭首次有記載的接觸。", "zh-CN": "793年林迪斯法恩遇袭是英格兰首次有记载的接触。"}, "adopted": {"ko": "『앵글로색슨 연대기』는 789년 무렵 포틀랜드에 온 배 세 척과 왕의 관리가 죽은 일을 먼저 적었다.", "en": "The Anglo-Saxon Chronicle records an earlier case: three ships at Portland around 789 and the killing of the king’s reeve.", "ja": "『アングロ・サクソン年代記』は、789年頃ポートランドに来た三隻の船と王の役人の殺害を先に記している。", "zh-TW": "《盎格魯－撒克遜編年史》更早記載了789年前後三艘船抵達波特蘭、國王官員遇害一事。", "zh-CN": "《盎格鲁－撒克逊编年史》更早记载了789年前后三艘船抵达波特兰、国王官员遇害一事。"}, "certainty": "confirmed", "source": ["asc"]},
+  {"claim": {"ko": "845년 파리를 친 우두머리는 전설의 라그나르 로드브로크다.", "en": "The leader at Paris in 845 was the legendary Ragnar Lothbrok.", "ja": "845年にパリを襲った首領は伝説のラグナル・ロズブロークである。", "zh-TW": "845年進攻巴黎的首領就是傳說中的朗納爾·洛德布羅克。", "zh-CN": "845年进攻巴黎的首领就是传说中的朗纳尔·洛德布罗克。"}, "adopted": {"ko": "당대 기록의 이름은 레긴헤루스이며, 전설의 인물과 같은 사람인지는 확인되지 않는다. 지도에는 이름을 적지 않는다.", "en": "Sources of the time call him Reginherus. Whether he is the man of legend is unproven, so the map leaves him unnamed.", "ja": "当時の記録の名はレギンヘルスで、伝説の人物と同じ人かは確かめられていない。地図には名を記さない。", "zh-TW": "當時文獻稱其為雷金赫魯斯，是否即傳說人物無從證實，故圖上不標其名。", "zh-CN": "当时文献称其为雷金赫鲁斯，是否即传说人物无从证实，故图上不标其名。"}, "certainty": "estimated", "source": ["bertin", "paris845"]},
+  {"claim": {"ko": "바이킹이 아메리카에 간 해는 1000년이다.", "en": "The Vikings reached America in the year 1000.", "ja": "ヴァイキングがアメリカに着いたのは1000年である。", "zh-TW": "維京人在1000年抵達美洲。", "zh-CN": "维京人在1000年抵达美洲。"}, "adopted": {"ko": "첫 항해의 해는 사가로만 전해 확정할 수 없다. 확인된 해는 랑스오메도스에서 나무를 벤 1021년이다.", "en": "The year of the first voyage rests on sagas alone. The one confirmed date is 1021, when wood was cut at L’Anse aux Meadows.", "ja": "最初の航海の年はサガだけが伝え、確定できない。確かめられた年はランス・オ・メドーで木が切られた1021年である。", "zh-TW": "首航年份僅見於薩迦，無法確定。經證實的年份是蘭塞奧茲牧草地伐木的1021年。", "zh-CN": "首航年份仅见于萨迦，无法确定。经证实的年份是兰塞奥兹牧草地伐木的1021年。"}, "certainty": "confirmed", "source": ["lanse"]}
+ ],
+ "sources": [
+  {"id": "asc", "cite": "The Anglo-Saxon Chronicle, 789(787)·793·865–878·1066년", "url": "https://avalon.law.yale.edu/medieval/angsaxintro.asp", "checked": "reference"},
+  {"id": "ulster", "cite": "The Annals of Ulster, 795·841년", "checked": "reference"},
+  {"id": "bertin", "cite": "Annals of St-Bertin, 845년(medievalists.net에 실린 번역)", "url": "https://www.medievalists.net/?p=109756", "checked": "web"},
+  {"id": "paris845", "cite": "Siege of Paris (845) — 레긴헤루스와 라그나르의 동일성 논의", "url": "https://en.wikipedia.org/wiki/Siege_of_Paris_(845)", "checked": "web"},
+  {"id": "pvl", "cite": "Povest’ vremennykh let(원초 연대기), 862·882년", "checked": "reference"},
+  {"id": "dai", "cite": "Constantine VII, De Administrando Imperio 9장(드니프로 뱃길)", "checked": "reference"},
+  {"id": "photius", "cite": "Photius, Homilies 3–4(860년); 200척은 원초 연대기와 후대 그리스 연대기", "checked": "reference"},
+  {"id": "islend", "cite": "Íslendingabók; Landnámabók", "checked": "reference"},
+  {"id": "saga", "cite": "Grænlendinga saga; Eiríks saga rauða", "checked": "reference"},
+  {"id": "dudo", "cite": "Dudo of Saint-Quentin, Historia Normannorum; 918년 샤를 3세의 문서", "checked": "reference"},
+  {"id": "heims", "cite": "Snorri Sturluson, Heimskringla; K. DeVries, The Norwegian Invasion of England in 1066 (1999)", "checked": "reference"},
+  {"id": "helmet", "cite": "R. Frank, The Invention of the Viking Horned Helmet (2000)", "checked": "reference"},
+  {"id": "lanse", "cite": "M. Kuitems et al., Evidence for European presence in the Americas in AD 1021, Nature 601 (2021)", "url": "https://doi.org/10.1038/s41586-021-03972-8", "checked": "reference"}
+ ]
+}
