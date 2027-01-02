@@ -1,0 +1,661 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "thirty-years-war",
+ "no": 15,
+ "status": "draft",
+ "title": {
+  "ko": "30년 전쟁 — 프라하에서 뮌스터까지",
+  "en": "The Thirty Years’ War — From Prague to Münster",
+  "ja": "三十年戦争 — プラハからミュンスターまで",
+  "zh-TW": "三十年戰爭 — 從布拉格到明斯特",
+  "zh-CN": "三十年战争 — 从布拉格到明斯特"
+ },
+ "years": [1618, 1649],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-11, 39, 21, 62],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "hab": {
+   "name": {"ko": "황제와 가톨릭 동맹, 스페인", "en": "Emperor, Catholic League and Spain", "ja": "皇帝・カトリック連盟・スペイン", "zh-TW": "皇帝、天主教聯盟與西班牙", "zh-CN": "皇帝、天主教联盟与西班牙"},
+   "color": "#E0A458"
+  },
+  "pro": {
+   "name": {"ko": "보헤미아와 프로테스탄트 제후", "en": "Bohemia and Protestant princes", "ja": "ボヘミアとプロテスタント諸侯", "zh-TW": "波希米亞與新教諸侯", "zh-CN": "波希米亚与新教诸侯"},
+   "color": "#4FA98C"
+  },
+  "nord": {
+   "name": {"ko": "덴마크와 스웨덴", "en": "Denmark and Sweden", "ja": "デンマークとスウェーデン", "zh-TW": "丹麥與瑞典", "zh-CN": "丹麦与瑞典"},
+   "color": "#5B9BE6"
+  },
+  "fra": {
+   "name": {"ko": "프랑스와 네덜란드", "en": "France and the Dutch", "ja": "フランスとオランダ", "zh-TW": "法國與荷蘭", "zh-CN": "法国与荷兰"},
+   "color": "#A58BD0"
+  }
+ },
+ "units": {
+  "boh": {
+   "name": {"ko": "보헤미아군", "en": "Bohemian army", "ja": "ボヘミア軍", "zh-TW": "波希米亞軍", "zh-CN": "波希米亚军"},
+   "faction": "pro"
+  },
+  "fred": {
+   "name": {"ko": "프리드리히 5세", "en": "Frederick V", "ja": "フリードリヒ五世", "zh-TW": "腓特烈五世", "zh-CN": "腓特烈五世"},
+   "faction": "pro"
+  },
+  "tilly": {
+   "name": {"ko": "틸리의 군대", "en": "Tilly’s army", "ja": "ティリーの軍", "zh-TW": "蒂利的軍隊", "zh-CN": "蒂利的军队"},
+   "faction": "hab"
+  },
+  "books": {
+   "name": {"ko": "하이델베르크의 책", "en": "Books of Heidelberg", "ja": "ハイデルベルクの本", "zh-TW": "海德堡的藏書", "zh-CN": "海德堡的藏书"},
+   "faction": "hab"
+  },
+  "bruns": {
+   "name": {"ko": "크리스티안의 군대", "en": "Christian of Brunswick’s army", "ja": "クリスティアンの軍", "zh-TW": "克里斯蒂安的軍隊", "zh-CN": "克里斯蒂安的军队"},
+   "faction": "pro"
+  },
+  "dane": {
+   "name": {"ko": "덴마크군", "en": "Danish army", "ja": "デンマーク軍", "zh-TW": "丹麥軍", "zh-CN": "丹麦军"},
+   "faction": "nord"
+  },
+  "wall": {
+   "name": {"ko": "발렌슈타인의 군대", "en": "Wallenstein’s army", "ja": "ヴァレンシュタインの軍", "zh-TW": "華倫斯坦的軍隊", "zh-CN": "华伦斯坦的军队"},
+   "faction": "hab"
+  },
+  "swflt": {
+   "name": {"ko": "스웨덴 함대", "en": "Swedish fleet", "ja": "スウェーデン艦隊", "zh-TW": "瑞典艦隊", "zh-CN": "瑞典舰队"},
+   "faction": "nord"
+  },
+  "swe": {
+   "name": {"ko": "스웨덴군", "en": "Swedish army", "ja": "スウェーデン軍", "zh-TW": "瑞典軍", "zh-CN": "瑞典军"},
+   "faction": "nord"
+  },
+  "bier": {
+   "name": {"ko": "구스타브 아돌프의 운구 행렬", "en": "Gustavus Adolphus’ funeral cortège", "ja": "グスタフ・アドルフの葬列", "zh-TW": "古斯塔夫·阿道夫的靈柩隊伍", "zh-CN": "古斯塔夫·阿道夫的灵柩队伍"},
+   "faction": "nord"
+  },
+  "inf": {
+   "name": {"ko": "추기경 왕자의 군대", "en": "The Cardinal-Infante’s army", "ja": "枢機卿王子の軍", "zh-TW": "樞機主教親王的軍隊", "zh-CN": "枢机主教亲王的军队"},
+   "faction": "hab"
+  },
+  "span": {
+   "name": {"ko": "스페인군", "en": "Spanish army", "ja": "スペイン軍", "zh-TW": "西班牙軍", "zh-CN": "西班牙军"},
+   "faction": "hab"
+  },
+  "spflt": {
+   "name": {"ko": "스페인 함대", "en": "Spanish fleet", "ja": "スペイン艦隊", "zh-TW": "西班牙艦隊", "zh-CN": "西班牙舰队"},
+   "faction": "hab"
+  },
+  "dutch": {
+   "name": {"ko": "네덜란드 함대", "en": "Dutch fleet", "ja": "オランダ艦隊", "zh-TW": "荷蘭艦隊", "zh-CN": "荷兰舰队"},
+   "faction": "fra"
+  },
+  "fre": {
+   "name": {"ko": "프랑스군", "en": "French army", "ja": "フランス軍", "zh-TW": "法軍", "zh-CN": "法军"},
+   "faction": "fra"
+  },
+  "kon": {
+   "name": {"ko": "쾨니히스마르크의 부대", "en": "Königsmarck’s force", "ja": "ケーニヒスマルクの部隊", "zh-TW": "柯尼希斯馬克的部隊", "zh-CN": "柯尼希斯马克的部队"},
+   "faction": "nord"
+  },
+  "codex": {
+   "name": {"ko": "프라하에서 실려 간 책과 그림", "en": "Books and art taken from Prague", "ja": "プラハから運ばれた本と絵", "zh-TW": "自布拉格運走的書畫", "zh-CN": "自布拉格运走的书画"},
+   "faction": "nord"
+  }
+ },
+ "places": {
+  "prague": {
+   "name": {"ko": "프라하", "en": "Prague", "ja": "プラハ", "zh-TW": "布拉格", "zh-CN": "布拉格"},
+   "ll": [14.420,50.090],
+   "kind": "capital"
+  },
+  "vienna": {
+   "name": {"ko": "빈", "en": "Vienna", "ja": "ウィーン", "zh-TW": "維也納", "zh-CN": "维也纳"},
+   "ll": [16.372,48.208],
+   "kind": "capital"
+  },
+  "heidelberg": {
+   "name": {"ko": "하이델베르크", "en": "Heidelberg", "ja": "ハイデルベルク", "zh-TW": "海德堡", "zh-CN": "海德堡"},
+   "ll": [8.710,49.410],
+   "kind": "capital"
+  },
+  "linz": {
+   "name": {"ko": "린츠", "en": "Linz", "ja": "リンツ", "zh-TW": "林茲", "zh-CN": "林茨"},
+   "ll": [14.286,48.306],
+   "kind": "city"
+  },
+  "whitemt": {
+   "name": {"ko": "백산", "en": "White Mountain", "ja": "白山", "zh-TW": "白山", "zh-CN": "白山"},
+   "ll": [14.320,50.079],
+   "kind": "battle"
+  },
+  "breslau": {
+   "name": {"ko": "브레슬라우", "en": "Breslau", "ja": "ブレスラウ", "zh-TW": "布雷斯勞", "zh-CN": "布雷斯劳"},
+   "ll": [17.038,51.108],
+   "kind": "city"
+  },
+  "wimpfen": {
+   "name": {"ko": "빔펜", "en": "Wimpfen", "ja": "ヴィンプフェン", "zh-TW": "溫普芬", "zh-CN": "温普芬"},
+   "ll": [9.165,49.228],
+   "kind": "battle"
+  },
+  "hoechst": {
+   "name": {"ko": "회히스트", "en": "Höchst", "ja": "ヘーヒスト", "zh-TW": "赫希斯特", "zh-CN": "赫希斯特"},
+   "ll": [8.545,50.100],
+   "kind": "battle"
+  },
+  "munich": {
+   "name": {"ko": "뮌헨", "en": "Munich", "ja": "ミュンヘン", "zh-TW": "慕尼黑", "zh-CN": "慕尼黑"},
+   "ll": [11.575,48.137],
+   "kind": "capital"
+  },
+  "como": {
+   "name": {"ko": "코모", "en": "Como", "ja": "コモ", "zh-TW": "科莫", "zh-CN": "科莫"},
+   "ll": [9.085,45.810],
+   "kind": "city"
+  },
+  "rome": {
+   "name": {"ko": "로마", "en": "Rome", "ja": "ローマ", "zh-TW": "羅馬", "zh-CN": "罗马"},
+   "ll": [12.484,41.892],
+   "kind": "capital"
+  },
+  "halberstadt": {
+   "name": {"ko": "할버슈타트", "en": "Halberstadt", "ja": "ハルバーシュタット", "zh-TW": "哈爾伯施塔特", "zh-CN": "哈尔伯施塔特"},
+   "ll": [11.050,51.896],
+   "kind": "city"
+  },
+  "stadtlohn": {
+   "name": {"ko": "슈타트론", "en": "Stadtlohn", "ja": "シュタットローン", "zh-TW": "施塔特洛恩", "zh-CN": "施塔特洛恩"},
+   "ll": [6.917,51.993],
+   "kind": "battle"
+  },
+  "segeberg": {
+   "name": {"ko": "제게베르크", "en": "Segeberg", "ja": "ゼーゲベルク", "zh-TW": "塞格貝格", "zh-CN": "塞格贝格"},
+   "ll": [10.308,53.935],
+   "kind": "city"
+  },
+  "lutter": {
+   "name": {"ko": "루터", "en": "Lutter", "ja": "ルッター", "zh-TW": "盧特", "zh-CN": "卢特"},
+   "ll": [10.270,51.990],
+   "kind": "battle"
+  },
+  "eger": {
+   "name": {"ko": "에거(헤프)", "en": "Eger (Cheb)", "ja": "エーガー(ヘプ)", "zh-TW": "埃格爾（海布）", "zh-CN": "埃格尔（海布）"},
+   "ll": [12.373,50.080],
+   "kind": "city"
+  },
+  "dessau": {
+   "name": {"ko": "데사우 다리", "en": "Dessau Bridge", "ja": "デッサウの橋", "zh-TW": "德紹橋", "zh-CN": "德绍桥"},
+   "ll": [12.243,51.836],
+   "kind": "battle"
+  },
+  "aalborg": {
+   "name": {"ko": "유틀란트 북부(올보르)", "en": "Northern Jutland (Aalborg)", "ja": "ユラン半島北部(オールボー)", "zh-TW": "日德蘭北部（奧爾堡）", "zh-CN": "日德兰北部（奥尔堡）"},
+   "ll": [9.920,57.030],
+   "kind": "city"
+  },
+  "stralsund": {
+   "name": {"ko": "슈트랄준트", "en": "Stralsund", "ja": "シュトラールズント", "zh-TW": "施特拉爾松德", "zh-CN": "施特拉尔松德"},
+   "ll": [13.090,54.305],
+   "kind": "battle"
+  },
+  "alvsnabben": {
+   "name": {"ko": "엘브스나벤", "en": "Älvsnabben", "ja": "エルヴスナッベン", "zh-TW": "埃爾夫斯納本", "zh-CN": "埃尔夫斯纳本"},
+   "ll": [18.090,58.970],
+   "kind": "port",
+   "anchor": [18.090,58.961]
+  },
+  "usedom": {
+   "name": {"ko": "우제돔섬(페네뮌데)", "en": "Usedom (Peenemünde)", "ja": "ウーゼドム島(ペーネミュンデ)", "zh-TW": "烏瑟多姆島（佩內明德）", "zh-CN": "乌瑟多姆岛（佩讷明德）"},
+   "ll": [13.770,54.140],
+   "kind": "port",
+   "anchor": [13.740,54.161]
+  },
+  "stettin": {
+   "name": {"ko": "슈테틴", "en": "Stettin", "ja": "シュテッティン", "zh-TW": "斯德丁", "zh-CN": "斯德丁"},
+   "ll": [14.553,53.428],
+   "kind": "city"
+  },
+  "magdeburg": {
+   "name": {"ko": "마그데부르크", "en": "Magdeburg", "ja": "マクデブルク", "zh-TW": "馬格德堡", "zh-CN": "马格德堡"},
+   "ll": [11.629,52.131],
+   "kind": "battle"
+  },
+  "breitenfeld": {
+   "name": {"ko": "브라이텐펠트", "en": "Breitenfeld", "ja": "ブライテンフェルト", "zh-TW": "布賴滕費爾德", "zh-CN": "布赖滕费尔德"},
+   "ll": [12.347,51.413],
+   "kind": "battle"
+  },
+  "mainz": {
+   "name": {"ko": "마인츠", "en": "Mainz", "ja": "マインツ", "zh-TW": "美茵茲", "zh-CN": "美因茨"},
+   "ll": [8.270,50.000],
+   "kind": "city"
+  },
+  "rain": {
+   "name": {"ko": "레히강의 라인", "en": "Rain am Lech", "ja": "レヒ川のライン", "zh-TW": "萊希河畔賴恩", "zh-CN": "莱希河畔赖恩"},
+   "ll": [10.920,48.690],
+   "kind": "battle"
+  },
+  "nuremberg": {
+   "name": {"ko": "뉘른베르크", "en": "Nuremberg", "ja": "ニュルンベルク", "zh-TW": "紐倫堡", "zh-CN": "纽伦堡"},
+   "ll": [11.078,49.453],
+   "kind": "battle"
+  },
+  "lutzen": {
+   "name": {"ko": "뤼첸", "en": "Lützen", "ja": "リュッツェン", "zh-TW": "呂岑", "zh-CN": "吕岑"},
+   "ll": [12.141,51.257],
+   "kind": "battle"
+  },
+  "wolgast": {
+   "name": {"ko": "볼가스트", "en": "Wolgast", "ja": "ヴォルガスト", "zh-TW": "沃爾加斯特", "zh-CN": "沃尔加斯特"},
+   "ll": [13.770,54.050],
+   "kind": "port",
+   "anchor": [13.900,54.200],
+   "shore": [13.770,54.051]
+  },
+  "nykoping": {
+   "name": {"ko": "뉘셰핑", "en": "Nyköping", "ja": "ニュヒェーピング", "zh-TW": "尼雪平", "zh-CN": "尼雪平"},
+   "ll": [17.008,58.753],
+   "kind": "port",
+   "anchor": [17.098,58.736]
+  },
+  "milan": {
+   "name": {"ko": "밀라노", "en": "Milan", "ja": "ミラノ", "zh-TW": "米蘭", "zh-CN": "米兰"},
+   "ll": [9.190,45.460],
+   "kind": "capital"
+  },
+  "innsbruck": {
+   "name": {"ko": "인스브루크", "en": "Innsbruck", "ja": "インスブルック", "zh-TW": "因斯布魯克", "zh-CN": "因斯布鲁克"},
+   "ll": [11.394,47.268],
+   "kind": "city"
+  },
+  "augsburg": {
+   "name": {"ko": "아우크스부르크", "en": "Augsburg", "ja": "アウクスブルク", "zh-TW": "奧格斯堡", "zh-CN": "奥格斯堡"},
+   "ll": [10.898,48.371],
+   "kind": "city"
+  },
+  "noerdlingen": {
+   "name": {"ko": "뇌르틀링겐", "en": "Nördlingen", "ja": "ネルトリンゲン", "zh-TW": "訥德林根", "zh-CN": "讷德林根"},
+   "ll": [10.488,48.851],
+   "kind": "battle"
+  },
+  "brussels": {
+   "name": {"ko": "브뤼셀", "en": "Brussels", "ja": "ブリュッセル", "zh-TW": "布魯塞爾", "zh-CN": "布鲁塞尔"},
+   "ll": [4.352,50.847],
+   "kind": "capital"
+  },
+  "corbie": {
+   "name": {"ko": "코르비", "en": "Corbie", "ja": "コルビー", "zh-TW": "科爾比", "zh-CN": "科尔比"},
+   "ll": [2.510,49.909],
+   "kind": "battle"
+  },
+  "corunna": {
+   "name": {"ko": "아코루냐", "en": "A Coruña", "ja": "ア・コルーニャ", "zh-TW": "拉科魯尼亞", "zh-CN": "拉科鲁尼亚"},
+   "ll": [-8.396,43.371],
+   "kind": "port",
+   "anchor": [-8.366,43.375]
+  },
+  "downs": {
+   "name": {"ko": "다운스 정박지", "en": "The Downs", "ja": "ダウンズ泊地", "zh-TW": "唐斯錨地", "zh-CN": "唐斯锚地"},
+   "ll": [1.450,51.220],
+   "kind": "naval",
+   "anchor": [1.450,51.220]
+  },
+  "hellevoet": {
+   "name": {"ko": "헬레부츠라위스", "en": "Hellevoetsluis", "ja": "ヘレフーツリュイス", "zh-TW": "海勒富特斯勞斯", "zh-CN": "海勒富特斯劳斯"},
+   "ll": [4.130,51.820],
+   "kind": "port",
+   "anchor": [4.048,51.849]
+  },
+  "amiens": {
+   "name": {"ko": "아미앵", "en": "Amiens", "ja": "アミアン", "zh-TW": "亞眠", "zh-CN": "亚眠"},
+   "ll": [2.300,49.894],
+   "kind": "city"
+  },
+  "rocroi": {
+   "name": {"ko": "로크루아", "en": "Rocroi", "ja": "ロクロワ", "zh-TW": "羅克魯瓦", "zh-CN": "罗克鲁瓦"},
+   "ll": [4.522,49.925],
+   "kind": "battle"
+  },
+  "leipzig": {
+   "name": {"ko": "라이프치히", "en": "Leipzig", "ja": "ライプツィヒ", "zh-TW": "萊比錫", "zh-CN": "莱比锡"},
+   "ll": [12.375,51.340],
+   "kind": "city"
+  },
+  "jankau": {
+   "name": {"ko": "얀카우", "en": "Jankau", "ja": "ヤンカウ", "zh-TW": "揚考", "zh-CN": "扬考"},
+   "ll": [14.730,49.652],
+   "kind": "battle"
+  },
+  "brno": {
+   "name": {"ko": "브륀(브르노)", "en": "Brünn (Brno)", "ja": "ブリュン(ブルノ)", "zh-TW": "布爾諾", "zh-CN": "布尔诺"},
+   "ll": [16.608,49.195],
+   "kind": "battle"
+  },
+  "weiden": {
+   "name": {"ko": "바이덴", "en": "Weiden", "ja": "ヴァイデン", "zh-TW": "魏登", "zh-CN": "魏登"},
+   "ll": [12.160,49.680],
+   "kind": "city"
+  },
+  "osnabruck": {
+   "name": {"ko": "오스나브뤼크", "en": "Osnabrück", "ja": "オスナブリュック", "zh-TW": "奧斯納布呂克", "zh-CN": "奥斯纳布吕克"},
+   "ll": [8.047,52.279],
+   "kind": "city"
+  },
+  "munster": {
+   "name": {"ko": "뮌스터", "en": "Münster", "ja": "ミュンスター", "zh-TW": "明斯特", "zh-CN": "明斯特"},
+   "ll": [7.626,51.962],
+   "kind": "city"
+  },
+  "wismar": {
+   "name": {"ko": "비스마어", "en": "Wismar", "ja": "ヴィスマール", "zh-TW": "維斯馬", "zh-CN": "维斯马"},
+   "ll": [11.460,53.890],
+   "kind": "port",
+   "anchor": [11.449,53.925]
+  },
+  "stockholm": {
+   "name": {"ko": "스톡홀름", "en": "Stockholm", "ja": "ストックホルム", "zh-TW": "斯德哥爾摩", "zh-CN": "斯德哥尔摩"},
+   "ll": [18.070,59.325],
+   "kind": "capital"
+  },
+  "dalaro": {
+   "name": {"ko": "달라뢰", "en": "Dalarö", "ja": "ダーラレー", "zh-TW": "達拉勒", "zh-CN": "达拉勒"},
+   "ll": [18.400,59.130],
+   "kind": "port",
+   "anchor": [18.400,59.130],
+   "shore": [18.411,59.146]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1618, 1620],
+   "title": {"ko": "창밖으로 떨어진 사람들", "en": "Out of the Window", "ja": "窓から落とされた人々", "zh-TW": "被拋出窗外的人", "zh-CN": "被抛出窗外的人"},
+   "text": {
+    "ko": "1618년 5월 23일 프라하성에서 황제의 관리 셋이 창밖으로 던져졌다. 보헤미아는 팔츠의 프리드리히 5세를 왕으로 세웠지만, 1620년 11월 8일 백산에서 두 시간 만에 졌다.",
+    "en": "On 23 May 1618 three of the emperor’s officials were thrown from a window of Prague Castle. Bohemia chose Frederick V of the Palatinate as king, but lost at White Mountain on 8 November 1620 within two hours.",
+    "ja": "1618年五月二十三日、プラハ城で皇帝の役人三人が窓から投げ落とされた。ボヘミアはプファルツのフリードリヒ五世を王に立てたが、1620年十一月八日、白山で二時間のうちに敗れた。",
+    "zh-TW": "1618年5月23日，皇帝的3名官員在布拉格城堡被拋出窗外。波希米亞擁立普法爾茨的腓特烈五世為王，1620年11月8日卻在白山兩小時內戰敗。",
+    "zh-CN": "1618年5月23日，皇帝的3名官员在布拉格城堡被抛出窗外。波希米亚拥立普法尔茨的腓特烈五世为王，1620年11月8日却在白山两小时内战败。"
+   },
+   "camera": {
+    "center": [12.874,49.658],
+    "span": 10.41
+   },
+   "pins": [
+    {"place": "prague", "date": {"y": 1618, "m": 5, "d": 23}},
+    {"place": "vienna", "date": {"y": 1619, "m": 6}},
+    {"place": "heidelberg", "date": {"y": 1619, "m": 10}},
+    {"place": "whitemt", "date": {"y": 1620, "m": 11, "d": 8}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "boh", "mode": "land", "from": "prague", "to": "vienna", "t": [0, 20], "certainty": "estimated", "source": ["wilson"], "path": [[14.420,50.090],[15.590,49.390],[16.372,48.208]]},
+    {"id": "r1-2", "unit": "fred", "mode": "land", "from": "heidelberg", "to": "prague", "t": [26, 46], "certainty": "estimated", "source": ["wilson"], "path": [[8.710,49.410],[11.450,49.300],[12.370,50.000],[14.420,50.090]]},
+    {"id": "r1-3", "unit": "tilly", "mode": "land", "from": "linz", "to": "whitemt", "t": [54, 78], "certainty": "estimated", "source": ["wilson"], "path": [[14.286,48.306],[14.470,48.970],[13.400,49.740],[14.320,50.079]]},
+    {"id": "r1-4", "unit": "fred", "mode": "land", "from": "prague", "to": "breslau", "t": [82, 96], "path": [[14.420,50.090],[15.830,50.300],[17.038,51.108]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [1622, 1623],
+   "title": {"ko": "알프스를 넘은 도서관", "en": "The Library That Crossed the Alps", "ja": "アルプスを越えた図書館", "zh-TW": "翻越阿爾卑斯山的圖書館", "zh-CN": "翻越阿尔卑斯山的图书馆"},
+   "text": {
+    "ko": "틸리의 군대가 1622년 9월 하이델베르크를 얻었다. 이듬해 선제후의 책은 상자 196개에 담겨 노새에 실린 채 알프스를 넘어 8월 로마에 닿았다.",
+    "en": "Tilly’s army took Heidelberg in September 1622. The next year the elector’s library, packed in 196 crates, crossed the Alps on mules and reached Rome in August.",
+    "ja": "ティリーの軍が1622年九月にハイデルベルクを取った。翌年、選帝侯の蔵書は196箱に詰められ、ラバの背でアルプスを越えて八月にローマへ着いた。",
+    "zh-TW": "蒂利的軍隊於1622年9月攻下海德堡。次年，選帝侯的藏書裝成196箱，由騾子馱越阿爾卑斯山，8月抵達羅馬。",
+    "zh-CN": "蒂利的军队于1622年9月攻下海德堡。次年，选帝侯的藏书装成196箱，由骡子驮越阿尔卑斯山，8月抵达罗马。"
+   },
+   "camera": {
+    "center": [9.700,46.971],
+    "span": 17.78
+   },
+   "pins": [
+    {"place": "wimpfen", "date": {"y": 1622, "m": 5, "d": 6}},
+    {"place": "hoechst", "date": {"y": 1622, "m": 6, "d": 20}},
+    {"place": "heidelberg", "date": {"y": 1622, "m": 9}},
+    {"place": "como", "date": {"y": 1623, "m": 5, "d": 25}},
+    {"place": "stadtlohn", "date": {"y": 1623, "m": 8, "d": 6}},
+    {"place": "rome", "date": {"y": 1623, "m": 8, "d": 9}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "tilly", "mode": "land", "from": "wimpfen", "to": "hoechst", "t": [0, 14], "path": [[9.165,49.228],[9.140,49.980],[8.545,50.100]], "jump": true},
+    {"id": "r2-2", "unit": "tilly", "mode": "land", "from": "hoechst", "to": "heidelberg", "t": [18, 30], "path": [[8.545,50.100],[8.710,49.410]]},
+    {"id": "r2-3", "unit": "books", "mode": "land", "from": "heidelberg", "to": "munich", "t": [36, 50], "path": [[8.710,49.410],[10.000,48.400],[11.575,48.137]]},
+    {"id": "r2-4", "unit": "bruns", "mode": "land", "from": "halberstadt", "to": "stadtlohn", "t": [52, 70], "path": [[11.050,51.896],[9.500,51.980],[8.000,52.050],[6.917,51.993]]},
+    {"id": "r2-5", "unit": "books", "mode": "land", "from": "munich", "to": "como", "t": [54, 72], "certainty": "estimated", "source": ["palatina"], "path": [[11.575,48.137],[10.700,47.570],[9.840,46.850],[9.400,46.320],[9.085,45.810]]},
+    {"id": "r2-6", "unit": "books", "mode": "land", "from": "como", "to": "rome", "t": [76, 96], "certainty": "estimated", "source": ["palatina"], "path": [[9.085,45.810],[9.190,45.460],[11.340,44.490],[11.256,43.770],[12.484,41.892]]}
+   ],
+   "figures": [
+    {"label": {"ko": "노새에 실은 상자", "en": "Crates on mules", "ja": "ラバに積んだ箱", "zh-TW": "騾子馱運的箱子", "zh-CN": "骡子驮运的箱子"}, "n": 196, "unit": "crates", "certainty": "confirmed", "source": ["palatina"]},
+    {"label": {"ko": "로마에 닿은 필사본", "en": "Manuscripts reaching Rome", "ja": "ローマに着いた写本", "zh-TW": "抵達羅馬的手抄本", "zh-CN": "抵达罗马的手抄本"}, "n": 3500, "max": 3700, "unit": "books", "certainty": "estimated", "source": ["unihd", "palatina"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [1626, 1628],
+   "title": {"ko": "북쪽 바다까지", "en": "To the Northern Sea", "ja": "北の海まで", "zh-TW": "直抵北方海岸", "zh-CN": "直抵北方海岸"},
+   "text": {
+    "ko": "덴마크 왕 크리스티안 4세가 전쟁에 들어왔지만 1626년 8월 루터에서 틸리에게 졌다. 발렌슈타인은 유틀란트 끝까지 올라갔으나 1628년 슈트랄준트를 얻지 못했다.",
+    "en": "King Christian IV of Denmark entered the war but lost to Tilly at Lutter in August 1626. Wallenstein marched to the tip of Jutland, yet failed to take Stralsund in 1628.",
+    "ja": "デンマーク王クリスチャン四世が参戦したが、1626年八月、ルッターでティリーに敗れた。ヴァレンシュタインはユラン半島の先まで進んだが、1628年にシュトラールズントを落とせなかった。",
+    "zh-TW": "丹麥國王克里斯蒂安四世參戰，1626年8月在盧特敗於蒂利。華倫斯坦一路攻至日德蘭半島北端，1628年卻未能攻下施特拉爾松德。",
+    "zh-CN": "丹麦国王克里斯蒂安四世参战，1626年8月在卢特败于蒂利。华伦斯坦一路攻至日德兰半岛北端，1628年却未能攻下施特拉尔松德。"
+   },
+   "camera": {
+    "center": [10.003,53.555],
+    "span": 12.16
+   },
+   "pins": [
+    {"place": "dessau", "date": {"y": 1626, "m": 4, "d": 25}},
+    {"place": "lutter", "date": {"y": 1626, "m": 8, "d": 27}},
+    {"place": "aalborg", "date": {"y": 1627, "m": 10}, "certainty": "estimated", "source": ["wilson"]},
+    {"place": "stralsund", "date": {"y": 1628, "m": 7}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "wall", "mode": "land", "from": "eger", "to": "dessau", "t": [0, 16], "certainty": "estimated", "source": ["wilson"], "path": [[12.373,50.080],[11.580,50.930],[11.970,51.480],[12.243,51.836]]},
+    {"id": "r3-2", "unit": "dane", "mode": "land", "from": "segeberg", "to": "lutter", "t": [22, 40], "certainty": "estimated", "source": ["wilson"], "path": [[10.308,53.935],[10.000,53.480],[10.520,52.270],[10.270,51.990]]},
+    {"id": "r3-3", "unit": "tilly", "mode": "land", "from": "stadtlohn", "to": "lutter", "t": [24, 40], "certainty": "estimated", "source": ["wilson"], "path": [[6.917,51.993],[8.750,51.720],[9.800,51.530],[10.270,51.990]], "jump": true},
+    {"id": "r3-4", "unit": "wall", "mode": "land", "from": "dessau", "to": "aalborg", "t": [46, 72], "certainty": "estimated", "source": ["wilson"], "path": [[12.243,51.836],[11.400,52.900],[10.400,53.480],[9.480,54.780],[9.4292,54.8092],[9.400,56.000],[9.920,57.030]]},
+    {"id": "r3-5", "unit": "wall", "mode": "land", "from": "aalborg", "to": "stralsund", "t": [77, 96], "certainty": "estimated", "source": ["wilson"], "path": [[9.920,57.030],[9.400,56.000],[9.4292,54.8092],[9.480,54.780],[10.400,53.750],[11.500,53.700],[12.140,54.050],[13.090,54.305]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [1630, 1631],
+   "title": {"ko": "북쪽에서 온 왕", "en": "The King from the North", "ja": "北から来た王", "zh-TW": "來自北方的國王", "zh-CN": "来自北方的国王"},
+   "text": {
+    "ko": "1630년 7월 스웨덴 왕 구스타브 아돌프가 발트해를 건너 우제돔에 내렸다. 이듬해 5월 마그데부르크가 불타 많은 시민이 죽었고, 9월 17일 그는 브라이텐펠트에서 틸리를 이겼다.",
+    "en": "In July 1630 Gustavus Adolphus of Sweden crossed the Baltic and landed on Usedom. Magdeburg burned the following May with great loss of civilian life, and on 17 September he beat Tilly at Breitenfeld.",
+    "ja": "1630年七月、スウェーデン王グスタフ・アドルフがバルト海を渡りウーゼドムに上陸した。翌年五月マクデブルクが焼かれて多くの市民が死に、九月十七日、彼はブライテンフェルトでティリーを破った。",
+    "zh-TW": "1630年7月，瑞典國王古斯塔夫·阿道夫渡過波羅的海，在烏瑟多姆登陸。次年5月馬格德堡遭焚，大批市民喪生；9月17日，他在布賴滕費爾德擊敗蒂利。",
+    "zh-CN": "1630年7月，瑞典国王古斯塔夫·阿道夫渡过波罗的海，在乌瑟多姆登陆。次年5月马格德堡遭焚，大批市民丧生；9月17日，他在布赖滕费尔德击败蒂利。"
+   },
+   "camera": {
+    "center": [14.180,55.187],
+    "span": 13.21
+   },
+   "pins": [
+    {"place": "usedom", "date": {"y": 1630, "m": 7, "d": 6}},
+    {"place": "stettin", "date": {"y": 1630, "m": 7, "d": 20}},
+    {"place": "magdeburg", "date": {"y": 1631, "m": 5, "d": 20}},
+    {"place": "breitenfeld", "date": {"y": 1631, "m": 9, "d": 17}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "swflt", "mode": "sea", "from": "alvsnabben", "to": "usedom", "t": [0, 24], "path": [[18.090,58.961],[16.380,56.641],[15.980,56.161],[14.820,55.321],[14.740,55.321],[13.740,54.161]]},
+    {"id": "r4-2", "unit": "swflt", "mode": "river", "from": "usedom", "to": "stettin", "t": [28, 38], "certainty": "estimated", "source": ["roberts"], "path": [[13.740,54.161],[13.850,54.020],[13.900,53.860],[14.250,53.780],[14.560,53.600],[14.553,53.428]]},
+    {"id": "r4-3", "unit": "tilly", "mode": "land", "from": "lutter", "to": "magdeburg", "t": [34, 50], "path": [[10.270,51.990],[11.629,52.131]]},
+    {"id": "r4-4", "unit": "swe", "mode": "land", "from": "stettin", "to": "breitenfeld", "t": [56, 84], "certainty": "estimated", "source": ["roberts"], "path": [[14.553,53.428],[13.405,52.520],[12.550,52.410],[12.650,51.870],[12.347,51.413]]},
+    {"id": "r4-5", "unit": "tilly", "mode": "land", "from": "magdeburg", "to": "breitenfeld", "t": [66, 84], "certainty": "estimated", "source": ["roberts"], "path": [[11.629,52.131],[11.970,51.480],[12.347,51.413]]}
+   ],
+   "figures": [
+    {"label": {"ko": "우제돔에 내린 병력", "en": "Troops landed on Usedom", "ja": "ウーゼドムに上陸した兵", "zh-TW": "登陸烏瑟多姆的兵力", "zh-CN": "登陆乌瑟多姆的兵力"}, "n": 13000, "max": 14000, "unit": "people", "certainty": "estimated", "source": ["roberts"]},
+    {"label": {"ko": "마그데부르크에서 죽은 사람", "en": "Dead at Magdeburg", "ja": "マクデブルクの死者", "zh-TW": "馬格德堡的死者", "zh-CN": "马格德堡的死者"}, "n": 20000, "max": 25000, "unit": "people", "certainty": "estimated", "source": ["medick", "wilson"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1631, 1633],
+   "title": {"ko": "라인강에서 뤼첸까지", "en": "From the Rhine to Lützen", "ja": "ライン川からリュッツェンへ", "zh-TW": "從萊茵河到呂岑", "zh-CN": "从莱茵河到吕岑"},
+   "text": {
+    "ko": "스웨덴군은 마인츠에서 겨울을 나고 이듬해 뮌헨까지 들어갔다. 1632년 11월 16일 뤼첸의 안개 속에서 구스타브 아돌프가 전사했고, 그의 관은 바다를 건너 돌아갔다.",
+    "en": "The Swedes wintered at Mainz and entered Munich the next year. On 16 November 1632 Gustavus Adolphus fell in the fog at Lützen, and his coffin was carried home across the sea.",
+    "ja": "スウェーデン軍はマインツで冬を越し、翌年ミュンヘンに入った。1632年十一月十六日、リュッツェンの霧の中でグスタフ・アドルフが戦死し、棺は海を渡って帰った。",
+    "zh-TW": "瑞典軍在美茵茲過冬，次年進入慕尼黑。1632年11月16日，古斯塔夫·阿道夫在呂岑的霧中陣亡，靈柩渡海歸國。",
+    "zh-CN": "瑞典军在美因茨过冬，次年进入慕尼黑。1632年11月16日，古斯塔夫·阿道夫在吕岑的雾中阵亡，灵柩渡海归国。"
+   },
+   "camera": {
+    "center": [12.716,53.445],
+    "span": 18.58
+   },
+   "pins": [
+    {"place": "mainz", "date": {"y": 1631, "m": 12}},
+    {"place": "rain", "date": {"y": 1632, "m": 4, "d": 15}},
+    {"place": "munich", "date": {"y": 1632, "m": 5, "d": 17}},
+    {"place": "nuremberg", "date": {"y": 1632, "m": 9}},
+    {"place": "lutzen", "date": {"y": 1632, "m": 11, "d": 16}},
+    {"place": "wolgast", "date": {"y": 1633, "m": 7}, "certainty": "estimated", "source": ["roberts"]},
+    {"place": "nykoping", "date": {"y": 1633, "m": 8}, "certainty": "estimated", "source": ["roberts"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "swe", "mode": "land", "from": "breitenfeld", "to": "mainz", "t": [0, 18], "path": [[12.347,51.413],[11.029,50.978],[9.930,49.790],[8.270,50.000]]},
+    {"id": "r5-2", "unit": "swe", "mode": "land", "from": "mainz", "to": "rain", "t": [22, 36], "path": [[8.270,50.000],[9.930,49.790],[11.078,49.453],[10.920,48.690]]},
+    {"id": "r5-3", "unit": "swe", "mode": "land", "from": "rain", "to": "munich", "t": [39, 46], "path": [[10.920,48.690],[10.898,48.371],[11.575,48.137]]},
+    {"id": "r5-4", "unit": "swe", "mode": "land", "from": "munich", "to": "nuremberg", "t": [49, 58], "path": [[11.575,48.137],[11.430,48.770],[11.078,49.453]]},
+    {"id": "r5-5", "unit": "wall", "mode": "land", "from": "prague", "to": "nuremberg", "t": [46, 58], "certainty": "estimated", "source": ["wilson"], "path": [[14.420,50.090],[12.373,50.080],[11.078,49.453]], "jump": true},
+    {"id": "r5-6", "unit": "swe", "mode": "land", "from": "nuremberg", "to": "lutzen", "t": [61, 72], "certainty": "estimated", "source": ["roberts"], "path": [[11.078,49.453],[10.700,50.300],[11.029,50.978],[12.141,51.257]]},
+    {"id": "r5-7", "unit": "bier", "mode": "land", "from": "lutzen", "to": "wolgast", "t": [76, 86], "certainty": "estimated", "source": ["roberts"], "path": [[12.141,51.257],[12.650,51.870],[13.000,52.700],[13.300,53.550],[13.7433,54.050],[13.770,54.051]]},
+    {"id": "r5-8", "unit": "bier", "mode": "sea", "from": "wolgast", "to": "nykoping", "t": [88, 97], "certainty": "estimated", "source": ["roberts"], "path": [[13.900,54.200],[14.7914,55.359],[15.9386,56.1238],[16.1298,56.3533],[16.5122,56.7739],[17.1622,58.6859],[17.124,58.7242],[17.098,58.736]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 6,
+   "years": [1634, 1634],
+   "title": {"ko": "스페인 길의 마지막 행군", "en": "The Last March on the Spanish Road", "ja": "スペイン街道の最後の行軍", "zh-TW": "西班牙之路的最後行軍", "zh-CN": "西班牙之路的最后行军"},
+   "text": {
+    "ko": "스페인의 추기경 왕자 페르난도가 밀라노에서 알프스를 넘었다. 9월 6일 뇌르틀링겐에서 황제군과 함께 스웨덴군을 이기고 11월 4일 브뤼셀에 들어갔다.",
+    "en": "The Cardinal-Infante Ferdinand of Spain crossed the Alps from Milan. On 6 September he and the imperial army beat the Swedes at Nördlingen, and on 4 November he entered Brussels.",
+    "ja": "スペインの枢機卿王子フェルナンドがミラノからアルプスを越えた。九月六日、ネルトリンゲンで皇帝軍とともにスウェーデン軍を破り、十一月四日ブリュッセルに入った。",
+    "zh-TW": "西班牙樞機主教親王斐迪南自米蘭翻越阿爾卑斯山。9月6日，他與皇帝軍在訥德林根擊敗瑞典軍，11月4日進入布魯塞爾。",
+    "zh-CN": "西班牙枢机主教亲王斐迪南自米兰翻越阿尔卑斯山。9月6日，他与皇帝军在讷德林根击败瑞典军，11月4日进入布鲁塞尔。"
+   },
+   "camera": {
+    "center": [7.963,48.180],
+    "span": 9.52
+   },
+   "pins": [
+    {"place": "milan", "date": {"y": 1634, "m": 6}, "certainty": "estimated", "source": ["wilson"]},
+    {"place": "innsbruck", "date": {"y": 1634, "m": 7}, "certainty": "estimated", "source": ["wilson"]},
+    {"place": "noerdlingen", "date": {"y": 1634, "m": 9, "d": 6}},
+    {"place": "brussels", "date": {"y": 1634, "m": 11, "d": 4}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "inf", "mode": "land", "from": "milan", "to": "innsbruck", "t": [0, 28], "certainty": "estimated", "source": ["nord1634"], "path": [[9.190,45.460],[9.400,46.150],[10.370,46.470],[10.460,46.530],[10.550,46.680],[10.570,47.140],[11.394,47.268]]},
+    {"id": "r6-2", "unit": "inf", "mode": "land", "from": "innsbruck", "to": "noerdlingen", "t": [32, 52], "certainty": "estimated", "source": ["wilson"], "path": [[11.394,47.268],[11.575,48.137],[10.920,48.690],[10.488,48.851]]},
+    {"id": "r6-3", "unit": "swe", "mode": "land", "from": "augsburg", "to": "noerdlingen", "t": [42, 54], "certainty": "estimated", "source": ["wilson"], "path": [[10.898,48.371],[10.270,48.480],[10.488,48.851]], "jump": true},
+    {"id": "r6-4", "unit": "inf", "mode": "land", "from": "noerdlingen", "to": "brussels", "t": [62, 94], "certainty": "estimated", "source": ["wilson", "rct"], "path": [[10.488,48.851],[9.180,48.800],[8.270,49.980],[7.000,50.900],[5.690,50.850],[4.352,50.847]]}
+   ],
+   "figures": [
+    {"label": {"ko": "알프스를 넘은 병력", "en": "Troops crossing the Alps", "ja": "アルプスを越えた兵", "zh-TW": "翻越阿爾卑斯山的兵力", "zh-CN": "翻越阿尔卑斯山的兵力"}, "n": 11700, "unit": "people", "certainty": "estimated", "source": ["nord1634"]},
+    {"label": {"ko": "황제·스페인 연합군", "en": "Imperial and Spanish army", "ja": "皇帝・スペイン連合軍", "zh-TW": "皇帝與西班牙聯軍", "zh-CN": "皇帝与西班牙联军"}, "n": 33000, "unit": "people", "certainty": "estimated", "source": ["nord1634"]},
+    {"label": {"ko": "스웨덴·독일 연합군", "en": "Swedish and German army", "ja": "スウェーデン・ドイツ連合軍", "zh-TW": "瑞典與德意志聯軍", "zh-CN": "瑞典与德意志联军"}, "n": 25700, "unit": "people", "certainty": "estimated", "source": ["nord1634"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [1636, 1643],
+   "title": {"ko": "프랑스가 칼을 뽑다", "en": "France Draws the Sword", "ja": "フランス、剣を抜く", "zh-TW": "法國拔劍", "zh-CN": "法国拔剑"},
+   "text": {
+    "ko": "1635년 가톨릭 국가 프랑스가 스페인에 전쟁을 선포했다. 1639년 다운스에서 네덜란드가 스페인 함대를 꺾었고, 1643년 5월 19일 프랑스군이 로크루아에서 이겼다.",
+    "en": "In 1635 Catholic France declared war on Spain. The Dutch broke a Spanish fleet in the Downs in 1639, and the French won at Rocroi on 19 May 1643.",
+    "ja": "1635年、カトリック国フランスがスペインに宣戦した。1639年、ダウンズでオランダがスペイン艦隊を破り、1643年五月十九日、フランス軍がロクロワで勝った。",
+    "zh-TW": "1635年，天主教國家法國向西班牙宣戰。1639年，荷蘭在唐斯擊潰西班牙艦隊；1643年5月19日，法軍在羅克魯瓦得勝。",
+    "zh-CN": "1635年，天主教国家法国向西班牙宣战。1639年，荷兰在唐斯击溃西班牙舰队；1643年5月19日，法军在罗克鲁瓦得胜。"
+   },
+   "camera": {
+    "center": [-1.922,47.618],
+    "span": 16.11
+   },
+   "pins": [
+    {"place": "corbie", "date": {"y": 1636, "m": 8, "d": 15}},
+    {"place": "downs", "date": {"y": 1639, "m": 10, "d": 31}},
+    {"place": "rocroi", "date": {"y": 1643, "m": 5, "d": 19}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "span", "mode": "land", "from": "brussels", "to": "corbie", "t": [0, 20], "certainty": "estimated", "source": ["wilson"], "path": [[4.352,50.847],[3.950,50.450],[3.230,50.170],[2.510,49.909]]},
+    {"id": "r7-2", "unit": "spflt", "mode": "sea", "from": "corunna", "to": "downs", "t": [28, 54], "certainty": "estimated", "source": ["israel"], "path": [[-8.366,43.375],[-7.791,45.5657],[-3.0908,50.2659],[1.0953,50.780],[1.450,51.220]]},
+    {"id": "r7-3", "unit": "dutch", "mode": "sea", "from": "hellevoet", "to": "downs", "t": [40, 56], "certainty": "estimated", "source": ["israel"], "path": [[4.048,51.849],[3.8631,51.8607],[1.450,51.220]]},
+    {"id": "r7-4", "unit": "span", "mode": "land", "from": "brussels", "to": "rocroi", "t": [64, 84], "certainty": "estimated", "source": ["wilson"], "path": [[4.352,50.847],[4.440,50.410],[4.522,49.925]], "jump": true},
+    {"id": "r7-5", "unit": "fre", "mode": "land", "from": "amiens", "to": "rocroi", "t": [68, 86], "certainty": "estimated", "source": ["wilson"], "path": [[2.300,49.894],[3.290,49.850],[4.522,49.925]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [1645, 1649],
+   "title": {"ko": "프라하에서 끝난 전쟁", "en": "The War Ends at Prague", "ja": "プラハで終わった戦争", "zh-TW": "在布拉格結束的戰爭", "zh-CN": "在布拉格结束的战争"},
+   "text": {
+    "ko": "1645년 스웨덴군이 얀카우에서 이기고 빈 가까이 갔다. 1648년 7월 전쟁이 시작된 프라하의 왼쪽 강변이 무너졌고, 10월 24일 뮌스터와 오스나브뤼크의 조약으로 전쟁이 끝났다.",
+    "en": "In 1645 the Swedes won at Jankau and came close to Vienna. In July 1648 the left bank of Prague, where the war had begun, fell to them, and on 24 October the treaties of Münster and Osnabrück ended it.",
+    "ja": "1645年、スウェーデン軍がヤンカウで勝ち、ウィーン近くに迫った。1648年七月、戦争の始まったプラハの左岸が落ち、十月二十四日、ミュンスターとオスナブリュックの条約で戦争が終わった。",
+    "zh-TW": "1645年，瑞典軍在揚考得勝，逼近維也納。1648年7月，戰爭起點布拉格的左岸失守；10月24日，明斯特與奧斯納布呂克的條約結束了戰爭。",
+    "zh-CN": "1645年，瑞典军在扬考得胜，逼近维也纳。1648年7月，战争起点布拉格的左岸失守；10月24日，明斯特与奥斯纳布吕克的条约结束了战争。"
+   },
+   "camera": {
+    "center": [13.019,53.767],
+    "span": 19.45
+   },
+   "pins": [
+    {"place": "jankau", "date": {"y": 1645, "m": 3, "d": 6}},
+    {"place": "brno", "date": {"y": 1645, "m": 5}},
+    {"place": "prague", "date": {"y": 1648, "m": 7, "d": 26}},
+    {"place": "osnabruck", "date": {"y": 1648, "m": 10, "d": 24}},
+    {"place": "munster", "date": {"y": 1648, "m": 10, "d": 24}},
+    {"place": "stockholm", "date": {"y": 1649}, "certainty": "estimated", "source": ["granlund"]}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "swe", "mode": "land", "from": "leipzig", "to": "jankau", "t": [0, 16], "certainty": "estimated", "source": ["wilson"], "path": [[12.375,51.340],[12.930,50.830],[13.550,50.330],[13.850,49.500],[14.730,49.652]], "jump": true},
+    {"id": "r8-2", "unit": "swe", "mode": "land", "from": "jankau", "to": "vienna", "t": [19, 32], "certainty": "estimated", "source": ["wilson"], "path": [[14.730,49.652],[15.590,49.390],[15.880,48.650],[16.330,48.360],[16.372,48.208]]},
+    {"id": "r8-3", "unit": "swe", "mode": "land", "from": "vienna", "to": "brno", "t": [35, 44], "certainty": "estimated", "source": ["wilson"], "path": [[16.372,48.208],[16.400,48.600],[16.608,49.195]]},
+    {"id": "r8-4", "unit": "kon", "mode": "land", "from": "weiden", "to": "prague", "t": [50, 62], "certainty": "estimated", "source": ["wilson"], "path": [[12.160,49.680],[13.378,49.747],[14.420,50.090]]},
+    {"id": "r8-5", "unit": "codex", "mode": "land", "from": "prague", "to": "wismar", "t": [70, 82], "certainty": "estimated", "source": ["granlund"], "path": [[14.420,50.090],[13.740,51.050],[12.350,52.300],[11.630,53.100],[11.460,53.890]]},
+    {"id": "r8-6", "unit": "codex", "mode": "sea", "from": "wismar", "to": "dalaro", "t": [84, 94], "certainty": "estimated", "source": ["granlund"], "path": [[11.449,53.925],[11.5554,54.1401],[15.8483,56.042],[16.120,56.3137],[16.609,56.9114],[18.1306,58.922],[18.400,59.130]]},
+    {"id": "r8-7", "unit": "codex", "mode": "land", "from": "dalaro", "to": "stockholm", "t": [95, 98], "certainty": "estimated", "source": ["granlund"], "path": [[18.411,59.146],[18.070,59.325]]}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "30년 전쟁은 가톨릭과 프로테스탄트의 종교 전쟁이었다.", "en": "The Thirty Years’ War was simply a religious war between Catholics and Protestants.", "ja": "三十年戦争はカトリックとプロテスタントの宗教戦争だった。", "zh-TW": "三十年戰爭就是天主教與新教的宗教戰爭。", "zh-CN": "三十年战争就是天主教与新教的宗教战争。"}, "adopted": {"ko": "종교는 중요한 까닭이었지만 제국의 권력 다툼과 왕가의 경쟁이 함께 얽혔다. 가톨릭 국가 프랑스는 루터파 스웨덴에 돈을 대고 가톨릭 스페인과 싸웠다.", "en": "Religion mattered, but so did the struggle for power in the Empire and rivalry between dynasties. Catholic France paid Lutheran Sweden and fought Catholic Spain.", "ja": "宗教は大きな理由だったが、帝国の権力争いと王家の競争も絡んだ。カトリック国フランスはルター派のスウェーデンに資金を出し、カトリックのスペインと戦った。", "zh-TW": "宗教固然重要，但帝國內部的權力鬥爭與王朝競爭同樣交織其中。天主教法國資助信奉路德宗的瑞典，並與天主教西班牙作戰。", "zh-CN": "宗教固然重要，但帝国内部的权力斗争与王朝竞争同样交织其中。天主教法国资助信奉路德宗的瑞典，并与天主教西班牙作战。"}, "certainty": "confirmed", "source": ["bpb", "wilson"]},
+  {"claim": {"ko": "독일 인구의 절반이 전쟁으로 사라졌다.", "en": "Half the population of Germany was lost.", "ja": "ドイツの人口の半分が戦争で失われた。", "zh-TW": "德意志人口因戰爭減少了一半。", "zh-CN": "德意志人口因战争减少了一半。"}, "adopted": {"ko": "피터 윌슨은 제국 인구가 5분의 1쯤 줄고 적어도 5,000,000명이 죽은 것으로 본다. 더 높은 추정도 있고 지역 차이가 컸으며, 질병과 굶주림으로 죽은 사람이 많았다.", "en": "Peter Wilson puts the loss at about a fifth of the Empire’s people, with at least 5,000,000 dead. Some estimates are higher, regions differed widely, and many died of disease and hunger.", "ja": "ピーター・ウィルソンは帝国の人口が約五分の一減り、少なくとも5,000,000人が死んだとみる。より高い推定もあり、地域差が大きく、病と飢えによる死者が多かった。", "zh-TW": "彼得·威爾遜估計帝國人口減少約五分之一，至少5,000,000人死亡。也有更高的估計，地區差異極大，許多人死於疾病與飢餓。", "zh-CN": "彼得·威尔逊估计帝国人口减少约五分之一，至少5,000,000人死亡。也有更高的估计，地区差异极大，许多人死于疾病与饥饿。"}, "certainty": "estimated", "source": ["gresham", "wilson"]},
+  {"claim": {"ko": "창밖으로 던져진 세 사람은 거름 더미에 떨어져 살았다.", "en": "The three men thrown from the window lived because they landed on a dung heap.", "ja": "窓から落とされた三人は肥の山に落ちて助かった。", "zh-TW": "被拋出窗外的3人因落在糞堆上而生還。", "zh-CN": "被抛出窗外的3人因落在粪堆上而生还。"}, "adopted": {"ko": "당시 사람들은 모르던 이야기이며, 성모가 구했다는 가톨릭 쪽 주장에 맞서 뒤에 나온 것으로 보인다. 세 사람이 살아남은 것만 사실로 적는다.", "en": "People at the time did not know this tale. It seems to have been coined later in answer to the Catholic claim that the Virgin Mary saved them. The map states only that all three survived.", "ja": "当時の人々は知らなかった話で、聖母が救ったとするカトリック側の主張に対して後に生まれたとみられる。三人が助かったことだけを事実として記す。", "zh-TW": "當時的人並不知道這個說法，應是後來為回應天主教方「聖母相救」之說而出現。本圖只記載3人均生還。", "zh-CN": "当时的人并不知道这个说法，应是后来为回应天主教方“圣母相救”之说而出现。本图只记载3人均生还。"}, "certainty": "estimated", "source": ["defen"]},
+  {"claim": {"ko": "1648년 베스트팔렌 조약이 주권 국가 체제를 만들었다.", "en": "The Peace of Westphalia in 1648 created the system of sovereign states.", "ja": "1648年のウェストファリア条約が主権国家体制をつくった。", "zh-TW": "1648年的西發利亞和約創立了主權國家體系。", "zh-CN": "1648年的威斯特伐利亚和约创立了主权国家体系。"}, "adopted": {"ko": "조약문은 종교와 영토, 제국의 헌법 문제를 다루며 ‘주권 국가 체제’를 선언하지 않았다. 이 해석은 19~20세기에 굳어진 것이다.", "en": "The treaties dealt with religion, territory and the constitution of the Empire and did not proclaim a system of sovereign states. That reading took shape in the nineteenth and twentieth centuries.", "ja": "条約の文は宗教、領土、帝国の国制を扱い、「主権国家体制」を宣言していない。この解釈は十九〜二十世紀に固まった。", "zh-TW": "條約處理的是宗教、領土與帝國憲制問題，並未宣告「主權國家體系」。這種解讀是19至20世紀才定型的。", "zh-CN": "条约处理的是宗教、领土与帝国宪制问题，并未宣告“主权国家体系”。这种解读是19至20世纪才定型的。"}, "certainty": "confirmed", "source": ["osiander"]}
+ ],
+ "sources": [
+  {"id": "wilson", "cite": "P. H. Wilson, Europe’s Tragedy: A History of the Thirty Years War (2009)", "checked": "reference"},
+  {"id": "gresham", "cite": "P. H. Wilson, The 30 Years’ War and the Second Defenestration of Prague, Gresham College (2018)", "url": "https://www.gresham.ac.uk/sites/default/files/2018-05-23_PeterWilson_ThirtyYearsWar-T.pdf", "checked": "web"},
+  {"id": "bpb", "cite": "P. H. Wilson, Gründe und Verlauf einer europäischen Tragödie, bpb (2018)", "url": "https://www.bpb.de/shop/zeitschriften/apuz/272818/gruende-und-verlauf-einer-europaeischen-tragoedie/", "checked": "web"},
+  {"id": "defen", "cite": "Third Defenestration of Prague — 거름 더미 이야기는 뒤에 나왔다는 설명", "url": "https://wikiwand.com/en/Third_Defenestration_of_Prague", "checked": "web"},
+  {"id": "palatina", "cite": "Universitätsbibliothek Heidelberg, Bibliotheca Palatina – The Story of a World-Famous Library", "url": "https://digi.ub.uni-heidelberg.de/en/bpd/bibliotheca_palatina/geschichte.html", "checked": "web"},
+  {"id": "unihd", "cite": "Universität Heidelberg, The Bibliotheca Palatina — 필사본 3,700권", "url": "https://uni-heidelberg.de/presse/meldungen/2018/the-bibliotheca-palatina.html", "checked": "web"},
+  {"id": "nord1634", "cite": "Battle of Nördlingen (1634) — 양쪽 병력, 스텔비오 고개", "url": "https://en.wikipedia.org/wiki/Battle_of_N%C3%B6rdlingen_(1634)", "checked": "web"},
+  {"id": "rct", "cite": "Royal Collection Trust, The Battle of Nördlingen, 1634 — 브뤼셀 도착 1634년 11월 4일", "url": "https://rct.uk/collection/400100", "checked": "web"},
+  {"id": "medick", "cite": "H. Medick, Der Dreißigjährige Krieg: Zeugnisse vom Leben mit Gewalt (2018) — 마그데부르크", "checked": "reference"},
+  {"id": "roberts", "cite": "M. Roberts, Gustavus Adolphus: A History of Sweden 1611–1632 (1953–58)", "checked": "reference"},
+  {"id": "israel", "cite": "J. I. Israel, The Dutch Republic (1995) — 1639년 다운스 해전", "checked": "reference"},
+  {"id": "osiander", "cite": "A. Osiander, Sovereignty, International Relations, and the Westphalian Myth, International Organization 55(2) (2001)", "checked": "reference"},
+  {"id": "granlund", "cite": "프라하 전리품과 은자 성서(Codex Argenteus)의 이동 — 웁살라 대학교 도서관 소장 경위", "checked": "reference"}
+ ]
+}
