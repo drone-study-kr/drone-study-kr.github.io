@@ -4,7 +4,7 @@
   python3 scripts/webgl_maps_qa.py <편> [<편> …]            모든 장면을 처음부터 끝까지 초당 30장으로 걸어 보고, 장면마다 세 번 실제로 그린다
   python3 scripts/webgl_maps_qa.py --engine [<편> …]       복구(WebGL 끊김), 누수, 훅을 본다(편을 적지 않으면 알렉산드로스)
   python3 scripts/webgl_maps_qa.py --coast <편> …          해안선 한 줄(M06): 화면에 실제로 긋는 국경이 바다로 나가거나 해안과 나란히 달리지 않는가. 바닷길이 땅을 밟는 몫도 적는다
-  python3 scripts/webgl_maps_qa.py --layout <편> …         세 화면 × 5개국어 × 모든 장면의 제목과 모든 자막, 핀 창, 메뉴: 가로 넘침 0 · 잘림 0 · 글자와 단추 겹침 0
+  python3 scripts/webgl_maps_qa.py --layout <편> …         세 화면 × 5개국어 × 모든 장면의 제목과 모든 자막, 핀 창, 메뉴: 가로 넘침 0 · 잘림 0 · 글자와 단추 겹침 0. 휴대폰 화면에서는 창의 뒤로 가기(S23)도
   python3 scripts/webgl_maps_qa.py --capture <편>          docs/webgl-maps/<편>-mobile.webp · -pc.webp 를 찍는다
   python3 scripts/webgl_maps_qa.py --json 파일 …           잰 값을 적어 둔다
 
@@ -97,6 +97,33 @@ def coast(key, seg):
     return sea, par, tot, road
 
 
+async def back(g, key):
+    """S23. 메뉴와 핀 창을 손가락으로 열고 뒤로 가기 · × 로 닫는다. 다른 지도를 고른 뒤에는 뒤로 가기 한 번에 앞 페이지로 간다"""
+    bad = []; url = g.url; on = lambda i: g.evaluate(f"document.getElementById('{i}').open"); deep = lambda: g.evaluate('(history.state && history.state.usnDepth) || 0')
+    for name, opener, shut in (('menu', '#more', None), ('pin', '.wm-dot', '#pin .x')):
+        if name == 'pin':                                   # 맨 위에 있어 손가락이 닿는 핀이 나오는 첫 장면
+            for n in range(await g.evaluate('__map.scenes')):
+                await g.evaluate(f'__go({n}); __seek(95)'); await g.wait_for_timeout(700)
+                opener = (await g.evaluate_handle("[...document.querySelectorAll('.wm-dot')].find(b => { const r = b.getBoundingClientRect(); return b.style.opacity === '1' && b.contains(document.elementFromPoint(r.left + 22, r.top + 22)); })")).as_element()
+                if opener: break
+        if not opener: bad.append({'k': 'S23 누를 핀이 없음', 'n': 1, 't': name}); continue
+        tap = (lambda: g.tap(opener)) if isinstance(opener, str) else opener.tap
+        await tap(); await g.wait_for_timeout(500)
+        if not await on(name) or await deep() != 1: bad.append({'k': 'S23 창을 열어도 방문 기록이 쌓이지 않음', 'n': 1, 't': name})
+        await g.go_back(); await g.wait_for_timeout(1000)
+        if await on(name) or g.url != url: bad.append({'k': 'S23 뒤로 가기로 그 창만 닫히지 않음', 'n': 1, 't': name})
+        await tap(); await g.wait_for_timeout(500); await (g.tap(shut) if shut else g.keyboard.press('Escape')); await g.wait_for_timeout(1000)
+        if await on(name) or await deep(): bad.append({'k': 'S23 닫은 뒤 쌓인 칸이 남음', 'n': 1, 't': name})
+    await g.tap('#more'); await g.wait_for_timeout(500); await g.evaluate("document.querySelector('#works button[aria-current=false]').click()"); await g.wait_for_url(lambda u: 'map=' + key not in u, timeout=20000); await g.wait_for_function('window.__READY', timeout=120000); await g.go_back(); await g.wait_for_timeout(500)
+    if 'map=' in g.url: bad.append({'k': 'S23 다른 지도로 옮긴 뒤 뒤로 가기에 지난 지도가 남음', 'n': 1, 't': g.url[-40:]})
+    return bad
+
+
+async def safe_back(g, key):
+    try: return await back(g, key)
+    except Exception as e: return [{'k': 'S23 시험이 도중에 멈춤(뒤로 가기로 쪽을 떠났거나 누를 수 없음)', 'n': 1, 't': str(e).split('\n')[0][:120]}]
+
+
 def moment(k, f=.6):
     for a, b in zip(k, k[1:]):
         if b[1] >= f and b[1] > a[1]: return round(a[0] + (b[0] - a[0]) * (f - a[1]) / (b[1] - a[1]), 1)
@@ -129,7 +156,7 @@ async def run(o):
                 print('🔴' if v else '🟡' if par > 300 else '🟢', key, f'해안선: 그은 국경 {tot:,.0f}km · 바다로 나감 {sea:.1f}km(한도 20) · 해안과 나란히 {par:.0f}km(300부터 🟡) · 바닷길 {len(road)}개 가운데 땅을 밟는 것 {len(worst)}개', ' '.join(f'{a}장면 {b}번 {x}%' + ('' if d else '(배 없음)') for a, b, x, d in worst), err[:3], flush=True); bad += v; out[f'{key}/coast'] = dict(sea=sea, parallel=par, total=tot, road=road, err=err); continue
             if o.layout:
                 for view in VIEW:
-                    c, g, err = await page(view, f'map={key}&dpr=1&t=0'); r = await g.evaluate(LAYOUT); await c.close(); v = bool(r['out'] or err); print('🔴' if v else '🟢', key, view, f"화면 상태 {r['n']:,}개", r['out'][:8], err[:3], flush=True); bad += v; out[f'{key}/{view}/layout'] = {**r, 'err': err}
+                    c, g, err = await page(view, f'map={key}&dpr=1&t=0'); r = await g.evaluate(LAYOUT); r['out'] += await safe_back(g, key) if view == 'mobile' else []; await c.close(); v = bool(r['out'] or err); print('🔴' if v else '🟢', key, view, f"화면 상태 {r['n']:,}개", r['out'][:8], err[:3], flush=True); bad += v; out[f'{key}/{view}/layout'] = {**r, 'err': err}
                 continue
             if o.capture:
                 from PIL import Image
