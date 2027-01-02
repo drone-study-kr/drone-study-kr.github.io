@@ -50,7 +50,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 | `her` | `assets/heritage/heritage.json` | 모형이 없는 유물 팝업 15건 |
 | `art` | `one-earth/data/art.json` → `items.json`, `text-*.json` | One Earth |
 | `oe` | `one-earth/data/items.json`, `text-*.json` | One Earth |
-| `fig` | `episodes/<편>/episode.json`의 `figures` → `assets/people/people.json`, `assets/search/` | 지도의 위인 카드, 위인 창·연표, 3D 영상의 네임택 |
+| `fig` | `episodes/<편>/episode.json`의 `figures` → `assets/people/people.json`, `assets/search/`, `assets/usan-world/webgl-maps/` | 지도의 위인 카드, 위인 창·연표, 3D 영상의 네임택 |
 | (초상화 전체) | `one-earth/data/hub-people.json` | One Earth 카드의 '지도 장면의 위인' |
 | (연결한 편) | `assets/hub/slice/<쪽>.json` | 지도 레이어 |
 
@@ -75,7 +75,7 @@ python3 scripts/hub.py show 콜로세움   # 이 기록이 어느 화면에 나�
 2. 지도 html의 `monuments.js` 아래에 `<script src="assets/hub/usn-hub.js?v=1.0" data-slice="" defer></script>`를 넣는다.
 3. `python3 scripts/hub.py sync`, 그 편을 `usan_qa.py --local --spec --only <편>`으로 검사한다.
 
-3D 영상(`*-3d.html`)은 `works`의 `film`에 쪽 이름만 적어 두었다. 영상은 카메라와 좌표계가 지도와 달라 `usn-hub.js`의 `globe()`(경도·위도 → 화면)에 영상용 한 갈래를 더해야 레이어가 선다.
+3D 영상 9편의 위인 네임택과 위인 창은 이미 허브에서 나온다(`people.json`). 유적·항구·박물관을 영상 안에 세우는 레이어는 아직 없다: `works`의 `film`에 쪽 이름만 적어 두었다. 영상은 카메라와 좌표계가 지도와 달라 `usn-hub.js`의 `globe()`(경도·위도 → 화면)에 영상용 한 갈래를 더해야 레이어가 선다.
 
 ## 6. 원본 파일에 새것이 직접 들어왔을 때
 
