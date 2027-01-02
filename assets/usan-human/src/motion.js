@@ -3,8 +3,8 @@
 const TAU = Math.PI * 2, { sin, cos } = Math, cl = (x, a = 0, b = 1) => x < a ? a : x > b ? b : x, mix = (a, b, k) => a + (b - a) * k; export const ss = (a, b, x) => { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
 /* 걸음새. stride 한 바퀴(두 걸음) m, duty 디딤 비율, mid 몸이 발 위를 지나는 때(디딤의 몇 할), list 골반 기울기, twist 골반 비틂, bob 위아래, sway 좌우, lean 앞 기울기, arm 팔 흔들기(rad), elbow 팔꿈치, strike 뒤꿈치로 닿는 각, push 밀어 차는 각, clear 발 드는 높이, heel 뒤로 차올리는 높이 */
 export const GAITS = {
-  walk: { v: 1.30, stride: 1.28, duty: .60, mid: .40, list: .070, twist: .090, bob: .018, bobAt: .05, sway: .024, lean: .045, arm: .36, elbow: .30, strike: .32, push: .74, clear: .030, heel: .09, width: .80, sink: .040 },
-  march: { v: 1.25, stride: 1.30, duty: .60, mid: .40, list: .050, twist: .075, bob: .020, bobAt: .05, sway: .018, lean: .030, arm: .42, elbow: .18, strike: .30, push: .70, clear: .050, heel: .11, width: .80, sink: .040 },
+  walk: { v: 1.30, stride: 1.28, duty: .60, mid: .40, list: .070, twist: .090, bob: .018, bobAt: .05, sway: .024, lean: .045, arm: .36, elbow: .30, strike: .32, push: .74, clear: .030, heel: .09, width: .80, sink: .026 },
+  march: { v: 1.25, stride: 1.30, duty: .60, mid: .40, list: .050, twist: .075, bob: .020, bobAt: .05, sway: .018, lean: .030, arm: .42, elbow: .18, strike: .30, push: .70, clear: .050, heel: .11, width: .80, sink: .024 },
   wade: { v: .95, stride: 1.02, duty: .64, mid: .43, list: .100, twist: .120, bob: .028, bobAt: .05, sway: .045, lean: .16, arm: .50, elbow: .80, strike: .08, push: .52, clear: .16, heel: .12, width: 1.15, sink: .044 },
   jog: { v: 2.6, stride: 1.86, duty: .39, mid: .34, list: .085, twist: .115, bob: .034, bobAt: .20, sway: .014, lean: .120, arm: .55, elbow: 1.35, strike: .08, push: .92, clear: .050, heel: .24, width: .55, sink: .078 },
   run: { v: 4.0, stride: 2.62, duty: .30, mid: .41, list: .095, twist: .140, bob: .040, bobAt: .16, sway: .010, lean: .180, arm: .74, elbow: 1.50, strike: .05, push: 1.08, clear: .060, heel: .36, width: .42, sink: .098 }

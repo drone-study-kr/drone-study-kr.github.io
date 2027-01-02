@@ -1,7 +1,7 @@
 /* 우산 사람 움직임(usan-human) v1.0 — 쓰는 법은 docs/USAN_HUMAN.md. 그리기는 우산 엔진 GPT판(usan-engine-gpt)이 맡고, 이 묶음은 뼈대 규격 · 동작 라이브러리 · 걸음 · 무리 · 검사를 맡는다 */
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { makeHumans } from './crowd.js'; import { makeLibrary } from './library.js'; import { makeTrack } from './track.js'; import { GAITS, gaitAt } from './motion.js'; import * as skeleton from './skeleton.js'; import { loadBody } from './body.js'; import { makeImpostor } from './impostor.js'; import { makeQA, gHook } from './qa.js';
-export const VERSION = '1.0.0'; export { makeTrack, GAITS, gaitAt, skeleton, makeQA, gHook, makeLibrary, GLTFLoader };
+import { makeHumans } from './crowd.js'; import { makeLibrary } from './library.js'; import { makeTrack } from './track.js'; import { GAITS, gaitAt } from './motion.js'; import * as skeleton from './skeleton.js'; import { loadBody } from './body.js'; import { makeImpostor } from './impostor.js'; import * as ride from './ride.js'; import { rideQA, RIDE_LIMITS } from './ride-qa.js'; import { makeQA, gHook } from './qa.js';
+export const VERSION = '1.0.0'; export { stepSprings } from '../../usan-engine-gpt/deps/three-kingdoms-heroes/v2/src/springs.js'; export { rideQA, RIDE_LIMITS, ride, makeTrack, GAITS, gaitAt, skeleton, makeQA, gHook, makeLibrary, GLTFLoader };
 /* E 는 엔진의 장면 문맥. groups 는 엔진의 peopleAdd 와 같은 꼴이고, 사람마다 {path, v, style, platform, end, rest …} 또는 만들어 둔 track 을 준다 */
 export async function humans(E, groups, o = {}) {
   const L = new GLTFLoader(), url = p => E.url('usan-human/' + p), log = { bodies: [], ms: 0 }, t0 = performance.now(); const gl = await L.loadAsync(url('motions/usan-motions.glb')), lib = makeLibrary(gl), cache = new Map();
