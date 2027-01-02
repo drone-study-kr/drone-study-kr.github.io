@@ -31,7 +31,7 @@
     atReal: ['실제 위치', 'Actual location', '実際の場所', '實際位置', '实际位置'], atGuess: ['추정 위치', 'Estimated location', '推定の場所', '推定位置', '推定位置'], atStory: ['작품 속 위치', 'Location in the story', '作中の場所', '作品中的位置', '作品中的位置'], big: ['전시용 확대 모형', 'Enlarged display model', '展示用の拡大模型', '展示用放大模型', '展示用放大模型'],
     bigD: ['지구본 위의 모형은 알아보기 쉽게 키운 전시용입니다. 가운데의 흰 표시가 위치입니다.', 'The model is enlarged for display. The white marker at its center shows the location.', '地球儀の模型は展示用に拡大したものです。中央の白い印が場所を示します。', '地球儀上的模型為展示而放大，中央的白色標記才是所在位置。', '地球仪上的模型为展示而放大，中央的白色标记才是所在位置。'],
     going: ['이동 중', 'On the way', '移動中', '前往中', '前往中'],
-    skin: ['지구본 색', 'Globe color', '地球儀の色', '地球儀顏色', '地球仪颜色'], dark: ['우주 다크', 'Space dark', '宇宙ダーク', '宇宙深色', '宇宙深色'], mono: ['흑백', 'Black and white', 'モノクロ', '黑白', '黑白'], color: ['컬러', 'Color', 'カラー', '彩色', '彩色'],
+    skin: ['지구본 색', 'Globe color', '地球儀の色', '地球儀顏色', '地球仪颜色'], dark: ['우주 다크', 'Space dark', '宇宙ダーク', '宇宙深色', '宇宙深色'], atlas: ['세계사', 'History map', '世界史', '世界史', '世界史'], color: ['컬러', 'Color', 'カラー', '彩色', '彩色'],
     hintM: ['끌어서 돌리고, 두 손가락으로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, pinch to zoom. Tap a country or a model', 'ドラッグで回し、ピンチで拡大。国や模型をタップしてください', '拖曳旋轉，雙指縮放。點選國家或模型', '拖动旋转，双指缩放。点选国家或模型'], hintPC: ['끌어서 돌리고, 휠로 확대합니다. 나라나 모형을 눌러 보세요', 'Drag to turn, scroll to zoom. Click a country or a model', 'ドラッグで回し、ホイールで拡大。国や模型をクリックしてください', '拖曳旋轉，滾輪縮放。點選國家或模型', '拖动旋转，滚轮缩放。点选国家或模型'],
     scene: ['3D 지구본. 방향키로 돌리고 + 와 - 로 확대합니다. 모든 항목은 나라 목록에서도 열 수 있습니다', '3D globe. Use the arrow keys to turn and + or - to zoom. Every entry can also be opened from the country list', '3D地球儀。矢印キーで回し、+ と - で拡大します。すべての項目は国の一覧からも開けます', '3D 地球儀。用方向鍵旋轉，按 + 或 - 縮放。所有項目也可從國家清單開啟', '3D 地球仪。用方向键旋转，按 + 或 - 缩放。所有项目也可从国家列表打开'],
     gfx: ['그래픽', 'Graphics', '画質', '畫質', '画质'], auto: ['자동', 'Auto', '自動', '自動', '自动'], ultra: ['울트라', 'Ultra', 'ウルトラ', '極致', '极致'], std: ['표준', 'Standard', '標準', '標準', '标准'], eco: ['절약', 'Saver', '省電力', '省電', '省电'], lang: ['언어', 'Language', '言語', '語言', '语言'], pins: ['핀의 뜻', 'What the pins mean', 'ピンの意味', '圖釘的意義', '图钉的含义'], whole: ['지구 전체 보기', 'See the whole globe', '地球全体を見る', '檢視整個地球', '查看整个地球'], full: ['전체화면', 'Full screen', '全画面', '全螢幕', '全屏'],
@@ -44,7 +44,7 @@
   var CATS = [['heritage', '#E3B24A', ['유적/건축', 'Sites', '遺跡・建築', '遺跡・建築', '遗迹·建筑']], ['art', '#B79BDD', ['그림/미술', 'Art', '絵画・美術', '繪畫・美術', '绘画·美术']], ['literature', '#7FB0E6', ['문학', 'Literature', '文学', '文學', '文学']], ['battle', '#E4796C', ['전투', 'Battles', '戦い', '戰役', '战役']], ['science', '#55BFC4', ['과학', 'Science', '科学', '科學', '科学']], ['exploration', '#79C08B', ['탐험', 'Exploration', '探検', '探險', '探险']]].map(function (c) { return { id: c[0], color: c[1], n: c[2] }; }), ALL = { id: '', color: '#f0e6cf', n: ['전체', 'All', 'すべて', '全部', '全部'] }, CAT = {}; CATS.forEach(function (c) { CAT[c.id] = c; });
   var SPECIAL = { XZ: ['바다', 'At sea', '海', '海域', '海域'], XJ: ['예루살렘', 'Jerusalem', 'エルサレム', '耶路撒冷', '耶路撒冷'] }, ORDER = ['colosseum', 'giza', 'geunjeong', 'moby-dick', 'angkor', 'machu', 'taihe', 'notredame', 'nautilus', 'petra', 'parthenon', 'greatwall'];
 
-  var items = [], by = {}, LAND = {}, text = {}, V = '?v=2';
+  var items = [], by = {}, LAND = {}, text = {}, V = '?v=3';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }
@@ -58,8 +58,8 @@
     var coarse = matchMedia('(pointer:coarse)').matches, mobile = coarse || Math.min(innerWidth, innerHeight) < 500, GF = { ultra: 3, std: 2, eco: 1 }, gfx = GF[QS.get('gfx')] ? QS.get('gfx') : 'auto', tier = GF[gfx] || (mobile ? 2 : 3), canvas = $('gl'), G = null, M = null, hud = null, pan = null;
     var S = { cat: CAT[QS.get('cat')] ? QS.get('cat') : '', land: null, sub: '', near: null, item: null, go: null, pick: null, list: [] };   /* land: 연 나라, sub: 창 안의 칩, near: 한곳에 모인 항목, item: 연 카드, go: 날아가는 중인 항목(닿아야 카드를 펼친다), pick: 나라 목록을 사람이 직접 펴거나 접었는지, list: 이전 · 다음이 도는 차례 */
     try { G = w.OE_GLOBE({ canvas: canvas, world: world, mobile: mobile, calm: calm, free: free }); } catch (e) { console.warn('one-earth webgl: ' + e.message); }
-    /* 지구본 색 셋. 앞서 쓰던 스위치의 저장값 '1' 은 컬러, '0' 은 우주 다크로 읽는다. 흑백과 컬러는 땅이 밝아 이름표의 바탕을 더 짙게 한다 */
-    var SKIN = 'usannote_oe_color_v1', SKINS = ['dark', 'mono', 'color'], skin = store(SKIN); skin = skin === '1' ? 'color' : SKINS.indexOf(skin) < 0 ? 'dark' : skin; function paint(now) { if (G) G.skin(skin, now); root.classList.toggle('oe-col', skin !== 'dark'); } paint(true);
+    /* 지구본 색 셋. 앞서 쓰던 저장값 '1' 은 컬러, '0' 은 우주 다크, 'mono'(흑백)는 그 자리에 들어온 세계사로 읽는다. 컬러는 땅이 밝아 이름표의 바탕을 더 짙게 한다 */
+    var SKIN = 'usannote_oe_color_v1', SKINS = ['dark', 'atlas', 'color'], skin = store(SKIN); skin = skin === '1' ? 'color' : skin === 'mono' ? 'atlas' : SKINS.indexOf(skin) < 0 ? 'dark' : skin; function paint(now) { if (G) G.skin(skin, now); root.classList.toggle('oe-col', skin === 'color'); } paint(true);
     chips(); wire(); words();
     if (!G) { root.classList.add('nogl'); $('fail').hidden = false; $('fail').firstElementChild.textContent = t('nogl'); gear(); sign(); root.classList.add('ready'); deep(); return; }
 

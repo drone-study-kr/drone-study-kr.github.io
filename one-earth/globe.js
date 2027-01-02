@@ -12,21 +12,22 @@
   function smooth(a, b, v) { v = clamp((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); }
   function xyz(lon, lat, r, o) { var c = Math.cos(lat * RAD) * (r || 1); return (o || new T.Vector3()).set(c * Math.cos(lon * RAD), Math.sin(lat * RAD) * (r || 1), -c * Math.sin(lon * RAD)); }
   function wrap(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
-  function load(u) { return new Promise(function (ok, no) { var i = new Image(); i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = function () { no(new Error(u)); }; i.src = new URL(u, HERE).href; }); }
+  /* crossOrigin: 미리보기 서버(githack)처럼 그림만 다른 주소로 넘기는 곳에서도 WebGL 과 getImageData 가 그림을 읽을 수 있게 한다. 잠깐 끊긴 연결은 두 번 더 받아 본다 */
+  function load(u, n) { n = n || 0; return new Promise(function (ok, no) { var i = new Image(); i.crossOrigin = 'anonymous'; i.decoding = 'async'; i.onload = function () { ok(i); }; i.onerror = function () { if (n < 2) setTimeout(function () { load(u, n + 1).then(ok, no); }, 700 * (n + 1)); else no(new Error(u)); }; i.src = new URL(u, HERE).href; }); }
 
   var FRAG = `precision highp float;
-uniform vec3 uC,uX,uY,uZ,uSun;uniform vec2 uTan,uOff,uPx;uniform sampler2D tA,tM,tI,tL,tP,tQ;uniform float uPatch,uNear,uSel,uSelK,uTint,uLoad,uColor,uFloor,uMono;uniform vec4 uRect,uFoot;
+uniform vec3 uC,uX,uY,uZ,uSun;uniform vec2 uTan,uOff,uPx;uniform sampler2D tA,tM,tI,tL,tT,tP,tQ;uniform float uPatch,uNear,uSel,uSelK,uTint,uLoad,uColor,uFloor,uAtlas;uniform vec4 uRect,uFoot;
 in vec2 v;out vec4 o;
 float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
 float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float fb(vec3 p){return n3(p)*.5+n3(p*2.03+7.)*.3+n3(p*4.1+3.)*.2;}
 vec3 stars(vec3 r){vec3 c=vec3(0);for(int k=0;k<2;k++){float s=k==0?90.:170.;vec3 q=r*s,i=floor(q),f=fract(q)-.5;float h=h3(i+float(k)*17.);if(h>.965){vec3 j=vec3(h3(i+3.),h3(i+5.),h3(i+9.))-.5;float e=length(f-j*.6);float b=smoothstep(.10,.0,e)*(h-.965)*(k==0?18.:10.);c+=b*mix(vec3(.72,.82,1.),vec3(1.,.9,.74),h3(i+21.));}}return c;}
 /* 나라 번호는 섞이면 안 되므로 네 칸을 따로 읽어 가장자리를 부드럽게 한다 */
-vec4 look(vec2 uv,out float sel){vec2 s=vec2(4096.,2048.),q=uv*s-.5,f=fract(q);ivec2 i=ivec2(floor(q));vec4 a=vec4(0);sel=0.;for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 c=ivec2((i.x+x+4096)%4096,clamp(i.y+y,0,2047));float id=floor(texelFetch(tI,c,0).r*255.+.5);float k=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);a+=texelFetch(tL,ivec2(int(id),0),0)*k;sel+=(uSel>.5&&abs(id-uSel)<.5?1.:0.)*k;}return a;}
+vec4 look(vec2 uv,out float sel,out vec4 te){te=vec4(0);vec2 s=vec2(4096.,2048.),q=uv*s-.5,f=fract(q);ivec2 i=ivec2(floor(q));vec4 a=vec4(0);sel=0.;for(int y=0;y<2;y++)for(int x=0;x<2;x++){ivec2 c=ivec2((i.x+x+4096)%4096,clamp(i.y+y,0,2047));float id=floor(texelFetch(tI,c,0).r*255.+.5);float k=(x==0?1.-f.x:f.x)*(y==0?1.-f.y:f.y);a+=texelFetch(tL,ivec2(int(id),0),0)*k;if(uAtlas>.001)te+=texelFetch(tT,ivec2(int(id),0),0)*k;sel+=(uSel>.5&&abs(id-uSel)<.5?1.:0.)*k;}return a;}
 void main(){
   vec2 s=v*uTan+uOff;vec3 rd=normalize(uZ+uX*s.x+uY*s.y);float b=dot(uC,rd),c=dot(uC,uC)-1.,h=b*b-c;vec3 col;
   float cl=dot(uC,uC)-b*b;float rim=sqrt(max(cl,0.))-1.;               /* 지구를 비켜 간 광선이 땅에서 떨어진 거리 */
-  vec3 air=mix(vec3(.15,.38,.90),vec3(.40,.41,.43),uMono);
+  vec3 air=vec3(.15,.38,.90);
   vec3 pc=normalize(uC-rd*b);float lit=smoothstep(-.35,.75,dot(pc,uSun));
   if(h<0.||b>0.){col=vec3(.0035,.0055,.0115)+stars(rd);float a=exp(-max(rim,0.)*42.)*.46+exp(-max(rim,0.)*11.)*.07;if(b<0.)col+=air*a*(.18+.82*lit)*mix(.6,1.,uColor);}
   else{
@@ -43,12 +44,14 @@ void main(){
     /* 다크 톤(기본): assets/core-v3.js 의 DARK ATLAS 와 같은 먹빛 땅과 남색 바다. 위성 사진은 밝기로만 옅게 비친다 */
     float dk=1.-uColor;if(dk>.001){float g=sqrt(gr);vec3 dl=vec3(.0186,.0175,.0153)*(.86+1.15*g)*1.25;dl=mix(dl,vec3(.0400,.0375,.0318),smoothstep(.34,.80,g)*.6);dl*=(1.+uNear*nz*.6)*(1.+re*1.15);dl=mix(dl,vec3(.0085,.0230,.0400),wa*.85);
       vec3 ds=mix(vec3(.0046,.0112,.0215),vec3(.0100,.0270,.0450),smoothstep(.02,.26,g));alb=mix(alb,mix(ds,dl,la),dk);}
-    /* 흑백: 위성 사진을 밝기만 남긴다. 카테고리 물들임과 고른 나라는 이 뒤에 얹혀 세 색에서 모두 보인다 */
-    alb=mix(alb,vec3(dot(alb,vec3(.3,.59,.11)))*mix(.9,1.,la)+.003,uMono);
-    float sel;vec4 L=look(uA,sel);alb=mix(alb,alb*.78+L.rgb*mix(.062,.13,uColor),L.a*uTint*la);alb*=1.-.42*uSelK*(1.-sel)*la-.12*uSelK*(1.-la);sel=smoothstep(.25,.75,sel);alb=mix(alb,alb*1.05+vec3(.085,.054,.014)*mix(.46,1.,uColor),sel*uSelK*.8);
+    /* 세계사: 세계사 시리즈 지도(assets/core-v3.js 의 ATLAS)와 같은 갈색 대륙, 산맥 음영, 대륙붕이 보이는 남색 바다, 나라마다 옅은 영토색. 카테고리로 물들이는 동안에는 영토색이 물러난다 */
+    float sel;vec4 te;vec4 L=look(uA,sel,te);
+    if(uAtlas>.001){float g=sqrt(gr);vec3 dl=vec3(.0330,.0285,.0215)*(.72+1.05*g);dl=mix(dl,dl*.42+mix(vec3(dot(te.rgb,vec3(.3,.59,.11))),te.rgb,.86)*(.17+.27*g),te.a*.84*(1.-.88*uTint));dl*=clamp(1.+re*2.5,.30,2.3)*(1.+uNear*nz*.8);dl=mix(dl,vec3(.030,.085,.135),wa*.85);
+      vec3 ds=mix(vec3(.0042,.0092,.0190),vec3(.0080,.0270,.0460),smoothstep(.02,.26,g));alb=mix(alb,mix(ds,dl,la),uAtlas);}
+alb=mix(alb,alb*.78+L.rgb*mix(.062,.13,uColor),L.a*uTint*la);alb*=1.-.42*uSelK*(1.-sel)*la-.12*uSelK*(1.-la);sel=smoothstep(.25,.75,sel);alb=mix(alb,alb*1.05+vec3(.085,.054,.014)*mix(.46,1.,uColor),sel*uSelK*.8);
     float nl=dot(p,uSun),df=mix(uFloor,1.,smoothstep(-.25,.95,nl));col=alb*df*1.85;
-    vec3 H=normalize(uSun-rd);float wet=(1.-la)+wa*.5;col+=mix(vec3(.62,.78,1.),vec3(.8),uMono)*pow(max(dot(p,H),0.),mix(70.,28.,uNear))*mix(.045,.16,uColor)*wet*df;
-    float fr=pow(1.-cosv,3.2);col=mix(col,mix(vec3(.10,.27,.62),vec3(.27,.28,.30),uMono)*(.25+.95*lit),clamp(fr*.72+(1.-cosv)*.05,0.,.85)*(1.-uNear*.55)*mix(.62,1.,uColor));
+    vec3 H=normalize(uSun-rd);float wet=(1.-la)+wa*.5;col+=vec3(.62,.78,1.)*pow(max(dot(p,H),0.),mix(70.,28.,uNear))*mix(.045,.16,uColor)*wet*df;
+    float fr=pow(1.-cosv,3.2);col=mix(col,vec3(.10,.27,.62)*(.25+.95*lit),clamp(fr*.72+(1.-cosv)*.05,0.,.85)*(1.-uNear*.55)*mix(.62,1.,uColor));
     /* 고른 모형의 발밑: 가는 금빛 고리와 그늘 */
     if(uFoot.w>0.){float e=length(p-uFoot.xyz)/uFoot.w;col*=1.-.62*smoothstep(1.42,.72,e);float g=abs(e-1.42);col+=vec3(1.,.69,.25)*(smoothstep(.011,.0,g)*.5+exp(-g*30.)*.03);}
     float edge=smoothstep(0.,uPx.y*2.2,h/max(-b,.001));col=mix(air*.53*(.18+.82*lit)*mix(.6,1.,uColor),col,clamp(edge,0.,1.));
@@ -65,7 +68,7 @@ void main(){
     var G = { renderer: R, FOV: FOV, xyz: xyz }, cam = new T.PerspectiveCamera(FOV, 1, .01, 30), W = 1, H = 1, scene = new T.Scene(), top = new T.Scene(), C = { lon: 108, lat: 24, d: 3, pitch: 0, head: 0 }, off = { x: 0, y: 0, tx: 0, ty: 0 }, fly = null, dirty = true;
     G.cam = cam; G.pose = C; G.models = top;
     var blank = new T.DataTexture(new Uint8Array([8, 12, 24, 255]), 1, 1); blank.needsUpdate = true; var lut = new Uint8Array(256 * 4), lutT = new T.DataTexture(lut, 256, 1); lutT.needsUpdate = true;
-    var U = { uC: { value: new T.Vector3() }, uX: { value: new T.Vector3() }, uY: { value: new T.Vector3() }, uZ: { value: new T.Vector3() }, uSun: { value: new T.Vector3() }, uTan: { value: new T.Vector2() }, uOff: { value: new T.Vector2() }, uPx: { value: new T.Vector2() }, tA: { value: blank }, tM: { value: blank }, tI: { value: blank }, tL: { value: lutT }, tP: { value: blank }, tQ: { value: blank }, uPatch: { value: 0 }, uNear: { value: 0 }, uSel: { value: 0 }, uSelK: { value: 0 }, uTint: { value: 0 }, uLoad: { value: 0 }, uColor: { value: 0 }, uFloor: { value: .3 }, uMono: { value: 0 }, uRect: { value: new T.Vector4(0, 0, 1, 1) }, uFoot: { value: new T.Vector4(0, 0, 0, 0) } };
+    var U = { uC: { value: new T.Vector3() }, uX: { value: new T.Vector3() }, uY: { value: new T.Vector3() }, uZ: { value: new T.Vector3() }, uSun: { value: new T.Vector3() }, uTan: { value: new T.Vector2() }, uOff: { value: new T.Vector2() }, uPx: { value: new T.Vector2() }, tA: { value: blank }, tM: { value: blank }, tI: { value: blank }, tL: { value: lutT }, tT: { value: blank }, tP: { value: blank }, tQ: { value: blank }, uPatch: { value: 0 }, uNear: { value: 0 }, uSel: { value: 0 }, uSelK: { value: 0 }, uTint: { value: 0 }, uLoad: { value: 0 }, uColor: { value: 0 }, uFloor: { value: .3 }, uAtlas: { value: 0 }, uRect: { value: new T.Vector4(0, 0, 1, 1) }, uFoot: { value: new T.Vector4(0, 0, 0, 0) } };
     var tri = new T.BufferGeometry(); tri.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); var earth = new T.Mesh(tri, new T.RawShaderMaterial({ glslVersion: T.GLSL3, uniforms: U, vertexShader: VERT, fragmentShader: FRAG, depthTest: false, depthWrite: false })); earth.frustumCulled = false; earth.renderOrder = 0; scene.add(earth);
 
     function tex(im, near, gl) { var t = new T.Texture(im); t.flipY = false; t.colorSpace = T.NoColorSpace; t.wrapS = T.RepeatWrapping; t.wrapT = T.ClampToEdgeWrapping; if (near) { t.magFilter = t.minFilter = T.NearestFilter; t.generateMipmaps = false; t.format = T.RedFormat; } else { t.minFilter = T.LinearMipmapLinearFilter; t.anisotropy = Math.min(gl || 8, R.capabilities.getMaxAnisotropy()); } t.needsUpdate = true; return t; }
@@ -77,10 +80,17 @@ void main(){
     /* ───── 경계선 ───── */
     var WD = o.world, arcs = [], IDS = WD.c.map(function (c) { return c[0]; }), NUM = {}; IDS.forEach(function (c, i) { NUM[c] = i + 1; });
     WD.arcs.forEach(function (a) { var x = 0, y = 0; arcs.push(a.map(function (p) { x += p[0]; y += p[1]; return [x * WD.transform.scale[0] + WD.transform.translate[0], y * WD.transform.scale[1] + WD.transform.translate[1]]; })); });
-    function segs(list) { var P = [], a = new T.Vector3(), b = new T.Vector3(); list.forEach(function (L) { for (var i = 1; i < L.length; i++) { var p = L[i - 1], q = L[i], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 1.2)); if (Math.abs(p[0]) > 179.99 && Math.abs(q[0]) > 179.99 || p[1] < -89.9 || q[1] < -89.9) continue; for (var k = 0; k < n; k++) { xyz(mix(p[0], q[0], k / n), mix(p[1], q[1], k / n), 1, a); xyz(mix(p[0], q[0], (k + 1) / n), mix(p[1], q[1], (k + 1) / n), 1, b); P.push(a.x, a.y, a.z, b.x, b.y, b.z); } } }); var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); return g; }
+    function segs(list, flag) { var P = [], K = [], a = new T.Vector3(), b = new T.Vector3(); list.forEach(function (L, at) { for (var i = 1; i < L.length; i++) { var p = L[i - 1], q = L[i], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 1.2)); if (Math.abs(p[0]) > 179.99 && Math.abs(q[0]) > 179.99 || p[1] < -89.9 || q[1] < -89.9) continue; for (var k = 0; k < n; k++) { xyz(mix(p[0], q[0], k / n), mix(p[1], q[1], k / n), 1, a); xyz(mix(p[0], q[0], (k + 1) / n), mix(p[1], q[1], (k + 1) / n), 1, b); P.push(a.x, a.y, a.z, b.x, b.y, b.z); if (flag) K.push(flag[at], flag[at]); } } }); var g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); if (flag) g.setAttribute('aE', new T.Float32BufferAttribute(K, 1)); return g; }
     var uCam = { value: new T.Vector3() };
-    function lineMat(col, al) { return new T.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { uCam: uCam, c: { value: new T.Color(col) }, a: { value: al } }, vertexShader: HOR + 'varying float k;void main(){k=smoothstep(.02,.22,horizon(position));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform float a;varying float k;void main(){if(k<.01)discard;gl_FragColor=vec4(c,a*k);}' }); }
-    var line = new T.LineSegments(segs(arcs), lineMat('#ffe9c0', .3)), pick = new T.LineSegments(new T.BufferGeometry(), lineMat('#ffd27a', .95)); line.frustumCulled = pick.frustumCulled = false; line.renderOrder = 1; pick.renderOrder = 2; pick.visible = false; scene.add(line, pick);
+    function lineMat(col, al) { return new T.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, uniforms: { uCam: uCam, c: { value: new T.Color(col) }, a: { value: al }, uAtlas: U.uAtlas }, vertexShader: HOR + 'attribute float aE;varying float k,e;void main(){e=aE;k=smoothstep(.02,.22,horizon(position));gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform vec3 c;uniform float a,uAtlas;varying float k,e;void main(){if(k<.01)discard;gl_FragColor=vec4(mix(c,vec3(.94,.89,.76),uAtlas*e),mix(a,mix(a,min(1.,a*2.3),e),uAtlas)*k);}' }); }
+    /* 두 나라가 함께 쓰는 선은 국경, 한 나라만 쓰는 선은 해안. 세계사 색에서는 해안선을 상아색으로 또렷하게 긋는다 */
+    var own = arcs.map(function () { return []; }); WD.c.forEach(function (c, n) { c[1].forEach(function (p) { p.forEach(function (r) { r.forEach(function (i) { var o2 = own[i < 0 ? ~i : i]; if (o2.indexOf(n) < 0) o2.push(n); }); }); }); });
+    /* 영토색 일곱. 세계사 시리즈의 장르 색을 차분하게 낮춘 것이며 이웃한 나라는 서로 다른 색을 받는다. 색에 나라마다의 뜻은 없다 */
+    (function () { var C7 = ['#8a5f1c', '#7a3a22', '#35506e', '#5b4375', '#2f6360', '#4d6338', '#77382f'].map(function (h) { return new T.Color(h); }), near = {}, got = {}, px = new Float32Array(256 * 4); own.forEach(function (o2) { if (o2.length > 1) o2.forEach(function (a) { o2.forEach(function (b) { if (a !== b) (near[IDS[a]] = near[IDS[a]] || {})[IDS[b]] = 1; }); }); });
+      function deg(id) { return Object.keys(near[id] || {}).length; } IDS.slice().sort(function (a, b) { return deg(b) - deg(a) || (a < b ? -1 : 1); }).forEach(function (id) { if (got[id] === undefined) { var bad = {}, k = (id.charCodeAt(0) * 7 + id.charCodeAt(1) * 3) % 7, t = 0; for (var q in near[id] || {}) if (got[q] !== undefined) bad[got[q]] = 1; while (bad[k] && t++ < 7) k = (k + 1) % 7; got[id] = k; } if (id === 'AQ') return; var c = C7[got[id]]; px.set([c.r, c.g, c.b, 1], NUM[id] * 4); });
+      G.clash = IDS.filter(function (id, n) { return id !== 'AQ' && IDS.indexOf(id) === n && Object.keys(near[id] || {}).some(function (q) { return q !== id && got[q] === got[id]; }); });   /* 같은 색으로 맞닿은 나라. 검사(tools/qa.py)가 0 인지 본다 */
+      var t = new T.DataTexture(px, 256, 1, T.RGBAFormat, T.FloatType); t.needsUpdate = true; U.tT.value = t; })();
+    var line = new T.LineSegments(segs(arcs, own.map(function (o2) { return o2.length > 1 ? 0 : 1; })), lineMat('#ffe9c0', .3)), pick = new T.LineSegments(new T.BufferGeometry(), lineMat('#ffd27a', .95)); line.frustumCulled = pick.frustumCulled = false; line.renderOrder = 1; pick.renderOrder = 2; pick.visible = false; scene.add(line, pick);
     function rings(id) { var L = []; WD.c.forEach(function (c) { if (c[0] === id) c[1].forEach(function (p) { p.forEach(function (r) { r.forEach(function (i) { L.push(arcs[i < 0 ? ~i : i]); }); }); }); }); return L; }
     /* 나라가 차지하는 범위. 먼 섬과 해외 영토에 끌려가지 않게 가장 큰 땅덩이를 쓴다 */
     G.extent = function (id) { var best = null; WD.c.forEach(function (c) { if (c[0] === id) c[1].forEach(function (p) { var x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; p[0].forEach(function (i) { arcs[i < 0 ? ~i : i].forEach(function (q) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }); }); var s = (x1 - x0) * Math.cos((y0 + y1) / 2 * RAD) * (y1 - y0); if (!best || s > best.s) best = { s: s, lon: (x0 + x1) / 2, lat: (y0 + y1) / 2, w: (x1 - x0) * Math.cos((y0 + y1) / 2 * RAD), h: y1 - y0 }; }); }); return best; };
@@ -90,13 +100,13 @@ void main(){
     G.tint = function (m, hex) { tintK = m ? 1 : 0; if (m) { var c = new T.Color(hex); lut.fill(0); for (var k in m) if (NUM[k]) { lut[NUM[k] * 4] = c.r * 255; lut[NUM[k] * 4 + 1] = c.g * 255; lut[NUM[k] * 4 + 2] = c.b * 255; lut[NUM[k] * 4 + 3] = clamp(m[k], 0, 1) * 255; } lutT.needsUpdate = true; } dirty = true; };
     G.foot = function (lon, lat, r) { if (r) { var p = xyz(lon, lat); U.uFoot.value.set(p.x, p.y, p.z, r); } else U.uFoot.value.w = 0; };
 
-    /* 지구본 색 셋. [밤 면의 최소 밝기, 위성 컬러(0 = 먹빛 땅과 남색 바다), 흑백]. 우주 다크는 어두운 쪽에서도 지형이 읽히게 최소 밝기를 .16 에서 .30 으로 올렸다 */
-    var SKIN = { dark: [.3, 0, 0], mono: [.3, 1, 1], color: [.16, 1, 0] }, skin = SKIN.dark; G.skin = function (k, now) { skin = SKIN[k] || SKIN.dark; if (now) { U.uFloor.value = skin[0]; U.uColor.value = skin[1]; U.uMono.value = skin[2]; } dirty = true; };
+    /* 지구본 색 셋. [밤 면의 최소 밝기, 위성 컬러(0 = 먹빛 땅과 남색 바다), 세계사 지도]. 우주 다크는 어두운 쪽에서도 지형이 읽히게 최소 밝기를 .16 에서 .30 으로 올렸다 */
+    var SKIN = { dark: [.3, 0, 0], atlas: [.34, 0, 1], color: [.16, 1, 0] }, skin = SKIN.dark; G.skin = function (k, now) { skin = SKIN[k] || SKIN.dark; if (now) { U.uFloor.value = skin[0]; U.uColor.value = skin[1]; U.uAtlas.value = skin[2]; } dirty = true; };
 
-    G.look = function () { return { floor: U.uFloor.value, mono: U.uMono.value, color: U.uColor.value, dim: PU.uDim.value }; };
+    G.look = function () { return { floor: U.uFloor.value, atlas: U.uAtlas.value, color: U.uColor.value, dim: PU.uDim.value }; };
 
     /* ───── 핀 ───── 항목이 몇 개든 한 번에 그린다 */
-    var pins = null, PU = { uCam: uCam, uS: { value: 8 }, uSelI: { value: -1 }, uT: { value: 0 }, uDim: { value: 1 }, uColor: U.uColor }, dimK = 1;
+    var pins = null, PU = { uCam: uCam, uS: { value: 8 }, uSelI: { value: -1 }, uT: { value: 0 }, uDim: { value: 1 }, uColor: { value: 0 } }, dimK = 1;
     G.dim = function (on) { dimK = on ? .26 : 1; dirty = true; };   /* 한 점을 감상하는 동안 둘레의 핀을 옅게 한다 */
     G.setPins = function (L) {
       var n = L.length, P = new Float32Array(n * 3), K = new Float32Array(n * 3), A = new Float32Array(n * 3), v = new T.Vector3(), c = new T.Color(); L.forEach(function (q, i) { xyz(q.lon, q.lat, 1, v); P.set([v.x, v.y, v.z], i * 3); c.set(q.color); K.set([c.r, c.g, c.b], i * 3); A.set([1, q.shape || 0, i], i * 3); });
@@ -158,10 +168,10 @@ void main(){
     G.frame = function (dt, before, always) {
       time += dt; if (fly) { var f = fly; f.t = Math.min(1, f.t + dt / f.T); var k = f.t * f.t * f.t * (f.t * (f.t * 6 - 15) + 10), kd = k; C.lon = mix(f.a.lon, f.b.lon, k); C.lat = mix(f.a.lat, f.b.lat, k); C.d = Math.exp(mix(Math.log(f.a.d), Math.log(f.b.d), kd)) + f.rise * Math.sin(k * PI); C.pitch = mix(f.a.pitch, f.b.pitch, k); C.head = mix(f.a.head, f.b.head, k); dirty = true; if (f.t >= 1) { fly = null; if (f.done) f.done(); } }
       var q = Math.min(1, dt * 7), v; [['uSelK', selK], ['uTint', tintK], ['uLoad', G.up ? 1 : 0], ['uPatch', patch.want && patch.n ? 1 : 0]].forEach(function (x) { v = o.calm ? x[1] : ease(U[x[0]].value, x[1], x[0] === 'uLoad' ? q * .5 : q); if (v !== U[x[0]].value) { U[x[0]].value = v; dirty = true; } });
-      [[U.uFloor, skin[0]], [U.uColor, skin[1]], [U.uMono, skin[2]], [PU.uDim, dimK]].forEach(function (x) { v = o.calm ? x[1] : ease(x[0].value, x[1], q); if (v !== x[0].value) { x[0].value = v; dirty = true; } });
+      [[U.uFloor, skin[0]], [U.uColor, skin[1]], [U.uAtlas, skin[2]], [PU.uDim, dimK]].forEach(function (x) { v = o.calm ? x[1] : ease(x[0].value, x[1], q); if (v !== x[0].value) { x[0].value = v; dirty = true; } });
       if (Math.abs(off.x - off.tx) + Math.abs(off.y - off.ty) > .6) { off.x += (off.tx - off.x) * q; off.y += (off.ty - off.y) * q; dirty = true; } else if (off.x !== off.tx || off.y !== off.ty) { off.x = off.tx; off.y = off.ty; dirty = true; }
       if (PU.uSelI.value >= 0 && !o.calm) { PU.uT.value = time * .55 % 1; dirty = true; } else PU.uT.value = .3;
-      if (!dirty && !always) return false; dirty = false; place(); patchTick(); var dpr = R.getPixelRatio(); PU.uS.value = mix(mix(9.5, 10.5, U.uColor.value), mix(13, 14.5, U.uColor.value), smooth(2.6, .5, C.d)) * dpr * (o.mobile ? .92 : 1); line.material.uniforms.a.value = mix(.2, .42, smooth(3, .7, C.d)) * (.6 + .4 * (1 - selK)) * mix(1.12, 1, U.uColor.value);
+      if (!dirty && !always) return false; dirty = false; place(); patchTick(); var dpr = R.getPixelRatio(); PU.uColor.value = Math.max(U.uColor.value, U.uAtlas.value); /* 세계사와 컬러는 땅이 밝아 핀에 짙은 테를 두른다 */ PU.uS.value = mix(mix(9.5, 10.5, PU.uColor.value), mix(13, 14.5, PU.uColor.value), smooth(2.6, .5, C.d)) * dpr * (o.mobile ? .92 : 1); line.material.uniforms.a.value = mix(.2, .42, smooth(3, .7, C.d)) * (.6 + .4 * (1 - selK)) * mix(1.12, 1, U.uColor.value);
       if (before) before(C); R.info.reset(); R.clear(); R.render(scene, cam); var n = R.info.render.calls; R.clearDepth(); R.render(top, cam); G.stats.calls = R.info.render.calls; G.stats.model = R.info.render.calls - n; G.stats.tris = R.info.render.triangles; G.stats.frames++; return true;
     };
     G.place = place; G.ease = { clamp: clamp, mix: mix, smooth: smooth, wrap: wrap }; return G;
