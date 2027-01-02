@@ -32,7 +32,7 @@
     "A04": "e422b62d468a0199",
     "A05": "8ea5a2b4e52f40d0",
     "A06": "b35fbbdedb94a090",
-    "A07": "741339758a8cc62b",
+    "A07": "48550000ed9265e0",
     "C01": "2ef0a5ed15948860",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
@@ -134,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "8bf9d392f7c7f800f2d200c3957d375bde4469cb9f804347e34c6f6443274801"
+   "sha": "de4c2f2ea07fd4e0d92825d66381c2fc2e8f8fe211f6d7a1e06413271906ac8f"
   },
   "engine.consts": {
    "kind": "consts",
@@ -474,9 +474,9 @@
    "sha": "5d9bf9e6bde1a1c9643b411c3dcc29bc07b450da02d3765fb2728677c96cae27"
   }
  },
- "blocks_sha": "e3e6dda2b25bdcc50b8caa8c89f0bb0bddca689b28522ef70c22bc75ffcb9af8",
+ "blocks_sha": "1077a7e44904a08dab1abb22607099867620d3489465c4a58f381223e47e462d",
  "files": {
-  "CLAUDE.md": "38a7ede8ad1a9890c9ea5cf6a2b15fc61cc81b1111028bb508bd7e74c1b2673a",
+  "CLAUDE.md": "17d9f30b29e212f505c6e0f6400e60b4e1985003ea8cb57bfe10cd4d5b733be5",
   "scripts/usan_qa.py": "c33dadb2cb4d6754dde786c226cbe0093ac8d74e871ae1f903a21bd7a50e36dc"
  },
  "history": [
@@ -970,8 +970,23 @@
    "new": "e3e6dda2b25bdcc50b8caa8c89f0bb0bddca689b28522ef70c22bc75ffcb9af8",
    "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
    "reason": "A07(효과음·배경 음악) 다시 잠금: main의 잠금을 받은 뒤 이 브랜치가 더한 규격만 추가. 값은 2027-01-02 사람이 대화에서 지정"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 13:45:04 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "A07",
+     "kind": "changed",
+     "text": "규칙 A07 문구·정규식 변경"
+    }
+   ],
+   "new": "1077a7e44904a08dab1abb22607099867620d3489465c4a58f381223e47e462d",
+   "prev": "e3e6dda2b25bdcc50b8caa8c89f0bb0bddca689b28522ef70c22bc75ffcb9af8",
+   "reason": "A07 갱신: 효과음 기본 음량 0.013 → 0.20. 사람이 2027-01-02 미리보기를 듣고 선택 카드에서 0.20으로 확정. 배경 음악은 0.013 유지, 원본 크기는 trimDb로 -20 LUFS에 맞춤"
   }
  ],
- "updated_at": "2027-01-02 12:44:50 KST",
+ "updated_at": "2027-01-02 13:45:04 KST",
  "version": 1
 }
