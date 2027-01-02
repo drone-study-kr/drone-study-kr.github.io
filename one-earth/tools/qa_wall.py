@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """배경화면 창(wallpaper.js)과 즐겨찾기만 보기 검사. 저장소 맨 위에서: python3 one-earth/tools/qa_wall.py [--shots]   하나라도 어긋나면 1 로 끝난다
-세 화면(390×844 · 844×390 · 1440×900) × 5개국어의 겹침 · 잘림 · 넘침, 즐겨찾기 거르기, 표시 스위치 다섯, 지구본 색 셋, 네 배속, 아직 다다르지 않은 해, 네 크기의 PNG 와 미리보기가 같은 구도인지, 닫은 뒤 본 화면이 그대로인지를 본다
+세 화면(390×844 · 844×390 · 1440×900) × 5개국어의 겹침 · 잘림 · 넘침, 즐겨찾기 거르기, 표시와 글씨 스위치, 지구본 색 셋, 네 배속, 아직 다다르지 않은 해, 네 크기의 PNG 와 미리보기가 같은 구도인지, 닫은 뒤 본 화면이 그대로인지를 본다
 --shots 는 captures/ 의 wall-*.jpg 를 다시 찍는다"""
 import base64, functools, http.server, io, json, os, sys, threading
 from PIL import Image, ImageChops, ImageStat
@@ -56,10 +56,13 @@ with sync_playwright() as p:
             f = dl.value; im = Image.open(f.path()); e = diff(im.convert('RGB').resize(pre.size, Image.LANCZOS), pre); ok(f'{m} PNG {z[0]}×{z[1]}: 크기 그대로, 미리보기와 같은 구도', im.format == 'PNG' and list(im.size) == z and f.suggested_filename.endswith(f'-{m}-{z[0]}x{z[1]}.png') and e < 4, f'{f.suggested_filename}, 차이 {e:.2f}/255'); pg.wait_for_function('!OE.studio.state().busy')
             if SHOT and not j: im.convert('RGB').save(os.path.join(CAP, f'wall-png-{m}.jpg'), quality=90)
     pick(pg, 'ratio', 1); still(pg); full = image(pg, S[0][0])
-    for k in ('arrows', 'labels', 'pins', 'time', 'mark'):
-        pg.click(f'#wO [data-l={k}]'); still(pg); off = image(pg, S[0][0]); box = ImageChops.difference(full, off).point(lambda v: 255 if v > 12 else 0).getbbox(); only = k != 'mark' or box and box[0] > 540 and box[1] > 1740; only = only and (k != 'time' or box and box[1] > 1300)
+    for k in ('arrows', 'labels', 'pins', 'time', 'mark', 'years', 'sig'):
+        pg.click(f'#wO [data-l={k}]'); still(pg); off = image(pg, S[0][0]); box = ImageChops.difference(full, off).point(lambda v: 255 if v > 12 else 0).getbbox(); only = k not in ('mark', 'sig') or box and box[0] > 540 and box[1] > 1740; only = only and (k not in ('time', 'years') or box and box[1] > 1300)
         pg.click(f'#wO [data-l={k}]'); still(pg); ok(f'표시 스위치 {k}: 끄면 그것만 사라지고 켜면 돌아온다', bool(box) and only and diff(full, image(pg, S[0][0])) < 1.2, box)
-    pg.click('#wO [data-l=clock]'); ok('시계 자리는 미리보기에만 있다', not pg.is_visible('#wK') and diff(full, image(pg, S[0][0])) < .6); K = []
+    # 글씨 전체를 끄면: 캔버스에 적는 글이 0·1 비와 잘려 나가는 서명 글뿐이고, 서명 자리에는 우산 한 칸만 남는다
+    SPY = "s=>{const P=CanvasRenderingContext2D.prototype,f=P.fillText,L=new Set();P.fillText=function(t){L.add(t);return f.apply(this,arguments)};OE.studio.draw(s);P.fillText=f;return [...L]}"; some = pg.evaluate(SPY, S[0][0]); pg.click('#wO [data-l=words]'); still(pg); none = pg.evaluate(SPY, S[0][0]); a = image(pg, S[0][0]); pg.evaluate('OE.studio.seek(.5)'); still(pg); mid = pg.evaluate(SPY, S[0][0]); pg.evaluate('OE.studio.seek(1)'); still(pg); pg.click('#wO [data-l=mark]'); still(pg); box = ImageChops.difference(a, image(pg, S[0][0])).point(lambda v: 255 if v > 12 else 0).getbbox(); dis = pg.is_disabled('#wO [data-l=sig]'); pg.click('#wO [data-l=mark]')
+    ok('글씨 전체를 끄면 재생 중에도 글이 0건이고 우산만 남는다', len(some) > 5 and set(none + mid) <= {'0', '1', 'usannote.com'} and box[2] - box[0] < 2.7 * 12.5 * 2.5 and box[2] <= 965, [none, mid, box]); ok('우산 마크를 끄면 그 글씨 스위치도 쉰다', dis); pg.click('#wO [data-l=words]'); still(pg); ok('글씨 전체를 다시 켜면 모두 돌아온다', diff(full, image(pg, S[0][0])) < 1.2 and pg.evaluate("['words','labels','years','sig'].every(k=>document.querySelector('#wO [data-l='+k+']').getAttribute('aria-checked')==='true')"))
+    with_ = image(pg, S[0][0]); seen = pg.is_visible('#wK'); pg.click('#wO [data-l=clock]'); still(pg); e = diff(with_, image(pg, S[0][0])); ok('시계 자리는 미리보기에만 있다', seen and not pg.is_visible('#wK') and e < .6, round(e, 2)); K = []
     for i in (2, 3, 1): pick(pg, 'skin', i); still(pg); K.append(image(pg, S[0][0]))
     ok('지구본 색 셋이 서로 다르고 우주 다크로 돌아온다', diff(K[0], K[1]) > 2 and diff(K[1], K[2]) > 2 and diff(K[2], full) < 1.2, [round(diff(K[0], K[1]), 1), round(diff(K[1], K[2]), 1)])
 
