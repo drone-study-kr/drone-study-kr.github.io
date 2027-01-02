@@ -7,51 +7,51 @@
  "near": {
   "colosseum": {
    "draws": 2,
-   "tris": 28351
+   "tris": 219222
   },
   "giza": {
    "draws": 1,
-   "tris": 5905
+   "tris": 217142
   },
   "geunjeong": {
    "draws": 2,
-   "tris": 12168
+   "tris": 178874
   },
   "moby-dick": {
    "draws": 2,
-   "tris": 25386
+   "tris": 178224
   },
   "angkor": {
    "draws": 2,
-   "tris": 19134
+   "tris": 252842
   },
   "machu": {
    "draws": 2,
-   "tris": 4912
+   "tris": 108152
   },
   "taihe": {
    "draws": 1,
-   "tris": 10918
+   "tris": 246686
   },
   "notredame": {
    "draws": 2,
-   "tris": 18095
+   "tris": 187008
   },
   "nautilus": {
    "draws": 2,
-   "tris": 22740
+   "tris": 177594
   },
   "petra": {
    "draws": 1,
-   "tris": 10398
+   "tris": 187000
   },
   "parthenon": {
    "draws": 2,
-   "tris": 12356
+   "tris": 179880
   },
   "greatwall": {
    "draws": 2,
-   "tris": 7862
+   "tris": 90234
   }
  }
 }

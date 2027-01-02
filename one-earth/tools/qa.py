@@ -63,7 +63,7 @@ with sync_playwright() as p:
     ok('지구를 한 바퀴 돌려도 모형 전체가 드로우콜 2회 이하', max(d[0] for d in D) <= 2, f'모형 {max(d[0] for d in D)}회, 화면 전체 {max(d[1] for d in D)}회, 삼각형 {round(s["tris"]):,}'); N = []
     for m in [x['id'] for x in s['items']]:
         pg.evaluate('m=>OE.open(m)', m); rest(pg); pg.wait_for_function('m=>OE.M.near&&OE.M.near.id===m', arg=m, timeout=90000); pg.wait_for_timeout(500)
-        N.append(pg.evaluate("""m=>{const x=OE.items.find(q=>q.m===m),e=OE.M[m],o=e.obj.matrix.elements,B=e.bottom,p=[o[12]+o[4]*B,o[13]+o[5]*B,o[14]+o[6]*B],r=Math.PI/180,lat=Math.asin(p[1]/Math.hypot(...p))/r,lon=Math.atan2(-p[2],p[0])/r;return [m,OE.M.near.draws,Math.hypot(lat-x.lat,(lon-x.lon)*Math.cos(lat*r)),Math.hypot(...p),OE.M.near.tris]}""", m))
+        N.append(pg.evaluate("""m=>{const x=OE.items.find(q=>q.m===m),e=OE.M[m],o=e.obj.matrix.elements,B=e.bottom,p=[o[12]+o[4]*B,o[13]+o[5]*B,o[14]+o[6]*B],r=Math.PI/180,lat=Math.asin(p[1]/Math.hypot(...p))/r,lon=Math.atan2(-p[2],p[0])/r;return [m,OE.M.near.draws,Math.hypot(lat-x.lat,(lon-x.lon)*Math.cos(lat*r)),Math.hypot(...p),OE.M.near.ntris]}""", m))
     ok('고른 모형도 1~2회', all(1 <= q[1] <= 2 for q in N), ' '.join(f'{q[0]}:{q[1]}' for q in N)); ok('모형의 밑면 한가운데가 항목의 위도 · 경도에 있다(오차 0.01도 안, 땅 높이)', all(q[2] < .01 and abs(q[3] - 1) < 1e-4 for q in N), max(round(q[2], 5) for q in N)); ok('오류 0', not pg.errs, pg.errs[:3])
     if SHOT: json.dump({'batch': {'draws': 2, 'tris': round(s['tris']), 'models': 12}, 'near': {q[0]: {'draws': q[1], 'tris': round(q[4])} for q in N}}, open(os.path.join(CAP, 'stats.json'), 'w'), indent=1)
     pg.context.close()
