@@ -1,12 +1,12 @@
 # 삼국지 영웅 3D 팩 · 호로관 60초
 
 사진, 외부 모형, 외부 질감을 쓰지 않고 코드로 만든 삼국지 인물 9명, 군마 4필, 그리고 이들로 만든 60초 실시간 장면입니다.
-이 폴더 밖의 파일은 고치지 않았고, 사이트 어디에도 연결하지 않았습니다(`noindex`).
+군마·조명·먼지·불꽃·렌즈 카메라는 `../usan-world/cavalry/`의 공용 모듈을 씁니다. 사이트 어디에도 연결하지 않았습니다(`noindex`).
 
 | 파일 | 내용 |
 |---|---|
 | `gallery.html` | 360도 쇼케이스. `?id=guanyu&view=full\|face\|hand`, `?id=all`, `?lang=ko\|en\|ja\|zh-TW\|zh-CN`, `?clean=1` |
-| `hulao.html` | 호로관 삼영전여포 60초. `?t=33&v=cinematic\|lvbu\|guanyu\|zhangfei\|liubei\|soldier\|tactical\|free`, `?clean=1` |
+| `hulao.html` | 호로관 삼영전여포 60초. `?t=33&v=cinematic\|lens24\|lens35\|lens50\|lens85\|lvbu\|guanyu\|zhangfei\|liubei\|soldier\|tactical\|free`, `?clean=1` |
 | `data/heroes.json` | 인물 정의: 5개국어 이름, 어록과 출처, 비율, 얼굴 수치, 뼈대, LOD |
 | `data/hulao.json` | 장면 10개의 5개국어 글. `type: history/novel`, `source` 방식은 기존 삼국지연의 자료와 같음 |
 | `models/*.glb` | 서 있는 9명, 기마용 4명(`_ride`), 말 4필, 병사, 관문 (meshopt 압축, LOD 3단) |

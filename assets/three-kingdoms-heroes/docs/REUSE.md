@@ -9,10 +9,9 @@
 | `tools/body.py` | 뼈대, 소매, 갑옷판, 치마, 망토, 장화 | 색과 질감(`Mat`), 판의 각도 |
 | `tools/horse.py` | 말과 마구 | `HORSES`에 한 줄 |
 | `src/hero.js` | 숨, 시선, 깜빡임, 두 관절 IK | `moves.js`에 동작 하나 |
-| `src/horse.js` | 보행, 속보, 구보, 질주, 앞발 들기 | 없음 |
-| `src/springs.js` | 수염, 망토, 갈기의 바람과 관성 | 없음 |
+| `../usan-world/cavalry/` | 군마, 조명, 먼지, 불꽃, 렌즈 카메라, 화질 단계 | 길과 장면표. 그 폴더의 `README.md` |
 | `src/battle.js` | 시각표로 정하는 길과 공방 | `PATH`, `CLASH` |
-| `src/cameras.js` | 시점 전환 | `CUTS` |
+| `src/cameras.js` | 시점 전환 | `CUTS`, `TRACK`, `CLOSE` |
 
 ## 새 인물 한 명
 
@@ -28,7 +27,7 @@
     // 매 프레임
     hero.setLod(1); hero.update(dt);         // hero.signature() 로 시그니처 동작
 
-`dist/`에는 three.js r188이 함께 들어 있습니다. 이미 three.js를 부르는 편에서는 `src/`를 그 편의 묶음에 넣어 한 벌만 쓰게 합니다.
+`dist/`는 three.js를 품지 않고 `assets/usan-world/vendor/three-r188/`을 부릅니다.
 
 ## 언어 더하기
 

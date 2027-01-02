@@ -1,5 +1,5 @@
 {
- "version": "1.0.0",
+ "version": "1.1.0",
  "id": "hulao-pass",
  "narrativeType": "novel",
  "duration": 60,
@@ -46,6 +46,22 @@
   "ja": "小説の場面です。歴史書『三国志』に、三人が虎牢関で呂布と戦った記録はありません。",
   "zh-TW": "這是小說中的場面。史書《三國志》沒有三人在虎牢關與呂布交戰的記載。",
   "zh-CN": "这是小说中的场面。史书《三国志》没有三人在虎牢关与吕布交战的记载。"
+ },
+ "badge": {
+  "kind": {
+   "ko": "문학적 장면 · 《삼국지연의》",
+   "en": "Literary scene · Romance of the Three Kingdoms",
+   "ja": "文学の場面 ·『三国志演義』",
+   "zh-TW": "文學場景 ·《三國演義》",
+   "zh-CN": "文学场景 ·《三国演义》"
+  },
+  "notHistory": {
+   "ko": "정사의 기록이 아닙니다",
+   "en": "Not recorded in the official history",
+   "ja": "正史の記録ではありません",
+   "zh-TW": "並非正史記載",
+   "zh-CN": "并非正史记载"
+  }
  },
  "timeNote": {
   "ko": "원전의 순서를 지키되 60초로 줄였습니다.",
@@ -283,6 +299,34 @@
    "ja": "映像",
    "zh-TW": "影片",
    "zh-CN": "影片"
+  },
+  "lens24": {
+   "ko": "24mm 전장",
+   "en": "24mm Battlefield",
+   "ja": "24mm 戦場",
+   "zh-TW": "24mm 戰場",
+   "zh-CN": "24mm 战场"
+  },
+  "lens35": {
+   "ko": "35mm 추적",
+   "en": "35mm Tracking",
+   "ja": "35mm 追走",
+   "zh-TW": "35mm 跟拍",
+   "zh-CN": "35mm 跟拍"
+  },
+  "lens50": {
+   "ko": "50mm 격돌",
+   "en": "50mm Clash",
+   "ja": "50mm 激突",
+   "zh-TW": "50mm 交鋒",
+   "zh-CN": "50mm 交锋"
+  },
+  "lens85": {
+   "ko": "85mm 클로즈업",
+   "en": "85mm Close-up",
+   "ja": "85mm 接写",
+   "zh-TW": "85mm 特寫",
+   "zh-CN": "85mm 特写"
   },
   "lvbu": {
    "ko": "여포 시점",

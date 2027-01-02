@@ -1,1 +1,1 @@
-import{j as a,k as b,l as c,n as d,o as e,p as f,s as g,t as h,u as i,v as j}from"./core-SBZSGM2F.js";export{e as GAITS,d as Hero,i as HeroPack,g as Horse,h as IDS,b as OrbitControls,a as T,c as setKeyLight,f as strideHz,j as studio};
+import{a,b,c,f as d,g as f,h as g,i as h,j as i,k as j,l as k}from"./core-OCFVJGVX.js";import"./core-ZX5EABO6.js";import{b as e}from"./core-TOL7ZSTI.js";export{b as GAITS,f as Hero,j as HeroPack,d as Horse,h as IDS,i as LOOK,a as OrbitControls,g as T,e as setKeyLight,c as strideHz,k as studio};

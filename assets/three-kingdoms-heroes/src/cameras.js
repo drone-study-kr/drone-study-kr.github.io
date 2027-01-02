@@ -1,11 +1,16 @@
-// 시점 8종. 영상 시점은 아홉 구간의 컷으로 이루어지고, 나머지는 같은 시각의 같은 사건을 다른 자리에서 본다.
+// 시점 12종. 영상 시점은 스물한 개의 컷, 렌즈 4종(24·35·50·85mm)은 ../../usan-world/cavalry/camera.js 의 프리셋, 나머지는 같은 사건을 다른 자리에서 본다.
 import { T } from './index.js';
-import { gh, ss, cl, mix, lookOf } from './battle.js';
+import { makeRig } from '../../usan-world/cavalry/camera.js';
+import { gh, ss, cl, mix, lookOf, END } from './battle.js';
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
-export const VIEWS = ['cinematic', 'lvbu', 'guanyu', 'zhangfei', 'liubei', 'soldier', 'tactical', 'free'];
+export const VIEWS = ['cinematic', 'lens24', 'lens35', 'lens50', 'lens85', 'lvbu', 'guanyu', 'zhangfei', 'liubei', 'soldier', 'tactical', 'free'];
 export const SCENES = [0, 4, 8, 13, 18, 26, 33, 42, 48, 55, 60];
-export function makeCameras(B, R) {     // R[id] = {h: Hero, pos, F, L, head()}
-  const at = (id, t) => { const s = B.at(id, t), F = V(Math.sin(s.h), 0, Math.cos(s.h)), L = V(Math.cos(s.h), 0, -Math.sin(s.h)); return { s, p: V(s.x, s.y, s.z), F, L }; }, off = (o, f, l, y) => o.p.clone().addScaledVector(o.F, f).addScaledVector(o.L, l).setY(o.p.y + y), ctr = t => { const c = B.center(t); return V(c[0], gh(c[0], c[1]), c[1]); }, orb = (c, a, r, y) => V(c.x + Math.sin(a) * r, c.y + y, c.z + Math.cos(a) * r), head = id => R[id].head(), sh = (t, k) => V(Math.sin(t * 11.3) * .5 + Math.sin(t * 23.1) * .3, Math.sin(t * 13.7 + 1) * .5 + Math.sin(t * 27.3) * .3, 0).multiplyScalar(k);
+// 렌즈 프리셋의 장면표: 그 시각에 누구를 어디서 따라갈지만 적는다
+const TRACK = [{ t: 0, id: 'lvbu', mode: 'run', side: 1, ahead: 2.6 }, { t: 7.4, id: 'lvbu', mode: 'pan' }, { t: 13, id: 'zhangfei', mode: 'run', side: -1, ahead: 2.4 }, { t: 17.2, id: 'zhangfei', mode: 'pan' }, { t: 22, id: 'lvbu', mode: 'pan' }, { t: 28.2, id: 'guanyu', mode: 'run', side: 1, ahead: 2.4 }, { t: 32.6, id: 'lvbu', mode: 'pan' }, { t: 37.5, id: 'guanyu', mode: 'pan' }, { t: 41.8, id: 'liubei', mode: 'run', side: 1, ahead: 2.2 }, { t: 46.2, id: 'liubei', mode: 'pan' }, { t: 51, id: 'lvbu', mode: 'pan' }, { t: 56.5, id: 'lvbu', mode: 'run', side: -1, ahead: 1.8 }];
+const CLOSE = [{ t: 0, id: 'lvbu', of: 'horse', mode: 'run', side: 1, ahead: 3.4, h: 1.7 }, { t: 4, id: 'lvbu', of: 'rider', mode: 'run', side: 1, ahead: 3.6 }, { t: 8, id: 'lvbu', of: 'rider', mode: 'pan' }, { t: 12.6, id: 'zhangfei', of: 'rider', mode: 'run', side: -1, ahead: 3.6 }, { t: 15.4, id: 'zhangfei', of: 'horse', mode: 'run', side: -1, ahead: 3.6, h: 1.7 }, { t: 17.4, id: 'lvbu', of: 'rider', mode: 'pan' }, { t: 19.8, id: 'zhangfei', of: 'rider', mode: 'pan' }, { t: 22.4, id: 'lvbu', of: 'horse', mode: 'pan' }, { t: 26, id: 'guanyu', of: 'rider', mode: 'run', side: -1, ahead: 4 }, { t: 29.6, id: 'guanyu', of: 'horse', mode: 'run', side: 1, ahead: 3.6, h: 1.7 }, { t: 32.6, id: 'lvbu', of: 'rider', mode: 'pan' }, { t: 35.2, id: 'guanyu', of: 'rider', mode: 'pan' }, { t: 38.2, id: 'zhangfei', of: 'rider', mode: 'pan' }, { t: 41.8, id: 'liubei', of: 'rider', mode: 'run', side: 1, ahead: 3.6 }, { t: 44.4, id: 'liubei', of: 'horse', mode: 'run', side: 1, ahead: 3.6, h: 1.7 }, { t: 46.6, id: 'liubei', of: 'rider', mode: 'pan' }, { t: 49, id: 'lvbu', of: 'rider', mode: 'pan' }, { t: 51.6, id: 'guanyu', of: 'rider', mode: 'pan' }, { t: 54.2, id: 'liubei', of: 'rider', mode: 'pan' }, { t: 56.4, id: 'lvbu', of: 'rider', mode: 'run', side: -1, ahead: 3.6 }];
+export function makeCameras(B, R, sun) {     // R[id] = {h: Hero, pos, F, L, head()}
+  const at = (id, t) => { const s = B.at(id, t), F = V(Math.sin(s.h), 0, Math.cos(s.h)), L = V(Math.cos(s.h), 0, -Math.sin(s.h)); return { s, p: V(s.x, s.y, s.z), F, L }; }, off = (o, f, l, y) => o.p.clone().addScaledVector(o.F, f).addScaledVector(o.L, l).setY(o.p.y + y), ctr = t => { const c = B.center(t); return V(c[0], gh(c[0], c[1]), c[1]); }, orb = (c, a, r, y) => V(c.x + Math.sin(a) * r, c.y + y, c.z + Math.cos(a) * r), head = id => R[id].head(), sh = (t, k) => V(Math.sin(t * 2.1) * .6 + Math.sin(t * 3.7) * .25, Math.sin(t * 1.7 + 1) * .5 + Math.sin(t * 3.1) * .2, 0).multiplyScalar(k * .4);
+  const rig = makeRig({ riders: R, events: B.ev.filter(e => e.k !== 'feint'), ground: gh, sun, center: ctr, duration: END, track: TRACK, close: CLOSE });      // 손에 든 느낌은 1cm 안의 느린 흐름만. 빠른 떨림은 쓰지 않는다
   const CUTS = [
     [0, t => { const o = at('lvbu', t); return { p: off(o, mix(2.3, .7, ss(0, 4, t)), 2.25, .36).add(sh(t, .025)), l: off(o, .35, 0, .62), f: 36 }; }],
     [4, t => { const o = at('lvbu', t), k = ss(4.2, 7.2, t), w = R.lvbu.tip(), h = head('lvbu'); return { p: off(o, mix(4.4, 2.15, k), mix(-1.9, -.62, k), mix(1.5, 2.42, k)).add(sh(t, .012)), l: w.lerp(h, ss(4.8, 6.9, t)), f: mix(38, 26, k) }; }],
@@ -29,7 +34,8 @@ export function makeCameras(B, R) {     // R[id] = {h: Hero, pos, F, L, head()}
     [58.2, t => ({ p: V(-9.6, 1.25 + gh(-9.6, 17) + (t - 58.2) * .12, 17.4), l: V(mix(1.0, -.6, ss(58.2, 60, t)), 3.0, -34), f: 42 })]];
   const sm = {}; return {
     cut: t => { let i = 0; while (i < CUTS.length - 1 && t >= CUTS[i + 1][0]) i++; return i; }, CUTS,
-    get(v, t, dt) {
+    get(v, t, dt, aspect) {
+      if (v.startsWith('lens')) return { ...rig.get(v.slice(4), t, aspect), lens: true };
       if (v === 'cinematic') { const c = CUTS[this.cut(t)][1](t), g = gh(c.p.x, c.p.z) + .28; if (c.p.y < g) c.p.y = g; return { ...c, near: .12 }; }
       if (v === 'tactical') { const c = ctr(t), s = sm.t || (sm.t = c.clone()); s.lerp(c, dt ? Math.min(1, dt * 1.5) : 1); return { p: s.clone().add(V(0, 15.5, 12.5)), l: s.clone().add(V(0, 0, 1)), f: 42, near: .5 }; }
       if (v === 'soldier') { const c = ctr(t), s = sm.s || (sm.s = c.clone()); s.lerp(c, dt ? Math.min(1, dt * 2.5) : 1); return { p: V(8.5 + Math.sin(t * .7) * .03, gh(8.5, 20) + 1.63 + Math.sin(t * 1.6) * .012, 20), l: s.clone().add(V(0, 1.7, 0)), f: 52, near: .1 }; }

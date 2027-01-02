@@ -1,20 +1,14 @@
-// 두 화면(쇼케이스, 호로관)이 함께 쓰는 렌더러, 화질 자동 조절, 언어, 조작 단추 숨김
+// 두 화면(쇼케이스, 호로관)이 함께 쓰는 언어, 조작 단추 숨김. 렌더러와 화질 자동 조절은 ../../usan-world/cavalry/tier.js
 import { T, studio } from './index.js';
+import { glRenderer, Pace, isMobile } from '../../usan-world/cavalry/tier.js';
 export const LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'], LNAME = { ko: '한국어', en: 'English', ja: '日本語', 'zh-TW': '繁體中文', 'zh-CN': '简体中文' };
 export const query = new URLSearchParams(location.search), CLEAN = query.get('clean') === '1', CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-export const MOBILE = Math.min(screen.width, screen.height) < 620 || /Android|iPhone|iPad/i.test(navigator.userAgent);
+export const MOBILE = isMobile();
 let lang = (() => { const q = query.get('lang'); if (LANGS.includes(q)) return q; try { const s = localStorage.getItem('usannote_lang'); if (LANGS.includes(s)) return s; } catch (e) { } const n = (navigator.languages || [navigator.language || 'ko'])[0].toLowerCase(); return n.startsWith('ko') ? 'ko' : n.startsWith('ja') ? 'ja' : /^zh-(tw|hk|mo|hant)/.test(n) ? 'zh-TW' : n.startsWith('zh') ? 'zh-CN' : 'en'; })();
 const subs = []; export const getLang = () => lang, onLang = f => { subs.push(f); f(lang); }, setLang = l => { lang = l; document.documentElement.lang = l; subs.forEach(f => f(l)); }, tr = o => o ? (o[lang] || o.ko) : '';
 document.documentElement.lang = lang;
-export function makeRenderer(canvas, { shadow = true } = {}) {
-  const r = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: query.has('shot') }); r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = shadow; r.shadowMap.type = T.PCFShadowMap; return r;
-}
-// 프레임 시간을 보고 화면 배율(1.0~1.5)과 모형 단계를 스스로 낮추고 올린다
-export class Quality {
-  constructor(r) { this.r = r; this.max = Math.min(devicePixelRatio || 1, 1.5); this.dpr = this.max; this.bias = 0; this.ft = []; this.hold = 0; this.all = []; const f = query.get('q'); if (f) { this.fixed = true; this.bias = f === 'low' ? 1 : 0; this.dpr = f === 'low' ? 1 : this.max; } r.setPixelRatio(this.dpr); }
-  tick(ms) { this.all.push(ms); if (this.all.length > 3600) this.all.shift(); if (this.fixed) return false; this.ft.push(ms); if (this.ft.length < 50) return false; const s = [...this.ft].sort((a, b) => a - b), m = s[s.length >> 1]; this.ft.length = 0; if (m > 21 && this.hold < 9) { this.hold++; if (this.dpr > 1.01) { this.dpr = Math.max(1, this.dpr - .25); this.r.setPixelRatio(this.dpr); } else if (this.bias < 2) this.bias++; return true; } return false; }
-  stats() { const s = [...this.all].sort((a, b) => a - b), n = s.length || 1; return { frames: s.length, median: +(s[n >> 1] || 0).toFixed(1), low1: +(s[Math.floor(n * .99)] || 0).toFixed(1), dpr: this.dpr, bias: this.bias, calls: this.r.info.render.calls, triangles: this.r.info.render.triangles, textures: this.r.info.memory.textures, geometries: this.r.info.memory.geometries }; }
-}
+export const makeRenderer = canvas => glRenderer(canvas, { keep: query.has('shot') });
+export class Quality extends Pace { constructor(r, o) { super(r, { fixed: query.get('q') || '', ...o }); } }
 export function idleHide(el, sec = 3) { let h; const show = () => { el.classList.remove('away'); clearTimeout(h); h = setTimeout(() => { if (!el.querySelector(':focus-visible')) el.classList.add('away'); }, sec * 1000); }; ['pointerdown', 'pointermove', 'keydown', 'wheel'].forEach(e => addEventListener(e, show, { passive: true })); show(); return show; }
 export function langBar(el) { LANGS.forEach(l => { const b = document.createElement('button'); b.type = 'button'; b.textContent = { ko: 'KO', en: 'EN', ja: 'JA', 'zh-TW': '繁', 'zh-CN': '简' }[l]; b.setAttribute('aria-label', LNAME[l]); b.lang = l; b.onclick = () => setLang(l); onLang(c => b.setAttribute('aria-pressed', c === l)); el.append(b); }); }
 export function sign() { const w = document.getElementById('wm'); if (!w) return; if (CLEAN) return; try { if (window.UsanLogoLive) UsanLogoLive.mount(w.querySelector('span')); } catch (e) { } }

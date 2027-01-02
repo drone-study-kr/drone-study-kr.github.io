@@ -13,3 +13,8 @@
 @media(prefers-reduced-motion:reduce){#cap{transition:none}}
 .film #ui::before{content:"";position:absolute;left:0;right:0;top:0;height:calc(190px + var(--st));background:linear-gradient(rgba(12,11,14,.74),rgba(12,11,14,.46) 55%,transparent);transition:opacity .35s}.film #ui.away::before{opacity:0}.film #lang button{color:#d6d2c8}.film #lang button[aria-pressed=true]{color:var(--gold)}#hd p{color:#efe8d8}
 @media(max-height:480px){.film #ui::before{height:80px}}
+/* 문학의 장면임을 알리는 배지: 조작 막대가 숨어도 늘 남는다. 편집용 원본(?clean=1)에서는 빼고 &badge=1 이면 넣는다 */
+#bd{position:fixed;z-index:6;left:max(12px,var(--sl));top:max(12px,var(--st));margin:0;padding:5px 10px 6px;max-width:calc(100vw - 24px);border:1px solid rgba(240,220,174,.55);border-radius:8px;background:rgba(20,14,10,.62);color:#f0dcae;font-size:13px;line-height:1.35;pointer-events:none}#bd b,#bd span{display:block}#bd b{font-weight:700}#bd span{font-size:12px;color:#e5dcc8}
+.film #hd{top:calc(68px + var(--st));left:max(12px,var(--sl))}.film #ui::before{height:calc(246px + var(--st))}.clean:not(.badge) #bd{display:none}
+@media(max-width:560px){#bd{top:calc(54px + var(--st))}.film #hd{top:calc(112px + var(--st))}.film #ui::before{height:calc(290px + var(--st))}}
+@media(max-height:480px){#bd{padding:3px 8px 4px;font-size:12px}#bd span{font-size:11px}.film #hd{top:calc(52px + var(--st))}.film #ui::before{height:120px}}

@@ -2,15 +2,19 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
-import { loadDetail, setKeyLight } from './materials.js';
+import { loadDetail } from '../../usan-world/cavalry/detail.js';
+import { Horse, GAITS, strideHz } from '../../usan-world/cavalry/horse.js';
+import { surface } from '../../usan-world/cavalry/shade-gl.js';
+import { skin, eye, setKeyLight } from './materials.js';
 import { Hero } from './hero.js';
-import { Horse, GAITS, strideHz } from './horse.js';
 export const IDS = ['guanyu', 'zhangfei', 'zhaoyun', 'zhugeliang', 'caocao', 'lvbu', 'sunquan', 'zhouyu'];
+// look: 겉면·살갗·눈동자의 재질을 내주는 함수들. 주지 않으면 쇼케이스용 WebGL2 재질
+export const LOOK = { surface, skin, eye };
 export class HeroPack {
-  constructor({ base = './', detailSize = 512, version = '' } = {}) { Object.assign(this, { base, detailSize, v: version ? '?v=' + version : '' }); this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.cache = new Map(); }
+  constructor({ base = './', detailSize = 512, version = '', look = LOOK } = {}) { Object.assign(this, { base, detailSize, look, v: version ? '?v=' + version : '' }); this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder); this.cache = new Map(); }
   detail() { return this._d || (this._d = loadDetail(this.resolve('textures/detail.webp'), this.detailSize)); }
   resolve(p) { return (this.files && this.files[p]) || this.base + p + this.v; }
-  load(id) { if (!this.cache.has(id)) this.cache.set(id, Promise.all([this.loader.loadAsync(this.resolve(`models/${id}.glb`)), this.detail()]).then(async ([g, d]) => { const h = g.scene.children[0].userData.horse ? new Horse(g, d) : new Hero(g, d); await h.ready; return h; })); return this.cache.get(id); }
+  load(id) { if (!this.cache.has(id)) this.cache.set(id, Promise.all([this.loader.loadAsync(this.resolve(`models/${id}.glb`)), this.detail()]).then(async ([g, d]) => { const h = g.scene.children[0].userData.horse ? new Horse(g, { material: this.look.surface(d) }) : new Hero(g, d, this.look); await h.ready; return h; })); return this.cache.get(id); }
 }
 // 사진관 조명: 그림 파일 없이 빛나는 판으로 환경광을 만든다
 export function studio(renderer) {

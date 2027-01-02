@@ -1,5 +1,7 @@
 # 호로관 황금시간대 조명과 발굽 접지
 
+> 1단계(2027-01-02) 뒤의 값과 파일 자리는 `HULAO-PHASE1.md` 에 있다. `sunset.js`, `hooves.js`, `horse.js` 는 `assets/usan-world/cavalry/` 로 옮겼다.
+
 기준은 `feat/three-kingdoms-heroes`의 `9c51752`다. `feat/normandy-aaa`의 `1ceb8ae`에서 확인한 기법을 호로관의 Three.js WebGL2 장면에 맞췄다. 기존 모형, 대사, 카메라, 시간축, 갤러리의 조명은 유지한다.
 
 ## 장면 구성

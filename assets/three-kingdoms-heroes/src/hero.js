@@ -1,18 +1,17 @@
 // 영웅 한 명: 불러오기, 자세, 두 관절 IK(손은 무기에 고정), 스프링 물리, LOD
 import * as T from 'three';
-import { uber, skin, eye } from './materials.js';
 import { MOVES } from './moves.js';
-import { initSprings, stepSprings } from './springs.js';
+import { initSprings, stepSprings } from '../../usan-world/cavalry/springs.js';
 const V = () => new T.Vector3(), Qn = () => new T.Quaternion(), D = Math.PI / 180, e0 = new T.Euler();
 const a = V(), b = V(), c = V(), d = V(), n1 = V(), q1 = Qn(), q2 = Qn(), m1 = new T.Matrix4(), m2 = new T.Matrix4(), X = V(), Y = V(), Z = V();
 const cl = (x, a, b) => Math.min(b, Math.max(a, x));
 const quat = (q, r) => q.setFromEuler(e0.set((r?.[0] || 0) * D, (r?.[1] || 0) * D, (r?.[2] || 0) * D, 'YXZ'));
 const basis = (m, y, n) => { Y.copy(y).normalize(); Z.copy(n).addScaledVector(Y, -n.dot(Y)).normalize(); X.crossVectors(Y, Z); return m.makeBasis(X, Y, Z); };
 export class Hero {
-  constructor(gltf, detail) {
+  constructor(gltf, detail, look) {
     const g = this.group = gltf.scene, root = this.root = g.getObjectByProperty('type', 'Object3D').name.startsWith('hero_') ? g.getObjectByProperty('type', 'Object3D') : g.children[0]; this.info = root.userData; this.id = this.info.id;
     const B = this.bones = {}; g.traverse(o => { if (o.isBone) B[o.name] = o; }); this.lods = [0, 1, 2].map(i => ['body', 'head', 'eyes'].map(k => g.getObjectByName(`${k}_lod${i}`))); this.contact = g.getObjectByName('contact');
-    const hm = this.lods[0][1].material, tx = gltf.parser; this.mat = uber(detail); const sk = skin(hm.map, null), ey = this.eyeMat = eye(this.info.iris);
+    const hm = this.lods[0][1].material, tx = gltf.parser; this.mat = look.surface(detail); const sk = look.skin(hm.map, null), ey = this.eyeMat = look.eye(this.info.iris);
     this.ready = tx.getDependency('texture', 1).then(t => { t.colorSpace = T.NoColorSpace; t.flipY = false; sk.bumpMap = t; sk.needsUpdate = true; }); for (const t of [hm.map]) { t.wrapS = T.RepeatWrapping; t.anisotropy = 4; }
     for (const [bd, hd, es] of this.lods) { bd.material = this.mat; hd.material = sk; es.material = ey; for (const o of [bd, hd, es]) { o.frustumCulled = false; o.castShadow = o !== es; o.receiveShadow = o !== es; } }
     this.contact.material = new T.MeshBasicMaterial({ map: this.contact.material.map, color: 0x000000, transparent: true, depthWrite: false, toneMapped: false }); this.contact.renderOrder = 1;

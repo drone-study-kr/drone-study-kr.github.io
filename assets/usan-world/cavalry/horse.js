@@ -1,6 +1,7 @@
 // 군마: 걸음걸이 네 가지(보행, 속보, 구보, 질주)를 위상으로 섞고, 발굽은 땅에 붙인다.
+// 작품 이름이나 장면 번호를 모른다. 모형(GLB)의 뼈 이름 규약은 README.md 2절, 2단계에 채울 자리는 slots.js.
 import * as T from 'three';
-import { uber } from './materials.js';
+import { fill } from './slots.js';
 import { stepSprings, initSprings } from './springs.js';
 const V = () => new T.Vector3(), Qn = () => new T.Quaternion(), TAU = Math.PI * 2, a = V(), b = V(), c = V(), d = V(), n1 = V(), q1 = Qn(), m1 = new T.Matrix4(), m2 = new T.Matrix4(), X = V(), Y = V(), Z = V(), e0 = new T.Euler();
 const basis = (m, y, n) => { Y.copy(y).normalize(); Z.copy(n).addScaledVector(Y, -n.dot(Y)).normalize(); X.crossVectors(Y, Z); return m.makeBasis(X, Y, Z); };
@@ -25,9 +26,9 @@ export function legPhase({ A, B, ks }, ph, n) {
   return q - Math.floor(q);
 }
 export class Horse {
-  constructor(gltf, detail) {
+  constructor(gltf, { material, slots = null } = {}) {
     const g = this.group = gltf.scene, root = this.root = g.children[0]; this.info = root.userData; this.id = this.info.id; const B = this.bones = {}; g.traverse(o => { if (o.isBone) B[o.name] = o; });
-    this.lods = [0, 1, 2].map(i => [g.getObjectByName(`body_lod${i}`)]); this.mat = uber(detail); for (const [o] of this.lods) { o.material = this.mat; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; }
+    this.lods = [0, 1, 2].map(i => [g.getObjectByName(`body_lod${i}`)]); this.mat = material; this.slots = fill(slots); for (const [o] of this.lods) { o.material = this.mat; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; }
     const ct = this.contact = g.getObjectByName('contact'); ct.material = new T.MeshBasicMaterial({ map: ct.material.map, color: 0, transparent: true, depthWrite: false, toneMapped: false }); ct.scale.set(1.25, 1, 1.25);
     this.p0 = {}; this.R = {}; this.W = {}; const walk = (o, p) => { const w = p.clone().add(o.position); this.p0[o.name] = w; this.R[o.name] = Qn(); this.W[o.name] = w.clone(); o.userData.l0 = o.position.clone(); for (const k of o.children) if (k.isBone) walk(k, w); }; walk(B.root, V());
     this.springs = initSprings(this.info.springs, this.p0); this.seat = new T.Object3D(); root.add(this.seat); this.wind = new T.Vector3(.2, 0, -.2); this.windPower = 1; this.lod = -1; this.setLod(0);
@@ -69,6 +70,7 @@ export class Horse {
     const fast = Math.min(1, Math.max(0, (v - 4) / 5)), bob = Math.sin(ph * TAU * (v < 5 ? 2 : 1) + 1) * mix('bob'), pit = Math.sin(ph * TAU + .6) * mix('pitch') * Math.PI / 180, br = Math.sin(t * 1.7) * .004, lean = Math.max(-.20, Math.min(.20, -(s.turn || 0) * v * .028));
     R.root.identity(); W.root.set(0, 0, 0); this.fk('hbody', 'root', pit - rear * .62, 0, lean, a.set(0, bob + br - .03 * fast + rear * .20, -rear * .30)); this.fk('hrump', 'hbody', -pit * .9 + rear * .30 + Math.sin(ph * TAU + 2.2) * .07 * fast, (s.turn || 0) * -.05, 0);
     const nod = Math.sin(ph * TAU * (v < 2.5 ? 2 : 1) + 2.4) * (v < 2.5 ? .045 * Math.min(1, v) : .07), look = Math.sin(t * .7) * .05 * (1 - fast); this.fk('hneck', 'hbody', fast * .34 + nod - pit * .7 + rear * .12 + Math.sin(t * 1.1) * .012, (s.turn || 0) * .16 + look, 0); this.fk('hneck2', 'hneck', fast * .10 + nod * .6 - rear * .10, (s.turn || 0) * .14 + look, 0); this.fk('hhead', 'hneck2', -fast * .30 - nod * .8 + rear * .35 + Math.sin(t * .9 + 1) * .03, look * .8, 0);
+    if (this.slots.anatomy) this.slots.anatomy(this, s);
     const legs = [['H', 'L', 0], ['F', 'L', 1], ['H', 'R', 2], ['F', 'R', 3]];
     for (const [f, sd, n] of legs) {
       const fet = f + sd + (f === 'F' ? 2 : 3), rest = p[fet]; const q = legPhase(gait, ph, n); const st = Math.min(len * duty, f === 'F' ? 1.15 : 1.10); let zf, yf, roll;
@@ -76,13 +78,14 @@ export class Horse {
       const gy = s.gh ? s.gh(rest.x, rest.z + zf) : 0, tg = this['_t' + fet] || (this['_t' + fet] = V()); tg.set(rest.x * (1 - .18 * fast), rest.y + yf + gy, rest.z + zf);
       if (rear > 0 && f === 'F') { const wv = Math.sin(t * 7 + (sd === 'L' ? 0 : 1.9)); a.set(rest.x, .98 + wv * .16, .78 + wv * .12); tg.lerp(a, Math.min(1, rear * 1.4)); roll += rear * (1.1 + wv * .4); } if (rear > 0 && f === 'H') tg.z += rear * .22;
       if (s.plant) roll = s.plant(n, tg, roll, rear);
+      if (this.slots.hoof) roll = this.slots.hoof(this, n, tg, roll, s);
       if (f === 'F') { this.two('hbody', `F${sd}0`, `F${sd}1`, fet, tg, !!s.plant); }
       else { const hk = p[`H${sd}2`], an = -.10 * zf + roll * .55 - .15 * yf; c.copy(hk).sub(rest); const cs = Math.cos(an), sn = Math.sin(an), y = c.y * cs - c.z * sn, z = c.y * sn + c.z * cs; d.set(c.x, y, z); const H = this['_h' + sd] || (this['_h' + sd] = V()); H.copy(tg).add(d); const hx = H.x, hz = H.z; this.two('hrump', 'H' + sd + 0, 'H' + sd + 1, 'H' + sd + 2, H, !!s.plant); tg.x += H.x - hx; tg.z += H.z - hz; const cn = 'H' + sd + 2; a.copy(tg).sub(W[cn]).normalize(); b.copy(rest).sub(hk).normalize(); R[cn].setFromUnitVectors(b, a); W[fet].copy(rest).sub(hk).applyQuaternion(R[cn]).add(W[cn]); this.bones[cn].quaternion.copy(q1.copy(R[`H${sd}1`]).invert()).multiply(R[cn]); }
       q1.setFromEuler(e0.set(roll, 0, 0)); R[fet].copy(q1); const pr = f + sd + (f === 'F' ? 1 : 2); this.bones[fet].quaternion.copy(c_q.copy(R[pr]).invert()).multiply(q1);
     }
-    this.seat.position.copy(W.hbody); this.seat.quaternion.copy(R.hbody); this.bodyPitch = pit; stepSprings(this, dt, t); return this;
+    this.seat.position.copy(W.hbody); this.seat.quaternion.copy(R.hbody); this.bodyPitch = pit; (this.slots.hair || stepSprings)(this, dt, t); return this;
   }
 }
 const c_q = Qn();
-// 기수를 안장에 앉힌다. 기수의 골반이 안장 좌면에 오고, 발은 등자 높이에 고정된다.
-Horse.prototype.mount = function (r) { const s = r.root.scale.x; this.seat.add(r.group); r.group.position.set(0, 1.545 - r.p0.hips.y * s - this.p0.hbody.y, .0 - this.p0.hbody.z - .03); r.contact.visible = false; r.riding = this; this.rider = r; r.calm = false; };
+// 기수를 안장에 앉힌다. 기수의 골반이 안장 좌면에 오고, 발은 등자 높이에 고정된다. seat 는 안장 좌면의 높이, back 은 좌면 중심의 앞뒤 자리(m)
+Horse.prototype.mount = function (r, { seat = 1.545, back = -.03 } = {}) { const s = r.root.scale.x; this.seat.add(r.group); r.group.position.set(0, seat - r.p0.hips.y * s - this.p0.hbody.y, .0 - this.p0.hbody.z + back); r.contact.visible = false; r.riding = this; this.rider = r; r.calm = false; };
