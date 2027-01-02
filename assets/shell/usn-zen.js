@@ -123,13 +123,14 @@ function sheet(k){
 }
 /* 연표 */
 function sTl(){ var h=el('h2'), s=frame('tl',h); s.h=h; s.ord=el('div','z-seg z-ord'); s.ord.setAttribute('role','radiogroup'); s.sub=el('p','z-sub'); s.l=el('ol','z-list'); s.b.appendChild(s.sub); s.b.appendChild(s.l); s.b.appendChild(s.ord); return s; }
-function fillTl(){
-  var s=ui.s.tl, c=w.ROME?ROME.cur():-1, q=w.ROME&&ROME.seq?ROME.seq():[]; s.l.textContent='';
+/* 처음 열거나 장면이 바뀌면 지금 장면으로 가고, 같은 장면에서 다시 그릴 때는 읽던 곳을 지킨다 */
+function fillTl(fresh){
+  var s=ui.s.tl, was=s.b.scrollTop, c=w.ROME?ROME.cur():-1, q=w.ROME&&ROME.seq?ROME.seq():[]; s.l.textContent='';
   q.forEach(function(i){ var S=ROME.scene(i,undefined,true)||ROME.scene(i), st=$('#steps .step[data-era="'+i+'"]'), y=st&&st.getAttribute('data-y')||S.stepYear||S.tagYear, b=btn('','',function(){ tap('#steps .step[data-era="'+i+'"]'); sheet(''); },0); b.innerHTML='<i></i><span></span>'; $('i',b).textContent=y; $('span',b).textContent=bare(String(S.title).split(' — ')[0],y+' '+S.tagYear); if(i===c) b.setAttribute('aria-current','true'); var l=el('li'); l.appendChild(b); s.l.appendChild(l); });
   /* 장면 순서(스토리순 · 연대순): 원래 단추를 대신 누른다 */
   s.ord.textContent=''; var o=$$('#mvOrder button'); s.ord.hidden=!o.length; o.forEach(function(x){ var b=btn('','',function(){ x.click(); fillTl(); }); b.setAttribute('role','radio'); b.setAttribute('aria-checked',x.getAttribute('aria-checked')); b.textContent=x.textContent; s.ord.appendChild(b); });
   text(s.sub,$('.usn-now .usn-k')?$('.usn-now .usn-k').textContent:'');
-  var cu=$('[aria-current]',s.l); if(cu) s.b.scrollTop=Math.max(0,cu.offsetTop-s.b.offsetTop-96);
+  var cu=$('[aria-current]',s.l); if(cu&&(fresh||s.cur!==c)) s.b.scrollTop=Math.max(0,cu.offsetTop-s.b.offsetTop-96); else s.b.scrollTop=was; s.cur=c;
 }
 /* 학습 */
 var TABS=['desc','stops','voc','lg'];
@@ -152,7 +153,7 @@ function sMore(){
   var op=$('.usn-opts'); if(op) s.main.appendChild(op);
   s.src=el('p','z-src'); s.main.appendChild(s.src); s.b.appendChild(s.main); return s;
 }
-function fill(k){ if(k==='tl') fillTl(); else if(k==='study'){ pick(tab); } else { ui.s.more.lp.hidden=true; ui.s.more.b.scrollTop=0; } }
+function fill(k){ if(k==='tl') fillTl(true); else if(k==='study'){ pick(tab); } else { ui.s.more.lp.hidden=true; ui.s.more.b.scrollTop=0; } }
 /* 자막 옮기기 · 크기(S33): 꾹 눌러 옮기는 것은 언제나 된다. 단추는 여기서 부르거나 자막을 들었을 때 잠깐 나온다 */
 var capT=0; function capEdit(ms){ root.classList.add('zen-cap'); clearTimeout(capT); capT=setTimeout(function f(){ if(has('usn-caplift')){ capT=setTimeout(f,1000); return; } root.classList.remove('zen-cap'); wake(); },ms); }
 d.addEventListener('usn:cap',function(){ if(has('zen-cap')||Z&&!open) capEdit(5000); });
