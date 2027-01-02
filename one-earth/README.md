@@ -3,7 +3,7 @@
 지구본 자체가 박물관이다. 세계 10대 유적과 백경·노틸러스호 모형 12점, 그리고 유적·명화·문학·전투·과학·탐험 524점을 실제 위도와 경도 위에 세우고, 카테고리와 나라 두 길로 찾아본다.
 `museum-lobby/`의 육각 홀을 대신하는 화면이며 그 폴더는 모형을 짓는 작업자(`exhibit-worker.js`)와 미리보기 그림만 빌려 쓴다.
 2027-01-02부터 홈 맨 위 배너로 들어온다. 아직 `noindex`이고 홈 목록, 사이트맵, 검색에는 넣지 않았다.
-항목 수(524점)를 바꾸면 홈 배너의 글(`index.html`의 `usan-hero-show-js` → `ONE.meta`)도 다섯 언어 함께 고친다. 배너 그림은 `assets/hero-one-earth.webp`, `hero-one-earth-m.webp`이다.
+홈 배너의 지구본은 이 쪽의 `세계사` 색을 `scripts/bake_hero_earth.py`로 구운 `assets/hero-one-earth-map.webp`이고, 글과 여는 주소는 `index.html`의 `usan-hero-show-js`에 있다. 배너에는 항목 수를 적지 않는다.
 
 - 열기: 저장소 맨 위에서 `python3 -m http.server` → `/one-earth/`
 - 조작: 끌기(모형 카드를 열면 모형을 가운데 두고 돈다), 두 손가락·휠 확대, 방향키와 `+` `-`, `Esc`·뒤로 가기로 창 닫기
