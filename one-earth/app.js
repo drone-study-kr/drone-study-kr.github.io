@@ -44,7 +44,7 @@
   var CATS = [['heritage', '#E3B24A', ['유적/건축', 'Sites', '遺跡・建築', '遺跡・建築', '遗迹·建筑']], ['art', '#B79BDD', ['그림/미술', 'Art', '絵画・美術', '繪畫・美術', '绘画·美术']], ['literature', '#7FB0E6', ['문학', 'Literature', '文学', '文學', '文学']], ['battle', '#E4796C', ['전투', 'Battles', '戦い', '戰役', '战役']], ['science', '#55BFC4', ['과학', 'Science', '科学', '科學', '科学']], ['exploration', '#79C08B', ['탐험', 'Exploration', '探検', '探險', '探险']]].map(function (c) { return { id: c[0], color: c[1], n: c[2] }; }), ALL = { id: '', color: '#f0e6cf', n: ['전체', 'All', 'すべて', '全部', '全部'] }, CAT = {}; CATS.forEach(function (c) { CAT[c.id] = c; });
   var SPECIAL = { XZ: ['바다', 'At sea', '海', '海域', '海域'], XJ: ['예루살렘', 'Jerusalem', 'エルサレム', '耶路撒冷', '耶路撒冷'] }, ORDER = ['colosseum', 'giza', 'geunjeong', 'moby-dick', 'angkor', 'machu', 'taihe', 'notredame', 'nautilus', 'petra', 'parthenon', 'greatwall'];
 
-  var items = [], by = {}, LAND = {}, text = {}, V = '?v=3';
+  var items = [], by = {}, LAND = {}, text = {}, V = '?v=4';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }
