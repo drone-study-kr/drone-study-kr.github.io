@@ -4459,7 +4459,7 @@ function shut(){g.close?g.close():g.removeAttribute('open')}
 b.onclick=open;d.getElementById('uwx').onclick=shut;
 ['pointerdown','pointerup','mousedown','touchstart','wheel','keydown','keyup','click'].forEach(function(k){[b,g].forEach(function(n){n.addEventListener(k,function(e){e.stopPropagation();if(k==='click'&&e.target===g)shut()},{passive:true})})})})();
 </script>
-<script src="../assets/usannote-hud.js?v=2.5" defer></script>
+<script src="../assets/usannote-hud.js?v=2.6" defer></script>
 <script src="../assets/museum-ui.js?v=1231b" data-page="cosmic" defer></script>
 <script src="../assets/relics/relic-link.js?v=1.0.0" defer></script>
 <script src="../assets/usannote-wordbook.js?v=32" data-work="cosmic-zoom"></script>
