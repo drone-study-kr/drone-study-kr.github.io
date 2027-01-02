@@ -17,8 +17,9 @@ python scripts/register_work.py --slug <slug> --init      # 원본을 만든다
 | 통합 연표 | `assets/home-timeline.json`, `index.html`의 `?v=` | `title`, `short`, `timeline` |
 | 작품 색 | `assets/theme-map.json`의 `works` | `category` |
 | ID와 5개국어 | 쓰기 전에 검사 | 모든 번호와 글 |
+| AI 안내 | `llms.txt`, `llms-full.txt` | `title`, `sources`. 나머지는 작품 쪽에서 읽는다 |
 
-`theme-map.json`이 바뀌면 추천작 목록(`next-works.json`)과 검색 자료(`assets/search/`)도 함께 다시 만든다. 하나라도 잘못되면 아무것도 쓰지 않고, 쓰다가 실패하면 모두 되돌린다.
+`theme-map.json`이 바뀌면 추천작 목록(`next-works.json`)과 검색 자료(`assets/search/`)도 함께 다시 만든다. 네 곳을 맞춘 뒤에는 언제나 `scripts/build_llms.py`로 `llms.txt`와 `llms-full.txt`를 다시 만든다. 영어 소개를 다듬으려면 `scripts/llms/works.json`에 한 줄 더한다. 하나라도 잘못되면 아무것도 쓰지 않고, 쓰다가 실패하면 모두 되돌린다.
 
 ## 작품을 고칠 때
 

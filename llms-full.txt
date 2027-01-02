@@ -1,0 +1,1491 @@
+# 우산노트 (Usan Note) — full catalogue for AI readers
+
+> The long version of [llms.txt](https://usannote.com/llms.txt). It lists every work on usannote.com with its permanent ID, titles in five languages, published languages, status, source credits and scene list, followed by the blog and the companion site. Generated from the site's own files.
+
+How to read an entry:
+
+- **ID**: the file name without `.html`. Permanent, and the same in the site's own data files.
+- **Status**: `public`, or `unlisted` (reachable by URL but marked noindex, not part of the public catalogue).
+- **Screen languages**: languages the page is published in. **Language link**: whether `?lang=ko|en|ja|zh-tw|zh-cn` opens it in that language. Write the code in lowercase; some works do not read `zh-TW` or `zh-CN`.
+- **Voice**: languages with a finished narration recording as a separate audio file. Languages whose recording is not ready are not listed.
+- **Sources and credits**: as the work publishes them (data, papers, software, fonts), or as recorded in its data files.
+- **Scenes**: number, date as shown on screen, English title / Korean title. On a map with a language link, `?scene=N` opens scene N.
+
+## My Timeline · My Earth · One Earth
+
+- **My Timeline (내 연표)** — public. Pick from 509 events taken from 10 of the maps and the Korean history hub, and keep them as your own timeline. Open it from the timeline panel on https://usannote.com/. It is stored only in the visitor's browser.
+  - Event IDs are permanent, such as `rs1b`. Event data: https://usannote.com/assets/my-timeline/events.json; titles and dates: `https://usannote.com/assets/my-timeline/text-<ko|en|ja|zh-TW|zh-CN>.json`.
+  - A shared timeline is a link of the form `https://usannote.com/#mytl=<ID>.<ID>&t=<title>`. Everything after `#` stays in the browser and is not sent to a server.
+- **My Earth** — My Timeline played back on the 3D globe. Public today as "Play on globe" (지구본 재생), which runs inside Earth Time Machine (`earth-time-machine-3d`) at https://usannote.com/museum/earth-time-machine-3d.html. A separate My Earth page is not public yet.
+- **One Earth** — a single-globe view of the site's histories. Not public yet: there is no page to link to or cite.
+
+## Interactive Maps (11)
+
+### Alexander the Great's Campaign
+
+- ID: `alexander-map`
+- URL: https://usannote.com/alexander-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 알렉산드로스 대왕 원정 · en Alexander’s Campaigns · ja アレクサンドロス大王の遠征 · zh-TW 亞歷山大大帝遠征 · zh-CN 亚历山大大帝远征
+- About: 336 BC accession to 323 BC Babylon and the divided empire — 8 scenes.
+- Period: BC 336–323
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/alexander-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (8):
+  1. BC 336 — A New King of Macedon — Accession and Control of Greece / 마케도니아의 새 왕 — 즉위와 그리스 평정
+  2. BC 334 — The Granicus — Crossing into Asia / 그라니코스 전투 — 아시아로 건너가다
+  3. BC 333 — Issus — Facing Darius III / 이소스 전투 — 다리우스 3세와 마주하다
+  4. BC 332 — The Siege of Tyre — A Road Built into the Sea / 티레 공성전 — 바다를 메워 만든 길
+  5. BC 332 — Egypt and the Founding of Alexandria / 이집트와 알렉산드리아 건설
+  6. BC 331 — Gaugamela — The Persian Empire Gives Way / 가우가멜라 결전 — 페르시아 제국이 기울다
+  7. BC 330 — From Persepolis to Central Asia / 페르세폴리스에서 중앙아시아까지
+  8. BC 326 — From the Hydaspes to Babylon — and the Successors / 히다스페스에서 바빌론까지 — 그리고 후계자들
+
+### Bible Map
+
+- ID: `bible-map`
+- URL: https://usannote.com/bible-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 성경의 역사 · en History of the Bible · ja 聖書の歴史 · zh-TW 聖經的歷史 · zh-CN 圣经的历史
+- About: Abraham to the apostle Paul — 8 scenes with voice docent.
+- Period: BC 2000–AD 60
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/bible-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (8):
+  1. BC 2000~ — Abraham, Leaving Ur for the Promised Land / 아브라함, 우르를 떠나 약속의 땅으로
+  2. BC 13th century — The Exodus and 40 Years in the Wilderness — Receiving the Ten Commandments at Sinai / 출애굽과 40년 광야 — 시나이에서 십계명을 받다
+  3. BC 1200~ — From Settlement in Canaan to David's United Kingdom / 가나안 정착에서 다윗의 통일 왕국까지
+  4. BC 930~ — Solomon’s Temple and the Divided Kingdom / 솔로몬 성전, 그리고 둘로 갈라진 왕국
+  5. BC 586~ — Taken to Babylon, and Back to Jerusalem / 바빌론으로 끌려가고, 다시 예루살렘으로
+  6. BC 4~AD 30 — Footsteps of Jesus — From Bethlehem to Jerusalem / 예수님의 발자취 — 베들레헴에서 예루살렘까지
+  7. AD 47~52 — Paul's 1st & 2nd Missionary Journeys — Crossing the Mediterranean / 바울의 1·2차 선교여행 — 지중해를 건너다
+  8. AD 53~60 — 3rd Missionary Journey and Voyage to Rome — The Gospel Reaches Rome / 3차 선교여행과 로마 압송 — 복음이 로마에 닿다
+
+### Crusades Map
+
+- ID: `crusades-map`
+- URL: https://usannote.com/crusades-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 십자군 전쟁 · en The Crusades · ja 十字軍遠征 · zh-TW 十字軍東征 · zh-CN 十字军东征
+- About: 1095 proclamation of Clermont to 1291 fall of Acre — 8 scenes with voice docent.
+- Period: AD 1095–1291
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/crusades-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (8):
+  1. 1095 — Council of Clermont and the Proclamation of the Crusade / 클레르몽 공의회와 십자군 원정의 선포
+  2. 1096 — First Crusade — Entry into Jerusalem and the Birth of Crusader States / 제1차 십자군 — 예루살렘 입성과 십자군 국가의 탄생
+  3. 1187 — Failure of the Second Crusade and the Battle of Hattin — Saladin Retakes Jerusalem / 제2차 십자군의 좌절과 하틴 전투 — 살라딘이 예루살렘을 되찾다
+  4. 1189 — Third Crusade — Saladin and Richard I, and the 3-Year Truce / 제3차 십자군 — 살라딘과 리처드 1세, 그리고 3년 휴전
+  5. 1202 — The Fourth Crusade and the Sack of Constantinople / 제4차 십자군과 콘스탄티노폴리스 약탈
+  6. 1217 — Later Crusades — Fifth to Eighth, Egypt and North Africa / 후기 십자군 — 제5차에서 제8차까지, 이집트와 북아프리카
+  7. 1291 — Fall of Acre — The end of Crusader states in the Holy Land / 아크레 함락 — 성지의 십자군 국가가 사라지다
+  8. 11th–14th Century — Results of the Crusades — Mediterranean trade, cities, and the Renaissance / 십자군 전쟁의 결과 — 지중해 교역, 도시, 그리고 르네상스로
+
+### Age of Exploration Map
+
+- ID: `exploration-map`
+- URL: https://usannote.com/exploration-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 대항해시대 · en Age of Exploration · ja 大航海時代 · zh-TW 大航海時代 · zh-CN 大航海时代
+- About: 1453 fall of Constantinople to 1522 circumnavigation — 8 scenes with voice docent.
+- Period: AD 1453–17C
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/exploration-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits (on the page):
+  - Historical border reference: Cliopatria (Seshat Global History Databank) (CC BY 4.0)
+- Scenes (8):
+  1. 1453 — 1453 Fall of Constantinople — Rise of the Ottomans and Reorganization of Trade Routes / 1453 콘스탄티노폴리스 함락 — 오스만의 등장과 교역로의 재편
+  2. 1415–1488 — Portuguese Atlantic Expansion — Henry the Navigator and Dias / 포르투갈의 대서양 진출 — 엔히크(엔리케)와 디아스
+  3. 1492 — 1492 Columbus’s Western Voyage — First route across the Atlantic / 1492년, 콜럼버스의 첫 대서양 횡단
+  4. 1494 — 1494 Treaty of Tordesillas — Partition of the World between Spain and Portugal / 1494 토르데시야스 조약 — 스페인·포르투갈의 세계 분할
+  5. 1497~1499 — Vasco da Gama’s Indian Route — Around the Southern Tip of Africa to Calicut / 바스쿠 다 가마의 인도 항로 — 아프리카 남단을 돌아 캘리컷으로
+  6. 1519~1522 — 1519~1522 Magellan-Elcano Fleet — The first circumnavigation of the Earth / 1519~1522 마젤란-엘카노 함대 — 처음으로 지구를 한 바퀴
+  7. 1545~17C — Flow of New World Silver — From Potosí to Seville, Manila, and China / 신대륙 은(銀)의 흐름 — 포토시에서 세비야·마닐라·중국까지
+  8. 1492~17C — Columbian Exchange — Potatoes, Corn, Horses, and Smallpox / 콜럼버스 교환 — 감자·옥수수·말, 그리고 천연두
+
+### Korean History Map
+
+- ID: `history-map`
+- URL: https://usannote.com/history-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 한국사 · en Korean History · ja 韓国史 · zh-TW 韓國史 · zh-CN 韩国史
+- About: Korean territory and battles on a 3D globe — Gojoseon to the modern era, 5 chapters and 25 scenes, with voice docent.
+- Period: Trad. BC 2333–AD 1953
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/history-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (25):
+  1. 2333 BC~ (traditional) — Bronze Age · Rise of Gojoseon / 청동기 · 고조선 성장
+  2. 194 BC — Wiman Joseon / 위만조선
+  3. 108 BC~ — Four Commanderies of Han and Various States / 한사군과 여러 나라
+  4. 371 — Golden Age of Baekje / 백제 전성기
+  5. 427–475 — Goguryeo's Golden Age / 고구려 전성기
+  6. 551–562 — Silla's Seizure of the Han River / 신라의 한강 장악
+  7. 612 — Battle of Salsu / 살수대첩
+  8. 645 — Battle of Ansi-seong / 안시성 전투
+  9. 660 — Fall of Baekje / 백제 멸망
+  10. 668 — Fall of Goguryeo / 고구려 멸망
+  11. 676 — Completion of Three Kingdoms Unification / 삼국통일 완성
+  12. 698 — North-South States Period — Unified Silla & Balhae / 남북국시대 — 통일신라 & 발해
+  13. 918–936 — Goryeo's Unification of the Later Three Kingdoms / 고려 후삼국 통일
+  14. 993 — 1st Khitan Invasion & Seo Hui's Negotiation / 거란 1차 침입 & 서희 담판
+  15. 1019 — Battle of Gwiju (3rd Khitan Invasion) / 귀주대첩 (거란 3차)
+  16. 1107 — Yun Gwan's Conquest of Jurchen — Byeolmuban & 9 Northern Garrisons / 윤관의 여진 정벌 — 별무반·동북 9성
+  17. 1232–70 — Anti-Mongol Resistance · Transfer to Ganghwa Island / 대몽항쟁 · 강화 천도
+  18. 1392–1443 — Founding of Joseon and the 4 Garrisons & 6 Posts / 조선 건국과 4군 6진
+  19. 1592–1598 — Imjin War and Second Invasion (Jeongyujaeran) / 임진왜란·정유재란
+  20. 1627·1636 — Manchu Invasions of 1627 and 1636 / 정묘·병자호란
+  21. 1866–1876 — Late Joseon Silhak and the Ganghwa Island Treaty / 조선 후기 실학과 강화도조약
+  22. 1910–1920 — Loss of Sovereignty and the Manchurian Independence Army / 국권 피탈과 만주 독립군
+  23. 1945–1948 — Liberation and the Establishment of the Republic of Korea Government / 광복과 대한민국 정부 수립
+  24. 1950–1951 — Korean War / 6·25 전쟁
+  25. 1953~ — Armistice Agreement and Today's Korean Peninsula / 정전협정과 오늘의 한반도
+
+### History of Money and Power
+
+- ID: `money-power-map`
+- URL: https://usannote.com/money-power-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 돈의 권력 이동사 · en How Money Moved Power · ja お金が見せた権力の移動史 · zh-TW 金錢與權力的遷移史 · zh-CN 金钱与权力的迁移史
+- About: ancient coinage to the dollar, gold and today — an 8-scene interactive chart with voice docent.
+- Period: BC 600–AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/money-power-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (8):
+  1. BC 600 — Lydia’s Coins, Song’s Jiaozi — The Rise of Coins and Paper Money / 리디아의 주화, 송의 교자 — 주화와 지폐의 시작
+  2. 325–1462 — Ban on Usury, and the Moneychangers in the Gap / 이자 금지, 그 빈틈의 환전상
+  3. 1397–1494 — The Medici Bank — Prototype of the Modern Bank / 메디치 은행 — 현대 은행의 원형
+  4. 1602–1637 — 1602 Dutch East India Company and the Tulip Mania of 1637 / 1602 동인도회사와 1637년 튤립
+  5. 1694–1931 — 1694 Bank of England, Birth of the Gold Standard / 1694 영란은행, 금본위제의 탄생
+  6. 1913–1954 — The 1929 Great Depression and the US Federal Reserve / 1929 대공황과 미국 연준
+  7. 1944–2026 — 1971 Nixon Shock — Gold Unleashed / 1971 닉슨 쇼크 — 금이 풀리다
+  8. 1997–2026 — 1997 IMF, 2008 Lehman — And Today / 1997 IMF, 2008 리먼 — 그리고 지금
+
+### Mongol Empire Map
+
+- ID: `mongol-empire-map`
+- URL: https://usannote.com/mongol-empire-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 몽골 제국 · en Mongol Empire · ja モンゴル帝国 · zh-TW 蒙古帝國 · zh-CN 蒙古帝国
+- About: 1206 Onon River kurultai to the 1368 founding of Ming and Northern Yuan — 10-scene 3D map.
+- Period: AD 1206–1368
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/mongol-empire-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - Historical border reference: Cliopatria (Seshat Global History Databank), simplified (CC BY 4.0)
+- Scenes (10):
+  1. 1206 — 1206 Kurultai on the Onon — Temüjin becomes Genghis Khan / 1206 오논강 쿠릴타이 — 테무친, 칭기즈칸이 되다
+  2. 1205–1234 — 1205–1234 Western Xia and Jin — 29 years of war south of the Gobi / 1205~1234 서하와 금 — 고비 남쪽의 29년 전쟁
+  3. 1218–1223 — 1218–1223 The war with Khwarazm — from the caravan at Otrar to the Indus / 1218~1223 호라즘 원정 — 오트라르의 상단에서 인더스강까지
+  4. 1229–1241 — 1235 Karakorum — a capital on the steppe and the first relay stations / 1235 카라코룸 — 초원에 세운 수도와 역참의 시작
+  5. 1236–1242 — 1236–1242 Batu’s campaign in Europe — from the Volga to the Hungarian plain / 1236~1242 바투의 유럽 원정 — 볼가강에서 헝가리 평원까지
+  6. 1253–1260 — 1258 The fall of Baghdad — Hulagu and the last winter of the Abbasids / 1258 바그다드 함락 — 훌라구와 아바스 왕조의 마지막 겨울
+  7. 1260–1279 — 1271 The Yuan dynasty — Kublai, Dadu and the end of Song / 1271 원의 성립 — 쿠빌라이, 대도, 남송의 끝
+  8. 1271–1346 — Pax Mongolica — the yam, relay stations across Eurasia / 팍스 몽골리카 — 유라시아를 이은 역참, 얌
+  9. 1260–1335 — 1260–1335 An empire in four parts — Yuan, Golden Horde, Chagatai, Ilkhanate / 1260~1335 네 나라로 갈라진 제국 — 원·킵차크·차가타이·일칸국
+  10. 1351–1370 — 1368 The Ming dynasty and Northern Yuan — from Dadu back to the steppe / 1368 명의 건국과 북원 — 대도를 떠나 초원으로
+
+### Roman Empire Map
+
+- ID: `roman-empire-map`
+- URL: https://usannote.com/roman-empire-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 로마 제국 · en Roman Empire · ja ローマ帝国 · zh-TW 羅馬帝國 · zh-CN 罗马帝国
+- About: 509 BC republic to the 476 fall of the Western Empire — 10-scene 3D map with voice docent.
+- Period: BC 509–AD 476
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/roman-empire-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (10):
+  1. BC 509–264 — The Beginning of the Roman Republic and the Unification of the Italian Peninsula / 로마 공화정의 출발과 이탈리아 반도 통일
+  2. BC 264–146 — Punic Wars — Hannibal and the End of Carthage / 포에니 전쟁 — 한니발과 카르타고의 종말
+  3. BC 49–44 — Caesar — Conquest of Gaul, Civil War, and Assassination / 카이사르 — 갈리아 정복과 내전, 그리고 암살
+  4. BC 27–AD 14 — Augustus and Pax Romana / 아우구스투스와 팍스 로마나
+  5. AD 98–117 — Trajan and the Maximum Extent of Rome / 트라야누스와 로마 최대 판도
+  6. AD 212–284 — Crisis of the Third Century and the Diocletianic Tetrarchy / 3세기의 위기와 디오클레티아누스 사두정치
+  7. AD 313–330 — Constantine and Constantinople / 콘스탄티누스와 콘스탄티노폴리스
+  8. AD 395 — Division of the Roman Empire after Theodosius / 테오도시우스 사후 동서 로마의 분열
+  9. AD 410–455 — Germanic Migration and the Sack of Rome / 게르만족 대이동과 로마 약탈
+  10. AD 476 — The Fall of the Western Roman Empire and the Succession of the Eastern Roman Empire (Byzantium) / 서로마 제국의 멸망과 동로마(비잔티움)의 계승
+
+### World Four Civilizations Map
+
+- ID: `world-civ-map`
+- URL: https://usannote.com/world-civ-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 세계 4대 문명 · en Four Great Civilizations · ja 世界四大文明 · zh-TW 世界四大文明 · zh-CN 世界四大文明
+- About: Mesopotamia, Egypt, Indus and Yellow River civilizations in 8 scenes, with voice docent.
+- Period: BC 3500–1200
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/world-civ-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (8):
+  1. BC 3500~ — Civilizations are born from four great rivers / 네 개의 큰 강에서 문명이 태어나다
+  2. BC 3500~ — Sumer creates city-states and cuneiform / 수메르, 도시국가와 쐐기문자를 만들다
+  3. BC 1894~ — Babylonia, unified by the Code of Hammurabi / 바빌로니아, 함무라비 법전으로 하나가 되다
+  4. BC 3100~ — Egypt, a kingdom built on the flooding of the Nile / 이집트, 나일강의 범람 위에 세운 왕국
+  5. BC 2500~ — Indus, a planned city with grid roads and sewage systems / 인더스, 격자 도로와 하수도가 있는 계획도시
+  6. BC 1600~ — Yellow River Civilization, Shang dynasty oracle bone script and bronze ware / 황하 문명, 은(상)의 갑골문과 청동기
+  7. BC 1200~ — From bronze to iron, technology crosses the continent / 청동기에서 철기로, 기술이 대륙을 건너다
+  8. Comparison — Four civilizations, what is the same and what is different? / 네 문명, 무엇이 같고 무엇이 다를까
+
+### World War I Map
+
+- ID: `ww1-map`
+- URL: https://usannote.com/ww1-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 1차 세계대전 · en World War I · ja 第一次世界大戦 · zh-TW 第一次世界大戰 · zh-CN 第一次世界大战
+- About: 1914 Sarajevo to 1919 Versailles — 8 scenes with voice docent.
+- Period: AD 1914–1919
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/ww1-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (8):
+  1. Jun–Aug 1914 — The Sarajevo Incident and the Chain of Alliances / 사라예보 사건과 동맹 연쇄 발동
+  2. Aug–Sep 1914 — The Schlieffen Plan and the Battle of the Marne / 슐리펜 계획과 마른강 전투
+  3. 1915 — Gallipoli Campaign and Italy's Entry / 갈리폴리 상륙작전과 이탈리아 참전
+  4. Feb–Dec 1916 — Battles of Verdun and the Somme / 베르됭·솜 전투
+  5. 1916.05 — Battle of Jutland and Unrestricted Submarine Warfare / 유틀란트 해전과 무제한 잠수함전
+  6. 1917.03~11 — Russian Revolution and the Collapse of the Eastern Front / 러시아 혁명과 동부전선 붕괴
+  7. 1917.04 — US Entry and the 1918 Spring and Hundred Days Offensives / 미국 참전과 1918 춘계·100일 공세
+  8. 1918.11 — Armistice of Compiègne and the 1919 Treaty of Versailles / 콩피에뉴 휴전 협정과 1919 베르사유 체제
+
+### World War II Map
+
+- ID: `ww2-map`
+- URL: https://usannote.com/ww2-map.html
+- Type: interactive map
+- Status: public
+- Titles: ko 2차 세계대전 · en World War II · ja 第二次世界大戦 · zh-TW 第二次世界大戰 · zh-CN 第二次世界大战
+- About: 1939 invasion of Poland to 1945 end of the war — 10 scenes with voice docent.
+- Period: AD 1939–1945
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/ww2-map.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits: no list published
+- Scenes (10):
+  1. 1939.09 — Invasion of Poland and the Outbreak of WWII / 폴란드 침공과 제2차 세계대전의 개전
+  2. 1940.05 — Fall of France and Dunkirk evacuation / 프랑스 함락과 됭케르크 철수
+  3. 1940.07 — Battle of Britain — Defending from the Sky / 영국 본토 항공전 — 하늘에서 막아낸 침공
+  4. 1941.06 — Operation Barbarossa — Start of the Eastern Front war / 바르바로사 작전 — 독소전쟁의 시작
+  5. 1941.12 — The Attack on Pearl Harbor and the Pacific War / 진주만 공습과 태평양 전쟁
+  6. 1942.06 — Battle of Midway — The tide turns in the Pacific / 미드웨이 해전 — 태평양의 전세가 뒤집히다
+  7. 1942.07 — Battle of Stalingrad — The tide turns on the Eastern Front / 스탈린그라드 전투 — 동부전선의 흐름이 뒤집히다
+  8. 1944.06 — Normandy landings — Foundation of the Western Front / 노르망디 상륙작전 — 서부전선의 초석
+  9. 1945.05 — Yalta Conference and German surrender — End of the war in Europe / 얄타 회담과 독일 항복 — 유럽 전쟁의 끝
+  10. 1945.08 — Hiroshima/Nagasaki atomic bombings, liberation, Japanese surrender, and postwar reorganization / 히로시마·나가사키 원폭, 광복, 일본 항복과 전후 재편
+
+## 3D History Films (9)
+
+### Bible History 3D
+
+- ID: `bible-3d`
+- URL: https://usannote.com/bible-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 성경의 역사 3D · en History of the Bible 3D · ja 聖書の歴史 3D · zh-TW 聖經的歷史 3D · zh-CN 圣经的历史 3D
+- About: Abraham at Ur (2000 BC) to Paul (100 AD) in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/bible-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /bible-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### Crusades 3D
+
+- ID: `crusades-3d`
+- URL: https://usannote.com/crusades-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 십자군 전쟁 3D · en The Crusades 3D · ja 十字軍遠征 3D · zh-TW 十字軍東征 3D · zh-CN 十字军东征 3D
+- About: 1095 Clermont to 1291 Acre in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/crusades-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /crusades-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### Age of Exploration 3D
+
+- ID: `discovery-3d`
+- URL: https://usannote.com/discovery-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 대항해시대 3D · en Age of Exploration 3D · ja 大航海時代 3D · zh-TW 大航海時代 3D · zh-CN 大航海时代 3D
+- About: 1415 Ceuta to the 1600 global trade network in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/discovery-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /discovery-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### Korea 5,000 Years 3D
+
+- ID: `korea-3d`
+- URL: https://usannote.com/korea-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 한국사 3D · en Korean History 3D · ja 韓国史 3D · zh-TW 韓國史 3D · zh-CN 韩国史 3D
+- About: Gojoseon to the 1953 armistice in 10 acts on a 3D globe.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/korea-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (data file /korea-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### Money and Power 3D
+
+- ID: `moneypower-3d`
+- URL: https://usannote.com/moneypower-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 돈의 권력 이동사 3D · en How Money Moved Power 3D · ja お金が見せた権力の移動史 3D · zh-TW 金錢與權力的遷移史 3D · zh-CN 金钱与权力的迁移史 3D
+- About: 600 BC Lydia's first coin to 2026 digital money in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/moneypower-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean
+- Sources and credits (data file /moneypower-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### Roman Empire 3D
+
+- ID: `roman-empire-3d`
+- URL: https://usannote.com/roman-empire-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 로마 제국 3D · en Roman Empire 3D · ja ローマ帝国 3D · zh-TW 羅馬帝國 3D · zh-CN 罗马帝国 3D
+- About: 509 BC republic to 1453 Constantinople in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/roman-empire-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits: no list published
+
+### World Four Civilizations 3D
+
+- ID: `worldciv-3d`
+- URL: https://usannote.com/worldciv-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 세계 4대 문명 3D · en Four Great Civilizations 3D · ja 世界四大文明 3D · zh-TW 世界四大文明 3D · zh-CN 世界四大文明 3D
+- About: the birth of four civilizations from 3500 BC in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/worldciv-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /worldciv-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### World War I 3D
+
+- ID: `ww1-3d`
+- URL: https://usannote.com/ww1-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 1차 세계대전 3D · en World War I 3D · ja 第一次世界大戦 3D · zh-TW 第一次世界大戰 3D · zh-CN 第一次世界大战 3D
+- About: 1914 Sarajevo to the 1918 armistice in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/ww1-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /ww1-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+### World War II 3D
+
+- ID: `ww2-3d`
+- URL: https://usannote.com/ww2-3d.html
+- Type: 3D history film
+- Status: public
+- Titles: ko 2차 세계대전 3D · en World War II 3D · ja 第二次世界大戦 3D · zh-TW 第二次世界大戰 3D · zh-CN 第二次世界大战 3D
+- About: 1939 invasion of Poland to 1945 in 10 acts.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/ww2-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English
+- Sources and credits (data file /ww2-geo.js):
+  - Natural Earth (public domain) — coastline and terrain only
+
+## 3D Museum (12)
+
+### 100 Inventions That Shaped Humanity
+
+- ID: `100-inventions-3d`
+- URL: https://usannote.com/museum/100-inventions-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 인류 100대 발명품 · en 100 Inventions of Humankind · ja 人類の100大発明 · zh-TW 人類百大發明 · zh-CN 人类百大发明
+- About: fire to AI — 100 inventions on a 3D globe; filter by 7 eras and 5 fields.
+- Period: 1,000,000 years ago – AD 2022
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/100-inventions-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - Natural Earth (public domain)
+  - three-globe (MIT)
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+  - 발명품 그림 100점: 우산노트 제작 · 100 invention illustrations by Usan Note
+- Scenes (100):
+  1. About 1,000,000 years ago — Control of fire / 불의 이용
+  2. About 67,800 years ago — Cave painting / 동굴 벽화
+  3. About 31,000 years ago — Surgery / 외과 수술
+  4. About 20,000 years ago — Tally bone / 눈금 뼈
+  5. About 20,000 years ago — Pottery / 토기
+  6. About 12,000 years ago — Farming / 농경
+  7. Around 8000 BC — Dugout canoe / 통나무배
+  8. Around 5300 BC — Sailing boat / 돛단배
+  9. Around 5000 BC — Copper smelting / 구리 제련
+  10. Around 3500 BC — Wheel / 바퀴
+  11. Around 3300 BC — Writing / 문자
+  12. Around 2500 BC — Abacus / 주판
+  13. Around 2500 BC — Sewer system / 하수도
+  14. 2500 to 2100 BC — Paved road / 포장도로
+  15. Around 1900 BC — Iron smelting / 철 제련
+  16. Around 1850 BC — Alphabet / 알파벳
+  17. Around 1600 BC — Medical papyrus / 의학 문서
+  18. Around the 6th century BC — Nose reconstruction / 코 성형 수술
+  19. Around the 3rd century BC — Water wheel / 수차
+  20. Around 100 BC — Antikythera mechanism / 안티키테라 기계
+  21. AD 105 — Paper / 종이
+  22. Around AD 271 — Stirrup / 등자
+  23. AD 628 — Zero / 숫자 0
+  24. Around the 7th century — Woodblock printing / 목판 인쇄
+  25. Around AD 805 — Hospital / 병원
+  26. Around AD 820 — Algorithm / 알고리즘
+  27. Around the 9th century — Gunpowder / 화약
+  28. Around the 9th century — Windmill / 풍차
+  29. Around 1088 — Compass / 나침반
+  30. 1283 — Mechanical clock / 기계식 시계
+  31. Around 1286 — Eyeglasses / 안경
+  32. 1377 — Movable metal type / 금속 활자
+  33. 1440s — Ocean-going caravel / 대양 범선
+  34. Around 1450 — Printing press / 활판 인쇄술
+  35. 1567 to 1572 — Variolation / 인두법
+  36. 1605 — Newspaper / 신문
+  37. Around 1620 — Microscope / 현미경
+  38. 1642 — Mechanical calculator / 기계식 계산기
+  39. 1703 — Binary numbers / 이진법
+  40. 1712 — Steam engine / 증기 기관
+  41. 1759 — Marine chronometer / 해상 시계
+  42. 1769 — Watt's steam engine / 와트의 증기 기관
+  43. 1783 — Hot-air balloon / 열기구
+  44. 1796 — Vaccine / 백신
+  45. 1799 — Electric battery / 전지
+  46. 1804 — Steam locomotive / 증기 기관차
+  47. 1804 — Jacquard loom / 자카드 직기
+  48. 1807 — Steamboat / 증기선
+  49. 1817 — Bicycle / 자전거
+  50. Around 1826 — Photography / 사진
+  51. 1831 — Electric generator / 전기 발전기
+  52. 1830s — Analytical Engine / 해석 기관
+  53. 1844 — Telegraph / 전신
+  54. 1846 — Anaesthesia / 마취
+  55. 1858 — Transatlantic cable / 대서양 해저 전선
+  56. 1859 — Oil drilling / 석유 시추
+  57. 1865 — Antiseptic surgery / 소독 수술
+  58. 1876 — Telephone / 전화
+  59. 1876 — Internal combustion engine / 내연 기관
+  60. 1879 — Light bulb / 전구
+  61. 1885 — Transformer / 변압기
+  62. 1886 — Automobile / 자동차
+  63. 1890 — Punched-card tabulator / 천공 카드 집계기
+  64. 1895 — Radio / 무선 통신
+  65. 1895 — X-ray imaging / 엑스선 촬영
+  66. 1895 — Cinema / 영화
+  67. 1897 — Aspirin / 아스피린
+  68. 1903 — Airplane / 비행기
+  69. 1904 — Vacuum tube / 진공관
+  70. 1909 — Ammonia synthesis / 암모니아 합성
+  71. 1921 — Insulin / 인슐린
+  72. 1926 — Television / 텔레비전
+  73. 1926 — Liquid-fuel rocket / 액체 연료 로켓
+  74. 1928 — Penicillin / 페니실린
+  75. 1936 — Turing machine / 튜링 기계
+  76. 1937 — Jet engine / 제트 엔진
+  77. 1942 — Nuclear reactor / 원자로
+  78. 1943 — Artificial kidney / 인공 신장
+  79. 1945 — Electronic computer / 전자 컴퓨터
+  80. 1947 — Transistor / 트랜지스터
+  81. 1954 — Solar cell / 태양 전지
+  82. 1956 — Shipping container / 화물 컨테이너
+  83. 1957 — Artificial satellite / 인공위성
+  84. 1958 — Integrated circuit / 집적 회로
+  85. 1962 — Communications satellite / 통신 위성
+  86. 1964 — High-speed rail / 고속 철도
+  87. 1966 — Fibre-optic communication / 광섬유 통신
+  88. 1969 — Internet / 인터넷
+  89. 1971 — CT scanner / 컴퓨터 단층 촬영
+  90. 1971 — Microprocessor / 마이크로프로세서
+  91. 1973 — Mobile phone / 휴대 전화
+  92. 1975 — Personal computer / 개인용 컴퓨터
+  93. 1978 — GPS / 위성 위치 확인 시스템
+  94. 1983 — Polymerase chain reaction / 유전자 증폭
+  95. 1985 — Lithium-ion battery / 리튬 이온 전지
+  96. 1989 — World Wide Web / 월드 와이드 웹
+  97. 2007 — Smartphone / 스마트폰
+  98. 2012 — CRISPR gene editing / 유전자 가위
+  99. 2020 — Messenger RNA vaccine / 메신저 RNA 백신
+  100. 2022 — Artificial intelligence / 인공 지능
+
+### From Atom to the Universe
+
+- ID: `cosmic-zoom`
+- URL: https://usannote.com/museum/cosmic-zoom.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 원자에서 우주까지 · en From an Atom to the Universe · ja 原子から宇宙まで · zh-TW 從原子到宇宙 · zh-CN 从原子到宇宙
+- About: a 52-step zoom-out from a carbon atom to the observable universe, built on real star data.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/cosmic-zoom.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - HYG Database v4.1, David Nash (CC BY-SA 4.0, adapted)
+  - Natural Earth (public domain)
+  - NASA Blue Marble
+  - three.js and its example textures (MIT)
+  - Noto Sans CJK, Barlow (SIL OFL 1.1)
+- Scenes (52):
+  1. Diameter about 0.15 nanometers — Carbon atom / 탄소 원자
+  2. Width about 1 nanometers — DNA base pair / DNA 염기쌍
+  3. Diameter about 2 nanometers — DNA double helix / DNA 이중나선
+  4. Diameter about 11 nanometers — Nucleosome / 뉴클레오솜
+  5. Across about 100 nanometers — Chromatin / 염색질
+  6. Width about 700 nanometers — Chromatid / 염색분체
+  7. Length about 5 micrometers — Chromosome / 염색체
+  8. Diameter about 10 micrometers — Cell nucleus / 세포핵
+  9. Diameter about 30 micrometers — Skin cell / 피부 세포
+  10. Across about 0.2 millimeters — A neighborhood of cells / 세포의 이웃
+  11. Width about 0.5 millimeters — Fingerprint ridges / 지문의 능선
+  12. Across about 1 centimeters — Fingerprint / 지문
+  13. Length about 17 centimeters — Hand / 손
+  14. Height about 1.7 meters — Human / 사람
+  15. Across about 5 meters — Picnic by an umbrella / 우산 아래 소풍
+  16. Height about 10 meters — Shade of the trees / 나무 그늘
+  17. Across about 150 meters — Riverside park / 강변 공원
+  18. Length about 1,390 meters — Han River and Mapo Bridge / 한강과 마포대교
+  19. Across about 3,000 meters — Yeouido / 여의도
+  20. Across about 37 kilometers — Seoul / 서울
+  21. Across about 170 kilometers — Yellow Sea coast / 서해와 수도권
+  22. Length about 1,100 kilometers — Korean Peninsula / 한반도
+  23. Across about 4,200 kilometers — East Asia / 동아시아
+  24. Diameter about 12,742 kilometers — Earth / 지구
+  25. Diameter about 84,328 kilometers — Geostationary orbit / 정지 궤도
+  26. Distance about 384,400 kilometers — Orbit of the Moon / 달의 궤도
+  27. Distance about 1,500,000 kilometers — James Webb Space Telescope / 제임스 웹 우주망원경
+  28. Length about 25,700,000 kilometers — Ten days of Earth’s path / 지구의 열흘 길
+  29. Distance about 149,597,871 kilometers — Sun and Earth / 태양과 지구
+  30. Diameter about 990,000,000 kilometers — Asteroid belt / 소행성대
+  31. Distance about 1,434,000,000 kilometers — Jupiter and Saturn / 목성과 토성
+  32. Distance about 4,495,000,000 kilometers — Neptune / 해왕성
+  33. Diameter about 15,000,000,000 kilometers — Kuiper Belt / 카이퍼 벨트
+  34. Distance about 25,900,000,000 kilometers — Voyager 1 / 보이저 1호
+  35. Distance about 140,000,000,000 kilometers — Orbit of Sedna / 세드나의 궤도
+  36. Diameter about 1,500,000,000,000 kilometers — Inner Oort Cloud / 오르트 구름의 안쪽
+  37. Length 9,460,730,472,581 kilometers — One light-year / 1광년
+  38. Diameter about 3.2 light-years — Outer Oort Cloud / 오르트 구름의 바깥
+  39. Distance about 4.24 light-years — The nearest star / 가장 가까운 별
+  40. Across about 50 light-years — Neighbors of the Sun / 태양의 이웃 별
+  41. Across about 500 light-years — Stars we can see / 맨눈에 보이는 별
+  42. Across about 3,000 light-years — Orion Nebula / 오리온 성운
+  43. Across about 19,000 light-years — Orion Arm / 오리온자리 팔
+  44. Diameter about 100,000 light-years — Milky Way / 우리은하
+  45. Distance about 160,000 light-years — Magellanic Clouds / 마젤란은하
+  46. Distance about 2,500,000 light-years — Andromeda Galaxy / 안드로메다은하
+  47. Diameter about 10,000,000 light-years — Local Group / 국부은하군
+  48. Diameter about 110,000,000 light-years — Virgo Supercluster / 처녀자리 초은하단
+  49. Diameter about 520,000,000 light-years — Laniakea Supercluster / 라니아케아 초은하단
+  50. Across about 2,700,000,000 light-years — Cosmic web / 우주 거대 구조
+  51. Across about 21,000,000,000 light-years — The first galaxies / 첫 은하들
+  52. Diameter about 93,000,000,000 light-years — The observable universe / 관측 가능한 우주
+
+### The Night Electricity Changed the World
+
+- ID: `earth-at-night-3d`
+- URL: https://usannote.com/museum/earth-at-night-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 전기가 세상을 바꾼 밤 · en The Night Electricity Changed · ja 電気が世界を変えた夜 · zh-TW 電力改變世界的夜晚 · zh-CN 电力改变世界的夜晚
+- About: from the 1879 light bulb to today's glowing continents; cities switch on in order and go dark in a blackout.
+- Period: AD 1879–2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/earth-at-night-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - NASA Black Marble, three-globe (MIT)
+  - ETOPO1 (NOAA), Natural Earth
+  - ETHW / IEEE: Pearl Street Station, 1882
+  - Tracking SDG7: The Energy Progress Report 2026 (IEA, IRENA, UNSD, World Bank, WHO)
+  - Ember, Global Electricity Review 2026
+  - Kyba et al. (2023) Science
+  - three.js (MIT)
+  - Noto Sans CJK (SIL OFL 1.1)
+- Scenes (10):
+  1. 31 December 1879 — One Bulb / 전구 하나
+  2. 1882 — Electricity for Sale / 전기를 파는 발전소
+  3. 1884–1900 — Streets Without Gaslight / 가스등을 밀어낸 거리
+  4. 1887–1930 — Electric Light in a Palace / 궁궐에 켜진 전등
+  5. 1930s–1950s — Wires to the Farm / 농장까지 간 전선
+  6. 9 November 1965 — The Night It All Went Out / 한꺼번에 꺼진 밤
+  7. Since 1992 — Two Nights Seen from Orbit / 위성이 본 두 밤
+  8. 31 July 2012 — The Largest Blackout / 역사상 가장 큰 정전
+  9. 2024 — Where It Is Still Dark / 아직 켜지지 않은 곳
+  10. 2025 — Fewer Stars Each Year / 별이 사라지는 밤
+
+### Earth Time Machine
+
+- ID: `earth-time-machine-3d`
+- URL: https://usannote.com/museum/earth-time-machine-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 지구 타임머신 · en Earth Time Machine · ja 地球タイムマシン · zh-TW 地球時光機 · zh-CN 地球时光机
+- About: 4,600,000,000 years ago to 2026 in 77 continuous scenes — continental drift, asteroid impacts, civilization milestones.
+- Period: 4,600,000,000 years ago – AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/earth-time-machine-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - Plate model: Merdith et al. (2021), Extending full-plate tectonic models into deep time (CC BY 4.0, adapted)
+  - NASA Blue Marble, NASA Earth imagery, three-globe (MIT)
+  - ETOPO1 (NOAA), PaleoMIST 1.0
+  - three.js (MIT)
+  - IBM Plex Sans, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (77):
+  1. 4,600,000,000 years ago — An Earth Born of Dust / 먼지에서 태어난 지구
+  2. 4,500,000,000 years ago — The Birth of the Moon / 달의 탄생
+  3. 4,300,000,000 years ago — Cooling Rock, First Oceans / 식어 가는 땅, 첫 바다
+  4. 3,480,000,000 years ago — Life in the Sea / 바다에 깃든 생명
+  5. 2,400,000,000 years ago — Oxygen Changes the Sky / 산소가 하늘을 바꾸다
+  6. 717,000,000 years ago — Snowball Earth / 눈덩이 지구
+  7. 538,000,000 years ago — Seas of the Cambrian / 캄브리아기의 바다
+  8. 320,000,000 years ago — Pangaea, One Continent / 판게아, 하나로 모인 대륙
+  9. 252,000,000 years ago — The Greatest Extinction / 가장 큰 멸종
+  10. 195,000,000 years ago — Pangaea Breaks Apart / 판게아가 갈라지다
+  11. 118,000,000 years ago — The South Scatters / 남쪽 대륙도 흩어지다
+  12. 66,400,000 years ago — Just Before the Impact / 충돌 직전의 지구
+  13. 66,000,000 years ago — The Asteroid Strikes / 소행성 충돌
+  14. 65,800,000 years ago — The End of the Dinosaurs / 공룡 시대의 끝
+  15. 50,000,000 years ago — India Meets Asia / 인도, 아시아와 부딪히다
+  16. 34,000,000 years ago — Antarctica Freezes / 얼어붙은 남극
+  17. 2,600,000 years ago — The Pulse of Ice / 빙하의 맥박
+  18. 300,000 years ago — Our Own Species / 우리와 같은 종
+  19. 65,000 years ago — Out of Africa / 아프리카를 나서다
+  20. 50,000 years ago — Across the Sea to Australia / 바다를 건너 오스트레일리아로
+  21. 45,000 years ago — Into Europe and Siberia / 유럽과 시베리아로
+  22. 21,000 years ago — The Coldest Time / 가장 추웠던 때
+  23. 12,800 years ago — To the End of the Land / 대륙의 끝까지
+  24. 12,000 years ago — Sowing Seeds / 씨앗을 심다
+  25. c. 6000 BC — The Oldest Known Wine / 가장 오래된 포도주
+  26. c. 3200 BC — The Birth of Writing / 글자가 태어나다
+  27. c. 3100 BC — One Nile, One King / 하나가 된 나일
+  28. c. 2560 BC — The Great Pyramid of Giza / 기자의 대피라미드
+  29. c. 2500 BC — A City of Brick / 벽돌로 지은 도시
+  30. c. 1250 BC — Questions Carved in Bone / 뼈에 새긴 물음
+  31. c. 850 BC — Landfall in Tonga / 통가에 닿은 사람들
+  32. c. 814 BC — Carthage, the New City / 새 도시, 카르타고
+  33. c. 630 BC — The First Coins / 첫 동전
+  34. 480 BC — The Battle of Salamis / 살라미스 해전
+  35. c. 387 BC — Plato’s School / 플라톤의 학교
+  36. 331 BC — The Battle of Gaugamela / 가우가멜라 전투
+  37. c. 250 BC — Ashoka and Buddhism / 아소카와 불교
+  38. 210 BC — An Army of Clay / 흙으로 빚은 군대
+  39. 138 BC — Zhang Qian Heads West / 서쪽으로 떠난 장건
+  40. 53 BC — The Battle of Carrhae / 카레 전투
+  41. AD 80 — The Colosseum Opens / 콜로세움이 열리다
+  42. AD 105 — Cai Lun’s Paper / 채륜의 종이
+  43. AD 208 — The Battle of Red Cliffs / 적벽대전
+  44. AD 313 — Freedom of Faith / 신앙의 자유
+  45. AD 330 — A New Capital, Constantinople / 새 수도, 콘스탄티노폴리스
+  46. AD 622 — The Hijra / 헤지라
+  47. AD 671 — Srivijaya on the Sea Road / 바닷길의 나라, 스리위자야
+  48. AD 711 — Crossing the Strait / 해협을 건너다
+  49. AD 962 — Otto I Is Crowned / 오토 1세의 대관
+  50. AD 1021 — Vikings in North America / 바이킹이 닿은 북아메리카
+  51. AD 1324 — The Pilgrimage of Mansa Musa / 만사 무사의 순례
+  52. c. AD 1325 — A City on the Lake / 호수 위의 도시
+  53. AD 1347 — The Black Death / 흑사병
+  54. AD 1356 — The Hanseatic Diet / 한자동맹의 총회
+  55. AD 1364 — A Few Cotton Seeds / 목화씨 몇 알
+  56. AD 1370 — Timur in Samarkand / 사마르칸트의 티무르
+  57. AD 1380 — The Battle of Chioggia / 키오자 전투
+  58. AD 1429 — Joan at Orléans / 오를레앙의 잔
+  59. AD 1453 — The Fall of Constantinople / 콘스탄티노폴리스 함락
+  60. AD 1492 — Two Worlds Meet / 두 세계가 만나다
+  61. AD 1498 — To India for Pepper / 후추를 찾아 인도로
+  62. AD 1517 — The 95 Theses of Wittenberg / 비텐베르크의 95개 논제
+  63. AD 1569 — The Union of Lublin / 루블린 연합
+  64. AD 1588 — The Spanish Armada / 무적함대
+  65. AD 1603 — The Edo Shogunate / 에도 막부
+  66. AD 1769 — Watt’s Steam Engine / 와트의 증기기관
+  67. AD 1776 — The Declaration of Independence / 독립 선언
+  68. AD 1789 — The Storming of the Bastille / 바스티유 습격
+  69. AD 1815 — The Battle of Waterloo / 워털루 전투
+  70. AD 1859 — Oil from the Ground / 땅속에서 퍼 올린 석유
+  71. AD 1877 — Capturing Sound / 소리를 붙잡다
+  72. AD 1917 — Revolution in Petrograd / 페트로그라드의 혁명
+  73. AD 1929 — The Wall Street Crash / 월가 대폭락
+  74. AD 1950 — The Korean War / 6·25 전쟁
+  75. AD 1969 — The First Signal Between Computers / 컴퓨터가 보낸 첫 신호
+  76. AD 1980 — Smallpox Is Gone / 사라진 천연두
+  77. 0 years ago — And Today / 그리고 오늘
+
+### Humanity's First Ocean Crossings
+
+- ID: `first-ocean-crossings-3d`
+- URL: https://usannote.com/museum/first-ocean-crossings-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 인류 최초의 대양 횡단 · en The First Ocean Crossings · ja 人類初の大洋横断 · zh-TW 人類最初的跨洋航行 · zh-CN 人类最初的跨洋航行
+- About: ten first voyages from 60,000 years ago to the 1565 Pacific return route.
+- Period: 60,000 years ago – AD 1565
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/first-ocean-crossings-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - ETOPO1 (NOAA), NASA Blue Marble, Natural Earth
+  - Gandini et al. (2025) Science Advances
+  - Kuitems et al. (2021) Nature: Vikings in the Americas in AD 1021
+  - Wilmshurst et al. (2011) PNAS; Ioannidis et al. (2020) Nature
+  - Spate, The Spanish Lake (ANU Press): Urdaneta, 1565
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (11):
+  1. About 60,000 years ago — The First Sea, by Raft / 뗏목으로 건넌 첫 바다
+  2. Around 1000 BC — Beyond Sight of Land / 육지가 보이지 않는 바다로
+  3. About 1,500–1,200 years ago — A Language Across the Indian Ocean / 인도양을 가로지른 말
+  4. 1021 — Wood Cut in 1021 / 1021년에 베어 낸 나무
+  5. 1200s — Hawaii by the Stars / 별이 가리킨 하와이
+  6. Around 1200 — A Meeting Told by Sweet Potatoes / 고구마가 말해 주는 만남
+  7. 1492 — Landfall in the Bahamas / 바하마 도착
+  8. 1520–1521 — A Sea Named Pacific / 태평양이라는 이름
+  9. 6 September 1522 — Eighteen Came Home / 열여덟 명이 돌아오다
+  10. 1565 — Finding the Wind Home / 돌아오는 바람을 찾다
+  11. 1976 — By the Stars Again / 다시 별을 따라
+
+### Human Migration, 70,000 Years
+
+- ID: `human-migration-3d`
+- URL: https://usannote.com/museum/human-migration-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 인류 대이동 70,000년 · en 70,000 Years of Human Migration · ja 人類の大移動 70,000年 · zh-TW 人類大遷徙 70,000年 · zh-CN 人类大迁徙 70,000年
+- About: out of Africa across six continents and distant islands, with moving ice-age coastlines and glaciers.
+- Period: 70,000 years ago – AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/human-migration-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - ETOPO1 (NOAA)
+  - NASA Blue Marble, Natural Earth
+  - PaleoMIST 1.0 ice sheet reconstruction, adapted (CC BY 4.0)
+  - Gandini et al. (2025) Science Advances; Pigati et al. (2023) Science; Surovell et al. (2026) Science; Wilmshurst et al. (2011) PNAS
+  - UN World Population Prospects 2024
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (12):
+  1. 70,000–64,000 years ago — Campfires in Africa / 아프리카의 모닥불
+  2. 63,000–58,000 years ago — Across a Narrower Sea / 좁아진 바다를 건너
+  3. 61,000–52,000 years ago — Landfall in Sahul / 바다 건너 사훌에 닿다
+  4. 49,000–40,500 years ago — Into Neanderthal Country / 네안데르탈인의 땅으로
+  5. 41,000–36,000 years ago — The Eastern Edge of Asia / 아시아의 동쪽 끝
+  6. 34,000–30,000 years ago — Hunters of the Arctic / 북극권의 사냥꾼
+  7. 27,000–20,500 years ago — When the Ice Was Widest / 얼음이 가장 넓던 때
+  8. 23,000–15,000 years ago — Footprints in the Americas / 아메리카에 남은 발자국
+  9. 14,500–9,000 years ago — To the Southern Tip / 대륙의 남쪽 끝까지
+  10. 3,200–900 years ago — Canoes Under the Stars / 별을 보고 떠난 카누
+  11. 780–700 years ago — The Last Large Islands / 마지막 큰 섬
+  12. Today — From the Same Fires / 같은 모닥불에서 나온 우리
+
+### From Impact to Humans
+
+- ID: `impact-to-humans-3d`
+- URL: https://usannote.com/museum/impact-to-humans-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 충돌에서 인류까지 · en From Impact to Humankind · ja 衝突から人類へ · zh-TW 從撞擊到人類 · zh-CN 从撞击到人类
+- About: a 3 min 36 s 3D documentary globe from the asteroid impact 66,000,000 years ago through the ice ages to humans.
+- Period: 66,000,000 years ago – AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/impact-to-humans-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - Plate reconstructions: Zahirovic et al. (2022), Subduction kinematics and carbonate platform interactions (CC BY 4.0, adapted)
+  - ETOPO1 (NOAA), pyBacktrack 1.5.0
+  - NASA Earth imagery, three-globe (MIT)
+  - three.js and its example textures (MIT)
+  - IBM Plex Sans, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (10):
+  1. 66,000,000 years ago — The Day Before / 충돌 전날
+  2. 66,000,000 years ago — Into the Atmosphere / 대기권 진입
+  3. 66,000,000 years ago — The Chicxulub Impact / 칙술루브 충돌
+  4. 66,000,000 years ago — The Impact Winter / 충돌의 겨울
+  5. 62,400,000 years ago — The Continents Drift / 대륙이 제자리로
+  6. 2,500,000 years ago — The Pulse of Ice / 빙하의 맥박
+  7. 68,800 years ago — Out of Africa / 아프리카를 나서다
+  8. 31,000 years ago — The Coldest Time / 가장 추웠던 때
+  9. 21,600 years ago — To the End of the Land / 대륙의 끝까지
+  10. Today — And Now, Us / 그리고 우리
+
+### 10 Lost Ancient Cities
+
+- ID: `lost-cities-10-3d`
+- URL: https://usannote.com/museum/lost-cities-10-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 사라진 고대 도시 10선 · en Ten Lost Cities · ja 消えた古代都市10選 · zh-TW 十座消失的古城 · zh-CN 十座消失的古城
+- About: ten 3D city models from Çatalhöyük to Machu Picchu, switching between their prime and today's ruins.
+- Period: BC 7100–AD 1530
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/lost-cities-10-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - UNESCO World Heritage Centre site descriptions
+  - Franck Goddio / IEASM: Thonis-Heracleion; Fabre and Goddio, Journal of Ancient Egyptian Interconnections
+  - Chirikure et al. (2017) PLOS ONE: Great Zimbabwe
+  - NASA Blue Marble, ETOPO1 (NOAA), Natural Earth
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (11):
+  1. 7100 BC – 1530s — Names Erased from the Map / 지도에서 지워진 이름들
+  2. About 7100–5950 BC — A Town Without Streets / 거리가 없는 마을
+  3. About 2500–1900 BC — A Brick City with Drains / 하수도를 갖춘 벽돌 도시
+  4. 6th century BC — The Capital with the Blue Gate / 푸른 문이 있던 수도
+  5. 8th century BC – 8th century AD — The Harbour Beneath the Sea / 바다 밑으로 내려간 항구
+  6. 1st century BC – 4th century AD — A City Cut from Rock / 바위를 깎아 만든 도시
+  7. AD 79 — A Day Stopped Under Ash / 재 아래 멈춘 하루
+  8. About AD 100–550 — The Place Called City of the Gods / 신들의 도시라 불린 곳
+  9. About AD 200–900 — Temples Swallowed by Forest / 숲이 삼킨 신전
+  10. 11th–15th century — Walls Without Mortar / 모르타르 없이 쌓은 성벽
+  11. Mid-15th century – 1530s — A Palace Above the Clouds / 구름 위의 별궁
+
+### Five Mass Extinctions Time Machine
+
+- ID: `mass-extinctions-3d`
+- URL: https://usannote.com/museum/mass-extinctions-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 5대 대멸종 타임머신 · en Time Machine: Five Mass Extinctions · ja 五大絶滅タイムマシン · zh-TW 五次大滅絕時光機 · zh-CN 五次大灭绝时光机
+- About: five mass extinctions from 445,000,000 years ago to the asteroid of 66,000,000 years ago, on drifting ancient continents.
+- Period: 445,000,000–66,000,000 years ago
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/mass-extinctions-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - Plate model: Merdith et al. (2021), Extending full-plate tectonic models into deep time (CC BY 4.0, adapted)
+  - Barnosky et al. (2011) Nature; Stanley (2016) PNAS; Burgess et al. (2014) PNAS
+  - IUCN Red List, December 2026
+  - ETOPO1 (NOAA), NASA Blue Marble
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (7):
+  1. Today – 445,000,000 years ago — Rewinding Time / 시간을 거꾸로
+  2. 445,000,000 years ago — A Frozen Southern Continent / 얼어붙은 남쪽 대륙
+  3. 372,000,000–359,000,000 years ago — A Sea Without Breath / 숨 막히는 바다
+  4. 251,900,000 years ago — The Great Dying / 가장 큰 멸종
+  5. 201,400,000 years ago — A Continent Torn in Two / 둘로 갈라진 대륙
+  6. 66,000,000 years ago — The End from the Sky / 하늘에서 온 끝
+  7. 66,000,000 years ago – today — The Lights Return / 다시 켜지는 빛
+
+### 12 Great Naval Battles
+
+- ID: `naval-battles-12-3d`
+- URL: https://usannote.com/museum/naval-battles-12-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 세계 12대 해전 · en Twelve Great Sea Battles · ja 世界12大海戦 · zh-TW 世界十二大海戰 · zh-CN 世界十二大海战
+- About: Salamis to Hansan Island and Trafalgar to Leyte Gulf — formations re-enacted in 3D, with history and tradition separated.
+- Period: BC 480–AD 1944
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/naval-battles-12-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - GSHHG (LGPL)
+  - Natural Earth (public domain)
+  - three.js (MIT)
+  - Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (12):
+  1. Late September 480 BC — Battle of Salamis / 살라미스 해전
+  2. 2 September 31 BC — Battle of Actium / 악티움 해전
+  3. Winter 208 — Battle of Red Cliffs / 적벽대전
+  4. 7 October 1571 — Battle of Lepanto / 레판토 해전
+  5. August 1588 (New Style) — The Armada at Calais / 칼레 해전 (무적함대)
+  6. 14 August 1592 (lunar 7th month, 8th day) — Battle of Hansan Island / 한산도 대첩
+  7. 26 October 1597 (lunar 9th month, 16th day) — Battle of Myeongnyang / 명량 대첩
+  8. 21 October 1805 — Battle of Trafalgar / 트라팔가르 해전
+  9. 27–28 May 1905 — Battle of Tsushima / 쓰시마 해전
+  10. 31 May – 1 June 1916 — Battle of Jutland / 유틀란트 해전
+  11. 4–7 June 1942 (local) — Battle of Midway / 미드웨이 해전
+  12. 23–26 October 1944 — Battle of Leyte Gulf / 레이테만 해전
+
+### Silk Road 3D Trade
+
+- ID: `silkroad-trade-3d`
+- URL: https://usannote.com/museum/silkroad-trade-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 실크로드 3D 교역 · en Silk Road Trade in 3D · ja シルクロード3D交易 · zh-TW 絲路 3D 貿易 · zh-CN 丝路 3D 贸易
+- About: 138 BC to 1498 — silk, spices, silver and porcelain on land and sea routes, with seasonal monsoon shifts.
+- Period: BC 138–AD 1498
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/silkroad-trade-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - NASA Blue Marble
+  - Natural Earth (public domain)
+  - Elevation image: turban/webgl-earth
+  - three.js (MIT)
+  - Pretendard, Noto Sans CJK, Noto Serif CJK (SIL OFL 1.1)
+- Scenes (54):
+  1. 138 – 60 BC — Zhang Qian opens the road west / 장건, 서쪽 길을 열다
+  2. 30 BC – AD 230 — Roman ships on the summer wind / 여름 바람을 탄 로마의 배
+  3. 366 – 8th century — Oases around the desert / 사막을 두르는 오아시스
+  4. 7th – 14th century — A timetable set by the monsoon / 계절풍이 정한 시간표
+  5. 1206 – 1227 — The oasis road is cut / 끊어진 오아시스 길
+  6. 1259 – mid-14th century — Four khanates, one relay road / 역참으로 이어진 네 나라
+  7. 1271 – 1354 — From Quanzhou to Venice / 취안저우에서 베네치아까지
+  8. 1338 – 1353 — Plague on the trade routes / 교역로를 따라온 흑사병
+  9. 1368 – 16th century — Spices by way of the Cape / 아프리카를 돌아온 향신료
+  10. – AD 907 — Chang'an / 장안
+  11. AD 25 – AD 907 — Luoyang / 낙양
+  12. 111 BC – AD 1372 — Dunhuang / 둔황
+  13. AD 327 – AD 1283 — Gaochang / 고창
+  14. 60 BC – AD 1250 — Kucha / 쿠차
+  15. 138 BC – AD 1006 — Khotan / 호탄
+  16. 138 BC onward — Kashgar / 카슈가르
+  17. 138 BC onward — Samarkand / 사마르칸트
+  18. AD 500 onward — Bukhara / 부하라
+  19. – AD 1221 — Merv / 메르브
+  20. – AD 1220 — Bactra / 박트라
+  21. AD 100 – AD 500 — Purushapura / 푸루샤푸라
+  22. – AD 1220 — Rayy / 레이
+  23. 100 BC – AD 637 — Ctesiphon / 크테시폰
+  24. AD 762 – AD 1258 — Baghdad / 바그다드
+  25. 50 BC – AD 273 — Palmyra / 팔미라
+  26. – AD 1268 — Antioch / 안티오키아
+  27. AD 330 onward — Constantinople / 콘스탄티노폴리스
+  28. 138 BC onward — Alexandria / 알렉산드리아
+  29. 120 BC – AD 230 — Myos Hormos / 미오스 호르모스
+  30. – AD 540 — Berenike / 베레니케
+  31. – AD 476 — Rome / 로마
+  32. AD 800 onward — Venice / 베네치아
+  33. AD 1266 – AD 1475 — Caffa / 카파
+  34. AD 1265 onward — Tabriz / 타브리즈
+  35. AD 700 – AD 1050 — Siraf / 시라프
+  36. AD 950 – AD 1300 — Old Hormuz / 옛 호르무즈
+  37. AD 1300 onward — Hormuz / 호르무즈섬
+  38. AD 900 onward — Aden / 아덴
+  39. AD 1000 onward — Kilwa / 킬와
+  40. 50 BC – AD 550 — Muziris / 무지리스
+  41. AD 825 – AD 1400 — Quilon / 퀼론
+  42. AD 1200 onward — Calicut / 캘리컷
+  43. AD 670 – AD 1200 — Palembang / 팔렘방
+  44. AD 1400 onward — Malacca / 말라카
+  45. AD 826 – AD 900 — Belitung wreck / 벨리퉁 침몰선
+  46. AD 1300 onward — Banda Islands / 반다 제도
+  47. 111 BC onward — Guangzhou / 광저우
+  48. AD 960 onward — Quanzhou / 취안저우
+  49. AD 1004 onward — Jingdezhen / 징더전
+  50. AD 738 onward — Mingzhou / 명주
+  51. AD 919 – AD 1392 — Gaegyeong / 개경
+  52. 57 BC – AD 935 — Gyeongju / 경주
+  53. AD 1272 – AD 1368 — Dadu / 대도
+  54. AD 1415 onward — Lisbon / 리스본
+
+### 10 Great Buildings of the World
+
+- ID: `world-architecture-3d`
+- URL: https://usannote.com/museum/world-architecture-3d.html
+- Type: 3D museum piece
+- Status: public
+- Titles: ko 세계 10대 건축물 · en Ten Great Buildings, Cut Open · ja 世界の名建築10 · zh-TW 世界十大建築 · zh-CN 世界十大建筑
+- About: Great Pyramid, Pantheon, Taj Mahal, Geunjeongjeon, Sagrada Família and more in 3D cutaway sections.
+- Period: BC 2560–AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum/world-architecture-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits (on the page):
+  - three.js (MIT)
+  - IBM Plex Sans KR, JP, TC, SC (SIL OFL 1.1)
+- Scenes (10):
+  1. about 2560 BC — Great Pyramid of Giza / 기자 대피라미드
+  2. AD 80 — Colosseum / 콜로세움
+  3. about AD 125 — Pantheon / 판테온
+  4. 438 BC — Parthenon / 파르테논
+  5. 1648 — Taj Mahal / 타지마할
+  6. about 1150 — Angkor Wat / 앙코르와트
+  7. 1420 — Forbidden City, Hall of Supreme Harmony / 자금성 태화전
+  8. 1867 — Geunjeongjeon, Gyeongbokgung Palace / 경복궁 근정전
+  9. 1345 — Notre-Dame de Paris / 노트르담 대성당
+  10. Still under construction — Sagrada Família / 사그라다 파밀리아
+
+## 3D Specials (6 + 1 unlisted)
+
+### Twenty Thousand Leagues 3D
+
+- ID: `20000-leagues-3d`
+- URL: https://usannote.com/specials/20000-leagues-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 해저 2만 리 · en Twenty Thousand Leagues Under the Sea · ja 海底二万里 · zh-TW 海底兩萬里 · zh-CN 海底两万里
+- About: 20 min aboard the Nautilus from the Pacific past the South Pole to the Maelstrom.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/20000-leagues-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (8):
+  1. Noon, November 8, 1867 — The Pacific / 태평양
+  2. January 4 to 9, 1868 — Papua / 파푸아
+  3. February 7 to 11, 1868 — The Red Sea / 홍해
+  4. February 12 to 18, 1868 — The Mediterranean / 지중해
+  5. The night of February 19, 1868 — Atlantis / 아틀란티스
+  6. February 22, 1868 — The Sargasso Sea / 사르가소해
+  7. Noon, March 21, 1868 — The South Pole / 남극점
+  8. A night in June, 1868 — The Maelstrom / 메일스트롬
+
+### Battle of Red Cliffs 3D Night Replay
+
+- ID: `chibi-battle-3d`
+- URL: https://usannote.com/specials/chibi-battle-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 적벽대전 · en Red Cliffs · ja 赤壁の戦い · zh-TW 赤壁之戰 · zh-CN 赤壁之战
+- About: the night battle on the Yangtze in 208 AD, six stages, 2 min 30 s; compares official history with the novel.
+- Period: AD 208
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/chibi-battle-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (6):
+  1. 208 CE — Standoff / 대치
+  2. 208 CE — Chained ships / 연환선
+  3. 208 CE — Southeast wind / 동남풍
+  4. 208 CE — Fire ships / 화선 돌입
+  5. 208 CE — The fire spreads / 불길 확산
+  6. 208 CE — Retreat / 퇴각
+
+### Dante's Divine Comedy 3D
+
+- ID: `divine-comedy-3d`
+- URL: https://usannote.com/specials/divine-comedy-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 단테 신곡 · en The Divine Comedy · ja 神曲 · zh-TW 神曲 · zh-CN 神曲
+- About: 44 min from the dark forest through hell and Mount Purgatory to the white rose of heaven.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/divine-comedy-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (24):
+  1. The night before Good Friday — The Dark Wood / 어두운 숲
+  2. The first circle of Hell — Limbo / 림보
+  3. The second circle of Hell — The Wind / 바람
+  4. The third circle of Hell — The Rain / 비
+  5. The fourth circle of Hell — The Round Stones / 둥근 돌
+  6. The fifth circle of Hell — The Styx / 스틱스
+  7. The sixth circle of Hell — The City of Dis / 디스의 성
+  8. The seventh circle of Hell — The Slow Sparks / 불씨의 눈
+  9. The eighth circle of Hell — The Ten Valleys / 열 개의 골짜기
+  10. The ninth circle of Hell — The Lake of Ice / 얼음 호수
+  11. The centre of the Earth — The Way to the Stars / 별이 보이는 틈
+  12. Below Mount Purgatory, Easter morning — The Shore at Dawn / 새벽 바닷가
+  13. The seven terraces — Mount Purgatory / 연옥산
+  14. The Earthly Paradise — The Garden on the Summit / 산꼭대기의 숲
+  15. The first heaven — The Moon / 달의 하늘
+  16. The second heaven — Mercury / 수성의 하늘
+  17. The third heaven — Venus / 금성의 하늘
+  18. The fourth heaven — The Sun / 태양의 하늘
+  19. The fifth heaven — Mars / 화성의 하늘
+  20. The sixth heaven — Jupiter / 목성의 하늘
+  21. The seventh heaven — Saturn / 토성의 하늘
+  22. The eighth heaven — The Fixed Stars / 별들의 하늘
+  23. The ninth heaven — The First Mover / 가장 바깥 하늘
+  24. The heaven of light — The White Rose / 흰 장미
+
+### Journey to the West 3D
+
+- ID: `journey-to-the-west-3d`
+- URL: https://usannote.com/specials/journey-to-the-west-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 서유기 · en Journey to the West · ja 西遊記 · zh-TW 西遊記 · zh-CN 西游记
+- About: 20 min following one lantern through eight places from Chang'an to Vulture Peak.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/journey-to-the-west-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (8):
+  1. Autumn, thirteenth year of Zhenguan — Chang’an / 장안
+  2. Before the winter — Five Elements Mountain / 오행산
+  3. The last month of the year — Eagle’s Sorrow Stream / 응수간
+  4. Autumn of the next year — The River of Flowing Sand / 유사하
+  5. A mountain of flowers and birdsong — Wuzhuang Temple / 오장관
+  6. Autumn, the season of frost — The Flaming Mountains / 화염산
+  7. The first full moon of the year — India / 천축
+  8. The fourteenth year of the journey — Vulture Peak / 영취산
+
+### History of Mountaineering 3D
+
+- ID: `mountaineering-3d`
+- URL: https://usannote.com/specials/mountaineering-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 등반의 역사 3D · en A History of Climbing in 3D · ja 登攀の歴史 3D · zh-TW 登山史 3D · zh-CN 登山史 3D
+- About: Mont Blanc 1786, Everest 1924 and 1953, Annapurna 1950, K2 1954 — 3D peaks at real elevations, with an FPV flight through a blizzard.
+- Period: AD 1786–1954
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/mountaineering-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+- Scenes (5):
+  1. 1786 — Mont Blanc / 몽블랑 초등
+  2. 1924 — Mallory and Irvine / 말로리와 어빈
+  3. 1953 — Everest Summit / 에베레스트 초등
+  4. 1950 · 1954 — Annapurna and K2 / 안나푸르나와 K2
+  5. Terrain and staging / 이 작품의 지형과 연출
+
+### Stardust — Special No. 01
+
+- ID: `stardust-3d`
+- URL: https://usannote.com/specials/stardust-3d.html
+- Type: 3D special
+- Status: public
+- Titles: ko 별의 먼지 · en Stardust · ja 星の塵 · zh-TW 星塵 · zh-CN 星尘
+- About: the Big Bang to your fingertips — 13,800,000,000 years in 7 min 25 s, 10 jumpable chapters.
+- Period: 13,800,000,000 years ago – AD 2026
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/stardust-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Sources and credits: no list published
+- Scenes (10):
+  1. The Big Bang to 380,000 years, then darkness — Time and Light Begin / 시간과 빛이 시작되다
+  2. About 100,000,000 to 400,000,000 years after the Big Bang — The First Stars Ignite / 첫 별이 켜지다
+  3. Apart from hydrogen, stars made nearly every element in our bodies — From Hydrogen to Iron / 수소에서 철까지
+  4. The death of massive stars, and 17 August 2017 — Supernovae and Neutron-Star Mergers / 초신성과 중성자별 병합
+  5. About 4,600,000,000 to 4,400,000,000 years ago — A Disk Around the Sun / 태양계의 원반
+  6. About 3,500,000,000 to 300,000 years ago — From the Sea to DNA, and to Us / 바다에서 DNA로, 그리고 우리
+  7. Today — The Element Map of My Body / 지금 내 몸의 원소 지도
+  8. From the Big Bang to me, now — Every Atom Has a Home / 모든 원자에는 고향이 있다
+  9. From about 5,000,000,000 years ahead — The Sun’s Last Fire / 태양의 마지막 불꽃
+  10. After the red giant, and back to you — Stardust Again, and Your Fingertip / 다시 별의 먼지로, 그리고 손끝
+
+### Storm Sea
+
+- ID: `storm-sea-showcase-3d`
+- URL: https://usannote.com/specials/storm-sea-showcase-3d.html
+- Type: 3D special
+- Status: unlisted (noindex)
+- Titles: ko 폭풍 바다 · en Storm Sea
+- About: a real-time 3D sailing ship in a storm; wave height, wind, rain and lightning frequency are adjustable.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/specials/storm-sea-showcase-3d.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+## 3D Cultural Heritage (3)
+
+### Gyeongju Cheomseongdae
+
+- ID: `cheomseongdae-3d`
+- URL: https://usannote.com/cheomseongdae-3d.html
+- Type: 3D heritage page
+- Status: public
+- Titles: ko 경주 첨성대 3D · en Cheomseongdae Observatory, Gyeongju 3D · ja 慶州 瞻星台 3D · zh-TW 慶州瞻星臺 3D · zh-CN 庆州瞻星台 3D
+- About: National Treasure No. 31, an interactive 3D heritage page drawn in code without photographs.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### Dabotap Pagoda
+
+- ID: `dabotap-3d`
+- URL: https://usannote.com/dabotap-3d.html
+- Type: 3D heritage page
+- Status: public
+- Titles: ko 불국사 다보탑 3D · en Dabotap Pagoda, Bulguksa 3D · ja 仏国寺 多宝塔 3D · zh-TW 佛國寺多寶塔 3D · zh-CN 佛国寺多宝塔 3D
+- About: National Treasure No. 20, interactive 3D heritage page.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### Seokgatap Pagoda
+
+- ID: `seokgatap-3d`
+- URL: https://usannote.com/seokgatap-3d.html
+- Type: 3D heritage page
+- Status: public
+- Titles: ko 불국사 석가탑 3D · en Seokgatap Pagoda, Bulguksa 3D · ja 仏国寺 釈迦塔 3D · zh-TW 佛國寺釋迦塔 3D · zh-CN 佛国寺释迦塔 3D
+- About: National Treasure No. 21, interactive 3D heritage page.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+## Museum Spaces
+
+### Digital Museum Lobby
+
+- ID: `museum-lobby`
+- URL: https://usannote.com/museum-lobby/
+- Type: museum space
+- Status: unlisted (noindex)
+- Titles: ko 디지털 박물관 로비 · en Digital Museum Lobby
+- About: a walkable deep-navy 3D hall; six exhibition zones open works from their posters and mini models.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/museum-lobby/?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### 20 Key Korean History Relics in 3D
+
+- ID: `relics`
+- URL: https://usannote.com/assets/relics/
+- Type: museum space
+- Status: public
+- Titles: ko 한국사 핵심 유물 20종 3D · en 20 Key Korean History Relics in 3D
+- About: comb-pattern pottery to the Daedongyeojido map, with Korean History exam keywords.
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/assets/relics/?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+## Study Tools
+
+### Drone Pilot CBT Mock Exam
+
+- ID: `cbt`
+- URL: https://usannote.com/cbt.html
+- Type: study tool
+- Status: public
+- Titles: ko 드론 지도조종자 CBT 모의고사 200제 · en Drone Pilot CBT Mock Exam
+- About: 40 questions × 5 sets, 50-minute timer, per-question statistics, wrong-answer notes and a built-in chapters 1–8 summary.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### Auto Maintenance, Seen with Your Eyes
+
+- ID: `auto-lab`
+- URL: https://usannote.com/auto-lab.html
+- Type: study tool
+- Status: public
+- Titles: ko 자동차정비 눈으로 보기 · en Auto Maintenance, Seen with Your Eyes
+- About: interactive lab for engine, ignition and clutch, transmission and differential, electrical and air-conditioning principles.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### Firing-Order Dial Simulator
+
+- ID: `firing-dial`
+- URL: https://usannote.com/firing-dial.html
+- Type: study tool
+- Status: public
+- Titles: ko 점화순서 원판 시뮬레이터 · en Firing-Order Dial Simulator
+- About: spin the 720° crank dial of 4- and 6-cylinder four-stroke engines to learn firing order, strokes and paired cylinders.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### A3 History Timeline PDFs
+
+- ID: `a3-timelines`
+- URL: https://usannote.com/a3-timelines.html
+- Type: study tool
+- Status: public
+- Titles: ko A3 역사 연표 PDF · en A3 History Timeline PDFs
+- About: five A3 timeline posters — Silk Road, Mongol Empire, Korean History, Age of Exploration, Roman Empire — in Korean and English PDF (e.g. https://usannote.com/pdf/a3/usannote-a3-roman-empire-ko.pdf).
+- Screen languages: Korean, English, Japanese, Traditional Chinese, Simplified Chinese
+- Language link: https://usannote.com/a3-timelines.html?lang=en (also ko, ja, zh-tw, zh-cn)
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+### Korean History Exam 3D Timeline Hub
+
+- ID: `korea-3d-hub`
+- URL: https://usannote.com/korea-3d-hub.html
+- Type: study tool
+- Status: unlisted (noindex)
+- Titles: ko 한능검 3D 연표 허브 · en Korean History Exam 3D Timeline Hub
+- About: a 3D Korean peninsula timeline with 30 flashcards and 30 exam-style questions.
+- Screen languages: Korean
+- Language link: not supported
+- Voice: no separate narration file
+- Sources and credits: no list published
+
+## Companion Site — 우산스펙 (Usan Spec)
+
+- Address: https://usannote.com/usanspec/ (a path on the same domain, kept in its own repository; not a subdomain)
+- Status: public
+- Language: Korean
+- Labs: [drone](https://usannote.com/usanspec/cert/drone/) · [four-stroke engine](https://usannote.com/usanspec/cert/auto-4stroke/) · [automotive maintenance](https://usannote.com/usanspec/cert/automaster/) · [industrial safety](https://usannote.com/usanspec/cert/safety/) · [Korean History exam](https://usannote.com/usanspec/cert/history/) · [four mechanics](https://usannote.com/usanspec/cert/mech4/) · [electrical engineering](https://usannote.com/usanspec/cert/electric/)
+- Guides: [35 certification summary guides](https://usannote.com/usanspec/guide/)
+- Sitemap: https://usannote.com/usanspec/sitemap.xml
+
+## Blog (23 articles × 5 languages)
+
+Replace `/en/` in the address with `/ko/`, `/ja/`, `/zh-tw/` or `/zh-cn/` for the other languages.
+
+### Four Great Civilizations: Map, Timeline and Key Facts
+
+- URL: https://usannote.com/blog/en/world-four-civilizations.html
+- Titles: ko 4대 문명 위치와 특징 총정리: 연표, 비교표, 지도 · en Four Great Civilizations: Map, Timeline and Key Facts · ja 世界四大文明の場所と特徴まとめ：年表・比較表・地図 · zh-TW 世界四大文明位置與特色整理：年表、比較表、地圖 · zh-CN 世界四大文明位置与特色整理：年表、比较表、地图
+- Summary: Compare Mesopotamia, Egypt, the Indus Valley and the Yellow River: where they began, when, how they wrote and what they left. Includes a table and timeline.
+
+### Bible Map: Journeys from Abraham to Paul, with a Timeline
+
+- URL: https://usannote.com/blog/en/bible-map-abraham-to-paul.html
+- Titles: ko 성경 지도로 보는 이동 경로: 아브라함부터 바울까지 연표 · en Bible Map: Journeys from Abraham to Paul, with a Timeline · ja 聖書地図でたどる旅路：アブラハムからパウロまでの年表 · zh-TW 聖經地圖看旅程：從亞伯拉罕到保羅的路線與年表 · zh-CN 圣经地图看旅程：从亚伯拉罕到保罗的路线与年表
+- Summary: Trace the main journeys of the Bible on a map: Ur to Canaan, Egypt to Sinai, the Babylonian exile and Paul’s voyages, with a timeline and summary table.
+
+### Roman Empire Map and Timeline: Republic to the Fall of Rome
+
+- URL: https://usannote.com/blog/en/roman-empire-map-timeline.html
+- Titles: ko 로마 제국 연표와 지도: 공화정부터 서로마 멸망까지 · en Roman Empire Map and Timeline: Republic to the Fall of Rome · ja ローマ帝国の年表と地図：共和政から西ローマ滅亡まで · zh-TW 羅馬帝國年表與地圖：從共和國到西羅馬滅亡 · zh-CN 罗马帝国年表与地图：从共和国到西罗马灭亡
+- Summary: Follow Rome from the Republic in 509 BC to the fall of the West in AD 476 with a map, timeline and table, including its greatest extent under Trajan.
+
+### The Crusades Explained: Timeline, Map and Results, 1095–1291
+
+- URL: https://usannote.com/blog/en/crusades-timeline-map.html
+- Titles: ko 십자군 전쟁 정리: 1차부터 8차까지 연표와 결과 · en The Crusades Explained: Timeline, Map and Results, 1095–1291 · ja 十字軍とは：第1回から第8回までの年表と結果 · zh-TW 十字軍東征整理：第一次到第八次的年表與結果 · zh-CN 十字军东征整理：第一次到第八次的年表与结果
+- Summary: Causes, routes and outcomes of the Crusades from Clermont in 1095 to the fall of Acre in 1291, with a table of each expedition and a clear timeline.
+
+### Age of Discovery Routes: Columbus, da Gama and Magellan
+
+- URL: https://usannote.com/blog/en/age-of-discovery-routes.html
+- Titles: ko 대항해시대 항로 정리: 콜럼버스, 다 가마, 마젤란 비교 · en Age of Discovery Routes: Columbus, da Gama and Magellan · ja 大航海時代の航路まとめ：コロンブス、ガマ、マゼランを比較 · zh-TW 大航海時代航線整理：哥倫布、達伽馬、麥哲倫比較 · zh-CN 大航海时代航线整理：哥伦布、达伽马、麦哲伦比较
+- Summary: Compare the voyages of Dias, Columbus, da Gama and Magellan by route, ships and result, with a timeline, the Treaty of Tordesillas and the Columbian Exchange.
+
+### History of Money: Lydian Coins to the 1971 Nixon Shock
+
+- URL: https://usannote.com/blog/en/history-of-money-lydia-to-gold.html
+- Titles: ko 화폐의 역사 정리: 리디아 주화부터 금 태환 중단까지 · en History of Money: Lydian Coins to the 1971 Nixon Shock · ja お金の歴史まとめ：リディアの硬貨から金兌換の停止まで · zh-TW 貨幣的歷史整理：從呂底亞錢幣到停止兌換黃金 · zh-CN 货币的历史整理：从吕底亚钱币到停止兑换黄金
+- Summary: From Lydian coins and Song paper money to the Medici, the gold standard and 1971: how trust in money changed, with a timeline and summary table.
+
+### World War I Causes and Timeline: Sarajevo to the Armistice
+
+- URL: https://usannote.com/blog/en/ww1-causes-timeline-map.html
+- Titles: ko 제1차 세계대전 원인과 과정: 사라예보부터 휴전까지 연표 · en World War I Causes and Timeline: Sarajevo to the Armistice · ja 第一次世界大戦の原因と流れ：サラエボから休戦までの年表 · zh-TW 第一次世界大戰原因與經過：從塞拉耶佛到停戰的年表 · zh-CN 第一次世界大战原因与经过：从萨拉热窝到停战的年表
+- Summary: How an assassination in Sarajevo became a world war, why the front froze in the trenches, and how it ended in 1918, with alliances table and timeline.
+
+### World War II Timeline and Map: From Poland to the Surrender
+
+- URL: https://usannote.com/blog/en/ww2-timeline-map.html
+- Titles: ko 제2차 세계대전 연표와 지도: 폴란드 침공부터 항복까지 · en World War II Timeline and Map: From Poland to the Surrender · ja 第二次世界大戦の年表と地図：ポーランド侵攻から降伏まで · zh-TW 第二次世界大戰年表與地圖：從入侵波蘭到日本投降 · zh-CN 第二次世界大战年表与地图：从入侵波兰到日本投降
+- Summary: A clear World War II timeline from the invasion of Poland in 1939 to Japan’s surrender in 1945, with key battles in Europe and the Pacific compared.
+
+### Korean History Timeline: Gojoseon to the Present, with a Map
+
+- URL: https://usannote.com/blog/en/korean-history-timeline-map.html
+- Titles: ko 한국사 연표 한눈에 보기: 고조선부터 현대까지 지도 흐름 · en Korean History Timeline: Gojoseon to the Present, with a Map · ja 韓国史の年表と流れ：古朝鮮から現代まで地図で見る · zh-TW 韓國史年表與脈絡：用地圖從古朝鮮看到現代 · zh-CN 韩国史年表与脉络：用地图从古朝鲜看到现代
+- Summary: Learn Korean history in order: Gojoseon, the Three Kingdoms, Silla and Balhae, Goryeo, Joseon and modern Korea, with a table, timeline and 3D map.
+
+### Inventions Timeline: From Fire to the Smartphone, in Order
+
+- URL: https://usannote.com/blog/en/100-inventions-timeline.html
+- Titles: ko 인류 발명품 연표: 불에서 스마트폰까지 순서와 연결 관계 · en Inventions Timeline: From Fire to the Smartphone, in Order · ja 人類の発明品年表：火からスマートフォンまでの順番とつながり · zh-TW 人類發明年表：從火到智慧型手機的順序與關聯 · zh-CN 人类发明年表：从火到智能手机的顺序与关联
+- Summary: A timeline of human inventions from fire and writing to paper, printing, steam, electricity and the transistor, showing what each one was built on.
+
+### Scale of the Universe: Atom to Cosmos, Sizes Compared
+
+- URL: https://usannote.com/blog/en/atom-to-universe-scale.html
+- Titles: ko 원자부터 우주까지 크기 비교: 단위와 거리를 한 번에 · en Scale of the Universe: Atom to Cosmos, Sizes Compared · ja 原子から宇宙までの大きさ比較：単位と距離が一度に分かる · zh-TW 從原子到宇宙的大小比較：一次看懂單位與距離 · zh-CN 从原子到宇宙的大小比较：一次看懂单位与距离
+- Summary: Compare sizes from atoms, DNA and cells to Earth, the Solar System, galaxies and the observable universe, and learn what a light-year really measures.
+
+### Earth’s History Timeline: 4,600,000,000 Years in Order
+
+- URL: https://usannote.com/blog/en/earth-history-timeline.html
+- Titles: ko 지구의 역사 연표: 4,600,000,000년을 순서대로 정리 · en Earth’s History Timeline: 4,600,000,000 Years in Order · ja 地球の歴史年表：4,600,000,000年を順番に整理 · zh-TW 地球歷史年表：依序整理4,600,000,000年 · zh-CN 地球历史年表：依序整理4,600,000,000年
+- Summary: Earth’s history in order: formation, the Moon, first life, oxygen, Snowball Earth, Pangaea, mass extinctions and humans, with a table of eras and timeline.
+
+### What Killed the Dinosaurs, and What Came Next
+
+- URL: https://usannote.com/blog/en/dinosaur-extinction-to-humans.html
+- Titles: ko 공룡 멸종 원인과 그 뒤: 소행성 충돌에서 인류까지 · en What Killed the Dinosaurs, and What Came Next · ja 恐竜絶滅の原因とその後：小惑星衝突から人類まで · zh-TW 恐龍滅絕的原因與之後：從小行星撞擊到人類 · zh-CN 恐龙灭绝的原因与之后：从小行星撞击到人类
+- Summary: How the Chicxulub asteroid ended the age of dinosaurs 66,000,000 years ago, which animals survived, and how ice ages led to human migration.
+
+### 12 Great Naval Battles Compared: Salamis to Leyte Gulf
+
+- URL: https://usannote.com/blog/en/greatest-naval-battles.html
+- Titles: ko 세계 해전 정리: 살라미스부터 레이테까지 12대 해전 비교 · en 12 Great Naval Battles Compared: Salamis to Leyte Gulf · ja 世界の海戦まとめ：サラミスからレイテまで12の海戦を比較 · zh-TW 世界海戰整理：從薩拉米斯到雷伊泰的12場海戰比較 · zh-CN 世界海战整理：从萨拉米斯到莱特的12场海战比较
+- Summary: Compare the tactics and results of 12 naval battles, from Salamis, Actium and Lepanto to Hansando, Trafalgar, Tsushima, Midway and Leyte Gulf.
+
+### Silk Road Map: Overland and Sea Routes, Goods and Timeline
+
+- URL: https://usannote.com/blog/en/silk-road-trade-routes.html
+- Titles: ko 실크로드 경로와 교역품: 오아시스길과 바닷길 한눈에 · en Silk Road Map: Overland and Sea Routes, Goods and Timeline · ja シルクロードの経路と交易品：オアシスの道と海の道 · zh-TW 絲路路線與商品：綠洲之路與海上絲路一次看懂 · zh-CN 丝路路线与商品：绿洲之路与海上丝路一次看懂
+- Summary: See how the Silk Road linked Chang’an, Samarkand and Constantinople by land and Guangzhou, India and the Red Sea by monsoon, with goods and a timeline.
+
+### How 10 Famous Buildings Stand: Pyramids to Sagrada Família
+
+- URL: https://usannote.com/blog/en/ten-great-buildings-structure.html
+- Titles: ko 세계 유명 건축물 구조 비교: 피라미드부터 사그라다 파밀리아 · en How 10 Famous Buildings Stand: Pyramids to Sagrada Família · ja 世界の有名建築の構造を比較：ピラミッドからサグラダ・ファミリア · zh-TW 世界知名建築結構比較：從金字塔到聖家堂 · zh-CN 世界知名建筑结构比较：从金字塔到圣家堂
+- Summary: Compare the structure of 10 famous buildings, from the Great Pyramid, Colosseum and Pantheon to Notre-Dame, the Taj Mahal and the Sagrada Família.
+
+### How a Four-Stroke Engine Works: Cycle, Timing, Formulas
+
+- URL: https://usannote.com/blog/en/four-stroke-engine-cycle.html
+- Titles: ko 4행정 엔진 원리 총정리: 흡입, 압축, 폭발, 배기와 밸브 시기 · en How a Four-Stroke Engine Works: Cycle, Timing, Formulas · ja 4サイクルエンジンの仕組み：吸入・圧縮・燃焼・排気とバルブ時期 · zh-TW 四行程引擎原理整理：進氣、壓縮、動力、排氣與氣門正時 · zh-CN 四冲程发动机原理整理：进气、压缩、做功、排气与气门正时
+- Summary: The four strokes in order, why the crankshaft turns twice, how valve overlap works, and how to calculate displacement and compression ratio, with tables.
+
+### Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety
+
+- URL: https://usannote.com/blog/en/car-maintenance-core.html
+- Titles: ko 자동차 정비 핵심 정리: 섀시, 브레이크, 전기, 친환경차 · en Car Maintenance Basics: Chassis, Brakes, CAN and EV Safety · ja 自動車整備の要点まとめ：シャシー、ブレーキ、CAN、EVの安全 · zh-TW 汽車維修重點整理：底盤、煞車、CAN與電動車安全 · zh-CN 汽车维修重点整理：底盘、制动、CAN与电动车安全
+- Summary: Torque converters, camber, caster and toe, vapor lock vs brake fade, CAN termination and EV high-voltage safety, explained in pairs with a clear table.
+
+### Workplace Safety Numbers: Falls, Confined Spaces and Shock
+
+- URL: https://usannote.com/blog/en/workplace-safety-fall-confined-shock.html
+- Titles: ko 산업안전 핵심 기준 정리: 추락, 밀폐공간, 감전 수치 한눈에 · en Workplace Safety Numbers: Falls, Confined Spaces and Shock · ja 労働安全の重要数値まとめ：墜落、密閉空間、感電（韓国基準） · zh-TW 職場安全關鍵數值整理：墜落、密閉空間、觸電（韓國標準） · zh-CN 职场安全关键数值整理：坠落、密闭空间、触电（韩国标准）
+- Summary: Key limits from Korea’s occupational safety rules: 90 cm guardrails, 40 cm platforms, 18% oxygen, 30 mA breakers, and the reason behind each number.
+
+### How Drones Fly: Quadcopter Physics and Korean Airspace
+
+- URL: https://usannote.com/blog/en/drone-flight-principles-airspace.html
+- Titles: ko 드론 비행 원리와 공역 정리: 네 로터, 150 m, 관제권 · en How Drones Fly: Quadcopter Physics and Korean Airspace · ja ドローンの飛行原理と空域：4つのローター、150 m、管制圏（韓国） · zh-TW 無人機飛行原理與空域：四個旋翼、150公尺、管制區（韓國） · zh-CN 无人机飞行原理与空域：四个旋翼、150米、管制区（韩国）
+- Summary: How four rotors lift, tilt and turn a drone, plus Korea’s license classes, the 150 m rule, control zones and no-fly penalties, in one clear table.
+
+### Korean History Exam: Four Sequences Students Mix Up
+
+- URL: https://usannote.com/blog/en/korean-history-exam-eras.html
+- Titles: ko 한능검 헷갈리는 순서 정리: 사화, 세금 제도, 전쟁, 독립군 · en Korean History Exam: Four Sequences Students Mix Up · ja 韓国史検定で混同しやすい順番：士禍、税制、戦争、独立軍 · zh-TW 韓國史檢定易混淆的順序：士禍、稅制、戰爭、獨立軍 · zh-CN 韩国史检定易混淆的顺序：士祸、税制、战争、独立军
+- Summary: Joseon’s literati purges, tax reforms, Imjin War battles and the independence army of the 1920s, sorted into tables and a timeline for exam study.
+
+### Mechanics Formulas: Heat, Fluids, Materials and Dynamics
+
+- URL: https://usannote.com/blog/en/four-mechanics-formulas.html
+- Titles: ko 4대 역학 공식 정리: 열, 유체, 재료, 동역학 핵심과 함정 · en Mechanics Formulas: Heat, Fluids, Materials and Dynamics · ja 四力学の公式まとめ：熱・流体・材料・機械力学の要点と落とし穴 · zh-TW 四大力學公式整理：熱、流體、材料、動力學重點與陷阱 · zh-CN 四大力学公式整理：热、流体、材料、动力学重点与陷阱
+- Summary: Carnot efficiency, Bernoulli’s equation, beam deflection and natural frequency: key formulas in engineering mechanics, with worked numbers and common traps.
+
+### RLC Resonance, Motor Slip and Transformers: Key Formulas
+
+- URL: https://usannote.com/blog/en/electrical-rlc-motor-transformer.html
+- Titles: ko 전기공학 핵심 정리: RLC 공진, 유도전동기 슬립, 변압기 · en RLC Resonance, Motor Slip and Transformers: Key Formulas · ja 電気工学の要点：RLC共振、誘導電動機のすべり、変圧器 · zh-TW 電機工程重點：RLC共振、感應馬達轉差率與變壓器 · zh-CN 电机工程重点：RLC共振、感应电动机转差率与变压器
+- Summary: Resonant frequency, synchronous speed, induction motor slip and transformer turns ratio, explained with worked examples and the mistakes students make most.
+
+_Last updated: 2027-01-02_
