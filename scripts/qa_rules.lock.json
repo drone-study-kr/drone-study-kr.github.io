@@ -67,9 +67,10 @@
     "H05": "ab71e965c0ae4291",
     "H06": "49581b8e9fe767d8",
     "H07": "1212c11d1ab9b973",
-    "H08": "db11fec6349246e0",
+    "H08": "e979876c90f85e51",
     "H09": "f7d1856f4c134560",
     "H10": "0e8a2462d98cece8",
+    "H11": "03fe1dba713a6b3b",
     "M01": "a91c7f88f9d0f70f",
     "M02": "53656ab7c48cd40c",
     "M03": "61d02a1a57192c6c",
@@ -131,7 +132,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "ef55c07924a057a106b345cc35e00de90696848ce12ca1c5b54a837cfb97813b"
+   "sha": "ba4b5235bc9ae3933973e10b1a1afc574ce1751994f9fc96ee36b6143dfc70c8"
   },
   "engine.consts": {
    "kind": "consts",
@@ -316,7 +317,7 @@
     "EXPLORER": "https://usannote.com",
     "FILM_TOL": 1.5,
     "LOADER_LOCK": {
-     "assets/usannote-loader.js": "3edc42d5e931fd16",
+     "assets/usannote-loader.js": "982148c9dcc2bbef",
      "index.html 의 usanSplash": "7cb352553aa8dacd"
     },
     "LOAD_LIMIT": 180,
@@ -335,7 +336,7 @@
     "TP_MAX": -1.5,
     "TP_TOL": 0.1
    },
-   "sha": "0bd5b96b1f76720ffb8b07fa4a7dea299b601f43d86c4c1b97266e34e9e9472e"
+   "sha": "8e30afbdf252628dd7f5ee40dc1a57eaa2b0691ad240762c14d804aa7ae71216"
   },
   "qa.exempt": {
    "kind": "exempt",
@@ -397,9 +398,10 @@
     "H05": "575c9baac1d573ab",
     "H06": "566d2d3fd7ddba0c",
     "H07": "d01368809a9d33f5",
-    "H08": "25a0bdacbaececd6",
+    "H08": "03566534a0db459a",
     "H09": "118c7c81080c5d43",
     "H10": "f622b62e84616c70",
+    "H11": "85d69a6e7e6b2236",
     "M01": "dcdc6f54f6640a6f",
     "M02": "8de59a48c225deac",
     "M03": "f689ff50bf6d1876",
@@ -461,13 +463,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "bddbe02d5f0e5ab91f238be779eff0438938850b8e11a606c1cfa8ce000de0a5"
+   "sha": "d656d0613e1c4d9ca6965bed5f9318c8b01f7d26e5af982d6ffbe0362098fba8"
   }
  },
- "blocks_sha": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
+ "blocks_sha": "ba2d2285734faea96f15754ecc4e92d7448431199409296a2fd15cb00579d032",
  "files": {
-  "CLAUDE.md": "4b2a8c31ba45213e41a839bc712e4c95d57d350d1d2c59d61a3049f167628109",
-  "scripts/usan_qa.py": "1ec16b26f21d408a21d596ff3e8ba845ce7db786a2dd113e7aa9767d5f716488"
+  "CLAUDE.md": "65c8f5759e91328065489ec2d5ed2d9a16c59c095261cf2ad2d94e8f89ce1824",
+  "scripts/usan_qa.py": "9ce339de706b1686946ee1ac3cfedf2b41906adb40a63588f5087d6b2220d434"
  },
  "history": [
   {
@@ -846,8 +848,47 @@
    "new": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
    "prev": "5d959bc5fad9cf9a458cb23156a809210330b726bc8ab76339459d8ef62423ae",
    "reason": "엔진 QA 편입"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 10:35:52 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "H08",
+     "kind": "changed",
+     "text": "규칙 H08 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "H11",
+     "kind": "added",
+     "text": "규칙 H11 추가"
+    },
+    {
+     "block": "qa.consts",
+     "id": "LOADER_LOCK",
+     "kind": "changed",
+     "text": "기준값 LOADER_LOCK: {'assets/usannote-loader.js': '3edc42d5e931fd16', 'index.html 의 usanSplash': '7cb352553aa8dacd'} → {'assets/usannote-loader.js': '982148c9dcc2bbef', 'index.html 의 usanSplash': '7cb352553aa8dacd'} (changed)"
+    },
+    {
+     "block": "qa.spec",
+     "id": "H08",
+     "kind": "changed",
+     "text": "규칙 H08 문구·정규식 변경"
+    },
+    {
+     "block": "qa.spec",
+     "id": "H11",
+     "kind": "added",
+     "text": "규칙 H11 추가"
+    }
+   ],
+   "new": "ba2d2285734faea96f15754ecc4e92d7448431199409296a2fd15cb00579d032",
+   "prev": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
+   "reason": "엔진 QA 편입"
   }
  ],
- "updated_at": "2027-01-02 09:38:18 KST",
+ "updated_at": "2027-01-02 10:35:52 KST",
  "version": 1
 }

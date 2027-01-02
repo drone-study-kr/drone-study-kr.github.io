@@ -1052,8 +1052,11 @@ def probe_page(page, url, work, view, plan, b_ids, page_errors=None, timeout_ms=
                 put('F09', judge_f09(exits, baseline))
             elif 'F09' in b_ids:                                  # 모든 장면을 돌고 첫 장면으로. 한 바퀴 더 돌 때마다 계속 늘면 해제 누락
                 laps = [_tour(page, n, wait, seen), _tour(page, n, wait)]
-                while len(laps) < 4 and judge_f09(laps[-1:], laps[-2])[0] not in (PASS, SKIP):
+                same = lambda k: judge_f09(laps[k:k + 1], laps[k - 1])[0] in (PASS, SKIP)
+                if not same(1):                                   # 늦게 읽어 들이는 편: 두 바퀴 이어서 그대로면 멈춘 것. 12바퀴까지 늘면 누수
                     laps.append(_tour(page, n, wait))
+                    while len(laps) < 12 and not (same(len(laps) - 1) and same(len(laps) - 2)):
+                        laps.append(_tour(page, n, wait))
                 v, t, d, it = judge_f09(laps[-1:], laps[-2])
                 if len(seen) < 2:
                     v, t, it = SKIP, '장면이 바뀌지 않아 잴 수 없음', []
