@@ -6,7 +6,9 @@
   'use strict';
   var T = THREE, K = window.LOBBY_KIT, PI = Math.PI, N = 6;
   var A = 15, R = A / Math.cos(PI / 6), S = 2 * A * Math.tan(PI / 6), H = 7.4, FR = 17.6, CASE_D = 16.35;
-  var DIM = { A: A, R: R, S: S, H: H, caseD: CASE_D, dais: 3.35, ped: { x: 1.5, z: 2.5, h: .66 } };
+  var DIM = { A: A, R: R, S: S, H: H, caseD: CASE_D, dais: 3.35, ped: { x: 1.5, z: 2.5, h: .66 }, show: { r: 7.75, a: 12 * PI / 180, h: .98 } };
+  /* 지구본 둘레의 중앙 전시대 12곳(exhibits.js). 구역과 구역 사이마다 둘씩, 입구(210°) 오른쪽·왼쪽부터 가까운 차례. 앞면은 바깥쪽 */
+  var STANDS = [3, 2, 4, 1, 5, 0].reduce(function (L, n) { [1, -1].forEach(function (e) { var a = (n + .5) * PI / 3 + e * DIM.show.a; L.push({ x: Math.sin(a) * DIM.show.r, z: Math.cos(a) * DIM.show.r, rot: a }); }); return L; }, []);
   function dir(i) { var a = i * PI / 3; return new T.Vector3(Math.sin(a), 0, Math.cos(a)); }
   function canvas(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
   function rng(s) { return function () { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
@@ -15,7 +17,7 @@
   K.prism = function (a, b, h) { var g = new T.CylinderGeometry(a, b, h, 6).toNonIndexed(); g.computeVertexNormals(); return g; };
   window.LOBBY_HALL = function (o) {
     /* o: { renderer, scene, colors[6], accents[6], layouts[6] = [{x,y,w,h,hero}], tier } */
-    var scene = o.scene, U = { night: { value: 0 }, time: { value: 0 } }, col = o.colors.map(K.C), acc = o.accents.map(K.C), hall = { U: U, DIM: DIM, zones: [], noReflect: [], dir: dir }, i, j;
+    var scene = o.scene, U = { night: { value: 0 }, time: { value: 0 } }, col = o.colors.map(K.C), acc = o.accents.map(K.C), hall = { U: U, DIM: DIM, zones: [], noReflect: [], dir: dir, stands: STANDS }, i, j;
     var calm = !!o.calm;
 
     /* ───── 둘레 반사에 쓰는 작은 방 ───── */
@@ -75,7 +77,10 @@
       var n = 768, c = canvas(n, n), x = c.getContext('2d'), k = n / (2 * FR); x.fillStyle = '#000'; x.fillRect(0, 0, n, n); x.translate(n / 2, n / 2); x.globalCompositeOperation = 'lighter';
       function pool(px, pz, r, cl, a) { var g = x.createRadialGradient(px * k, pz * k, 0, px * k, pz * k, r * k); g.addColorStop(0, 'rgba(' + cl + ',' + a + ')'); g.addColorStop(.4, 'rgba(' + cl + ',' + a * .55 + ')'); g.addColorStop(1, 'rgba(' + cl + ',0)'); x.fillStyle = g; x.fillRect((px - r) * k, (pz - r) * k, 2 * r * k, 2 * r * k); }
       for (var q = 0; q < N; q++) { var f = dir(q), s = new T.Vector3(f.z, 0, -f.x), at = function (lx, lz) { return [f.x * (A - lz) + s.x * -lx, f.z * (A - lz) + s.z * -lx]; }; [-5.5, -2.9, 0, 2.9, 5.5].forEach(function (lx) { var p = at(lx, 1.5); pool(p[0], p[1], 2.5, '255,0,0', lx ? .42 : .62); p = at(lx, .7); pool(p[0], p[1], 1.7, '0,0,255', .4); }); [-1, 1].forEach(function (e) { var p = at(e * DIM.ped.x, DIM.ped.z); pool(p[0], p[1], 1.5, '255,0,0', .7); pool(p[0], p[1], 1.5, '0,255,0', .28); }); var h = (q + .5) * PI / 3; pool(Math.sin(h) * 14.6, Math.cos(h) * 14.6, 4, '0,255,0', .8); pool(Math.sin(h) * 15.4, Math.cos(h) * 15.4, 2.2, '0,255,0', .6); }
-      pool(0, 0, 8.5, '0,255,0', .34); var t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.flipY = false; return t;
+      pool(0, 0, 8.5, '0,255,0', .34);
+      /* 중앙 전시대: 천장 등이 만든 빛웅덩이와 밤의 횃불빛, 그 안의 받침 그늘 */
+      STANDS.forEach(function (s) { pool(s.x * 1.05, s.z * 1.05, 2.3, '255,0,0', .6); pool(s.x, s.z, 2.1, '0,255,0', .42); }); x.globalCompositeOperation = 'multiply'; STANDS.forEach(function (s) { var g = x.createRadialGradient(s.x * k, s.z * k, .45 * k, s.x * k, s.z * k, 1.25 * k); g.addColorStop(0, 'rgba(26,30,60,1)'); g.addColorStop(.55, 'rgba(120,126,150,.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.beginPath(); x.arc(s.x * k, s.z * k, 1.25 * k, 0, 7); x.fill(); });
+      var t = new T.CanvasTexture(c); t.colorSpace = T.NoColorSpace; t.flipY = false; return t;
     })();
     var rt = new T.WebGLRenderTarget(512, 512, { type: T.HalfFloatType, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter, samples: 0 }), vc = new T.PerspectiveCamera(), tm = new T.Matrix4();
     var floorMat = new T.ShaderMaterial({
@@ -101,7 +106,7 @@
       floorMat.uniforms.on.value = on ? 1 : 0; cam.getWorldPosition(floorMat.uniforms.cam.value); if (!on) return;
       var e = cam.matrixWorld.elements; vc.position.set(e[12], -e[13], e[14]); tgt.set(e[12] - e[8], -(e[13] - e[9]), e[14] - e[10]); up.set(e[4], -e[5], e[6]); vc.up.copy(up); vc.lookAt(tgt); vc.projectionMatrix.copy(cam.projectionMatrix); vc.projectionMatrix.elements[8] *= -1; /* 거울에 비친 화면은 좌우가 뒤집힌다 */ vc.projectionMatrixInverse.copy(vc.projectionMatrix).invert(); vc.updateMatrixWorld();
       vc.matrixWorldInverse.copy(vc.matrixWorld).invert(); tm.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(vc.projectionMatrix).multiply(vc.matrixWorldInverse);
-      var hid = []; hall.noReflect.forEach(function (m) { if (m.visible) { hid.push(m); m.visible = false; } }); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, vc); renderer.setRenderTarget(null); hid.forEach(function (m) { m.visible = true; });
+      var hid = []; hall.noReflect.forEach(function (m) { if (m.visible) { hid.push(m); m.visible = false; } }); if (hall.onMirror) hall.onMirror(true); renderer.setRenderTarget(rt); renderer.clear(); renderer.render(scene, vc); renderer.setRenderTarget(null); hid.forEach(function (m) { m.visible = true; }); if (hall.onMirror) hall.onMirror(false);
     };
     hall.sizeReflect = function (w, h) { rt.setSize(Math.max(64, Math.round(w)), Math.max(64, Math.round(h))); };
 
@@ -116,10 +121,11 @@
     })();
 
     /* ───── 조명 레일과 빛기둥 ───── */
-    var beamMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { night: U.night, k: { value: 1 } }, vertexShader: 'varying vec2 vU;varying float vF;attribute float aw;varying float vW;void main(){vU=uv;vW=aw;vec4 m=modelViewMatrix*instanceMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*mat3(instanceMatrix)*normal);vF=abs(dot(n,normalize(-m.xyz)));gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform float night,k;varying vec2 vU;varying float vF;varying float vW;void main(){float a=pow(vU.y,1.7)*pow(vF,2.2)*.13*k*mix(1.,mix(.1,.8,vW),night);gl_FragColor=vec4(mix(vec3(1.,.93,.78),vec3(1.,.72,.34),night*vW)*a,1.);' + TAIL + '}' });
+    var beamMat = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, uniforms: { night: U.night, k: { value: 1 } }, vertexShader: 'varying vec2 vU;varying float vF;attribute float aw;varying float vW;void main(){vU=uv;vW=aw;vec4 m=modelViewMatrix*instanceMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*mat3(instanceMatrix)*normal);vF=abs(dot(n,normalize(-m.xyz)));gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform float night,k;varying vec2 vU;varying float vF;varying float vW;void main(){float a=smoothstep(3.5,8.5,1./gl_FragCoord.w)*pow(vU.y,1.7)*pow(vF,2.2)*.13*k*mix(1.,mix(.1,.8,vW),night);gl_FragColor=vec4(mix(vec3(1.,.93,.78),vec3(1.,.72,.34),night*vW)*a,1.);' + TAIL + '}' });
     (function () {
       var heads = [], cones = [], m = new T.Matrix4(), q = new T.Quaternion(), yy = new T.Vector3(0, 1, 0), aim = function (p, t, rad, out, w) { var d = p.clone().sub(t), L = d.length(); out.push([new T.Matrix4().compose(p.clone().add(t).multiplyScalar(.5), new T.Quaternion().setFromUnitVectors(yy, d.normalize()), new T.Vector3(rad, L, rad)), w]); };
       hall.zones.forEach(function (z, zi) { z.group.updateMatrixWorld(); o.layouts[zi].forEach(function (p) { var a = z.group.localToWorld(new T.Vector3(p.x, H - .42, 3.1)), t = z.group.localToWorld(new T.Vector3(p.x, p.y, .05)); heads.push([a, t]); if (p.hero) aim(a, t, 1.25, cones, 0); }); [-1, 1].forEach(function (s) { aim(z.group.localToWorld(new T.Vector3(s * DIM.ped.x, H - .4, 2.9)), z.group.localToWorld(new T.Vector3(s * DIM.ped.x, DIM.ped.h, DIM.ped.z)), .62, cones, 1); }); });
+      STANDS.forEach(function (s) { var t = new T.Vector3(s.x, DIM.show.h + .35, s.z), a = t.clone().add(new T.Vector3(.57 * Math.sin(s.rot) + .46 * Math.cos(s.rot), .68, .57 * Math.cos(s.rot) - .46 * Math.sin(s.rot)).multiplyScalar(8.3)); heads.push([a, t]); aim(a, t, 1.02, cones, .3); });
       var hg = new T.CylinderGeometry(.075, .1, .3, 14), hm = new T.InstancedMesh(hg, new T.MeshStandardMaterial({ color: '#1a2031', roughness: .4, metalness: .8 }), heads.length), lens = new T.InstancedMesh(new T.CircleGeometry(.078, 16), new T.MeshBasicMaterial({ color: '#fff0d0', fog: false }), heads.length); heads.forEach(function (h, n) { var d = h[0].clone().sub(h[1]).normalize(); q.setFromUnitVectors(yy, d); m.compose(h[0], q, new T.Vector3(1, 1, 1)); hm.setMatrixAt(n, m); q.setFromUnitVectors(new T.Vector3(0, 0, 1), d.clone().negate()); m.compose(h[0].clone().addScaledVector(d, -.155), q, new T.Vector3(1, 1, 1)); lens.setMatrixAt(n, m); }); scene.add(hm, lens); hall.lens = lens; hm.frustumCulled = lens.frustumCulled = false;
       var cg = new T.CylinderGeometry(.09, 1, 1, 26, 1, true), cm = new T.InstancedMesh(cg, beamMat, cones.length), aw = new Float32Array(cones.length); cones.forEach(function (c, n) { cm.setMatrixAt(n, c[0]); aw[n] = c[1]; }); cg.setAttribute('aw', new T.InstancedBufferAttribute(aw, 1)); cm.frustumCulled = false; cm.renderOrder = 5; scene.add(cm); hall.noReflect.push(cm);
       var k = new K.Kit(), ap = A - 3.1; for (var n = 0; n < 6; n++) { var t1 = PI / 6 + n * PI / 3, t2 = t1 + PI / 3, r = ap / Math.cos(PI / 6); K.rod(k, 'rough', [Math.sin(t1) * r, H - .22, Math.cos(t1) * r], [Math.sin(t2) * r, H - .22, Math.cos(t2) * r], .03, '#1a2031', 6); } k.build(K.mats(), scene);
@@ -192,7 +198,7 @@
 
     var nightNow = 0;
     hall.setNight = function (n) {
-      nightNow = n; U.night.value = n; var m = T.MathUtils.lerp; L.hemi.intensity = m(.8, .34, n); L.key.intensity = m(1.7, .62, n); L.fill.intensity = m(.7, .5, n); L.key.color.set('#ffe9c8').lerp(K.C('#ffb765'), n); L.globe.intensity = m(26, 44, n); scene.environmentIntensity = m(1, .55, n); hall.glow.material.opacity = m(.2, .32, n); hall.lamps.forEach(function (h) { h.material.opacity = (h.userData.k || .85) * n; }); hall.lens.material.color.set('#fff0d0').multiplyScalar(m(1, .22, n)); hall.desk.bulb.material.color.setRGB(m(.55, 2, n), m(.5, 1.35, n), m(.36, .62, n)); hall.desk.halo.material.opacity = m(.08, .8, n); hall.desk.shade.material.emissiveIntensity = m(.12, .9, n); o.onnight && o.onnight(n);
+      nightNow = n; U.night.value = n; var m = T.MathUtils.lerp; L.hemi.intensity = m(.8, .34, n); L.key.intensity = m(1.7, .62, n); L.fill.intensity = m(.7, .5, n); L.key.color.set('#ffe9c8').lerp(K.C('#ffb765'), n); L.globe.intensity = m(26, 44, n); scene.environmentIntensity = m(1, .55, n); hall.glow.material.opacity = m(.2, .32, n); hall.lamps.forEach(function (h) { h.material.opacity = (h.userData.k || .85) * n; }); hall.lens.material.color.set('#fff0d0').multiplyScalar(m(1, .22, n)); hall.desk.bulb.material.color.setRGB(m(.55, 2, n), m(.5, 1.35, n), m(.36, .62, n)); hall.desk.halo.material.opacity = m(.08, .8, n); hall.desk.shade.material.emissiveIntensity = m(.12, .9, n); hall.onNight && hall.onNight(n);
     };
     hall.tick = function (t, dt, boost) {
       U.time.value = t; var v = calm ? 0 : 1; hall.spin.rotation.y += dt * (.16 * v + boost * 7); hall.dotMat.uniforms.boost.value = boost; hall.rings.forEach(function (g, i) { g.userData.hub.rotation.y += dt * g.userData.v * (v + boost * 4); if (i < 2) g.rotation.y += dt * .05 * v; }); hall.bits(calm ? 9 : t); hall.glow2.material.opacity = .14 + .05 * Math.sin(t * 1.3) * v + boost * .3;

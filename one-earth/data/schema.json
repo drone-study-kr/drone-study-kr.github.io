@@ -1,0 +1,24 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "usannote.place/1",
+ "title": "우산노트 좌표 메타",
+ "type": "object",
+ "required": ["id", "lat", "lon", "country", "category", "year", "source", "certainty"],
+ "additionalProperties": false,
+ "properties": {
+  "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+  "lat": {"type": "number", "minimum": -90, "maximum": 90},
+  "lon": {"type": "number", "minimum": -180, "maximum": 180},
+  "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
+  "category": {"enum": ["heritage", "art", "literature", "battle", "science", "exploration"]},
+  "year": {"type": "integer", "not": {"const": 0}},
+  "source": {"type": "string", "pattern": "^(usn:[a-z0-9-]+#.+|https://.+)$"},
+  "certainty": {"enum": ["exact", "approx", "inferred"]},
+  "also": {"type": "array", "items": {"type": "string", "pattern": "^[A-Z]{2}$"}},
+  "m": {"type": "string"},
+  "h": {"type": "string"},
+  "fiction": {"const": 1},
+  "noyear": {"const": 1},
+  "new": {"const": 1}
+ }
+}

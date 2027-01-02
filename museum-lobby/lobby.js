@@ -1,10 +1,10 @@
 /* 디지털 박물관 로비 · 걷기, 작품 카드, 밤의 서재, 5개국어
    작품의 색은 assets/theme-map.json, 제목과 소개는 assets/search/, 연도는 assets/home-timeline.json 에서 읽는다. 이 파일에는 작품 글과 색을 적지 않는다
-   주소: ?lang=en · ?work=ww2-map(그 작품 앞에서 시작) · ?night=1(밤의 서재로 시작) · ?gfx=ultra|std|eco(화질 고정) · ?clean=1(조작 요소 없는 촬영 화면)
+   주소: ?lang=en · ?work=ww2-map(그 작품 앞에서 시작) · ?night=1(밤의 서재로 시작) · ?gfx=ultra|std|eco(화질 고정) · ?clean=1(조작 요소 없는 촬영 화면) · ?perf=1(성능 표시) · ?work=colosseum(중앙 전시품도 같은 주소로 연다)
    한 파일 판(tools/build_single.py)은 window.LOBBY_INLINE 에 같은 자료를 담아 부른다 */
 (function () {
   'use strict';
-  var w = window, d = document, root = d.documentElement, T = w.THREE, PI = Math.PI, $ = function (i) { return d.getElementById(i); }, QS = new URLSearchParams(location.search), IN = w.LOBBY_INLINE || null, CLEAN = QS.get('clean') === '1';
+  var w = window, d = document, root = d.documentElement, T = w.THREE, PI = Math.PI, $ = function (i) { return d.getElementById(i); }, QS = new URLSearchParams(location.search), IN = w.LOBBY_INLINE || null, CLEAN = QS.get('clean') === '1', PERF = QS.get('perf') === '1';
   var calm = matchMedia('(prefers-reduced-motion:reduce)').matches, LANGS = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN'];
   function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; }
   function norm(x) { x = String(x || '').replace(/_/g, '-').toLowerCase(); if (/^zh/.test(x)) return /tw|hk|mo|hant/.test(x) ? 'zh-TW' : 'zh-CN'; x = x.slice(0, 2); return LANGS.indexOf(x) >= 0 ? x : ''; }
@@ -23,6 +23,8 @@
     hintM: ['조이스틱으로 걷고, 화면을 밀어 둘러보세요. 바닥을 누르면 그곳으로 갑니다', 'Walk with the joystick and swipe to look. Tap the floor to go there', 'スティックで歩き、スワイプで見回します。床をタップするとそこへ進みます', '用搖桿行走，滑動環顧。點地板即可走到該處', '用摇杆行走，滑动环顾。点地板即可走到该处'],
     hintN: ['밤의 서재를 열었습니다', 'The night library is open', '夜の書斎を開きました', '夜晚書房已開啟', '夜晚书房已开启'], hintG: ['지구본이 고른 작품으로 안내합니다', 'The globe picked a work for you', '地球儀が選んだ作品へご案内します', '前往地球儀選中的作品', '前往地球仪选中的作品'],
     scene: ['3D 박물관 홀. 방향키로 걷고 Enter 로 앞에 있는 작품을 엽니다', '3D museum hall. Walk with the arrow keys and press Enter to open the work in front of you', '3D博物館ホール。矢印キーで歩き、Enter で目の前の作品を開きます', '3D 博物館大廳。用方向鍵行走，按 Enter 開啟眼前的作品', '3D 博物馆大厅。用方向键行走，按 Enter 打开眼前的作品'],
+    ex: ['중앙 전시', 'Centre display', '中央展示', '中央展示', '中央展示'], prevX: ['이전 전시품', 'Previous exhibit', '前の展示品', '上一件展品', '上一件展品'], nextX: ['다음 전시품', 'Next exhibit', '次の展示品', '下一件展品', '下一件展品'],
+    perf: ['초당 {f}장 · {m}ms\n삼각형 {t}\n드로우콜 {c}\n근경 {a} · 중경 {b} · 원경 {d}', '{f} fps · {m} ms\nTriangles {t}\nDraw calls {c}\nNear {a} · Mid {b} · Far {d}', '毎秒{f}枚 · {m}ms\n三角形 {t}\nドローコール {c}\n近景 {a} · 中景 {b} · 遠景 {d}', '每秒 {f} 張 · {m}ms\n三角形 {t}\n繪製呼叫 {c}\n近景 {a} · 中景 {b} · 遠景 {d}', '每秒 {f} 帧 · {m}ms\n三角形 {t}\n绘制调用 {c}\n近景 {a} · 中景 {b} · 远景 {d}'],
     nogl: ['이 기기에서는 3D 홀을 그릴 수 없어 작품 목록을 보여 드립니다.', 'This device cannot draw the 3D hall, so here is the list of works.', 'この端末では3Dホールを表示できないため、作品リストを表示します。', '此裝置無法顯示 3D 大廳，以下為作品清單。', '此设备无法显示 3D 大厅，以下为作品列表。'],
     fail: ['작품 자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.', 'The works could not be loaded. Please refresh in a moment.', '作品データを読み込めませんでした。少し待って再読み込みしてください。', '無法載入作品資料，請稍後重新整理。', '无法加载作品资料，请稍后刷新。']
   };
@@ -38,10 +40,10 @@
   ];
   /* theme-map.json 에 있어도 다음 추천작 목록(next-works.json)에 없는 작품은 공개 전이라 걸지 않는다 */
 
-  var BASE = IN ? IN.base : '../', works = [], by = {};
+  var BASE = IN ? IN.base : '../', works = [], by = {}, shows = [];
   function get(p) { return IN ? Promise.resolve(IN.json[p]) : fetch('../assets/' + p).then(function (r) { if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); }); }
-  function href(W) { return BASE + W.p + '?lang=' + lang; }
-  function pic(W) { return IN ? IN.img[W.id] : '../' + W.i; }
+  function href(W) { return W.ex ? BASE + W.h + lang : BASE + W.p + '?lang=' + lang; }
+  function pic(W) { return W.ex ? W.pic : IN ? IN.img[W.id] : '../' + W.i; }
   function light(hex) { var c = new T.Color(hex), h = {}; c.getHSL(h); return '#' + new T.Color().setHSL(h.h, Math.min(.74, h.s * 1.7 + .05), .6).getHexString(); }
 
   Promise.all([get('theme-map.json?v=9'), get('shell/next-works.json'), get('search/search-index.json'), get('home-timeline.json')].concat(['ko', 'en', 'ja', 'zh-tw', 'zh-cn'].map(function (l) { return get('search/search-' + l + '.json'); }))).then(function (a) {
@@ -54,6 +56,9 @@
       }); });
       z.works.sort(function (p, q) { return q.hero - p.hero; }); works = works.concat(z.works);
     });
+    /* 중앙 전시품 12점의 카드. 한 파일 미리보기(IN)에는 넣지 않는다 */
+    if (!IN && w.LOBBY_EXHIBITS) return w.LOBBY_EXHIBITS.cards(ix, a.slice(4), nx, map.categories.museum.color).then(function (L) { shows = L; L.forEach(function (W) { by[W.id] = W; }); }, function (e) { console.warn('lobby exhibits: ' + e.message); });
+  }).then(function () {
     start();
   }).catch(function (e) { $('fail').hidden = false; $('fail').firstElementChild.textContent = t('fail'); root.classList.add('ready'); console.warn('lobby: ' + e.message); });
 
@@ -75,16 +80,16 @@
       side(-1, e.slice(0, L)); side(1, e.slice(L)); return out;
     }
 
-    var scene, cam, hall, lay, hits = [], anim = [], texts = [], hi, px = { x: 0, z: -11.6 }, yaw = PI, pitch = .05, vel = { x: 0, z: 0 }, go = null, off = { x: 0, y: 0, tx: 0, ty: 0 }, EYE = 1.68, DIM, seats = {}, eye = 1.68, eyeT = 1.68; /* 윗줄 포스터를 볼 때는 눈높이를 조금 올린다 */
+    var exs = null, scene, cam, hall, lay, hits = [], anim = [], texts = [], hi, px = { x: 0, z: -11.6 }, yaw = PI, pitch = .05, vel = { x: 0, z: 0 }, go = null, off = { x: 0, y: 0, tx: 0, ty: 0 }, EYE = 1.68, DIM, seats = {}, eye = 1.68, eyeT = 1.68; /* 윗줄 포스터를 볼 때는 눈높이를 조금 올린다 */
     function build() {
       scene = new T.Scene(); cam = new T.PerspectiveCamera(60, 1, .08, 60); cam.rotation.order = 'YXZ'; lay = ZONES.map(layout); DIM = w.LOBBY_HALL.DIM;
       hall = w.LOBBY_HALL({ renderer: renderer, scene: scene, colors: ZONES.map(function (z) { return z.color; }), accents: ZONES.map(function (z) { return light(z.color); }), layouts: lay, tier: tier, calm: calm });
       hall.desk.group.position.set(-Math.sin(PI / 6) * 13.7, 0, Math.cos(PI / 6) * 13.7); hall.desk.group.rotation.y = PI - PI / 6; hall.desk.hit.userData.light = true; hits.push(hall.desk.hit); hall.globeHit.userData.globe = true; hits.push(hall.globeHit);
-      posters(); models(); signs(); resize(); hall.setNight(nk); place(QS.get('work')); gear(); sign(); input();
+      posters(); models(); signs(); exhibits(); resize(); hall.setNight(nk); place(QS.get('work')); gear(); sign(); input();
       addEventListener('resize', resize); new ResizeObserver(resize).observe(canvas);
       hall.tick(0, 0, 0); frame(performance.now()); if (!CLEAN) setTimeout(function () { say(touchy ? t('hintM') : t('hintPC'), 9000, 'walk'); }, 900); requestAnimationFrame(function () { root.classList.add('ready'); });
       canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); running = false; }); canvas.addEventListener('webglcontextrestored', function () { location.reload(); });
-      w.LOBBY = { works: works, zones: ZONES, by: by, hall: hall, renderer: renderer, scene: scene, cam: cam, state: function () { return { x: px.x, z: px.z, yaw: yaw, pitch: pitch, night: night, nk: nk, cur: cur && cur.id, go: !!go, tier: tier, gfx: gfx, zone: zoneNow, seen: Object.keys(seen).length, calls: info.calls, tris: info.tris, ms: Math.round(avg) }; }, open: open, close: close, goZone: goZone, setNight: setNight, screen: function (id, obj) { var s = seats[obj ? 'o:' + id : id], v = s.at.clone().project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z]; }, jump: function (x, z, y, p) { go = null; px.x = x; px.z = z; yaw = y; pitch = p || 0; } };
+      w.LOBBY = { works: works, shows: shows, ex: exs, zones: ZONES, by: by, hall: hall, renderer: renderer, scene: scene, cam: cam, state: function () { return { x: px.x, z: px.z, yaw: yaw, pitch: pitch, night: night, nk: nk, cur: cur && cur.id, go: !!go, lod: exs ? exs.items.map(function (e) { return e.cur; }) : null, near: exs ? exs.items.filter(function (e) { return e.cur === 0; }).map(function (e) { return e.id; }) : [], tier: tier, gfx: gfx, zone: zoneNow, seen: Object.keys(seen).length, calls: info.calls, tris: info.tris, ms: Math.round(avg) }; }, open: open, close: close, goZone: goZone, setNight: setNight, screen: function (id, obj) { var s = seats[obj ? 'o:' + id : id], v = s.at.clone().project(cam); return [(v.x + 1) / 2 * innerWidth, (1 - v.y) / 2 * innerHeight, v.z]; }, jump: function (x, z, y, p) { go = null; px.x = x; px.z = z; yaw = y; pitch = p || 0; } };
     }
 
     /* ───── 포스터 ───── */
@@ -104,6 +109,11 @@
     /* ───── 받침 위 모형 ───── */
     function models() {
       ZONES.forEach(function (z, zi) { z.obj.forEach(function (id, s) { var W = by[id], f = w.LOBBY_OBJECTS[id], slot = hall.zones[zi].slots[s]; if (!W || !f) return; var o = f(); o.group.scale.multiplyScalar(.92); slot.top.add(o.group); o.phase = zi * 1.7 + s; anim.push(o); var h = new T.Mesh(new T.CylinderGeometry(.56, .56, 1.9, 8), new T.MeshBasicMaterial({ visible: false })); h.position.y = .95; h.userData = { work: W, obj: true }; slot.base.add(h); hits.push(h); slot.base.updateMatrixWorld(true); seats['o:' + id] = { at: slot.base.localToWorld(new T.Vector3(0, 1.2, 0)), zi: zi, x: slot.x, z: DIM.ped.z, w: 1.5, h: 1.5, y: 1.12, obj: true }; slot.W = W; }); });
+    }
+    /* ───── 중앙 전시: 유적 10점과 명작 모형 2점(exhibits.js) ───── */
+    function exhibits() {
+      if (!shows.length) return; exs = w.LOBBY_EXHIBITS({ renderer: renderer, scene: scene, cam: cam, hall: hall, tier: function () { return tier; }, calm: calm, mobile: boot < 3 }); hits = hits.concat(exs.hits); hall.onMirror = exs.mirror; hall.onNight = exs.setNight;
+      exs.items.forEach(function (e) { seats[e.id] = { at: e.at, ex: e.st, w: 1.75, h: 1.35, y: DIM.show.h + .3, obj: true }; }); texts.push(function () { exs.write(li, fam('--sans')); }); texts[texts.length - 1](); setTimeout(exs.start, 60);
     }
     /* ───── 벽 글씨와 이름표: 언어를 바꾸면 다시 쓴다 ───── */
     function label(W, H, draw) { var c = d.createElement('canvas'); c.width = W; c.height = H; var tx = new T.CanvasTexture(c); tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); texts.push(function () { var x = c.getContext('2d'); x.clearRect(0, 0, W, H); draw(x, W, H); tx.needsUpdate = true; }); return tx; }
@@ -125,11 +135,16 @@
       var i, q, m; for (i = 0; i < 6; i++) { q = hall.zones[i].dir; m = p.x * q.x + p.z * q.z - (DIM.A - .95); if (m > 0) { p.x -= q.x * m; p.z -= q.z * m; } } for (i = 0; i < 6; i++) { var a = (i + .5) * PI / 3, sx = Math.sin(a), sz = Math.cos(a); m = p.x * sx + p.z * sz - (DIM.caseD - 1.15); if (m > 0) { p.x -= sx * m; p.z -= sz * m; } }
       function out(cx, cz, r) { var dx = p.x - cx, dz = p.z - cz, l = Math.hypot(dx, dz); if (l < r) { if (l < 1e-4) { dx = 1; l = 1; } p.x = cx + dx / l * r; p.z = cz + dz / l * r; } } out(0, 0, DIM.dais + .35); obst.forEach(function (o) { out(o[0], o[1], o[2]); }); return p;
     }
-    var obst = []; function obstacles() { obst = []; hall.zones.forEach(function (z) { z.slots.forEach(function (s) { var v = s.base.getWorldPosition(new T.Vector3()); obst.push([v.x, v.z, .8]); }); }); var g = hall.desk.group.position; obst.push([g.x, g.z, .95]); }
+    var obst = []; function obstacles() { obst = []; hall.zones.forEach(function (z) { z.slots.forEach(function (s) { var v = s.base.getWorldPosition(new T.Vector3()); obst.push([v.x, v.z, .8]); }); }); var g = hall.desk.group.position; obst.push([g.x, g.z, .95]); if (exs) hall.stands.forEach(function (s) { obst.push([s.x, s.z, 1.3]); }); }
     function wrap(a) { while (a > PI) a -= 2 * PI; while (a < -PI) a += 2 * PI; return a; }
     /* 목적지까지의 길. 가운데 단을 지나면 바깥으로 돌아간다 */
     function path(a, b) {
-      var R = DIM.dais + 1.35, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz, k = L2 ? Math.max(0, Math.min(1, -(a.x * dx + a.z * dz) / L2)) : 0, cx = a.x + dx * k, cz = a.z + dz * k, P = [new T.Vector3(a.x, 0, a.z)], n; if (Math.hypot(cx, cz) < R) { var a0 = Math.atan2(a.x, a.z), da = wrap(Math.atan2(b.x, b.z) - a0), st = Math.max(1, Math.round(Math.abs(da) / .7)), ra = Math.max(R, Math.hypot(a.x, a.z)), rb = Math.max(R, Math.hypot(b.x, b.z)); for (n = 1; n < st; n++) { var f = n / st, r = R + .5 + (Math.max(0, (f < .5 ? ra : rb) - R - .5)) * Math.pow(Math.abs(f * 2 - 1), 2) * .7; P.push(new T.Vector3(Math.sin(a0 + da * f) * r, 0, Math.cos(a0 + da * f) * r)); } } P.push(new T.Vector3(b.x, 0, b.z)); return P;
+      var R = DIM.dais + 1.35, dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz, k = L2 ? Math.max(0, Math.min(1, -(a.x * dx + a.z * dz) / L2)) : 0, cx = a.x + dx * k, cz = a.z + dz * k, P = [new T.Vector3(a.x, 0, a.z)], n; if (Math.hypot(cx, cz) < R) { var a0 = Math.atan2(a.x, a.z), da = wrap(Math.atan2(b.x, b.z) - a0), st = Math.max(1, Math.round(Math.abs(da) / .7)), ra = Math.max(R, Math.hypot(a.x, a.z)), rb = Math.max(R, Math.hypot(b.x, b.z)); for (n = 1; n < st; n++) { var f = n / st, r = R + .5 + (Math.max(0, (f < .5 ? ra : rb) - R - .5)) * Math.pow(Math.abs(f * 2 - 1), 2) * .7; P.push(new T.Vector3(Math.sin(a0 + da * f) * r, 0, Math.cos(a0 + da * f) * r)); } } P.push(new T.Vector3(b.x, 0, b.z)); return exs ? around(P) : P;
+    }
+    /* 길목에 전시대가 있으면 그 옆으로 비켜 가는 점을 하나 넣는다 */
+    function around(P) {
+      for (var n = 0, k = 0; n < P.length - 1 && k < 8; n++) { var a = P[n], b = P[n + 1], dx = b.x - a.x, dz = b.z - a.z, L = dx * dx + dz * dz, hit = null, best = 2; if (L < .01) continue; hall.stands.forEach(function (s) { var t = ((s.x - a.x) * dx + (s.z - a.z) * dz) / L; if (t <= .02 || t >= .98) return; var ox = a.x + dx * t - s.x, oz = a.z + dz * t - s.z, q = Math.hypot(ox, oz); if (q < 1.42 && t < best) { best = t; hit = { s: s, x: ox, z: oz, q: q }; } }); if (!hit) continue; if (hit.q < .05) { hit.x = -dz; hit.z = dx; hit.q = Math.sqrt(L); } P.splice(n + 1, 0, new T.Vector3(hit.s.x + hit.x / hit.q * 1.62, 0, hit.s.z + hit.z / hit.q * 1.62)); k++; }
+      return P;
     }
     function travel(b, ty, tp, slow, done) {
       clampPos(b); var P = path(px, b), c = P.length > 2 ? new T.CatmullRomCurve3(P, false, 'centripetal') : new T.LineCurve3(P[0], P[1]), L = c.getLength(); if (ty === null) ty = yaw; if (tp === null) tp = pitch; vel.x = vel.z = 0;
@@ -138,20 +153,21 @@
     }
     /* 작품을 바라보는 자리: 카드가 가리는 만큼 뺀 화면에 포스터가 들어오는 거리 */
     function seat(s, carded) {
+      if (s.ex) { var F = free(carded), tv = Math.tan(cam.fov * PI / 360), R = Math.min(4.6, Math.max(2.15, s.h / 2 / (tv * F.h) * 1.16 + .35, s.w / 2 / (tv * cam.aspect * F.w) * 1.06 + .35)), P = clampPos({ x: s.ex.x + Math.sin(s.ex.rot) * R, z: s.ex.z + Math.cos(s.ex.rot) * R }); return { p: P, yaw: Math.atan2(P.x - s.ex.x, P.z - s.ex.z), ey: 1.66, pitch: Math.atan2(s.y - 1.66, Math.hypot(P.x - s.ex.x, P.z - s.ex.z)) }; }
       var f = free(carded), vf = Math.tan(cam.fov * PI / 360), dv = s.h / 2 / (vf * f.h) * 1.16, dh = s.w / 2 / (vf * cam.aspect * f.w) * 1.13, D = Math.min(8.5, Math.max(s.obj ? 1.9 : 2.3, dv, dh)), ey = s.obj ? EYE : Math.max(EYE, Math.min(3.1, s.y - .55)), z = hall.zones[s.zi], v = z.group.localToWorld(new T.Vector3(s.x, 0, s.z + D)), p = clampPos({ x: v.x, z: v.z }), to = z.group.localToWorld(new T.Vector3(s.x, s.y, s.z)); return { p: p, yaw: Math.atan2(p.x - to.x, p.z - to.z), ey: ey, pitch: Math.atan2(to.y - ey, Math.hypot(p.x - to.x, p.z - to.z)) };
     }
     function free(on) { var c = $('card'); if (!on || c.hidden) return { w: 1, h: .86, x: 0, y: 0 }; var r = c.getBoundingClientRect(); if (r.width > W0 * .7) { var top = 92, h = r.top - top; return { w: 1, h: Math.max(.25, h / H0), x: 0, y: (H0 - (r.top + top)) / 2 }; } return { w: Math.max(.35, r.left / W0), h: .86, x: (W0 - r.left) / 2, y: 0 }; }
     function goZone(i) { close(); var z = hall.zones[i], D = cam.aspect < 1 ? 8 : Math.min(9.6, 7.1 / (Math.tan(cam.fov * PI / 360) * cam.aspect) + .4), v = z.group.localToWorld(new T.Vector3(0, 0, D)); travel({ x: v.x, z: v.z }, i * PI / 3 + PI, .11, false); }
-    function place(id) { obstacles(); if (id && by[id]) { open(by[id], false, true); return; } px.x = -Math.sin(PI / 6) * 12.6; px.z = -Math.cos(PI / 6) * 12.6; yaw = PI + PI / 6; pitch = .05; }
+    function place(id) { obstacles(); if (id && by[id] && (exs || !by[id].ex)) { open(by[id], false, true); return; } var r0 = exs && cam.aspect < 1 ? 14.3 : 12.6; /* 세로 화면은 한 걸음 물러나 입구의 두 점이 함께 보인다 */ px.x = -Math.sin(PI / 6) * r0; px.z = -Math.cos(PI / 6) * r0; yaw = PI + PI / 6; pitch = .05; }
 
     /* ───── 카드 ───── */
     function open(W, obj, jump) {
-      cur = W; seen[W.id] = 1; var z = ZONES[W.zone], c = $('card'); root.style.setProperty('--zc', W.color); root.style.setProperty('--za', light(W.color)); fillCard(); $('cI').src = pic(W); var was = c.hidden; c.hidden = false; root.classList.add('carded'); hideSay(); sub(); if (was && !jump) $('cO').focus({ preventScroll: true });
-      var f = free(true); off.tx = f.x; off.ty = f.y; var s = seats[obj ? 'o:' + W.id : W.id], q = seat(s, true); eyeT = q.ey; travel(q.p, q.yaw, q.pitch, false); if (jump) { px.x = q.p.x; px.z = q.p.z; yaw = q.yaw; pitch = q.pitch; go = null; eye = eyeT; off.x = off.tx; off.y = off.ty; } glow(s.obj ? null : W); if (Object.keys(seen).length === works.length && !open.done) { open.done = 1; boost = 1; say(t('all', { n: works.length }), 6000); } void z;
+      cur = W; if (!W.ex) seen[W.id] = 1; if (exs) exs.sel = W.ex ? W.id : null; var c = $('card'); root.style.setProperty('--zc', W.color); root.style.setProperty('--za', light(W.color)); fillCard(); $('cI').src = pic(W); var was = c.hidden; c.hidden = false; root.classList.add('carded'); hideSay(); sub(); if (was && !jump) $($('cO').hidden ? 'cX' : 'cO').focus({ preventScroll: true });
+      var f = free(true); off.tx = f.x; off.ty = f.y; var s = seats[obj && !W.ex ? 'o:' + W.id : W.id], q = seat(s, true); eyeT = q.ey; travel(q.p, q.yaw, q.pitch, false); if (jump) { px.x = q.p.x; px.z = q.p.z; yaw = q.yaw; pitch = q.pitch; go = null; eye = eyeT; off.x = off.tx; off.y = off.ty; } glow(s.obj ? null : W); if (Object.keys(seen).length === works.length && !open.done) { open.done = 1; boost = 1; say(t('all', { n: works.length }), 6000); }
     }
-    function fillCard() { if (!cur) return; var W = cur, o = $('cO'); $('cT').textContent = W.t[li]; $('cD').textContent = W.d[li]; $('cY').textContent = W.y ? W.y[li] : ''; $('cZ').children[1].textContent = ZONES[W.zone].n[li]; o.textContent = t('open'); o.href = href(W); if (IN) { o.target = '_blank'; o.rel = 'noopener noreferrer'; } }
-    function close() { var c = $('card'); if (c.hidden) return; var had = c.contains(d.activeElement); c.hidden = true; cur = null; eyeT = EYE; root.classList.remove('carded'); off.tx = off.ty = 0; glow(null); if (had) canvas.focus({ preventScroll: true }); }
-    function step(n) { var i = works.indexOf(cur); open(works[(i + n + works.length) % works.length]); }
+    function fillCard() { if (!cur) return; var W = cur, o = $('cO'); $('cT').textContent = W.t[li]; $('cD').textContent = W.d[li]; $('cY').textContent = W.y ? W.y[li] : ''; $('cZ').children[1].textContent = W.ex ? W.k[li] : ZONES[W.zone].n[li]; o.textContent = t('open'); o.hidden = W.ex && !W.h; if (o.hidden) o.removeAttribute('href'); else o.href = href(W); [['cP', 'prev'], ['cN', 'next']].forEach(function (a) { var s = t(a[1] + (W.ex ? 'X' : '')); $(a[0]).setAttribute('aria-label', s); $(a[0]).title = s; }); if (IN) { o.target = '_blank'; o.rel = 'noopener noreferrer'; } }
+    function close() { var c = $('card'); if (c.hidden) return; var had = c.contains(d.activeElement); c.hidden = true; cur = null; if (exs) exs.sel = null; eyeT = EYE; root.classList.remove('carded'); off.tx = off.ty = 0; glow(null); if (had) canvas.focus({ preventScroll: true }); }
+    function step(n) { var L = cur.ex ? shows : works, i = L.indexOf(cur); open(L[(i + n + L.length) % L.length], !!cur.ex); }
     function glow(W) { hover = W; if (!W) { hi.userData.on = false; return; } var s = seats[W.id], m = s.mesh; if (hi.parent !== m.parent) m.parent.add(hi); hi.position.set(m.position.x, m.position.y, .02); var gw = s.w + .9, gh = m.geometry.parameters.height + .9; hi.scale.set(gw, gh, 1); hi.material.uniforms.s.value.set(gw, gh); hi.material.uniforms.c.value.set(light(W.color)); hi.visible = true; hi.userData.on = true; }
     function wireDialogs() {
       $('cX').onclick = close; $('cP').onclick = function () { step(-1); }; $('cN').onclick = function () { step(1); }; $('lX').onclick = closeList; $('list').addEventListener('click', function (e) { if (e.target === this) closeList(); });
@@ -159,7 +175,7 @@
     }
     /* ───── 작품 목록 ───── 3D 를 쓰기 어려운 분도 모든 작품을 연다 */
     function openList(direct) {
-      var b = $('lB'); b.textContent = ''; $('lT').textContent = t('list') + ' ' + works.length; ZONES.forEach(function (z) { var s = d.createElement('section'), h = d.createElement('h3'), u = d.createElement('ul'); s.className = 'lz'; s.style.setProperty('--c', z.color); s.style.setProperty('--a', light(z.color)); h.appendChild(d.createElement('i')); h.appendChild(d.createTextNode(z.n[li])); s.appendChild(h); z.works.forEach(function (W) { var l = d.createElement('li'), a = d.createElement(direct ? 'a' : 'button'), im = new Image(), x = d.createElement('div'), tb = d.createElement('b'), y = d.createElement('span'); if (direct) { a.href = href(W); if (IN) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } } else { a.type = 'button'; a.onclick = function () { closeList(); open(W); }; } im.alt = ''; im.loading = 'lazy'; im.src = pic(W); tb.textContent = W.t[li]; y.textContent = W.y ? W.y[li] : ''; x.appendChild(tb); x.appendChild(y); a.appendChild(im); a.appendChild(x); l.appendChild(a); u.appendChild(l); }); s.appendChild(u); b.appendChild(s); });
+      var b = $('lB'); b.textContent = ''; $('lT').textContent = t('list') + ' ' + works.length; ZONES.concat(!direct && exs ? [{ color: shows[0].color, n: TX.ex, works: shows }] : []).forEach(function (z) { var s = d.createElement('section'), h = d.createElement('h3'), u = d.createElement('ul'); s.className = 'lz'; s.style.setProperty('--c', z.color); s.style.setProperty('--a', light(z.color)); h.appendChild(d.createElement('i')); h.appendChild(d.createTextNode(z.n[li])); s.appendChild(h); z.works.forEach(function (W) { var l = d.createElement('li'), a = d.createElement(direct ? 'a' : 'button'), im = new Image(), x = d.createElement('div'), tb = d.createElement('b'), y = d.createElement('span'); if (direct) { a.href = href(W); if (IN) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } } else { a.type = 'button'; a.onclick = function () { closeList(); open(W); }; } im.alt = ''; im.loading = 'lazy'; im.src = pic(W); tb.textContent = W.t[li]; y.textContent = W.y ? W.y[li] : ''; x.appendChild(tb); x.appendChild(y); a.appendChild(im); a.appendChild(x); l.appendChild(a); u.appendChild(l); }); s.appendChild(u); b.appendChild(s); });
       close(); $('list').hidden = false; if (!direct) $('lX').focus({ preventScroll: true });
     }
     function closeList() { if (root.classList.contains('nogl')) return; var l = $('list'); if (l.hidden) return; l.hidden = true; canvas.focus({ preventScroll: true }); }
@@ -203,7 +219,7 @@
         if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return; var tg = e.target; if (tg && tg.closest && tg.closest('input,textarea,[contenteditable],dialog,#list,.usn-gear')) return; if (d.querySelector('dialog[open]') || !$('list').hidden) return;
         if (cur && (e.code === 'ArrowRight' || e.code === 'ArrowLeft')) { step(e.code === 'ArrowRight' ? 1 : -1); e.preventDefault(); return; } var k = KEY[e.code]; if (k) { if (k !== 'run') { if (cur) close(); stop(); if (sayK === 'walk') hideSay(); } keys[k] = 1; if (/^Arrow/.test(e.code)) e.preventDefault(); return; }
         if (e.repeat) return; if (e.code === 'KeyL') setNight(!night); else if (e.code === 'Enter' && tg === canvas) { var h = pick(W0 / 2, H0 / 2) || nearest(); if (h) { if (h.work) open(h.work, h.obj); else if (h.light) setNight(!night); else surprise(); } } else if (/^Digit[1-6]$/.test(e.code)) goZone(+e.code.slice(5) - 1);
-      }); function nearest() { var b = null, m = 7, id; for (id in seats) { var s = seats[id]; if (s.obj) continue; var q = s.at.clone().project(cam), r = Math.hypot(s.at.x - px.x, s.at.z - px.z) + Math.abs(q.x) * 4; if (q.z < 1 && Math.abs(q.x) < .9 && r < m) { m = r; b = { work: by[id] }; } } return b; }
+      }); function nearest() { var b = null, m = 7, id; for (id in seats) { var s = seats[id]; if (s.obj && !s.ex) continue; var q = s.at.clone().project(cam), r = Math.hypot(s.at.x - px.x, s.at.z - px.z) + Math.abs(q.x) * 4; if (q.z < 1 && Math.abs(q.x) < .9 && r < m) { m = r; b = { work: by[id], obj: !!s.ex }; } } return b; }
       addEventListener('keyup', function (e) { var k = KEY[e.code]; if (k) keys[k] = 0; }); addEventListener('blur', function () { keys = {}; });
       /* 조이스틱 */
       var st = $('stick'), kn = st.firstElementChild; function showStick() { if (!CLEAN && st.hidden) { st.hidden = false; touchy = true; } } if (touchy) showStick();
@@ -215,6 +231,11 @@
     /* 바닥을 누른 자리의 금빛 고리 */
     var ping; function mark(v) { if (!ping) { ping = new T.Mesh(new T.RingGeometry(.2, .24, 40), new T.MeshBasicMaterial({ color: '#ffd27a', transparent: true, blending: T.AdditiveBlending, depthWrite: false, fog: false })); ping.rotation.x = -PI / 2; scene.add(ping); hall.noReflect.push(ping); } var p = clampPos({ x: v.x, z: v.z }); ping.position.set(p.x, .012, p.z); ping.userData.t = 1; ping.visible = true; }
 
+    /* ───── 성능 표시(?perf=1) ───── 1초마다 센 장수, 한 장에 걸린 시간, 바닥 반사까지 더한 삼각형과 드로우콜, 전시품 단계 */
+    var pf = { n: 0, t: 0, el: null }; function perf(now) {
+      if (!pf.el) { pf.el = d.createElement('p'); pf.el.id = 'perf'; d.body.appendChild(pf.el); pf.t = now; } pf.n++; if (now - pf.t < 500 && pf.el.textContent) return; var q = [0, 0, 0], s = Math.max(1, now - pf.t); if (exs) exs.items.forEach(function (e) { if (e.cur >= 0) q[e.cur]++; });
+      pf.el.textContent = t('perf', { f: Math.round(pf.n * 1000 / s), m: (s / pf.n).toFixed(1), t: info.tris.toLocaleString('en-US'), c: info.calls, a: q[0], b: q[1], d: q[2] }); pf.n = 0; pf.t = now;
+    }
     /* ───── 그리기 ───── */
     var running = false, last = 0, time = 0, avg = 16, cnt = 0, slow = 0;
     function dpr() { return Math.min(devicePixelRatio || 1, [0, 1, 1.25, 1.5][tier]); }
@@ -222,7 +243,7 @@
     function resize(f) { var W = canvas.clientWidth || innerWidth, H = canvas.clientHeight || innerHeight; if (f !== true && W === W0 && H === H0) return; W0 = W; H0 = H; renderer.setPixelRatio(dpr()); renderer.setSize(W, H, false); cam.aspect = W / H; cam.fov = cam.aspect < .8 ? 74 : cam.aspect < 1.2 ? 66 : 56; var q = tier > 2 ? .55 : .36; hall.sizeReflect(W * dpr() * q, H * dpr() * q); hall.dotMat.uniforms.px.value = H * dpr() / (2 * Math.tan(cam.fov * PI / 360)); if (cur) { var s = free(true); off.tx = s.x; off.ty = s.y; var z = seat(seats[cur.id], true); if (!go) { px.x = z.p.x; px.z = z.p.z; yaw = z.yaw; pitch = z.pitch; eyeT = z.ey; } } var u = d.querySelector('.usn-wm'); if (u) u.style.fontSize = (W >= 900 ? 15 : 13) + 'px'; }
     function loop(now) { if (!running) return; requestAnimationFrame(loop); frame(now); }
     function frame(now) {
-      var raw = last ? now - last : 16, dt = Math.min(.1, raw / 1000); last = now; time += dt;
+      var raw = last ? Math.max(0, now - last) : 16, dt = Math.min(.1, raw / 1000); last = now; time += dt;
       /* 자동 화질: 느리면 한 단계씩 낮춘다 */
       if (raw < 500) { avg += (raw - avg) * .06; if (++cnt > 70 && gfx === 'auto' && tier > 1) { if (avg > 34) { if (++slow > 40) setTier(tier - 1); } else slow = 0; } }
       if (go) { go.t += dt / go.T; var k = Math.min(1, go.t), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2, v = go.still ? null : go.c.getPointAt(e); if (v) { px.x = v.x; px.z = v.z; } var ey = Math.min(1, e * 1.08); yaw = go.y0 + go.dy * ey; pitch = go.p0 + go.dp * ey; if (k >= 1) { var D = go.done; go = null; if (D) D(); } }
@@ -232,12 +253,12 @@
       var sp2 = go && !go.still ? 2 : Math.hypot(vel.x, vel.z), bob = calm ? 0 : Math.min(1, sp2 / 3.5); frame.b = (frame.b || 0) + (bob - (frame.b || 0)) * .1; frame.p = (frame.p || 0) + dt * 9.5 * bob; eye += (eyeT - eye) * (calm ? 1 : 1 - Math.exp(-dt * 2.6)); cam.position.set(px.x, eye + Math.sin(frame.p) * .022 * frame.b, px.z); cam.rotation.set(pitch, yaw, 0);
       var oq = calm ? 1 : 1 - Math.exp(-dt * 6); off.x += (off.tx - off.x) * oq; off.y += (off.ty - off.y) * oq; if (Math.abs(off.x) + Math.abs(off.y) > .3) cam.setViewOffset(W0, H0, off.x, off.y, W0, H0); else if (cam.view) cam.clearViewOffset(); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
       var nt = night ? 1 : 0; if (nk !== nt) { nk += Math.sign(nt - nk) * Math.min(Math.abs(nt - nk), dt / 1.6); hall.setNight(nk * nk * (3 - 2 * nk)); }
-      boost *= Math.exp(-dt * 1.5); hall.tick(time, dt, boost); anim.forEach(function (o) { if (o.spin && !calm) o.group.rotation.y += dt * o.spin; if (o.tick) o.tick(calm ? 2 + o.phase : time + o.phase, calm ? 0 : dt, nk); });
+      boost *= Math.exp(-dt * 1.5); hall.tick(time, dt, boost); if (exs) exs.tick(time, dt); anim.forEach(function (o) { if (o.spin && !calm) o.group.rotation.y += dt * o.spin; if (o.tick) o.tick(calm ? 2 + o.phase : time + o.phase, calm ? 0 : dt, nk); });
       var b = nk * .36; lay.forEach(function (L) { L.forEach(function (p) { var on = hover === p.W, g = (on ? 1.06 : .97) - b * (on ? .25 : 1); p.mesh.material.color.setRGB(g, g * (1 - .05 * nk), g * (1 - .16 * nk)); }); }); if (hall.picLamp) hall.picLamp.material.color.setRGB(.35 + 1.5 * nk, .3 + .95 * nk, .22 + .32 * nk);
       if (hi.visible) { var hu = hi.material.uniforms.k; hu.value += ((hi.userData.on ? cur ? .24 : 1 : 0) - hu.value) * .14; if (!hi.userData.on && hu.value < .01) hi.visible = false; } if (ping && ping.visible) { ping.userData.t -= dt * 1.1; var pt = Math.max(0, ping.userData.t); ping.scale.setScalar(1 + (1 - pt) * 1.6); ping.material.opacity = pt; if (!pt) ping.visible = false; }
       /* 지금 바라보는 구역 */
       if (cnt % 8 === 0) { var fx = -Math.sin(yaw), fz = -Math.cos(yaw), best = 1e9, bi = 0; hall.zones.forEach(function (z, i) { var c = fx * z.dir.x + fz * z.dir.z; if (c > .01) { var l = (DIM.A - px.x * z.dir.x - px.z * z.dir.z) / c; if (l < best) { best = l; bi = i; } } }); if (bi !== zoneNow) { zoneNow = bi; ZONES.forEach(function (z, i) { z.chip.setAttribute('aria-pressed', String(i === bi)); }); var n = $('zones'), ch = ZONES[bi].chip; if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: ch.offsetLeft - (n.clientWidth - ch.offsetWidth) / 2, behavior: calm ? 'auto' : 'smooth' }); } }
-      renderer.info.reset(); hall.reflect(renderer, cam, tier > 1); renderer.render(scene, cam); info.calls = renderer.info.render.calls; info.tris = renderer.info.render.triangles;
+      renderer.info.reset(); hall.reflect(renderer, cam, tier > 1); renderer.render(scene, cam); info.calls = renderer.info.render.calls; info.tris = renderer.info.render.triangles; if (PERF) perf(now, raw);
     }
   }
 })();

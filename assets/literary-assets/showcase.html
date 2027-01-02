@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>명작 여섯 편 3D 에셋 쇼케이스</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Interactive 360-degree WebGL showcase of six public-domain classics as procedural 3D scenes: a white sperm whale and whaler, the Nautilus submarine, a steam train, paddle steamer and balloon, an island fortress with lighthouse, a Greek trireme, and a pirate galleon with treasure. Drag to orbit, pick a work, model and lighting preset, and inspect level-of-detail triangle counts.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+@font-face{font-family:LitSerif;src:url(fonts/hahmlet-600-latin.woff2) format("woff2");unicode-range:U+0020-007E;font-weight:600;font-display:swap}
+@font-face{font-family:LitSerif;src:url(fonts/hahmlet-600-korean.woff2) format("woff2");unicode-range:U+AC00-D7A3;font-weight:600;font-display:swap}
+html,*{-webkit-tap-highlight-color:transparent!important}
+*{box-sizing:border-box;min-width:0}
+:root{color-scheme:dark;--ink:#f3ead9;--dim:#cfc5b2;--gold:#d9a93f;--cat:#A67C1A;--veil:rgba(12,14,18,.62);--line:rgba(243,234,217,.2);
+  --t:env(safe-area-inset-top,0px);--r:env(safe-area-inset-right,0px);--b:env(safe-area-inset-bottom,0px);--l:env(safe-area-inset-left,0px)}
+body{margin:0;height:100dvh;overflow:hidden;background:#0c0e12;color:var(--ink);font:15px/1.5 "Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Noto Sans KR","Noto Sans",system-ui,sans-serif;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:active{opacity:.78}
+button:focus-visible,#c:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline-offset:-4px}
+#c.drag{cursor:grabbing}
+#top{position:fixed;left:calc(16px + var(--l));top:calc(12px + var(--t));right:calc(112px + var(--r));pointer-events:none;text-shadow:0 1px 10px rgba(0,0,0,.55)}
+#top h1{margin:0;font:600 clamp(25px,6.4vw,42px)/1.14 LitSerif,"Hahmlet","Noto Serif KR","Noto Serif",serif;text-wrap:balance}
+#top p{margin:3px 0 0;color:#f0e7d6}
+#top::before{content:"";position:fixed;inset:0 0 auto;height:150px;background:linear-gradient(rgba(8,10,14,.58),transparent);z-index:-1}
+#acts{position:fixed;right:calc(12px + var(--r));top:calc(12px + var(--t));display:flex;gap:8px}
+.ic{width:44px;height:44px;border-radius:8px;background:var(--veil);border:1px solid var(--line);display:grid;place-items:center}
+.ic svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ic[aria-expanded=true]{border-color:var(--gold);color:#ffdf96}
+#dock{position:fixed;left:var(--l);right:var(--r);bottom:0;padding:44px 0 calc(38px + var(--b));background:linear-gradient(transparent,rgba(8,10,14,.62) 24%,rgba(8,10,14,.84) 70%);pointer-events:none}
+#dock>*{pointer-events:auto}
+.row{display:flex;gap:8px;overflow-x:auto;padding:4px 16px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+#note{margin:0 0 4px;padding:0 16px;max-width:66ch;color:#eee5d4;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6);pointer-events:none}
+.chip{flex:none;min-height:40px;padding:0 14px;border-radius:999px;background:var(--veil);border:1px solid var(--line);white-space:nowrap}
+.chip[aria-pressed=true]{background:#f3ead9;color:#191510;border-color:#f3ead9}
+.seg{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;background:var(--veil);padding:3px}
+.seg button{min-height:34px;padding:0 13px;border-radius:999px;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1206}
+#works{position:relative;gap:0;border-top:1px solid var(--line);margin-top:7px;padding:0 8px}
+#works button{flex:1 0 auto;min-height:48px;padding:0 13px;color:var(--dim);white-space:nowrap;position:relative;font:600 16px/1 LitSerif,"Noto Serif KR","Noto Serif",serif}
+#works button[aria-pressed=true]{color:#fff}
+#works button[aria-pressed=true]::after{content:"";position:absolute;left:13px;right:13px;top:-1px;height:2px;background:var(--gold)}
+#info{position:fixed;right:calc(12px + var(--r));top:calc(64px + var(--t));width:min(360px,calc(100vw - 24px));max-height:calc(100dvh - 84px - var(--b));overflow:auto;background:rgba(14,16,21,.93);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;z-index:3}
+#info[hidden],#langs[hidden]{display:none}
+#info h2{margin:0 0 6px;font-size:15px}
+#info table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#info th,#info td{padding:5px 0 5px 8px;text-align:right;font-weight:400;border-top:1px solid rgba(243,234,217,.12)}
+#info th:first-child{text-align:left;padding-left:0}
+#info thead th{color:var(--dim);border:0}
+#info .on{color:#ffdf96;font-weight:700}
+#live{margin:10px 0 8px;color:var(--dim);font-variant-numeric:tabular-nums}
+#langs{position:fixed;right:calc(12px + var(--r));top:calc(64px + var(--t));background:rgba(14,16,21,.95);border:1px solid var(--line);border-radius:12px;padding:6px;display:grid;z-index:4}
+#langs button{min-height:44px;padding:0 18px;text-align:left;border-radius:8px}
+#langs button[aria-pressed=true]{color:#ffdf96}
+#load{position:fixed;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:14px;background:#0c0e12;transition:opacity .5s;text-align:center;padding:24px}
+#load.off{opacity:0;pointer-events:none}
+#load b{font:600 24px/1.3 LitSerif,"Noto Serif KR",serif}
+#bar{width:200px;height:3px;background:rgba(243,234,217,.18);border-radius:999px;overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s}
+#wm{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:5px;font-size:12px;color:#D3D7DE;pointer-events:none}
+#wm b{opacity:.5;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.45)}
+.umb{--usan-fill:var(--cat);--usan-line:#D3D7DE;--usan-lo:.55;--usan-w:2.6;--usan-hands:none;display:block;flex:none;width:2.667em;height:2.334em}
+body.clean #top,body.clean #acts,body.clean #dock,body.clean #wm,body.clean #info{display:none}
+@media(min-width:900px){#note{padding-left:24px}.row{padding-left:24px}#works{padding:0 12px;margin-right:140px}#top{left:calc(24px + var(--l))}#dock{padding-bottom:calc(34px + var(--b))}#works button{flex:0 0 auto;padding:0 18px;font-size:17px}#works button[aria-pressed=true]::after{left:18px;right:18px}}
+@media(max-height:500px){#note{display:none}#dock{padding-top:26px;padding-bottom:0;right:0;padding-right:0}#works{margin-top:3px;margin-right:140px;padding-right:0}#works button{min-height:42px}#mid{display:flex;overflow-x:auto;scrollbar-width:none}#mid .row{overflow:visible;flex:none;padding-right:0}#top h1{font-size:25px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D"></canvas>
+<header id="top"><h1 id="ttl"></h1><p id="by"></p></header>
+<div id="acts">
+  <button class="ic" id="bInfo" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 3l8.5 4.8v8.4L12 21l-8.5-4.8V7.8zM3.6 7.9L12 12.6l8.4-4.7M12 12.6V21"/></svg></button>
+  <button class="ic" id="bLang" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3z"/></svg></button>
+</div>
+<section id="info" hidden><h2 id="iT"></h2><table><thead><tr><th id="iM"></th><th>LOD 0</th><th>LOD 1</th><th>LOD 2</th></tr></thead><tbody id="iB"></tbody></table><p id="live"></p><div class="seg" id="lod"></div></section>
+<div id="langs" hidden></div>
+<footer id="dock">
+  <p id="note"></p>
+  <div id="mid"><div class="row" id="objs"></div><div class="row"><div class="seg" id="pre"></div><button class="chip" id="bSpin" aria-pressed="true"></button><button class="chip" id="bPlay" aria-pressed="true"></button></div></div>
+  <nav class="row" id="works"></nav>
+</footer>
+<div id="wm" aria-hidden="true"><span class="umb"></span><b>usannote.com</b></div>
+<div id="load"><b id="lT"></b><div id="bar"><i></i></div></div>
+<script>
+/* 서명 우산은 사이트 공용 파일을 읽기만 한다. 폴더만 따로 쓸 때는 펴진 우산의 정지 그림이 대신한다 */
+{const s=document.createElement('script');s.src='../usannote-logo-live.js';s.onload=()=>window.UsanLogoLive&&UsanLogoLive.mount(document.querySelector('.umb'),{bare:true,once:'literary'});s.onerror=()=>{document.querySelector('.umb').innerHTML='<svg viewBox="0 2 64 56" fill="none" stroke="#D3D7DE" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path fill="#A67C1A" fill-opacity=".6" d="M32 20c10 0 18 8 18 18c-3.6-2.7-7.2-2.7-9 0-2.7-2.7-6.3-2.7-9 0-2.7-2.7-6.3-2.7-9 0-1.8-2.7-5.4-2.7-9 0c0-10 8-18 18-18zM32 20v-2.8"/><path d="M32 38v11a4.5 4.5 0 0 1-9 0"/></svg>'};document.head.append(s)}
+</script>
+<script type="module">
+import { Literary, WORKS, T } from './index.js';
+import { LANGS, L10N } from './lib/i18n.js';
+const $ = i => document.getElementById(i), q = new URLSearchParams(location.search), store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, clean = q.get('clean') === '1'; if (clean) document.body.classList.add('clean');
+let lang = q.get('lang') || store.get('usannote_lang') || (navigator.language || 'ko'); lang = LANGS.find(l => l[0].toLowerCase() === lang.toLowerCase())?.[0] || (/^zh.*(tw|hk|hant)/i.test(lang) ? 'zh-TW' : /^zh/i.test(lang) ? 'zh-CN' : LANGS.find(l => l[0] === lang.slice(0, 2))?.[0] || 'en'); const tr = () => L10N[lang];
+/* 기기 등급: 0 데스크톱 · 1 휴대폰 · 2 저사양 */
+const touch = matchMedia('(pointer: coarse)').matches, small = Math.min(screen.width, screen.height) < 820; let tier = q.has('tier') ? +q.get('tier') : (touch && small) ? ((navigator.hardwareConcurrency || 8) <= 4 ? 2 : 1) : 0;
+let R, lit; const scene = new T.Scene(), cam = new T.PerspectiveCamera(38, 1, .25, 6000);
+try { R = new T.WebGLRenderer({ canvas: $('c'), antialias: true, powerPreference: 'high-performance' }); } catch { $('lT').textContent = tr().nogl; $('bar').remove(); throw new Error('WebGL'); }
+const maxDpr = Math.min(devicePixelRatio || 1, 1.5); let dpr = tier === 2 ? 1 : maxDpr, W = 1, H = 1; lit = new Literary({ renderer: R, scene, camera: cam, tier });
+/* ── 카메라: 끌어서 돌리기, 두 손가락 · 휠 확대 ── */
+const o = { t: new T.Vector3(), d: 20, a: 0, e: .2, va: 0, ve: 0, fr: null, home: null }, sph = (p, t) => { const v = new T.Vector3().subVectors(p, t), d = v.length(); return { t: t.clone(), d, a: Math.atan2(v.z, v.x), e: Math.asin(v.y / d) }; };
+const wide = () => { const asp = W / H; cam.fov = asp >= 1.5 ? 38 : Math.min(56, 38 * Math.pow(1.5 / asp, .62)); const need = Math.tan(19 * Math.PI / 180) * 1.5 * .74, got = Math.tan(cam.fov * Math.PI / 360) * asp; return Math.min(1.75, Math.max(1, need / got)); };
+function go(s, snap) { const n = sph(new T.Vector3(...s.p), new T.Vector3(...s.t)); n.d *= wide(); o.home = n; if (snap || calm) { o.t.copy(n.t); o.d = n.d; o.a = n.a; o.e = n.e; o.fr = null; } else { while (n.a - o.a > Math.PI) n.a -= 2 * Math.PI; while (n.a - o.a < -Math.PI) n.a += 2 * Math.PI; o.fr = { k: 0, a: o.a, e: o.e, d: o.d, t: o.t.clone(), n }; } o.va = o.ve = 0; held = clock; }
+let clock = 0, held = -99; function size() { W = innerWidth; H = innerHeight; R.setPixelRatio(dpr); R.setSize(W, H, false); cam.aspect = W / H; wide(); if (!clean) { const up = H > 500 ? Math.round(H * (W < 700 ? .085 : .045)) : 14; cam.setViewOffset(W, H, 0, up, W, H); } cam.updateProjectionMatrix(); } addEventListener('resize', size);
+const P = new Map(); let pin = 0; const cv = $('c'); cv.addEventListener('pointerdown', e => { cv.setPointerCapture(e.pointerId); P.set(e.pointerId, [e.clientX, e.clientY]); cv.classList.add('drag'); o.fr = null; close_(); });
+cv.addEventListener('pointermove', e => { const p = P.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; P.set(e.pointerId, [e.clientX, e.clientY]); held = clock; if (P.size === 1) { const k = 3.2 / Math.min(W, H); o.va = dx * k; o.ve = dy * k * .7; o.a += o.va; o.e += o.ve; } else { const [a, b] = [...P.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pin) o.d *= pin / d; pin = d; } });
+const up = e => { P.delete(e.pointerId); pin = 0; if (!P.size) cv.classList.remove('drag'); }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); cv.addEventListener('wheel', e => { e.preventDefault(); o.d *= Math.exp(e.deltaY * .0011); o.fr = null; held = clock; }, { passive: false }); cv.addEventListener('dblclick', () => go(view));
+cv.addEventListener('keydown', e => { const k = { ArrowLeft: [-.12, 0], ArrowRight: [.12, 0], ArrowUp: [0, .08], ArrowDown: [0, -.08] }[e.key]; if (k) { o.a += k[0]; o.e += k[1]; } else if (e.key === '+' || e.key === '=') o.d *= .9; else if (e.key === '-') o.d *= 1.1; else return; o.fr = null; held = clock; e.preventDefault(); });
+/* ── 화면 ── */
+let work = WORKS.includes(q.get('work')) ? q.get('work') : WORKS[0], view = null, vName = 'front', spin = !calm && !clean && q.get('spin') !== '0', play = !calm, ready = false, busy = false; const btn = (t, on, f, c) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (c) b.className = c; b.setAttribute('aria-pressed', !!on); b.onclick = f; return b; };
+function ui() { const s = tr(), w = s.works[work]; document.documentElement.lang = lang; document.title = s.title; $('ttl').textContent = w.t; $('by').textContent = w.by; $('note').textContent = w.n; $('bSpin').textContent = s.spin; $('bPlay').textContent = s.move; $('bSpin').setAttribute('aria-pressed', spin); $('bPlay').setAttribute('aria-pressed', play); $('bInfo').ariaLabel = $('iT').textContent = s.info; $('bLang').ariaLabel = s.lang; $('iM').textContent = s.model; cv.ariaLabel = s.hint;
+  $('works').replaceChildren(...WORKS.map(k => btn(s.works[k].t, k === work, () => open(k)))); $('langs').replaceChildren(...LANGS.map(l => btn(l[1], l[0] === lang, () => { lang = l[0]; store.set('usannote_lang', lang); close_(); ui(); })));
+  const on = $('works').querySelector('[aria-pressed=true]'); $('works').scrollLeft = on.offsetLeft - ($('works').clientWidth - on.offsetWidth) / 2;
+  if (!ready) return; const V = { front: lit.def.cams.front, close: lit.def.cams.close, ...lit.def.focus }; $('objs').replaceChildren(...Object.keys(V).map(k => btn(s.views[k] || k, k === vName, () => { vName = k; view = V[k]; go(view); ui(); }, 'chip'))); $('pre').replaceChildren(...lit.def.presets.map(k => btn(s.pre[k], k === lit.pre, () => { lit.preset(k); ui(); }))); info(); }
+function info() { if ($('info').hidden || !ready) return; const s = tr(); $('iB').replaceChildren(...lit.assets.map(a => { const r = document.createElement('tr'), h = document.createElement('th'); h.textContent = s.views[a.key] || s.parts[a.key] || a.key; r.append(h, ...[0, 1, 2].map(i => { const d = document.createElement('td'); d.textContent = a.lv[i] ? a.lv[i].userData.tris.toLocaleString('en-US') : '–'; if (a.level === i) d.className = 'on'; return d; })); return r; })); $('lod').replaceChildren(...[[null, s.auto], [0, 'LOD 0'], [1, 'LOD 1'], [2, 'LOD 2']].map(([v, t]) => btn(t, (lit.forced ?? null) === v, () => { lit.forced = v; if (v == null) lit.level(); else lit.level(v); setTimeout(info, 60); }))); }
+function close_() { $('langs').hidden = true; $('bLang').ariaExpanded = 'false'; } $('bLang').onclick = () => { const h = $('langs').hidden; $('info').hidden = true; $('bInfo').ariaExpanded = 'false'; $('langs').hidden = !h; $('bLang').ariaExpanded = h; }; $('bInfo').onclick = () => { const h = $('info').hidden; close_(); $('info').hidden = !h; $('bInfo').ariaExpanded = h; info(); }; $('bSpin').onclick = () => { spin = !spin; held = -99; ui(); }; $('bPlay').onclick = () => { play = !play; ui(); };
+async function open(k) { if (busy) return; busy = true; ready = false; work = k; ui(); $('lT').textContent = tr().works[k].t; const bar = $('bar').firstElementChild; bar.style.transform = 'scaleX(0)'; $('load').classList.remove('off'); await new Promise(r => setTimeout(r, 40)); await lit.open(k, p => bar.style.transform = `scaleX(${p})`); const pr = q.get('preset'); if (pr && lit.def.presets.includes(pr)) lit.preset(pr); vName = 'front'; view = lit.def.cams.front; const vq = q.get('view'); if (vq && k === q.get('work')) { const V = { ...lit.def.cams, ...lit.def.focus }; if (V[vq]) { vName = vq; view = V[vq]; } } if (q.has('lod')) lit.forced = +q.get('lod'); size(); go(view, true); place(); lit.level(lit.forced ?? undefined); ready = true; frame0(); frame0(); bar.style.transform = 'scaleX(1)'; ui(); $('load').classList.add('off'); busy = false; fps.n = fps.t = 0; fps.s = -40; idle(); document.documentElement.dataset.ready = k; }
+/* 쉬는 동안 나머지 LOD 를 미리 만들어 바뀔 때 끊기지 않게 한다 */
+function idle() { const k = work, job = () => { if (k !== work || !ready) return; for (const a of lit.assets) for (let i = Math.min(2, lit.bias); i < 3; i++) if (!a.lv[i]) { a.make(i); info(); return nx(); } }; const nx = () => (window.requestIdleCallback || (f => setTimeout(f, 220)))(job); nx(); }
+function place() { const deep = lit.pre === 'deep'; o.e = Math.max(deep ? -.55 : -.04, Math.min(1.35, o.e)); const h = o.home ? o.home.d : 30; o.d = Math.max(h * .35, Math.min(h * 3.2, o.d)); const c = Math.cos(o.e); cam.position.set(o.t.x + Math.cos(o.a) * c * o.d, o.t.y + Math.sin(o.e) * o.d, o.t.z + Math.sin(o.a) * c * o.d); if (!deep && cam.position.y < .9) cam.position.y = .9; cam.lookAt(o.t); }
+/* ── 그리기와 자동 화질: 60fps 를 놓치면 배율 → LOD 순으로 낮춘다 ── */
+const fps = { n: 0, t: 0, s: 0, v: 0 }; let tm = q.has('t') ? +q.get('t') : 8.6, last = 0; function frame0() { R.info.reset(); lit.update(tm, H * dpr); R.render(scene, cam); }
+function loop(now) { requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000 || 0), raw = now - last; last = now; if (!ready || document.hidden) return; clock += dt; if (play && !q.has('t')) tm += dt; if (o.fr) { const f = o.fr; f.k = Math.min(1, f.k + dt / 1.25); const e = f.k * f.k * (3 - 2 * f.k), m = (a, b) => a + (b - a) * e; o.a = m(f.a, f.n.a); o.e = m(f.e, f.n.e); o.d = m(f.d, f.n.d); o.t.lerpVectors(f.t, f.n.t, e); if (f.k === 1) o.fr = null; } else if (!P.size) { o.a += o.va; o.e += o.ve; o.va *= .93; o.ve *= .9; if (spin && clock - held > 2.5) o.a += dt * .085; }
+  place(); frame0(); if (++fps.s > 0 && raw < 250) { fps.n++; fps.t += raw; if (fps.n >= 90) { const ms = fps.t / fps.n; fps.v = 1000 / ms; fps.n = fps.t = 0; if (ms > 19.5 && !q.has('tier')) { if (dpr > 1) { dpr = Math.max(1, dpr - .25); size(); } else if (lit.bias < 2) { lit.bias++; lit.level(); } fps.s = -20; } live(); } } }
+function live() { if ($('info').hidden) return; const i = R.info.render; $('live').textContent = tr().live.replace('{f}', Math.round(fps.v) || '–').replace('{t}', i.triangles.toLocaleString('en-US')).replace('{c}', i.calls).replace('{d}', dpr.toFixed(2)); } setInterval(live, 900);
+window.LIT = { lit, open, go, o, R, get ready() { return ready; }, shot(t) { tm = t; frame0(); return { ...R.info.render }; } }; size(); ui(); open(work).catch(e => { console.error(e); $('lT').textContent = tr().fail; }); requestAnimationFrame(loop);
+</script>
+</body>
+</html>
