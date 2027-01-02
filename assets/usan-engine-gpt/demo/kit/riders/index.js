@@ -1,0 +1,5 @@
+/* 삼국지 영웅 v2 의 기수 · 말 · 공방을 공통 엔진 장면에서 그대로 쓰는 다리. hero.js · horse.js · rider.js · battle.js 는 원본 파일을 묶는다 */
+import * as T from 'three'; import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'; import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { Hero } from '../../../deps/three-kingdoms-heroes/v2/src/hero.js'; import { Horse, strideHz, foot, HOOF } from '../../../deps/three-kingdoms-heroes/v2/src/horse.js'; import { loadDetail, use, uber } from './materials.js';
+export { T, Hero, Horse, strideHz, foot, HOOF, uber, use };
+export class Pack { constructor(base, o = {}) { Object.assign(this, { base, o, L: new GLTFLoader().setMeshoptDecoder(MeshoptDecoder) }); } detail() { return this.d || (this.d = loadDetail(this.base + 'textures/detail.webp', this.o.low ? 256 : 512)); } glb(n) { return this.L.loadAsync(this.base + 'models/' + n + '.glb'); } async load(n) { const [g, d] = await Promise.all([this.glb(n), this.detail()]), h = g.scene.children[0].userData.horse ? new Horse(g, d, { low: this.o.low }) : new Hero(g, d, { low: this.o.low }); await h.ready; h.gl = g; return h; } }

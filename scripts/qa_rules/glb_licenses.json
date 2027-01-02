@@ -1,0 +1,9 @@
+{
+  "about": "저장소에 두는 3D 파일(.glb .gltf .fbx .bvh .vrm)의 라이선스 장부. 공개 저장소에 올리는 것이 곧 배포이므로, 여기나 파일 옆 manifest.json 에 라이선스가 적혀 있지 않으면 B05 가 막는다. license 는 original(직접 만듦) · CC0-1.0 · CC-BY-4.0 처럼 적고 source 에 근거를 적는다. 모르면 적지 말고 파일을 올리지 않는다",
+  "deny": ["mixamo", "unknown", "proprietary", "personal", "nc", "editorial"],
+  "files": [
+    { "glob": "assets/usan-engine-gpt/deps/three-kingdoms-heroes/v2/models/*.glb", "license": "original", "source": "가지 feat/three-kingdoms-heroes 의 assets/three-kingdoms-heroes/README.md: 외부 모형과 질감 없이 tools/*.py 로 만듦" },
+    { "glob": "assets/usan-human/models/*.glb", "license": "original", "source": "assets/usan-human/tools/export_people.mjs 가 characters-aaa 인물 생성기로 만듦" },
+    { "glob": "assets/usan-human/motions/*.glb", "license": "original", "source": "assets/usan-human/src/motion.js 의 수식을 tools/bake_motions.mjs 로 구움. 모션 캡처 자료를 쓰지 않음" }
+  ]
+}

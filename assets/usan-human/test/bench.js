@@ -1,0 +1,6 @@
+/* 걸음 점검대: 평지와 비탈에서 걷기 · 뛰기 · 행군을 옆에서 본다 */
+import { humans } from '../usan-human.js';
+const H = (x, z) => z < -4 ? 0 : z > 2.4 && x > 2 ? Math.min(1.6, (x - 2) * .28) : 0;
+export default { id: 'bench', preset: 'urban', dur: 8, place: { lat: 41.9, lon: 12.5, heading: 0 }, when: { y: 2000, m: 6, d: 1, h: 10, solar: true }, shadow: 14, ground: H, bed: { half: 30, size: 64, level: -5 }, title: {},
+  async build(E) { const m = E.terrain({ a: { layer: 6, c: [.4, .36, .3], tile: 3 } }); E.scene.add(E.field(-30, 30, -20, 20, 240, 160, H, m)); const W = [['rome-citizen', 'walk', 1.3, 0], ['modern-soldier', 'walk', 4, 1.5], ['rome-soldier', 'march', 1.25, 3]], G = { 1: 'us-infantry-1944', 2: 'legion-100' }; await humans(E, W.map(([role, style, v, z], i) => ({ role, seed: 'B' + i, variants: 1, keep: true, glb: G[i], dna: () => (role === 'rome-citizen' ? { prop: 'none' } : { rank: role === 'modern-soldier' ? 'private' : 'legionary' }), men: [{ style, ph: .1 * i, path: [[-v * 4, z], [v * 4 + 2, z]], v: [[0, v], [9, v]] }] })), { lod: [60, 80, 120] }); E.humans.people.forEach(p => { p.o.plan = p.tr.plan; });
+    return { boxes: [], update() {}, camera: E.shots([[0, 8, [[0, 1.3, 8.5], [0, 1.0, 1.5], 40], null, {}]]) }; } };

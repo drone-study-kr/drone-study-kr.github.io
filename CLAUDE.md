@@ -136,6 +136,8 @@
 | `museum/silkroad/models.js` | `museum/silkroad/tools/bake_ao.js`로 `ao.bin`을 다시 굽는다. 무대 그림이 달라지면 `still-*.webp`도 |
 | 작품을 공개하거나 내림, 홈 카드의 제목·연도 | `python3 scripts/build_home_timeline.py`(홈 통합 연표, H09) |
 | 8장의 규격, `SPEC`, 예외, 검사 기준값 | `--guard-update --reason`으로 `scripts/qa_rules.lock.json`을 다시 잠근다(사람이 승인한 변경만) |
+| `assets/usan-human/src/` | `node assets/usan-human/tools/build.mjs`로 `usan-human.js`를 다시 묶는다. `motion.js`를 고쳤으면 그 앞에 `tools/bake_motions.mjs`도(B01~B04) |
+| 3D 파일(`.glb` 등)을 더함 | `scripts/qa_rules/glb_licenses.json`이나 파일 옆 `manifest.json`에 라이선스와 근거(B05) |
 | 대표 그림 | 이전 그림을 `_backup/`에 보관 |
 | `assets/monuments/data/`, `assets/wordbook/`의 유적·유물 글, 모형 파일 | `python3 scripts/build_heritage.py`로 유물 팝업 자료를 다시 만든다(S34). 모형을 고쳤으면 `--render`도 |
 | `assets/theme-map.json`의 작품 목록, 홈 카드의 제목 | `python3 scripts/build_next.py`로 다음 추천작 목록을 다시 만든다(S36) |
@@ -199,6 +201,7 @@
 | T | 숫자 표기와 5개국어, 연표·지도 자료 | 01~09 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 사이트 전체의 글은 `python3 scripts/check_i18n.py --strict`. T03~T09는 `python3 scripts/usan_qa.py --local --timeline`(몇 초)이며 `--spec`에도 들어 있다 |
 | A | 해설, 낭독, 자막 | 01~06 | `python3 scripts/usan_qa.py --local --only <파일 이름>`. 낭독은 `python3 scripts/build_narration.py --check-only` |
 | V | 연속 프레임(검은 프레임, 휘도 급변) | 02 | `python3 scripts/usan_qa.py --local --only exploration-map`. `--spec`에도 들어 있다 |
+| B | 사람과 말의 움직임, 3D 파일 라이선스 | 01~07 | `python3 scripts/usan_human_qa.py`. 라이선스와 뼈대만 볼 때는 `--files`(1초). `--spec`에도 들어 있다. B07은 실제 그래픽카드에서 `--perf --hw-gpu` |
 | W | 탈점토 화질 | 03 | `python3 scripts/anti_clay_qa.py --only <파일 이름>` |
 | P | 설치, 사이트맵, 링크, 검색 자료 | 01~04 | `--spec`에 포함. 따로는 `python3 scripts/build_sitemap.py --check`, `python3 scripts/check_assets.py --strict`, `python3 scripts/build_search.py --check` |
 | F | 성능, 메모리·GPU 자원 누수, WebGL 복구 | 01~10 | `python3 scripts/usan_qa.py --tier <단계> --local --only <파일 이름>` |
@@ -286,6 +289,13 @@
 | P02 | 사이트맵의 주소 = canonical이 있는 공개 페이지. 페이지를 더하거나 지우면 `python3 scripts/build_sitemap.py`를 한 번 돌리고 함께 커밋한다 |
 | P03 | 깨진 내부 링크, 없는 그림·JSON·SRT·MP3 참조, JSON 문법 오류 0건(`scripts/check_assets.py`) |
 | P04 | 통합 검색 자료(`assets/search/search-index.json`, `search-<언어>.json`)는 원본(홈 카드, `episode.json`, 단어장 JSON, `quotes.json`)에서 `scripts/build_search.py`가 만든 것과 같다 |
+| B01 | 🔴 사람 접지: 디딘 발이 처음 닿은 때부터 미끄러진 거리 1.5cm, 땅 파고듦 2.5cm, 뜸 3cm 이하. 발은 세계 좌표(배 위에서는 배 좌표)에 못 박고, 앞꿈치나 뒤꿈치 한 점을 축으로만 돈다. 나아가는 거리는 보폭과 같고 클립에는 이동을 넣지 않는다(이중 이동 금지) |
+| B02 | 🔴 사람 연속성: 몸이 한 장에 빠르기보다 6cm 넘게 건너뛰지 않고(배에서 땅으로 옮길 때 포함), 이어진 두 장에서 가속이 거꾸로 뒤집히는 관절 떨림이 0번이다(2.2cm/장², 뛸 때 실제로 큰 힘을 받는 무릎은 3.0cm/장²). 씨앗과 간격(1/60초)이 같으면 같은 시각의 자세가 언제나 같다. 때에 빠르기를 곱해 위상을 만들지 않고 쌓아서 만든다 |
+| B03 | 🔴 무기와 말: 손과 자루 2cm, 골반과 안장 위아래·옆 4cm, 디딘 발굽 미끄러짐 3cm, 발굽과 땅의 틈 4cm 이하. 말과 기수는 서로 다른 층으로 움직이고(`assets/usan-human/src/ride.js`), 팔이 닿지 않으면 손을 놓지 않고 무기를 당긴다 |
+| B04 | 🔴 T-pose와 숫자가 아닌 자세 0장, 같은 위상으로 걷는 짝 10% 이하 |
+| B05 | 🔴 3D 파일(`.glb` `.gltf` `.fbx` `.bvh` `.vrm`)은 라이선스와 근거가 `scripts/qa_rules/glb_licenses.json`이나 파일 옆 `manifest.json`에 있어야 올린다. 공개 저장소에 올리는 것이 곧 배포다. Mixamo처럼 원본 파일 배포를 금지한 자료와 비상업 전용 자료는 두지 않는다. 모르면 적지 않고 올리지 않는다 |
+| B06 | 🔴 사람 GLB는 `assets/usan-human/src/skeleton.js`의 뼈대 규격(이름, 계층, 축, 단위, 쉬는 자세)을 통과해야 쓴다. 맞지 않거나 읽지 못하면 절차 모형으로 되돌아가고 장면은 멈추지 않는다 |
+| B07 | 군중 100·300·500명의 한 장 시간. 30fps의 95% 이상. F01과 같이 실제 그래픽카드(`--hw-gpu`)나 실기기에서 잰 값으로만 가리고, 검사 서버의 값은 참고다 |
 | F01 | 재생 중 초당 장 수(FPS): PC 60, 모바일 30의 95% 이상. 95%에 못 미치면 🟠, 75% 미만은 🔴. 합격·불합격은 실제 그래픽카드(`--hw-gpu`)나 실기기에서 잰 값으로만 가린다. 그래픽카드가 없는 검사 서버에서 잰 F01·F02·F05는 참고(🟡)이며 통과율과 푸시 판단에 넣지 않는다(2027-01-02 사람이 정함) |
 | F02 | 100ms 이상 멈칫: 30초에 2회까지 🟠, 6회를 넘으면 🔴. 검사 서버의 값은 참고다(F01) |
 | F03 | 🔴 첫 장면과 다음 장면을 5회(최대 10회) 오가도 메모리와 버퍼·텍스처·프로그램이 계속 늘지 않는다: 메모리 +15%, 자원 +3개부터 🔴 |
