@@ -1,0 +1,134 @@
+{
+ "pc": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   1280,
+   720
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 296.4,
+    "p95": 298.4,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "LOW",
+    "ms": 641.1,
+    "p95": 661.6,
+    "load": 309,
+    "first": 2198,
+    "mem": 21.3,
+    "reads": 5,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 721.7,
+    "p95": 726.4,
+    "load": 679,
+    "first": 2613,
+    "mem": 85.3,
+    "reads": 8,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "HIGH",
+    "ms": 756.5,
+    "p95": 780.3,
+    "load": 727,
+    "first": 2568,
+    "mem": 85.3,
+    "reads": 14,
+    "calls": 25,
+    "tris": 92594
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 811.8,
+    "p95": 828,
+    "load": 2131,
+    "first": 3336,
+    "mem": 341.3,
+    "reads": 22,
+    "calls": 25,
+    "tris": 92594
+   }
+  ]
+ },
+ "phone": {
+  "device": "ANGLE (Mesa, Vulkan 1.4.354 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "soft": true,
+  "gradAniso": false,
+  "size": [
+   585,
+   1266
+  ],
+  "rows": [
+   {
+    "tier": "three",
+    "ms": 262.3,
+    "p95": 265.7,
+    "load": 0,
+    "first": 0,
+    "mem": 0,
+    "reads": 0,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "LOW",
+    "ms": 564.5,
+    "p95": 567.3,
+    "load": 308,
+    "first": 1875,
+    "mem": 21.3,
+    "reads": 5,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "MEDIUM",
+    "ms": 637.3,
+    "p95": 652.9,
+    "load": 714,
+    "first": 2160,
+    "mem": 85.3,
+    "reads": 8,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "HIGH",
+    "ms": 663.1,
+    "p95": 670.5,
+    "load": 729,
+    "first": 2198,
+    "mem": 85.3,
+    "reads": 14,
+    "calls": 20,
+    "tris": 77714
+   },
+   {
+    "tier": "CINEMATIC",
+    "ms": 752.5,
+    "p95": 755.6,
+    "load": 2226,
+    "first": 2890,
+    "mem": 341.3,
+    "reads": 22,
+    "calls": 20,
+    "tris": 77714
+   }
+  ]
+ }
+}
