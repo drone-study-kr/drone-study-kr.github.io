@@ -666,8 +666,6 @@
     document.addEventListener('exp:scene', function () { gaveUp = -1; });
     addEventListener('click', function (e) {
       if (!e.isTrusted || !e.target.closest) return;
-      var amb = window.USAN_AMBIENCE, s = amb && amb.state();
-      if (s && s.want && s.context === 'suspended' && amb.engine._resume) amb.engine._resume();
       if (e.target.closest('.ux-au,#uxFoldAudio')) {
         /* 스피커 버튼의 처리가 끝난 바로 뒤. 이미 해설 중이면 소리만 켜지므로 할 일이 없다 */
         setTimeout(function () { var g = soundOn() && !narrating() && gate(); if (g) { pressed = true; start(g); } }, 0);
@@ -723,7 +721,7 @@
    음성:  assets/audio/museum/<slug>/<lang>.mp3 를 올리면 코드 수정 없이 바로 켜진다.
           slug = HTML 파일 이름(확장자 제외), lang = ko · en · ja · zh-TW · zh-CN
           지금은 0바이트 자리표시 파일이라 음성 버튼이 숨어 있다(404 도 나지 않는다). 같은 이름의 완성 MP3 로 덮어쓰면 저절로 나타난다.
-          녹음이 없는 언어에서는 이 버튼이 그 편의 현장음(#snd)을 켜고 끈다. 현장음도 없으면 '음성 준비 중'만 알린다.
+          녹음이 없는 언어에서는 '음성 준비 중'만 알린다.
           다른 주소를 쓰려면 MuseumHud.audioTracks = { ko: '주소', en: '주소' }
           녹음 파일만 재생한다. 브라우저 음성 합성은 쓰지 않는다.
    자막:  각 편 화면에 이미 있는 5개국어 해설을 읽어 1~2줄로 나눠 보여 준다(자막 원고를 따로 두지 않음).
@@ -976,22 +974,19 @@
     if (p) { at = p; wear(p.shape); move(bar, p); }
   }
 
-  /* ── 4×2 박스(usannote-wordbook.js)에 내주는 목록 ── 소리는 낭독 → 현장음 순서이고, 둘 다 없는 편은 '음성 준비 중'을 알린다 */
+  /* ── 4×2 박스(usannote-wordbook.js)에 내주는 목록 ── 소리는 낭독뿐이고, 낭독이 없는 편은 '음성 준비 중'을 알린다 */
   function merged() { return H.classList.contains('uwb'); }
-  function amb() { return D.getElementById('snd'); }
-  function ambOn() { var b = amb(); return !!b && (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('data-on') === '1' || b.classList.contains('on')); }
   var NAME = { fullscreen: 'fs', rotate: 'ro', audio: 'vo', cc: 'cc', lock: 'lock' };
   var TF = [['전체화면', 'Full screen', '全画面', '全螢幕', '全屏'], ['전체화면 끝내기', 'Exit full screen', '全画面を終了', '結束全螢幕', '退出全屏'], ['가로로 보기', 'Landscape view', '横向きで見る', '橫向觀看', '横屏观看'], ['세로로 보기', 'Portrait view', '縦向きで見る', '直向觀看', '竖屏观看']];
   function toolName(k) { return k === 'lock' ? t('lock') : k === 'fullscreen' ? TF[SCREEN.on() ? 1 : 0][li] : k === 'rotate' ? TF[innerWidth > innerHeight ? 3 : 2][li] : btn[NAME[k]].getAttribute('aria-label'); }
-  var TA = [['현장음 켜기', 'Turn on ambient sound', '現場音をオン', '開啟現場音效', '打开现场音效'], ['현장음 끄기', 'Turn off ambient sound', '現場音をオフ', '關閉現場音效', '关闭现场音效']];
   function tell() { try { window.dispatchEvent(new Event('usannote:hud-tools')); } catch (e) {} }
   function tools() {
     return {
       list: HUD.config.buttons.filter(function (k) { return NAME[k]; }).map(function (k) {
-        var a = k === 'audio' && !hasVoice && !!amb(), none = k === 'audio' && !hasVoice && !a;
-        return { k: k, amb: a, label: none ? t('sayV') : a ? TA[ambOn() ? 1 : 0][li] : toolName(k), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? (a ? ambOn() : voice) : null };
+        var none = k === 'audio' && !hasVoice;
+        return { k: k, label: none ? t('sayV') : toolName(k), on: k === 'fullscreen' ? !!fsEl() || immersive : k === 'cc' ? cc : k === 'audio' ? voice : null };
       }),
-      act: function (k) { if (k === 'audio' && !hasVoice) { if (amb()) amb().click(); else toast(t('sayV')); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); },
+      act: function (k) { if (k === 'audio' && !hasVoice) { toast(t('sayV')); setTimeout(tell, 60); } else if (NAME[k]) act[NAME[k]](); },
       panel: { on: !H.classList.contains('usn-fold'), act: function () { fold(); setTimeout(tell, 60); } }
     };
   }
@@ -1259,7 +1254,6 @@
     var was = null; try { was = localStorage.getItem(KEY); } catch (e) {}
     if (was === '1') setCc(true, true);
     configure(); checkVoice(); HUD.afterLoad(wake);
-    if (amb()) new MutationObserver(tell).observe(amb(), { attributes: true });
     window.addEventListener('usannote:hud-config', configure);
     new MutationObserver(relang).observe(H, { attributes: true, attributeFilter: ['lang'] });
     setInterval(function () { if (D.hidden) return; tickCap(false); if (awake) place(false); }, 250);
