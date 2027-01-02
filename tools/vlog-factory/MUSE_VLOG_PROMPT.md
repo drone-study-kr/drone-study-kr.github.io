@@ -24,7 +24,9 @@
 - speed 1 이 보통. 목소리가 있는 클립은 0.8~1.5.
 - isDLog2 는 D-Log 2 로 찍은 클립만 true. lut 는 늘 "auto".
 - type: hook(맨 앞 훅) body(본편) broll(풍경·음식 삽입) outro(롱폼의 마지막. 쇼츠에는 없다)
-- blurFaces: 남의 얼굴이 조금이라도 보이면 true.
+- blurFaces: 남의 얼굴이 조금이라도 보이면 true. 얼굴 찾기와 따라가기는 공장이 한다. 자리나 크기를 적는 칸은 없다.
+- blurScreens(골라 쓴다): TV 화면 속 얼굴은 보통 가리지 않는다. 창문·거울에 비친 사람이 보이거나 TV 속 얼굴도 가려야 하면 true.
+- blurSkip(골라 쓴다): 가리지 않을 얼굴. 모자이크검수.jpg 에 적힌 초와 괄호 안의 수를 그대로 옮긴다. 예: [{"at": 3.2, "x": 26, "y": 53}]. 본인이나 허락받은 사람이라고 들었을 때만 쓴다.
 - sound(골라 쓴다): voice 목소리 / ambience 환경음 / mute 끔. 비우면 broll 은 ambience, 나머지는 voice.
 - look(골라 쓴다): 이 클립만 더하는 보정. exposure -1~1, contrast·temperature·saturation -20~20 정수.
 

@@ -81,3 +81,36 @@ def make(path, sec, W, H, seed, fps=30, food=False, log=None, people=0, audio=No
         if black and black[0] <= t < black[1]: f[:] = 0
         p.stdin.write((np.round(L[f] * 65535).astype('<u2') if log else f).tobytes())
     p.stdin.close(); p.wait(); wav.unlink(missing_ok=True); assert p.returncode == 0, path; return path
+
+
+# ───────────────────────── 모자이크 시험 장면 ─────────────────────────
+def stick(f, pic, m, cx, cy, ang=0):
+    h, w = f.shape[:2]; q = pic.shape[0]; M = cv2.getRotationMatrix2D((q / 2, q * .48), ang, 1); pic, m = cv2.warpAffine(pic, M, (q, q)), cv2.warpAffine(m, M, (q, q)); x0, y0 = int(cx - q / 2), int(cy - q * .48); Y, X = slice(max(0, y0), min(h, y0 + q)), slice(max(0, x0), min(w, x0 + q))
+    if Y.stop > Y.start and X.stop > X.start: a = slice(Y.start - y0, Y.stop - y0), slice(X.start - x0, X.stop - x0); z = m[a] > 128; f[Y, X][z] = pic[a][z]
+
+
+def room(W, H, N, seed=3):
+    """벽걸이 TV(속에 얼굴)와 얼굴처럼 생긴 접시가 있는 식당. 카메라가 흔들리고 세 사람이 움직이며 서로 겹친다.
+    한 사람은 중간에 눈을 가린다. 반환: 장들, 장마다 진짜 얼굴 [(가로, 세로, 반지름)], TV 얼굴 자리"""
+    g = np.random.default_rng(seed); w, h = W + W // 10, H + H // 9; bg = np.full((h, w, 3), (150, 170, 185), np.uint8); bg[int(h * .72):] = (60, 80, 110); [cv2.line(bg, (x, 0), (x, int(h * .72)), (142, 162, 178), 2) for x in range(0, w, 90)]
+    bg = np.clip(bg + cv2.GaussianBlur(g.normal(0, 30, (h, w)).astype(np.float32), (0, 0), 2)[..., None], 0, 255).astype(np.uint8); r = int(H * .07); cx, cy = int(w * .87), int(h * .87); cv2.ellipse(bg, (cx, cy), (int(r * .8), r), 0, 0, 360, (90, 140, 200), -1, cv2.LINE_AA); [cv2.circle(bg, (int(cx + s * r * .33), int(cy - r * .15)), int(r * .13), (30, 40, 60), -1, cv2.LINE_AA) for s in (-1, 1)]; cv2.ellipse(bg, (cx, int(cy + r * .45)), (int(r * .3), int(r * .09)), 0, 0, 360, (80, 80, 170), -1, cv2.LINE_AA)
+    tx, ty, tw, th = int(w * .40), int(h * .10), int(w * .24), int(w * .135); tv = face(int(th * .27)); S = [int(H * k) for k in (.085, .06, .05)]; P = [face(r) for r in S]; yy, xx = np.mgrid[:th, :tw]; V, G, Z = [], [], []
+    for i in range(N):
+        t = i / 30; f = bg.copy(); cv2.rectangle(f, (tx - 9, ty - 9), (tx + tw + 9, ty + th + 9), (18, 18, 20), -1); f[ty:ty + th, tx:tx + tw] = np.stack([120 + 80 * np.sin(xx / 40 + t * 3), 90 + 60 * np.sin(yy / 30 - t * 2), 140 + 70 * np.cos((xx + yy) / 60 + t)], -1).astype(np.uint8); ux, uy = tx + tw * .5 + 6 * np.sin(t * 2), ty + th * .5; stick(f, *tv, ux, uy); ox, oy = int(w * .045 * (1 + .7 * np.sin(t * .8))), int(h * .05 * (1 + .6 * np.sin(t * 1.1 + 1))); o = []
+        for k, (x, y, a) in enumerate(((w * (.2 + .125 * t), h * (.55 + .05 * np.sin(t * 4)), 12 * np.sin(t * 3)), (w * (.75 + .10 * np.sin(t * 5)), h * (.50 + .06 * np.cos(t * 4)), 18 * np.sin(t * 2.2)), (w * (.12 + .02 * np.sin(t)), h * .45, 0))):
+            r = S[k]; cv2.ellipse(f, (int(x), int(y + r * 3.1)), (int(r * 1.9), int(r * 2.1)), 0, 180, 360, (90 + 40 * k, 60, 50 + 50 * k), -1); stick(f, *P[k], x, y, a); o.append((x - ox, y - oy, r))
+            if k == 2 and 60 <= i < 78: cv2.rectangle(f, (int(x - r * .9), int(y - r * .45)), (int(x + r * .9), int(y + r * .1)), (60, 90, 140), -1)
+        V.append(f[oy:oy + H, ox:ox + W].copy()); G.append(o); Z.append((ux - ox, uy - oy, int(th * .27)))
+    return V, G, Z
+
+
+def wall(N, pos, edge=(18, 18, 20), tv_face=False):
+    """테두리 있는 네모(기본은 검은 테두리 TV) 앞에 선 한 사람. 반환: 1280×720 장들, 사람 얼굴 자리"""
+    W, H = 1280, 720; g = np.random.default_rng(1); a, b = face(38), face(40); bg = np.clip(np.full((H, W, 3), (150, 170, 185)) + cv2.GaussianBlur(g.normal(0, 30, (H, W)).astype(np.float32), (0, 0), 2)[..., None], 0, 255).astype(np.uint8); cv2.rectangle(bg, (400, 120), (880, 400), edge, -1); bg[130:390, 410:870] = (110, 115, 75); V, G = [], []
+    if tv_face: stick(bg, *b, 500, 250)
+    for i in range(N): f = bg.copy(); x, y = pos(i); cv2.rectangle(f, (int(x - 16), int(y + 20)), (int(x + 16), int(y + 80)), (140, 175, 215), -1); cv2.ellipse(f, (int(x), int(y + 230)), (100, 175), 0, 180, 360, (90, 60, 50), -1); stick(f, *a, x, y); V.append(f); G.append((x, y))
+    return V, G
+
+
+def write(path, V, fps=30, crf=16):
+    H, W = V[0].shape[:2]; p = subprocess.Popen([tool('ffmpeg'), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(fps), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(crf), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_range', 'tv', str(path)], stdin=subprocess.PIPE); [p.stdin.write(f.tobytes()) for f in V]; p.stdin.close(); p.wait(); assert p.returncode == 0; return path

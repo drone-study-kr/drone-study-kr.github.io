@@ -10,7 +10,7 @@ from . import color, draw, faces
 from .media import Factory, ebur, encode, ff, must, probe, run, tool, vcodec
 from .rules import BRAND, FPS, RATE, SPF, frames_of, is_photo, lut_of, mmss, sound_of
 
-ENGINE = 5                                     # 셈이 바뀌면 올린다. 저장해 둔 클립을 다시 쓰지 않는다
+ENGINE = 6                                     # 셈이 바뀌면 올린다. 저장해 둔 클립을 다시 쓰지 않는다
 TW, TH = 192, 108                              # 검사용 작은 그림
 VO, LOUD = BRAND['voice'], BRAND['loudness']
 db = lambda x: 20 * math.log10(max(x, 1e-9))
@@ -122,16 +122,28 @@ def raw_frames(path, w, h, cwd=None):
     p.stdout.close(); p.wait()
 
 
-def blur(work, name, W, H, N):
-    """1번 훑어 얼굴 자리를 모으고, 2번째에 가리며 다시 굽고, 3번째에 남은 얼굴이 없는지 다시 찾는다"""
-    k = min(1, faces.WIDE / max(W, H)); w, h = round(W * k / 2) * 2, round(H * k / 2) * 2; F = faces.Finder(w, h); up = W / w; found = {}
-    for n, im in enumerate(raw_frames(name, w, h, work)):
-        if n % faces.STEP == 0:
-            f = F(im)
-            if f: found[n] = [tuple(v * up for v in x[:4]) for x in f]
-    B = faces.tracks(found, N)
-    if found:
-        out = 'b_' + name
+def small(W, H): k = min(1, faces.WIDE / max(W, H)); return round(W * k / 2) * 2, round(H * k / 2) * 2
+
+
+def blur(work, name, W, H, N, c, key):
+    """① 모든 장에서 얼굴을 찾아 따라가고 ② 정말 얼굴인 것만 가려 다시 굽고 ③ 원본과 결과를 견줘 검수한다"""
+    import cv2
+    w, h = small(W, H); up = W / w; F, fo, J = faces.Finder(w, h, .5), faces.Follower(w, h), faces.Judge()
+    for n, im in enumerate(raw_frames(name, w, h, work)): fo.step(n, cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), F(im), im)
+    T = sorted(fo.close(), key=lambda t: (min(t.pts), t.path[min(t.pts)][0])); real = [t for t in T if J(t, N)]; ghost = [t for t in T if t.why and len(t.score) >= 3]; lost = []; skip = set()
+    for k in c.get('blurSkip', []):
+        n = min(N - 1, max(0, round((k['at'] - c['in']) / c['speed'] * FPS))); hit = [t for t in real if n in t.path and faces.at_point(t.path[n], k['x'] * w / 100, k['y'] * h / 100)]
+        if hit: skip.add(id(min(hit, key=lambda t: t.path[n][2])))
+        else: lost.append([k['at'], k['x'], k['y']])
+    B, free, tv, marks = [[] for _ in range(N)], {}, [], {}
+    for no, t in enumerate(real, 1):
+        off = set(t.path) if id(t) in skip else set() if c.get('blurScreens') else t.on_tv(); t.kind = 'skip' if id(t) in skip else 'tv' if len(off) > len(t.path) / 2 else 'face'; t.no = no
+        if t.kind == 'tv': tv.append([min(t.path), max(t.path)])
+        for n, b in t.path.items():
+            if n in off: free.setdefault(n, []).append(b)
+            elif n < N: B[n].append(faces.scaled(b, up))
+    out = 'b_' + name; any_ = any(B)
+    if any_:
         def build():
             log = open(work / 'pipe.log', 'wb'); e = subprocess.Popen([tool('ffmpeg'), '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', *vcodec('mid'), out], stdin=subprocess.PIPE, stderr=log, cwd=work)
             try:
@@ -139,18 +151,40 @@ def blur(work, name, W, H, N):
                 e.stdin.close()
             except (BrokenPipeError, OSError): pass
             e.wait(); log.close(); e.err = (work / 'pipe.log').read_text('utf8', 'replace'); return e
-        encode(build, '얼굴 모자이크'); (work / name).unlink(); (work / out).replace(work / name)
-    left = []
-    for n, im in enumerate(raw_frames(name, w, h, work)):
-        if n % 5: continue
-        left += [n for f in F(im) if f[4] >= .7 and not faces.covered(tuple(v * up for v in f[:4]), B[n], W, H)]
-    return sum(map(bool, B)), left
+        encode(build, '얼굴 모자이크')
+    A = faces.audit(zip(raw_frames(name, w, h, work), raw_frames(out if any_ else name, w, h, work)), w, h, {n: list(v) for n, v in free.items()}, J, not c.get('blurScreens'))
+    if any_: (work / name).unlink(); (work / out).replace(work / name)           # 가리지 않은 조각은 남겨 두지 않는다
+    sheet(work, name, w, h, N, real, ghost, A, c, key)
+    return dict(A, masked=sum(map(bool, B)), people=sum(t.kind == 'face' for t in real), tv=tv, skipped=len(skip), lost=lost, ghost=[[min(t.pts), t.why] for t in ghost])
 
 
-def count_faces(work, name, W, H):
-    k = min(1, faces.WIDE / max(W, H)); w, h = round(W * k / 2) * 2, round(H * k / 2) * 2; F = faces.Finder(w, h, .8); o = []
+def sheet(work, name, w, h, N, real, ghost, A, c, key):
+    """눈으로 볼 검수 그림: 결과 영상의 장면에 가린 얼굴(초록 번호), 일부러 둔 얼굴(노랑), 얼굴이 아니라고 본 것(회색)을 표시한다.
+    괄호 안은 화면의 가로·세로 %. blurSkip 에 그대로 옮겨 적는다"""
+    from PIL import Image, ImageDraw
+    want = {a for a, _ in A['miss'] + A['stray']}
+    for t in real: K = sorted(t.path); want |= {K[len(K) // 6], K[len(K) // 2], K[len(K) * 5 // 6]}
+    for t in ghost: want.add(sorted(t.path)[len(t.path) // 2])
+    want = sorted(n for n in want if n < N)
+    if not want: return
+    most = 9 if w > h else 10; want = sorted({want[round(i * (len(want) - 1) / max(1, min(most, len(want)) - 1))] for i in range(min(most, len(want)))}); S = []; f, z = draw._load('ko', 20), (640, round(640 * h / w)) if w > h else (384, round(384 * h / w)); k = z[0] / w
     for n, im in enumerate(raw_frames(name, w, h, work)):
-        if n % 15 == 0 and F(im): o.append(n)
+        if n not in want: continue
+        p = Image.fromarray(im[:, :, ::-1]).resize(z); d = ImageDraw.Draw(p)
+        for t in real + ghost:
+            if n not in t.path: continue
+            x, y, a, b, _ = t.path[n]; col, s = {'face': ('#39FF7A', str(getattr(t, 'no', ''))), 'tv': ('#FFD84A', 'TV 속 얼굴(안 가림)'), 'skip': ('#FFD84A', '제외함(안 가림)')}.get(getattr(t, 'kind', ''), ('#B8BEC6', '얼굴 아님')); g = a * .22; s += f'({(x + a / 2) / w * 100:.0f},{(y + b / 2) / h * 100:.0f})'; d.rectangle(((x - g) * k, (y - g) * k, (x + a + g) * k, (y + b + g) * k), outline=col, width=2); d.text(((x - g) * k, (y - g) * k - 24), s, font=f, fill=col, stroke_width=2, stroke_fill='black')
+        bad = '놓침' if any(a <= n <= b for a, b in A['miss']) else '엉뚱한 자리' if any(a <= n <= b for a, b in A['stray']) else ''; d.text((8, 6), f'원본 {c["in"] + n / FPS * c["speed"]:.1f}초' + (f' · {bad}' if bad else ''), font=f, fill='#FF5A5A' if bad else 'white', stroke_width=2, stroke_fill='black'); S.append(p)
+    q = 3 if w > h else 5; o = Image.new('RGB', (z[0] * min(q, len(S)), z[1] * math.ceil(len(S) / q)), '#15181c'); [o.paste(p, (i % q * z[0], i // q * z[1])) for i, p in enumerate(S)]; o.save(work / f's_{key}.jpg', quality=86)
+
+
+def count_faces(work, name, W, H, tv_too=False):
+    """모자이크를 끈 클립에 보이는 얼굴(0.5초마다). TV 속 얼굴과 얼굴처럼 보이는 무늬는 세지 않는다"""
+    w, h = small(W, H); F, J, o = faces.Finder(w, h, .7), faces.Judge(), []
+    for n, im in enumerate(raw_frames(name, w, h, work)):
+        if n % 15 == 0:
+            f = [x for x in F(im) if J.look(faces.cut(im, x)) >= .6]
+            if f and not all(faces.inside(x, faces.screens(im)) for x in f): o.append(n)
     return o
 
 
@@ -167,7 +201,8 @@ def segment(kind, i, film, item, src, work, local):
     key = hashlib.sha1(json.dumps([ENGINE, kind, path.name, st.st_size, int(st.st_mtime), {k: v for k, v in c.items() if k not in ('type',)}, A, lut_of(c), sound_of(c), local.get('photoMarkText') if c.get('photoMark') == 'diagonal' else '', BRAND['voice']], sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
     name, js = f's_{key}.mp4', work / f's_{key}.json'
     if js.is_file() and (work / name).is_file(): return json.loads(js.read_text('utf8'))
-    I = dict(name=name, key=key, frames=N, look=A, fixed='', errors=0, faces=0, left=[], seen=[], clip=0.0, lufs=-99.0, lag=0.0)
+    (work / f's_{key}.jpg').unlink(missing_ok=True)
+    I = dict(name=name, key=key, frames=N, look=A, fixed='', errors=0, faces=0, mosaic=None, seen=[], clip=0.0, lufs=-99.0, lag=0.0)
     if m['photo']: photo(path, c, A, W, H, work, key, N, local)
     else:
         S = sample(path, c, m)
@@ -190,7 +225,7 @@ def segment(kind, i, film, item, src, work, local):
     if not (work / f's_{key}.cln').is_file():
         for e in ('raw', 'cln'): np.zeros((N * SPF, 2), np.float32).tofile(work / f's_{key}.{e}')
     if not m['photo']:
-        if c['blurFaces']: I['faces'], I['left'] = blur(work, name, W, H, N)
+        if c['blurFaces']: I['mosaic'] = blur(work, name, W, H, N, c, key); I['faces'] = I['mosaic']['masked']
         else: I['seen'] = count_faces(work, name, W, H)
     G, C = [], []
     for n, f in enumerate(tiny(work / name, kind == 'shorts')):
@@ -220,7 +255,7 @@ def photo(path, c, A, W, H, work, key, N, local):
     from PIL import Image, ImageOps
     with Image.open(path) as im: im = ImageOps.exif_transpose(im).convert('RGB')
     if c['blurFaces']:
-        a = np.array(im)[:, :, ::-1].copy(); a = faces.mosaic(a, [x[:4] for x in faces.Finder(a.shape[1], a.shape[0], .5)(a)]); im = Image.fromarray(a[:, :, ::-1])
+        a = np.array(im)[:, :, ::-1].copy(); J, Q = faces.Judge(), [] if c.get('blurScreens') else faces.screens(a); hide = [x for x in faces.Finder(a.shape[1], a.shape[0], .5)(a) if J.look(faces.cut(a, x)) >= .6 and not faces.inside(x, Q) and not any(faces.at_point(x, k['x'] * a.shape[1] / 100, k['y'] * a.shape[0] / 100) for k in c.get('blurSkip', []))]; a = faces.mosaic(a, [(*x[:4], x[5]) for x in hide]); im = Image.fromarray(a[:, :, ::-1])
     k = min(W / im.width, H / im.height); fg = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS); bg = ImageOps.fit(im, (W // 8, H // 8)); bg = Image.fromarray(cv2.GaussianBlur(np.array(bg), (0, 0), 6)).resize((W, H), Image.BICUBIC).point(lambda v: v * .72)
     bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2)); im = Image.fromarray((color.look(np.array(bg, np.float32) / 255, A, False) * 255).round().astype(np.uint8))
     if c.get('photoMark') == 'diagonal': im = draw.diagonal(im, local['photoMarkText'])
@@ -249,7 +284,13 @@ def check_segments(kind, film, G, R, work):
         if not is_photo(c):
             s = still(g)
             if s >= FPS: R.note(p, f'{nm}: 그림이 {s / FPS:.1f}초 동안 멈춰 있습니다', '카메라가 멈췄는지 눈으로 확인하세요', 'freeze')
-        if I['left']: R.add(p + ('blurFaces',), f'{nm}: 모자이크 뒤에도 얼굴이 보입니다(원본 ' + ', '.join(f'{c["in"] + n / FPS * c["speed"]:.1f}초' for n in I['left'][:4]) + ')', '그 구간을 빼도록 in · out 을 바꾸세요', 'face')
+        if I['mosaic']:
+            M, q = I['mosaic'], p + ('blurFaces',); when = lambda L: ', '.join(f'{c["in"] + a / FPS * c["speed"]:.1f}~{c["in"] + (b + 1) / FPS * c["speed"]:.1f}초' for a, b in L[:4])
+            if M['miss']: R.add(q, f'{nm}: 가리지 못한 얼굴이 있습니다(원본 {when(M["miss"])})', '그 구간을 빼도록 in · out 을 바꾸세요. 얼굴이 아니거나 가리지 않아도 되는 얼굴이면 blurSkip 에 적으세요', 'face')
+            if M['stray']: R.add(q, f'{nm}: 모자이크가 얼굴이 아닌 자리에 있거나 얼굴을 따라가지 못했습니다(원본 {when(M["stray"])})', 'out/불합격_모자이크검수.jpg 를 보고 그 구간을 빼도록 in · out 을 바꾸세요', 'stray')
+            for k in M['lost']: R.add(p + ('blurSkip',), f'{nm}: {k[0]:g}초 화면의 가로 {k[1]:g}%, 세로 {k[2]:g}% 자리에 얼굴이 없습니다', '모자이크검수.jpg 의 "원본 몇 초" 와 괄호 안의 가로,세로를 다시 읽어 적거나 이 줄을 지우세요', 'skip')
+            if M['tv']: R.note(q, f'{nm}: TV 화면 속 얼굴은 가리지 않았습니다(원본 {when(M["tv"])})', '가려야 하면 blurScreens 를 true 로 쓰세요. TV 가 아니라 창문이나 거울이면 꼭 true 로 쓰세요', 'tv')
+            if M['ghost']: R.note(q, f'{nm}: 얼굴처럼 보였지만 아니라고 보고 가리지 않은 곳이 {len(M["ghost"])}곳 있습니다(원본 {c["in"] + M["ghost"][0][0] / FPS * c["speed"]:.1f}초 등)', '모자이크검수 그림의 회색 네모를 확인하세요', 'ghost')
         if I['seen']: R.note(p + ('blurFaces',), f'{nm}: 모자이크하지 않은 얼굴이 보입니다(원본 {c["in"] + I["seen"][0] / FPS * c["speed"]:.1f}초 등 {len(I["seen"])}곳)', '남의 얼굴이면 blurFaces 를 true 로 바꾸세요', 'face')
         if c['blurFaces'] and not I['faces'] and not is_photo(c): R.note(p + ('blurFaces',), f'{nm}: 모자이크를 켰지만 찾은 얼굴이 없습니다', '얼굴이 정말 없는지 눈으로 확인하세요', 'face')
         for k, lim in color.LIMIT.items():

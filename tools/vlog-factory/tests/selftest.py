@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """공장 자가 점검(python build_vlog.py --self-test). 합성 클립만 쓴다.
-1 막혀야 하는 글 · 2 마구잡이 입력 · 3 막혀야 하는 원본 · 4 그림과 소리 맞춤(번쩍+삐) · 5 정상 롱폼과 쇼츠 렌더 · 6 일부러 망가뜨린 완성본 · 7 납품"""
+1 막혀야 하는 글 · 2 마구잡이 입력 · 3 막혀야 하는 원본 · 4 그림과 소리 맞춤(번쩍+삐)과 모자이크 · 5 정상 롱폼과 쇼츠 렌더 · 6 일부러 망가뜨린 완성본 · 7 납품"""
 import copy, json, os, random, re, shutil, subprocess, sys, tempfile, time
 from pathlib import Path
 
@@ -8,7 +8,7 @@ import numpy as np
 
 import build_vlog as bv
 import clips as K
-from engine import color, media, outputs, qc, render as rn, rules
+from engine import color, faces, media, outputs, qc, render as rn, rules
 from engine.jsonline import Report, where_ko
 
 F = bv.HERE
@@ -114,6 +114,26 @@ def flash(S, work):
             ok(len(on) >= 4 and max(map(abs, D)) <= 34, f'{name} · 빠르기 {sp:g}: 번쩍 {len(on)}번, 소리와 차이 최대 {max(map(abs, D), default=999):.0f} ms(한 장 33 ms 이하)')
 
 
+# ───────────────────────── 모자이크 ─────────────────────────
+def mosaic(d):
+    print('4-1. 모자이크: 벽걸이 TV, 얼굴 모양 접시, 움직이고 겹치는 세 사람'); m = d / 'mosaic'; m.mkdir(); W, H, N = 1920, 1080, 150; V, G, Z = K.room(W, H, N); p = K.write(m / 'room.mp4', V); film = ex('longform-hike-food')['longform']
+    def run(**x): film['clips'] = [dict(source=p.name, **{'in': 0, 'out': N / 30}, speed=1, isDLog2=False, lut='none', type='body', blurFaces=True, sound='mute', **x)]; I = rn.segment('longform', 0, film, (p, media.probe(p)), m, m, {}); R = Report({}); rn.check_segments('longform', film, [I], R, m); return I, R
+    I, R = run(); M = I['mosaic']; shown = list(rn.raw_frames(m / I['name'], W, H)); ok(not R.errors and M['people'] >= 3 and len(M['tv']) == 1, f'세 사람만 가림: 얼굴 {M["people"]}자취, TV 속 얼굴은 그대로, 덮음 {M["cover"] * 100:.1f}%, 얼굴 밖 {M["spill"] * 100:.1f}%')
+    def drawn(n, x, y, r): a = [slice(max(0, int(y - r * .7)), int(y + r * .7)), slice(max(0, int(x - r * .5)), int(x + r * .5))]; return float(np.abs(V[n][a[0], a[1]].astype(int) - shown[n][a[0], a[1]]).mean())
+    hid = [drawn(n, *g) for n in range(N) for g in G[n] if g[2] < g[0] < W - g[2]]; tv = [drawn(n, *Z[n]) for n in range(N)]; ok(min(hid) > 2 * max(tv), f'진짜 얼굴 자리 {len(hid)}곳은 모두 바뀌고(가장 적은 차이 {min(hid):.1f}) TV 얼굴 {len(tv)}곳은 그대로(가장 큰 차이 {max(tv):.1f})')
+    n = 30; x, y, r = G[n][1]; I, R = run(blurSkip=[dict(at=n / 30, x=round(x / W * 100), y=round(y / H * 100))]); ok(not R.errors and I['mosaic']['skipped'] == 1, 'blurSkip 으로 고른 한 사람만 가리지 않음'); I, R = run(blurScreens=True); ok(not R.errors and not I['mosaic']['tv'], 'blurScreens 를 켜면 TV 속 얼굴도 가림')
+    I, R = run(blurSkip=[dict(at=1, x=50, y=95)]); blocked(28, 'blurSkip 이 얼굴이 없는 자리', R.errors, ['skip'])
+    import cv2, math
+    for why, a in (('TV 앞을 지나가는 사람', (100, lambda i: (150 + i * 9, 270))), ('TV 앞에 서 있는 사람(TV 속에도 얼굴)', (60, lambda i: (740 + 20 * math.sin(i / 10), 270), (18, 18, 20), True)), ('밝은 테두리(거울·액자) 속 얼굴', (40, lambda i: (1020, 480), (200, 210, 215), True))):
+        V2, G2 = K.wall(*a); fd, fo, J = faces.Finder(1280, 720, .5), faces.Follower(1280, 720), faces.Judge(); [fo.step(n, cv2.cvtColor(im, cv2.COLOR_BGR2GRAY), fd(im), im) for n, im in enumerate(V2)]; T = [t for t in fo.close() if J(t, len(V2))]; want = G2 if '거울' not in why else [(500, 250)] * len(G2)
+        bare = sum(not any(n in t.path and n not in t.on_tv() and math.dist(faces.mid(t.path[n]), g) < 30 for t in T) for n, g in enumerate(want)); ok(bare == 0, f'{why}: 가리지 못한 장 {bare}/{len(want)}')
+    print('4-2. 일부러 망친 모자이크(검수가 잡아야 함)'); k = .5; v = [np.ascontiguousarray(f[::2, ::2]) for f in V]; w, h = W // 2, H // 2; K.write(m / 'a.mp4', v); box = lambda g: (g[0] * k - g[2] * k * .8, g[1] * k - g[2] * k * 1.05, g[2] * k * 1.6, g[2] * k * 2.1, 0)
+    def t(no, why, f, key):
+        K.write(m / 'b.mp4', [faces.mosaic(im.copy(), f(n)) for n, im in enumerate(v)], crf=24); good, A = bv.check_mosaic(m / 'b.mp4', m / 'a.mp4', say=lambda s: None); hit = bool(A[key]) if key else good; COUNT['block'] += hit and no > 0
+        ok(hit, (f'{no:02d} ' if no else '') + f'{why} → 덮음 {A["cover"] * 100:.0f}%, 얼굴 밖 {A["spill"] * 100:.0f}%, 놓침 {len(A["miss"])}구간, 엉뚱한 자리 {len(A["stray"])}구간')
+    every = lambda n: [box(g) for g in G[n]]; t(0, '바르게 한 모자이크는 합격(다른 압축으로 저장해도)', every, None); t(29, '벽걸이 TV 를 가림', lambda n: every(n) + [box(Z[n])], 'stray'); t(30, '얼굴은 갔는데 제자리에 1초 멈춤', lambda n: every(45) if 45 <= n < 75 else every(n), 'miss'); t(31, '한 사람을 0.3초 놓침', lambda n: every(n)[1:] if 50 <= n < 59 else every(n), 'miss'); t(32, '얼굴보다 네 배 넓게 가림', lambda n: [(x - a / 2, y - b / 2, a * 2, b * 2, 0) for x, y, a, b, _ in every(n)], 'stray')
+
+
 # ───────────────────────── 5. 정상 렌더 ─────────────────────────
 def good(S, d):
     print('5. 정상 롱폼과 쇼츠 렌더'); R = {}
@@ -125,10 +145,10 @@ def good(S, d):
         except (bv.Rejected, media.Factory) as e: ok(False, f'{n}: {e}'); continue
         Q = {r['item']: r for r in done[k]['Q'].rows}; R[k] = (D, out, done[k]); ok(not done[k]['Q'].bad, f'{n}: 실측 {len(Q)}항목 통과({time.time() - t:.0f}초)')
         for i in ('영상·소리 길이', '클립 경계 그림 밀림', '클립 경계 소리 밀림', '누적 드리프트', 'SRT 타임코드 밀림', '음량', '최대 피크', *(['루프 이음매 그림'] if k == 'shorts' else [])): print(f'      {i}: {Q[i]["value"]}')
-        ok({x.name for x in out.iterdir()} == {f'{rules.FILM[k]}.mp4', *(f'{rules.FILM[k]}.{l}.srt' for l in rules.LANGS), '업로드문구.txt', '납품요약.md', '합격.json'}, '   납품 파일이 모두 있음')
+        ok({x.name for x in out.iterdir()} == {f'{rules.FILM[k]}.mp4', *(f'{rules.FILM[k]}.{l}.srt' for l in rules.LANGS), '업로드문구.txt', '납품요약.md', '모자이크검수.jpg', '합격.json'}, '   납품 파일이 모두 있음')
         v = media.ff(['-i', out / f'{rules.FILM[k]}.mp4', '-vf', 'blackdetect=d=0.03:pix_th=0.06', '-af', 'silencedetect=n=-50dB:d=1.5', '-f', 'null', '-']).err; ok('black_start' not in v and 'silence_start' not in v, '   FFmpeg 의 blackdetect·silencedetect 로 다시 봐도 0건')
         for i, c in enumerate(D[k]['clips']):
-            if c['blurFaces']: I = done[k]['G'][i]; ok(I['faces'] >= I['frames'] * .95 and not I['left'], f'   얼굴 모자이크: {c["source"]} {I["frames"]}장 가운데 {I["faces"]}장 가림, 다시 찾은 얼굴 0')
+            if c['blurFaces']: I = done[k]['G'][i]; ok(I['faces'] >= I['frames'] * .95 and not I['mosaic']['miss'] and not I['mosaic']['stray'], f'   모자이크 검수: {c["source"]} {I["frames"]}장 가운데 {I["faces"]}장 가림, 덮음 {I["mosaic"]["cover"] * 100:.1f}%, 얼굴 밖 {I["mosaic"]["spill"] * 100:.1f}%')
     return R
 
 
@@ -161,7 +181,7 @@ def deliver(S, d):
         sys.stdout = mute
         try: return rd.main([*a])
         finally: sys.stdout = real
-    shutil.rmtree(F / 'out' / D['slug'], ignore_errors=True); r1 = go(str(src), '--keep'); L = sorted(p.name for p in to.iterdir()); ok(r1 == 0 and L == ['2026-10-17_설악산_감자전_v1'] and {p.name for p in (to / L[0]).iterdir()} == {'롱폼.mp4', '쇼츠.mp4', '업로드문구.txt', '납품요약.md', *(f'{k}.{l}.srt' for k in ('롱폼', '쇼츠') for l in rules.LANGS)}, f'한 장으로 롱폼과 쇼츠를 함께: {L} 에 14개 파일 납품'); ok({p.name: p.stat().st_size for p in src.iterdir()} == before, 'Drive 원본은 그대로')
+    shutil.rmtree(F / 'out' / D['slug'], ignore_errors=True); r1 = go(str(src), '--keep'); L = sorted(p.name for p in to.iterdir()); ok(r1 == 0 and L == ['2026-10-17_설악산_감자전_v1'] and {p.name for p in (to / L[0]).iterdir()} == {'롱폼.mp4', '쇼츠.mp4', '업로드문구.txt', '납품요약.md', '모자이크검수.jpg', *(f'{k}.{l}.srt' for k in ('롱폼', '쇼츠') for l in rules.LANGS)}, f'한 장으로 롱폼과 쇼츠를 함께: {L} 에 15개 파일 납품'); ok({p.name: p.stat().st_size for p in src.iterdir()} == before, 'Drive 원본은 그대로')
     r2 = go(str(src), '--keep'); ok(r2 == 0 and len(list(to.iterdir())) == 2, '다시 납품하면 _v2 로 새로 만들고 덮어쓰지 않음')
     D['shorts']['captions'][0]['text']['ko'] = '잊지 못할 추억'; put(src, D); r3 = go(str(src)); t = (F / 'out/불합격_고치기.txt').read_text('utf8'); ok(r3 == 1 and len(list(to.iterdir())) == 2 and '번째 줄' in t and t.startswith('네가 쓴'), '불합격이면 납품 0건, 고치기 글 저장'); (F / 'out/불합격_고치기.txt').unlink()
     o = F / 'out' / D['slug']; (o / '쇼츠.ko.srt').write_text('x')
@@ -176,9 +196,9 @@ def main(keep=None):
     else: cube = lut / off.name; K.test_cube(cube); os.environ.update(VLOG_LUT_DIR=str(lut), VLOG_TEST_LUT='1'); print('변환 LUT: 공식 파일이 없어 시험용 표를 쓴다')
     os.environ.update(VLOG_WORK=str(tmp / 'work'), VLOG_LOCAL=str(tmp / 'local.json'), VLOG_QUIET='1'); (tmp / 'local.json').write_text('{"photoMarkText": "SELF TEST"}'); print('인코더: ' + media.encoder()[0])
     try:
-        texts(tmp); fuzz(tmp); material(S, cube); sources(S, tmp); correct(); flash(S, tmp / 'flash'); R = good(S, tmp); broken(S, tmp, R); deliver(S, tmp)
+        texts(tmp); fuzz(tmp); material(S, cube); sources(S, tmp); correct(); flash(S, tmp / 'flash'); mosaic(tmp); R = good(S, tmp); broken(S, tmp, R); deliver(S, tmp)
         if keep:
             k = Path(keep); k.mkdir(parents=True, exist_ok=True)
             for _, o, _ in R.values(): shutil.copytree(o, k / o.name, dirs_exist_ok=True)
     finally: shutil.rmtree(tmp, ignore_errors=True)
-    print(f'\n{"통과" if not BAD else f"실패 {len(BAD)}건"} · 막아야 할 것 {COUNT["block"]}/27 차단 · {(time.time() - t0) / 60:.0f}분'); [print('  ✖', b) for b in BAD]; return 2 if BAD or COUNT['block'] != 27 else 0
+    print(f'\n{"통과" if not BAD else f"실패 {len(BAD)}건"} · 막아야 할 것 {COUNT["block"]}/32 차단 · {(time.time() - t0) / 60:.0f}분'); [print('  ✖', b) for b in BAD]; return 2 if BAD or COUNT['block'] != 32 else 0

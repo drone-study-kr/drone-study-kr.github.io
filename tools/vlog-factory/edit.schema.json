@@ -192,6 +192,45 @@
      "type": "boolean",
      "description": "얼굴 모자이크. 남의 얼굴이 조금이라도 보이면 true"
     },
+    "blurScreens": {
+     "type": "boolean",
+     "description": "TV 화면 속 얼굴도 가릴지. 비우면 false. 창문이나 거울에 비친 사람이면 true"
+    },
+    "blurSkip": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "x",
+       "y"
+      ],
+      "properties": {
+       "at": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 86400,
+        "description": "원본의 초"
+       },
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "화면 왼쪽에서 몇 %"
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "화면 위에서 몇 %"
+       }
+      }
+     },
+     "description": "가리지 않을 얼굴. 모자이크검수 그림에서 읽은 초와 자리"
+    },
     "sound": {
      "type": "string",
      "enum": [
@@ -282,6 +321,45 @@
     "blurFaces": {
      "type": "boolean",
      "description": "얼굴 모자이크. 남의 얼굴이 조금이라도 보이면 true"
+    },
+    "blurScreens": {
+     "type": "boolean",
+     "description": "TV 화면 속 얼굴도 가릴지. 비우면 false. 창문이나 거울에 비친 사람이면 true"
+    },
+    "blurSkip": {
+     "type": "array",
+     "minItems": 0,
+     "maxItems": 20,
+     "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+       "at",
+       "x",
+       "y"
+      ],
+      "properties": {
+       "at": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 86400,
+        "description": "원본의 초"
+       },
+       "x": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "화면 왼쪽에서 몇 %"
+       },
+       "y": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100,
+        "description": "화면 위에서 몇 %"
+       }
+      }
+     },
+     "description": "가리지 않을 얼굴. 모자이크검수 그림에서 읽은 초와 자리"
     },
     "sound": {
      "type": "string",
