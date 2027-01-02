@@ -1,0 +1,42 @@
+{
+ "desc": {"ko": "아서왕 전설의 여덟 장면을 실제 유적 위에서 전설과 역사로 나누어 읽는 지도입니다.", "en": "Eight scenes of the Arthurian legend, read at real places as legend and as history.", "ja": "アーサー王伝説の八つの場面を、実在の遺跡の上で伝説と歴史に分けて読む地図です。", "zh-TW": "在真實遺跡上，分別以傳說與歷史閱讀亞瑟王傳說八個場景的地圖。", "zh-CN": "在真实遗迹上，分别以传说与历史阅读亚瑟王传说八个场景的地图。"},
+ "legend": {"ko": "전설", "en": "Legend", "ja": "伝説", "zh-TW": "傳說", "zh-CN": "传说"},
+ "history": {"ko": "역사", "en": "History", "ja": "歴史", "zh-TW": "歷史", "zh-CN": "历史"},
+ "est": {"ko": "[추정]", "en": "[est.]", "ja": "[推定]", "zh-TW": "[推定]", "zh-CN": "[推定]"},
+ "named": {"ko": "이름이 전하는 곳", "en": "Named in the sources", "ja": "名が伝わる場所", "zh-TW": "文獻載有其名", "zh-CN": "文献载有其名"},
+ "estimated": {"ko": "추정지", "en": "Conjectured site", "ja": "推定地", "zh-TW": "推定地點", "zh-CN": "推定地点"},
+ "wStory": {"ko": "이야기의 때", "en": "Story set in", "ja": "物語の時", "zh-TW": "故事年代", "zh-CN": "故事年代"},
+ "wText": {"ko": "글로 적힌 때", "en": "Written down", "ja": "書かれた時", "zh-TW": "成文年代", "zh-CN": "成文年代"},
+ "wSite": {"ko": "유적·기록의 때", "en": "Site evidence", "ja": "遺跡・記録の時", "zh-TW": "遺跡與紀錄", "zh-CN": "遗迹与记录"},
+ "prev": {"ko": "이전 장면", "en": "Previous scene", "ja": "前の場面", "zh-TW": "上一個場景", "zh-CN": "上一个场景"},
+ "next": {"ko": "다음 장면", "en": "Next scene", "ja": "次の場面", "zh-TW": "下一個場景", "zh-CN": "下一个场景"},
+ "play": {"ko": "재생", "en": "Play", "ja": "再生", "zh-TW": "播放", "zh-CN": "播放"},
+ "pause": {"ko": "일시정지", "en": "Pause", "ja": "一時停止", "zh-TW": "暫停", "zh-CN": "暂停"},
+ "home": {"ko": "처음 구도", "en": "Reset view", "ja": "最初の構図", "zh-TW": "回到原視角", "zh-CN": "回到原视角"},
+ "sources": {"ko": "출처", "en": "Sources", "ja": "出典", "zh-TW": "出處", "zh-CN": "出处"},
+ "sText": {"ko": "옛 문헌", "en": "Medieval and Tudor texts", "ja": "古い文献", "zh-TW": "古代文獻", "zh-CN": "古代文献"},
+ "sSite": {"ko": "유적 기관과 발굴", "en": "Heritage bodies and excavation", "ja": "遺跡の機関と発掘", "zh-TW": "遺跡機構與發掘", "zh-CN": "遗迹机构与发掘"},
+ "sStudy": {"ko": "연구와 해설", "en": "Studies and reference", "ja": "研究と解説", "zh-TW": "研究與解說", "zh-CN": "研究与解说"},
+ "sMap": {"ko": "지도: Natural Earth (공개 자료)", "en": "Map: Natural Earth (public domain)", "ja": "地図：Natural Earth（パブリックドメイン）", "zh-TW": "地圖：Natural Earth（公有領域）", "zh-CN": "地图：Natural Earth（公有领域）"},
+ "close": {"ko": "닫기", "en": "Close", "ja": "閉じる", "zh-TW": "關閉", "zh-CN": "关闭"},
+ "back": {"ko": "장면 글로 돌아가기", "en": "Back to the scene", "ja": "場面の文に戻る", "zh-TW": "回到場景文字", "zh-CN": "回到场景文字"},
+ "lang": {"ko": "언어", "en": "Language", "ja": "言語", "zh-TW": "語言", "zh-CN": "语言"},
+ "size": {"ko": "글자 크기", "en": "Text size", "ja": "文字の大きさ", "zh-TW": "文字大小", "zh-CN": "文字大小"},
+ "how": {"ko": "지도 읽는 법", "en": "How to read the map", "ja": "地図の読み方", "zh-TW": "如何看這張地圖", "zh-CN": "如何看这张地图"},
+ "howT": {"ko": "표시한 유적은 모두 실제로 있는 곳입니다. 점선 고리와 [추정]은 그곳이 이야기의 장소인지 확정되지 않았다는 뜻입니다.", "en": "Every place marked is real. A dashed ring and [est.] mean its link to the story is not settled.", "ja": "印のある遺跡はすべて実在します。破線の輪と[推定]は、そこが物語の場所か定まっていないという意味です。", "zh-TW": "標示的遺跡都真實存在。虛線圈與[推定]表示該地是否為故事發生地尚無定論。", "zh-CN": "标示的遗迹都真实存在。虚线圈与[推定]表示该地是否为故事发生地尚无定论。"},
+ "count": {"ko": "{t}장면 가운데 {n}번째", "en": "Scene {n} of {t}", "ja": "全{t}場面の{n}番目", "zh-TW": "第{n}場，共{t}場", "zh-CN": "第{n}场，共{t}场"},
+ "fail": {"ko": "자료를 불러오지 못했습니다. 새로 고쳐 주세요.", "en": "The data could not be loaded. Please reload the page.", "ja": "データを読み込めませんでした。ページを再読み込みしてください。", "zh-TW": "無法載入資料，請重新整理頁面。", "zh-CN": "无法加载资料，请刷新页面。"},
+ "sea": {
+  "celtic": {"ll": [-7.2, 50.5], "name": {"ko": "켈트해", "en": "Celtic Sea", "ja": "ケルト海", "zh-TW": "凱爾特海", "zh-CN": "凯尔特海"}},
+  "channel": {"ll": [-3.1, 49.75], "name": {"ko": "영국 해협", "en": "English Channel", "ja": "イギリス海峡", "zh-TW": "英吉利海峽", "zh-CN": "英吉利海峡"}},
+  "irish": {"ll": [-5.0, 53.9], "name": {"ko": "아일랜드해", "en": "Irish Sea", "ja": "アイリッシュ海", "zh-TW": "愛爾蘭海", "zh-CN": "爱尔兰海"}},
+  "north": {"ll": [1.9, 54.4], "name": {"ko": "북해", "en": "North Sea", "ja": "北海", "zh-TW": "北海", "zh-CN": "北海"}}
+ },
+ "land": {
+  "cornwall": {"ll": [-4.95, 50.35], "name": {"ko": "콘월", "en": "Cornwall", "ja": "コーンウォール", "zh-TW": "康瓦爾", "zh-CN": "康沃尔"}},
+  "wales": {"ll": [-3.55, 52.4], "name": {"ko": "웨일스", "en": "Wales", "ja": "ウェールズ", "zh-TW": "威爾斯", "zh-CN": "威尔士"}},
+  "england": {"ll": [-1.1, 52.6], "name": {"ko": "잉글랜드", "en": "England", "ja": "イングランド", "zh-TW": "英格蘭", "zh-CN": "英格兰"}},
+  "somerset": {"ll": [-3.05, 51.08], "name": {"ko": "서머싯", "en": "Somerset", "ja": "サマセット", "zh-TW": "薩默塞特", "zh-CN": "萨默塞特"}},
+  "brittany": {"ll": [-3.3, 48.25], "name": {"ko": "브르타뉴", "en": "Brittany", "ja": "ブルターニュ", "zh-TW": "布列塔尼", "zh-CN": "布列塔尼"}}
+ }
+}

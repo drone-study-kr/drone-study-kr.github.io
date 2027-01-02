@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>신화·중세 아이콘</title>
+<style>
+html,*{-webkit-tap-highlight-color:transparent!important}
+body{margin:0;padding:24px 16px 40px;background:#14211F;color:#F1F0EB;font:500 15px/1.6 Pretendard,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;word-break:keep-all}
+main{max-width:1080px;margin:0 auto}h1{margin:0 0 4px;font-size:22px}p{margin:0 0 20px;color:#C3CBC6}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.it{padding:20px 12px 14px;border-radius:12px;text-align:center;background:#1C2C29}.it.pale{background:#D9CFB4;color:#2A261B;--mi-gold:#9A5B12}
+.it .sz{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:12px}.it b{display:block;margin-top:10px}code{font-size:12.5px;color:inherit;opacity:.8}h2{margin:28px 0 10px;font-size:16px}
+</style></head><body><main>
+<h1>신화·중세 아이콘</h1><p>선은 글자색, 금빛은 <code>--mi-gold</code>를 따릅니다. 27px 이하에서는 작은 그림으로 바뀝니다.</p>
+<h2>어두운 바탕</h2><div class="row" id="a"></div><h2>밝은 바탕</h2><div class="row" id="b"></div>
+</main><script src="myth-icons.js"></script><script>
+var N={'excalibur':'엑스칼리버','round-table':'원탁','citadel':'성채','knight-shield':'기사 방패','grail':'성배'};
+function put(id,c){ document.getElementById(id).innerHTML=USAN_MYTH_ICON.names.map(function(n){ return '<div class="it '+c+'">'+USAN_MYTH_ICON(n,{size:96,title:N[n]})+'<div class="sz">'+[48,32,24,16].map(function(s){ return USAN_MYTH_ICON(n,{size:s}); }).join('')+'</div><b>'+N[n]+'</b><code>'+n+'</code></div>'; }).join(''); }
+put('a',''); put('b','pale');
+</script></body></html>

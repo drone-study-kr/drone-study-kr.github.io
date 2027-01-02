@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko" class="usn"><head><meta charset="utf-8">
+<script src="../../assets/shell/usn-back.js?v=1.1"></script><script src="../../assets/shell/usn-head.js?v=1.9"></script><link rel="stylesheet" href="../../assets/shell/usn-shell.css?v=4.8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="usan-theme" content="museum">
+<!-- 시범 화면: 홈·사이트맵·검색에 넣지 않는다. 공개를 승인하면 noindex 를 지우고 canonical 을 넣는다. 로딩 화면은 부르지 않는다 -->
+<meta name="robots" content="noindex"><title>아서왕 전설과 영국 유적</title>
+<meta name="description" content="아서왕 전설의 여덟 장면을 실제 유적 위에서 전설과 역사로 나누어 읽는 지도입니다."><meta name="theme-color" content="#0F1B1C">
+<link rel="icon" type="image/svg+xml" href="../../icons/favicon-bv6.svg">
+<link rel="stylesheet" href="style.css?v=1">
+<script>(function(){var D=document.documentElement,q=new URLSearchParams(location.search),s=q.get('lang');if(q.get('clean')==='1')D.classList.add('clean');if(!s){try{s=localStorage.getItem('usan_lang')}catch(e){}}s=String(s||navigator.language||'ko');D.lang=/^zh/i.test(s)?(/tw|hk|mo|hant/i.test(s)?'zh-TW':'zh-CN'):/^ja/i.test(s)?'ja':/^en/i.test(s)?'en':/^ko/i.test(s)?'ko':'en'})()</script>
+</head><body>
+<div id="stage">
+  <canvas id="map" tabindex="0"></canvas><div id="pills"></div>
+  <header id="top"><h1 id="name"></h1></header>
+  <section id="panel">
+    <div id="head"><span id="ico"></span><h2 id="ttl"></h2><span id="num"></span></div>
+    <div id="tabs" role="group"><button type="button" data-v="legend"></button><button type="button" data-v="history"></button></div>
+    <div id="text" tabindex="0">
+      <div class="voice" data-v="legend"><h3></h3><p></p></div>
+      <div class="voice" data-v="history"><h3></h3><p></p></div>
+      <div id="basis" hidden></div>
+    </div>
+    <div id="when"><div id="axis" aria-hidden="true"></div><dl id="cells"></dl></div>
+    <div id="bar"><button id="bPrev" type="button"></button><button id="bPlay" type="button"></button><button id="bNext" type="button"></button><button id="bHome" type="button"></button><button id="bSrc" type="button" aria-haspopup="dialog"></button></div>
+  </section>
+</div>
+<div id="src" role="dialog" aria-modal="true" aria-labelledby="srcT" hidden><div id="srcIn"><div id="srcH"><h2 id="srcT"></h2><button type="button" id="srcX" data-usn-close><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div><div id="srcL"></div></div></div>
+<span class="usn-wm" aria-hidden="true"><span class="usn-umb"></span><b>usannote.com</b></span>
+<script src="../../assets/shell/usn-shell.js?v=4.9"></script><script src="../../assets/usannote-logo-live.js?v=3.1.1"></script>
+<script src="../../assets/myth-icons/myth-icons.js?v=1"></script><script src="map.js?v=1"></script><script src="app.js?v=1"></script>
+</body></html>

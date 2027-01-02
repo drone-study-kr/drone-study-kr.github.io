@@ -1,0 +1,192 @@
+{
+ "schema": "usannote-myth-map/1",
+ "id": "arthur",
+ "status": "draft",
+ "title": {"ko": "아서왕 전설과 영국 유적", "en": "King Arthur: Legend and Places", "ja": "アーサー王伝説と英国の遺跡", "zh-TW": "亞瑟王傳說與英國遺跡", "zh-CN": "亚瑟王传说与英国遗迹"},
+ "axis": [400, 1600],
+ "places": {
+  "tintagel": {"name": {"ko": "틴타겔성", "en": "Tintagel Castle", "ja": "ティンタジェル城", "zh-TW": "廷塔哲城堡", "zh-CN": "廷塔杰尔城堡"}, "ll": [-4.7600, 50.6680], "grid": "SX 050 890"},
+  "silchester": {"name": {"ko": "실체스터", "en": "Silchester", "ja": "シルチェスター", "zh-TW": "錫爾切斯特", "zh-CN": "锡尔切斯特"}, "ll": [-1.0825, 51.3573], "grid": "SU 640 624"},
+  "london": {"name": {"ko": "런던 세인트폴", "en": "St Paul’s, London", "ja": "ロンドンのセント・ポール", "zh-TW": "倫敦聖保羅", "zh-CN": "伦敦圣保罗"}, "ll": [-0.0984, 51.5138], "grid": "TQ 320 811"},
+  "solsbury": {"name": {"ko": "솔즈베리 힐(배스)", "en": "Solsbury Hill, Bath", "ja": "ソルズベリー・ヒル（バース）", "zh-TW": "索爾斯伯里丘（巴斯）", "zh-CN": "索尔斯伯里丘（巴斯）"}, "ll": [-2.3343, 51.4099], "grid": "ST 768 679"},
+  "badbury": {"name": {"ko": "배드버리 링스", "en": "Badbury Rings", "ja": "バドベリー・リングス", "zh-TW": "巴德伯里環丘", "zh-CN": "巴德伯里环丘"}, "ll": [-2.0525, 50.8264], "grid": "ST 964 030"},
+  "liddington": {"name": {"ko": "리딩턴성", "en": "Liddington Castle", "ja": "リディントン城", "zh-TW": "利丁頓堡", "zh-CN": "利丁顿堡"}, "ll": [-1.7003, 51.5158], "grid": "SU 209 797"},
+  "cadbury": {"name": {"ko": "캐드버리성", "en": "Cadbury Castle", "ja": "カドベリー城", "zh-TW": "卡德伯里堡", "zh-CN": "卡德伯里堡"}, "ll": [-2.5317, 51.0241], "grid": "ST 628 252"},
+  "caerleon": {"name": {"ko": "칼리언", "en": "Caerleon", "ja": "カーレオン", "zh-TW": "卡利恩", "zh-CN": "卡利恩"}, "ll": [-2.9567, 51.6080], "grid": "ST 338 903"},
+  "winchester": {"name": {"ko": "윈체스터 대회당", "en": "Winchester Great Hall", "ja": "ウィンチェスター大広間", "zh-TW": "溫徹斯特大廳", "zh-CN": "温切斯特大厅"}, "ll": [-1.3197, 51.0627], "grid": "SU 477 294"},
+  "paimpont": {"name": {"ko": "팽퐁 숲", "en": "Paimpont Forest", "ja": "パンポンの森", "zh-TW": "潘蓬森林", "zh-CN": "潘蓬森林"}, "ll": [-2.21, 48.03], "grid": null, "check": "human"},
+  "slaughterbridge": {"name": {"ko": "슬로터브리지", "en": "Slaughterbridge", "ja": "スローターブリッジ", "zh-TW": "斯勞特布里奇", "zh-CN": "斯劳特布里奇"}, "ll": [-4.6755, 50.6400], "grid": "SX 109 855"},
+  "dozmary": {"name": {"ko": "도즈마리 연못", "en": "Dozmary Pool", "ja": "ドズマリー池", "zh-TW": "多茲馬里池", "zh-CN": "多兹马里池"}, "ll": [-4.5502, 50.5423], "grid": "SX 195 745"},
+  "castlesteads": {"name": {"ko": "캐슬스테즈", "en": "Castlesteads", "ja": "キャッスルステッズ", "zh-TW": "卡斯爾斯特茲", "zh-CN": "卡斯尔斯特兹"}, "ll": [-2.7625, 54.9633], "grid": "NY 512 635"},
+  "glastonbury": {"name": {"ko": "글래스턴베리 수도원", "en": "Glastonbury Abbey", "ja": "グラストンベリー修道院", "zh-TW": "格拉斯頓伯里修道院", "zh-CN": "格拉斯顿伯里修道院"}, "ll": [-2.7144, 51.1456], "grid": "ST 500 388"}
+ },
+ "scenes": [
+  {
+   "no": 1, "id": "tintagel", "icon": "citadel",
+   "title": {"ko": "틴타겔의 밤", "en": "The night at Tintagel", "ja": "ティンタジェルの夜", "zh-TW": "廷塔哲之夜", "zh-CN": "廷塔杰尔之夜"},
+   "legend": {"ko": "브리튼의 왕 우서는 멀린의 마법으로 콘월 공작의 모습이 되어 틴타겔성에 들어간다. 그날 밤 공작 부인 이그레인에게 아서가 잉태되었다고 제프리 오브 몬머스는 적었다.", "en": "By Merlin’s magic King Uther takes on the likeness of the Duke of Cornwall and enters Tintagel. That night, Geoffrey of Monmouth writes, the duke’s wife Igraine conceived Arthur.", "ja": "ブリテン王ウーサーは、マーリンの魔法でコーンウォール公の姿になり、ティンタジェル城に入る。その夜、公妃イグレインがアーサーを身ごもったとジェフリー・オブ・モンマスは書いた。", "zh-TW": "不列顛王烏瑟藉梅林的魔法化為康瓦爾公爵的模樣，進入廷塔哲城堡。蒙茅斯的傑佛瑞寫道，公爵夫人伊格萊因在那一夜懷了亞瑟。", "zh-CN": "不列颠王乌瑟借梅林的魔法化为康沃尔公爵的模样，进入廷塔杰尔城堡。蒙茅斯的杰弗里写道，公爵夫人伊格莱因在那一夜怀了亚瑟。"},
+   "history": {"ko": "5~7세기 이 곶에는 지중해의 도기와 유리를 들여오던 정착지가 있었다. 지금 남은 성은 1230년대에 콘월 백작 리처드가 지었다. 제프리의 책보다 약 100년 뒤의 건물이다.", "en": "From the 5th to the 7th century a settlement on this headland imported pottery and glass from the Mediterranean. The castle seen today was built in the 1230s by Richard, Earl of Cornwall, about 100 years after Geoffrey’s book.", "ja": "5～7世紀、この岬には地中海の陶器やガラスを取り寄せる集落があった。いま残る城は1230年代にコーンウォール伯リチャードが建てたもので、ジェフリーの本より約100年あとの建物である。", "zh-TW": "5至7世紀，這處海岬上有一座聚落，從地中海輸入陶器與玻璃。現存的城堡由康瓦爾伯爵理查建於1230年代，比傑佛瑞的書晚約100年。", "zh-CN": "5至7世纪，这处海岬上有一座聚落，从地中海输入陶器与玻璃。现存的城堡由康沃尔伯爵理查建于1230年代，比杰弗里的书晚约100年。"},
+   "when": {
+    "story": {"y": [500], "est": true, "label": {"ko": "500년 무렵", "en": "c. 500", "ja": "500年頃", "zh-TW": "約500年", "zh-CN": "约500年"}},
+    "text": {"y": [1138], "label": {"ko": "1138년경", "en": "c. 1138", "ja": "1138年頃", "zh-TW": "約1138年", "zh-CN": "约1138年"}},
+    "site": {"y": [450, 1235], "label": {"ko": "5~7세기, 1230년대", "en": "5th–7th c., 1230s", "ja": "5～7世紀、1230年代", "zh-TW": "5至7世紀、1230年代", "zh-CN": "5至7世纪、1230年代"}}
+   },
+   "places": [
+    {"id": "tintagel", "tie": "named", "basis": {"ko": "제프리가 이야기의 무대로 직접 적은 곳이다. 아서가 실제로 이곳에 있었다는 증거는 없다.", "en": "Geoffrey names it as the setting of the tale. There is no evidence that a real Arthur was ever here.", "ja": "ジェフリーが物語の舞台として名を記した場所。アーサーが実際にここにいた証拠はない。", "zh-TW": "傑佛瑞直接寫明的故事舞台。沒有證據顯示亞瑟真的到過這裡。", "zh-CN": "杰弗里直接写明的故事舞台。没有证据显示亚瑟真的到过这里。"}, "src": ["hrb", "eh-tintagel"]}
+   ],
+   "src": {"legend": ["hrb", "eh-tintagel"], "history": ["eh-tintagel", "eh-richard"]}
+  },
+  {
+   "no": 2, "id": "sword", "icon": "excalibur",
+   "title": {"ko": "바위에 꽂힌 검", "en": "The sword in the stone", "ja": "石に刺さった剣", "zh-TW": "石中劍", "zh-CN": "石中剑"},
+   "legend": {"ko": "왕이 없는 나라에 바위와 모루에 꽂힌 검이 나타나고, 어린 아서가 그것을 뽑는다. 맬러리는 그 자리를 런던의 가장 큰 교회로 적었다. 그의 책에서 이 검과 호수에서 받는 엑스칼리버는 서로 다른 검이다.", "en": "In a land without a king, a sword appears fixed in an anvil and a stone, and young Arthur draws it out. Malory sets this at the greatest church in London. In his book it is not the same sword as Excalibur, which comes from a lake.", "ja": "王のいない国に、鉄床と石に刺さった剣が現れ、若いアーサーがそれを引き抜く。マロリーはその場所をロンドンで最も大きな教会とした。彼の本では、この剣と湖で授かるエクスカリバーは別の剣である。", "zh-TW": "王位空懸之時，出現一把插在鐵砧與石頭上的劍，年少的亞瑟將它拔出。馬洛禮把地點寫在倫敦最大的教堂。在他的書中，這把劍與湖中得來的王者之劍並不是同一把。", "zh-CN": "王位空悬之时，出现一把插在铁砧与石头上的剑，年少的亚瑟将它拔出。马洛礼把地点写在伦敦最大的教堂。在他的书中，这把剑与湖中得来的王者之剑并不是同一把。"},
+   "history": {"ko": "바위의 검은 1200년경 로베르 드 보롱의 시에서 처음 확인된다. 그보다 앞선 제프리의 책에서 아서는 검을 뽑지 않고 로마 도시였던 실체스터에서 왕관을 쓴다. 두 곳 모두 대관을 뒷받침할 기록이나 유물은 없다.", "en": "The sword in the stone is first known from a poem by Robert de Boron, c. 1200. In Geoffrey’s earlier book there is no such test: Arthur is crowned at Silchester, once a Roman town. Neither place has records or finds that support a coronation.", "ja": "石の剣が確認できる最初の作品は、1200年頃のロベール・ド・ボロンの詩である。それより早いジェフリーの本に剣を抜く場面はなく、アーサーはローマ都市だったシルチェスターで冠を受ける。どちらにも戴冠を裏づける記録や遺物はない。", "zh-TW": "石中劍最早見於1200年前後羅貝爾·德·博隆的詩。更早的傑佛瑞書中沒有拔劍一事，亞瑟是在昔日的羅馬城鎮錫爾切斯特加冕。兩地都沒有能證明加冕的紀錄或文物。", "zh-CN": "石中剑最早见于1200年前后罗贝尔·德·博隆的诗。更早的杰弗里书中没有拔剑一事，亚瑟是在昔日的罗马城镇锡尔切斯特加冕。两地都没有能证明加冕的记录或文物。"},
+   "when": {
+    "story": {"y": [500], "est": true, "label": {"ko": "500년 무렵", "en": "c. 500", "ja": "500年頃", "zh-TW": "約500年", "zh-CN": "约500年"}},
+    "text": {"y": [1138, 1200], "label": {"ko": "1138년경, 1200년경", "en": "c. 1138, c. 1200", "ja": "1138年頃、1200年頃", "zh-TW": "約1138年、約1200年", "zh-CN": "约1138年、约1200年"}},
+    "site": {"y": [], "label": {"ko": "뒷받침할 유물 없음", "en": "No supporting finds", "ja": "裏づける遺物なし", "zh-TW": "無相關文物", "zh-CN": "无相关文物"}}
+   },
+   "places": [
+    {"id": "silchester", "tie": "named", "basis": {"ko": "제프리가 대관식 장소로 적은 도시다. 로마 시대 성벽이 남아 있다.", "en": "The town Geoffrey names for the coronation. Its Roman walls still stand.", "ja": "ジェフリーが戴冠の地と記した都市。ローマ時代の城壁が残る。", "zh-TW": "傑佛瑞寫下的加冕之地。羅馬時代的城牆至今猶存。", "zh-CN": "杰弗里写下的加冕之地。罗马时代的城墙至今犹存。"}, "src": ["hrb"]},
+    {"id": "london", "tie": "estimated", "basis": {"ko": "맬러리는 교회의 이름을 확실히 밝히지 않았다. 흔히 세인트폴로 여기며, 표시한 곳은 지금의 대성당 자리다.", "en": "Malory leaves the church’s name open. It is often taken to be St Paul’s; the mark shows today’s cathedral.", "ja": "マロリーは教会の名を確かには記していない。セント・ポールとされることが多く、印は現在の大聖堂の位置である。", "zh-TW": "馬洛禮沒有明確寫出教堂的名字。一般認為是聖保羅，標示處為今日大教堂的位置。", "zh-CN": "马洛礼没有明确写出教堂的名字。一般认为是圣保罗，标示处为今日大教堂的位置。"}, "src": ["malory"]}
+   ],
+   "src": {"legend": ["malory", "whe-arthur"], "history": ["boron-merlin", "hrb", "wp-excalibur"]}
+  },
+  {
+   "no": 3, "id": "badon", "icon": "knight-shield",
+   "title": {"ko": "바돈산의 승리", "en": "Victory at Mount Badon", "ja": "バドン山の勝利", "zh-TW": "巴頓山的勝利", "zh-CN": "巴顿山的胜利"},
+   "legend": {"ko": "9세기 『브리튼인의 역사』는 아서를 전투의 지휘관이라 부르고 열두 번의 싸움을 꼽는다. 마지막 바돈산에서 그는 한 번의 돌격으로 960명을 쓰러뜨렸다고 한다.", "en": "The 9th-century Historia Brittonum calls Arthur a leader of battles and lists twelve of them. At the last, Mount Badon, he is said to have felled 960 men in a single charge.", "ja": "9世紀の『ブリトン人の歴史』はアーサーを戦の指揮官と呼び、十二の戦いを挙げる。最後のバドン山では、一度の突撃で960人を倒したという。", "zh-TW": "9世紀的《不列顛人的歷史》稱亞瑟為戰鬥統帥，列出十二場戰役。據說在最後的巴頓山，他一次衝鋒就擊倒960人。", "zh-CN": "9世纪的《不列颠人的历史》称亚瑟为战斗统帅，列出十二场战役。据说在最后的巴顿山，他一次冲锋就击倒960人。"},
+   "history": {"ko": "바돈의 싸움은 6세기 길다스의 글에도 나오므로 실제 전투로 보는 이가 많다. 그러나 길다스는 아서의 이름을 적지 않았다. 10세기 『캄브리아 연대기』는 516년으로 적었지만 연대와 장소는 확정되지 않았다 [추정].", "en": "Gildas, writing in the 6th century, also mentions Badon, so many accept that the battle took place. He does not name Arthur. The 10th-century Annales Cambriae gives the year 516, but neither date nor site is settled [est.].", "ja": "バドンの戦いは6世紀のギルダスの文章にもあり、実際の戦いとみる人が多い。しかしギルダスはアーサーの名を記していない。10世紀の『カンブリア年代記』は516年とするが、年代も場所も定まっていない [推定]。", "zh-TW": "6世紀吉爾達斯的文章也提到巴頓之戰，因此許多人認為確有其事。但吉爾達斯沒有寫出亞瑟的名字。10世紀的《坎布里亞編年史》記為516年，年代與地點皆未確定 [推定]。", "zh-CN": "6世纪吉尔达斯的文章也提到巴顿之战，因此许多人认为确有其事。但吉尔达斯没有写出亚瑟的名字。10世纪的《坎布里亚编年史》记为516年，年代与地点均未确定 [推定]。"},
+   "when": {
+    "story": {"y": [516], "est": true, "label": {"ko": "516년", "en": "516", "ja": "516年", "zh-TW": "516年", "zh-CN": "516年"}},
+    "text": {"y": [540, 830, 950], "label": {"ko": "6세기, 아서는 9세기", "en": "6th c.; Arthur 9th c.", "ja": "6世紀、アーサーは9世紀", "zh-TW": "6世紀，亞瑟為9世紀", "zh-CN": "6世纪，亚瑟为9世纪"}},
+    "site": {"y": [], "label": {"ko": "싸움터 미확인", "en": "Site not identified", "ja": "戦場は未確認", "zh-TW": "戰場未確認", "zh-CN": "战场未确认"}}
+   },
+   "places": [
+    {"id": "solsbury", "tie": "estimated", "basis": {"ko": "제프리가 싸움터를 배스로 적은 데서 나온 후보다. 배스를 내려다보는 언덕 요새다.", "en": "A candidate because Geoffrey places the battle at Bath. The hillfort overlooks the city.", "ja": "ジェフリーが戦場をバースとしたことによる候補。街を見下ろす丘の砦である。", "zh-TW": "因傑佛瑞把戰場寫在巴斯而成為候選。這座山丘堡壘俯瞰巴斯。", "zh-CN": "因杰弗里把战场写在巴斯而成为候选。这座山丘堡垒俯瞰巴斯。"}, "src": ["ue-badbury", "he-arthur"]},
+    {"id": "badbury", "tie": "estimated", "basis": {"ko": "이름이 바돈과 비슷해 나온 후보다. 도싯에 있는 철기 시대 언덕 요새다.", "en": "A candidate because its name resembles Badon. It is an Iron Age hillfort in Dorset.", "ja": "名がバドンに似ることによる候補。ドーセットにある鉄器時代の丘の砦である。", "zh-TW": "因名稱與巴頓相近而成為候選。位於多塞特的鐵器時代山丘堡壘。", "zh-CN": "因名称与巴顿相近而成为候选。位于多塞特的铁器时代山丘堡垒。"}, "src": ["ue-badbury", "he-arthur"]},
+    {"id": "liddington", "tie": "estimated", "basis": {"ko": "언덕 아래 마을 이름이 배드버리라는 점에서 나온 후보다. 윌트셔의 언덕 요새다.", "en": "A candidate because the village below the hill is called Badbury. It is a hillfort in Wiltshire.", "ja": "丘のふもとの村の名がバドベリーであることによる候補。ウィルトシャーの丘の砦である。", "zh-TW": "因山下村莊名為巴德伯里而成為候選。位於威爾特郡的山丘堡壘。", "zh-CN": "因山下村庄名为巴德伯里而成为候选。位于威尔特郡的山丘堡垒。"}, "src": ["ue-badbury", "he-arthur"]}
+   ],
+   "src": {"legend": ["hb", "he-arthur"], "history": ["gildas", "ac", "he-arthur"]}
+  },
+  {
+   "no": 4, "id": "camelot", "icon": "citadel",
+   "title": {"ko": "카멜롯은 어디인가", "en": "Where was Camelot?", "ja": "キャメロットはどこか", "zh-TW": "卡美洛在哪裡", "zh-CN": "卡美洛在哪里"},
+   "legend": {"ko": "카멜롯은 아서의 궁정이 있는 도시다. 1170년대 크레티앵 드 트루아의 시에 이름이 처음 나오고, 뒤의 이야기에서 원탁의 기사들이 모이는 곳이 된다. 맬러리는 카멜롯을 윈체스터라고 적었다.", "en": "Camelot is the city of Arthur’s court. The name first appears in a poem by Chrétien de Troyes in the 1170s, and later tales gather the knights of the Round Table there. Malory says Camelot is Winchester.", "ja": "キャメロットはアーサーの宮廷がある都である。名は1170年代のクレティアン・ド・トロワの詩に初めて現れ、のちの物語で円卓の騎士が集う場所となる。マロリーはキャメロットをウィンチェスターとした。", "zh-TW": "卡美洛是亞瑟宮廷所在的城市。這個名字最早見於1170年代克雷蒂安·德·特魯瓦的詩，後來的故事讓圓桌騎士齊聚於此。馬洛禮寫明卡美洛就是溫徹斯特。", "zh-CN": "卡美洛是亚瑟宫廷所在的城市。这个名字最早见于1170年代克雷蒂安·德·特鲁瓦的诗，后来的故事让圆桌骑士齐聚于此。马洛礼写明卡美洛就是温切斯特。"},
+   "history": {"ko": "카멜롯으로 확인된 유적은 없다. 1542년 존 릴런드는 서머싯의 캐드버리성을 카멜롯으로 적었다. 1966~1970년 발굴에서 5~6세기에 다시 쌓은 방벽과 큰 회당 터가 나왔으나, 아서의 것이라는 증거는 없다 [추정].", "en": "No site has been identified as Camelot. In 1542 John Leland wrote that it was Cadbury Castle in Somerset. Digs in 1966–1970 found ramparts rebuilt in the 5th–6th centuries and a large hall, but nothing shows they were Arthur’s [est.].", "ja": "キャメロットと確認された遺跡はない。1542年、ジョン・リーランドはサマセットのカドベリー城をキャメロットと記した。1966～1970年の発掘で5～6世紀に築き直した防壁と大きな広間の跡が見つかったが、アーサーのものという証拠はない [推定]。", "zh-TW": "沒有遺址被確認為卡美洛。1542年，約翰·利蘭把薩默塞特的卡德伯里堡寫為卡美洛。1966至1970年的發掘找到5至6世紀重修的防禦牆與大型廳堂遺跡，但沒有證據顯示屬於亞瑟 [推定]。", "zh-CN": "没有遗址被确认为卡美洛。1542年，约翰·利兰把萨默塞特的卡德伯里堡写为卡美洛。1966至1970年的发掘找到5至6世纪重修的防御墙与大型厅堂遗迹，但没有证据显示属于亚瑟 [推定]。"},
+   "when": {
+    "story": {"y": [500], "est": true, "label": {"ko": "500년 무렵", "en": "c. 500", "ja": "500年頃", "zh-TW": "約500年", "zh-CN": "约500年"}},
+    "text": {"y": [1175, 1542], "label": {"ko": "1170년대, 1542년", "en": "1170s, 1542", "ja": "1170年代、1542年", "zh-TW": "1170年代、1542年", "zh-CN": "1170年代、1542年"}},
+    "site": {"y": [470, 580], "label": {"ko": "캐드버리 5~6세기", "en": "Cadbury, 5th–6th c.", "ja": "カドベリー 5～6世紀", "zh-TW": "卡德伯里 5至6世紀", "zh-CN": "卡德伯里 5至6世纪"}}
+   },
+   "places": [
+    {"id": "cadbury", "tie": "estimated", "basis": {"ko": "릴런드가 1542년에 카멜롯으로 적었다. 그가 들은 전승인지 스스로 짐작한 것인지는 의견이 갈린다.", "en": "Leland called it Camelot in 1542. Whether he heard this locally or guessed it himself is debated.", "ja": "リーランドが1542年にキャメロットと記した。土地の言い伝えか彼自身の推測かは意見が分かれる。", "zh-TW": "利蘭在1542年稱此地為卡美洛。這是當地傳說還是他自己的推測，看法不一。", "zh-CN": "利兰在1542年称此地为卡美洛。这是当地传说还是他自己的推测，看法不一。"}, "src": ["leland", "hillforts", "wp-cadbury"]},
+    {"id": "caerleon", "tie": "estimated", "basis": {"ko": "제프리가 아서의 궁정으로 적은 곳이다. 카멜롯이라 부르지는 않았다. 로마 군단 요새의 유적이 있다.", "en": "Geoffrey places Arthur’s court here, though he never calls it Camelot. A Roman legionary fortress survives.", "ja": "ジェフリーがアーサーの宮廷とした場所。キャメロットとは呼んでいない。ローマ軍団の要塞の遺跡がある。", "zh-TW": "傑佛瑞把亞瑟的宮廷寫在這裡，但沒有稱它為卡美洛。現存羅馬軍團要塞遺跡。", "zh-CN": "杰弗里把亚瑟的宫廷写在这里，但没有称它为卡美洛。现存罗马军团要塞遗迹。"}, "src": ["hrb", "pcw", "roch-camelot"]},
+    {"id": "winchester", "tie": "estimated", "basis": {"ko": "맬러리의 책이 카멜롯과 같은 곳으로 적은 도시다.", "en": "The city Malory’s book equates with Camelot.", "ja": "マロリーの本がキャメロットと同じ場所とした都市。", "zh-TW": "馬洛禮的書中視為卡美洛的城市。", "zh-CN": "马洛礼的书中视为卡美洛的城市。"}, "src": ["malory", "roch-camelot"]}
+   ],
+   "src": {"legend": ["lancelot", "malory", "roch-camelot"], "history": ["leland", "hillforts", "wp-cadbury", "he-arthur"]}
+  },
+  {
+   "no": 5, "id": "round-table", "icon": "round-table",
+   "title": {"ko": "원탁에 둘러앉다", "en": "Seats at the Round Table", "ja": "円卓を囲む", "zh-TW": "圍坐圓桌", "zh-CN": "围坐圆桌"},
+   "legend": {"ko": "누가 윗자리에 앉는지 다투지 않도록 아서는 둥근 탁자를 만든다. 1155년 와스의 『브뤼트 이야기』에 처음 나온다. 로베르 드 보롱의 이야기는 여기에 비워 둔 자리 하나를 더했다.", "en": "So that no one could quarrel over the highest seat, Arthur made a round table. It first appears in Wace’s Roman de Brut of 1155. Robert de Boron’s tale added one seat that was left empty.", "ja": "誰が上座かを争わないよう、アーサーは丸い卓を作る。1155年のワースの『ブリュ物語』に初めて現れる。ロベール・ド・ボロンの物語は、そこに空けておく席を一つ加えた。", "zh-TW": "為了不讓人爭奪上座，亞瑟造了一張圓桌。最早見於1155年瓦斯的《布魯特傳奇》。羅貝爾·德·博隆的故事又加上一個空著的座位。", "zh-CN": "为了不让人争夺上座，亚瑟造了一张圆桌。最早见于1155年瓦斯的《布鲁特传奇》。罗贝尔·德·博隆的故事又加上一个空着的座位。"},
+   "history": {"ko": "윈체스터 대회당에 걸린 지름 5.5m의 참나무 원탁은 나이테로 재어 13세기의 것이다. 1290년 에드워드 1세의 마상 시합에 맞춰 만들었다고 본다 [추정]. 지금의 그림은 헨리 8세 때 그렸다.", "en": "The oak table in Winchester’s Great Hall is 5.5 m across, and its tree rings date it to the 13th century. It was probably made for a tournament held by Edward I in 1290 [est.]. The painting dates from the reign of Henry VIII.", "ja": "ウィンチェスターの大広間に掛かる直径5.5mのオークの円卓は、年輪から13世紀のものとわかる。1290年のエドワード1世の馬上試合に合わせて作られたとみられる [推定]。いまの絵はヘンリー8世の時代に描かれた。", "zh-TW": "溫徹斯特大廳懸掛的橡木圓桌直徑5.5公尺，年輪測定為13世紀之物。一般認為是為1290年愛德華一世的馬上比武而造 [推定]。現在的彩繪完成於亨利八世時期。", "zh-CN": "温切斯特大厅悬挂的橡木圆桌直径5.5米，年轮测定为13世纪之物。一般认为是为1290年爱德华一世的马上比武而造 [推定]。现在的彩绘完成于亨利八世时期。"},
+   "when": {
+    "story": {"y": [500], "est": true, "label": {"ko": "500년 무렵", "en": "c. 500", "ja": "500年頃", "zh-TW": "約500年", "zh-CN": "约500年"}},
+    "text": {"y": [1155], "label": {"ko": "1155년", "en": "1155", "ja": "1155年", "zh-TW": "1155年", "zh-CN": "1155年"}},
+    "site": {"y": [1290, 1520], "label": {"ko": "13세기, 그림은 16세기", "en": "13th c.; paint 16th c.", "ja": "13世紀、絵は16世紀", "zh-TW": "13世紀，彩繪16世紀", "zh-CN": "13世纪，彩绘16世纪"}}
+   },
+   "places": [
+    {"id": "winchester", "tie": "named", "basis": {"ko": "중세에 만든 원탁이 실제로 걸려 있다. 이야기가 먼저 있었고, 탁자는 그 뒤에 만들었다.", "en": "A medieval round table really hangs here. The story came first and the table was made later.", "ja": "中世に作られた円卓が実際に掛かっている。物語が先にあり、卓はそのあとに作られた。", "zh-TW": "這裡確實掛著一張中世紀製作的圓桌。先有故事，後有圓桌。", "zh-CN": "这里确实挂着一张中世纪制作的圆桌。先有故事，后有圆桌。"}, "src": ["hw", "wp-table"]},
+    {"id": "caerleon", "tie": "estimated", "basis": {"ko": "흙에 덮인 로마 원형 경기장을 사람들이 ‘아서왕의 원탁’이라 불렀다. 1405년 프랑스군도 이곳을 찾았다고 한다.", "en": "People called the buried Roman amphitheatre “King Arthur’s Round Table”. French troops are said to have visited it in 1405.", "ja": "土に埋もれたローマの円形闘技場を、人々は「アーサー王の円卓」と呼んだ。1405年にはフランス軍も訪れたという。", "zh-TW": "人們把埋在土下的羅馬圓形競技場稱為「亞瑟王的圓桌」。據說1405年法軍也曾到訪。", "zh-CN": "人们把埋在土下的罗马圆形竞技场称为“亚瑟王的圆桌”。据说1405年法军也曾到访。"}, "src": ["pcw"]}
+   ],
+   "src": {"legend": ["wace-brut", "boron-merlin", "wp-table"], "history": ["hw", "wp-table"]}
+  },
+  {
+   "no": 6, "id": "broceliande", "icon": "knight-shield",
+   "title": {"ko": "브로셀리앙드의 샘", "en": "The spring of Brocéliande", "ja": "ブロセリアンドの泉", "zh-TW": "布羅塞利昂德之泉", "zh-CN": "布罗塞利昂德之泉"},
+   "legend": {"ko": "바다 건너 브르타뉴의 숲 브로셀리앙드에는 물을 떠 돌에 부으면 폭풍이 이는 샘이 있다. 크레티앵의 기사 이뱅은 그 샘을 지키는 기사와 싸운다. 멀린이 이 숲에 갇혔다는 이야기도 전한다.", "en": "Across the sea in Brittany lies the forest of Brocéliande, where water poured on a stone beside a spring raises a storm. Chrétien’s knight Yvain fights the spring’s defender. Merlin too is said to be held in this forest.", "ja": "海を越えたブルターニュの森ブロセリアンドには、水をくんで石に注ぐと嵐が起こる泉がある。クレティアンの騎士イヴァンは、泉を守る騎士と戦う。マーリンがこの森に閉じ込められたとも伝わる。", "zh-TW": "海峽對岸的布列塔尼有座布羅塞利昂德森林，把泉水澆在石上便會掀起風暴。克雷蒂安筆下的騎士伊凡與守泉的騎士交戰。相傳梅林也被困在這座森林。", "zh-CN": "海峡对岸的布列塔尼有座布罗塞利昂德森林，把泉水浇在石上便会掀起风暴。克雷蒂安笔下的骑士伊凡与守泉的骑士交战。相传梅林也被困在这座森林。"},
+   "history": {"ko": "와스는 1160년경 『루 이야기』에서 이 숲을 직접 찾았지만 신기한 일은 보지 못했다고 적었다. 1467년 문서는 샘을 팽퐁 숲에 두었고, 19세기에 그 위치가 널리 알려졌다. 다른 숲으로 본 학자도 있다 [추정].", "en": "In his Roman de Rou, c. 1160, Wace says he went to see the forest and found no marvels. A charter of 1467 places the spring in Paimpont Forest, a view made popular in the 19th century. Some scholars chose another forest [est.].", "ja": "ワースは1160年頃の『ルー物語』で、この森を自ら訪ねたが不思議なことは見なかったと書いた。1467年の文書は泉をパンポンの森に置き、19世紀にその場所が広く知られた。別の森とみた学者もいる [推定]。", "zh-TW": "瓦斯在1160年前後的《魯傳奇》中寫道，他親自去看過這座森林，卻沒見到任何奇事。1467年的文書把泉水記在潘蓬森林，這個說法在19世紀廣為流傳。也有學者認為是另一座森林 [推定]。", "zh-CN": "瓦斯在1160年前后的《鲁传奇》中写道，他亲自去看过这座森林，却没见到任何奇事。1467年的文书把泉水记在潘蓬森林，这个说法在19世纪广为流传。也有学者认为是另一座森林 [推定]。"},
+   "when": {
+    "story": {"y": [500], "est": true, "label": {"ko": "500년 무렵", "en": "c. 500", "ja": "500年頃", "zh-TW": "約500年", "zh-CN": "约500年"}},
+    "text": {"y": [1160, 1180], "label": {"ko": "1160년경, 1180년경", "en": "c. 1160, c. 1180", "ja": "1160年頃、1180年頃", "zh-TW": "約1160年、約1180年", "zh-CN": "约1160年、约1180年"}},
+    "site": {"y": [1467], "label": {"ko": "1467년 문서", "en": "Charter of 1467", "ja": "1467年の文書", "zh-TW": "1467年文書", "zh-CN": "1467年文书"}}
+   },
+   "places": [
+    {"id": "paimpont", "tie": "estimated", "basis": {"ko": "1467년 문서에 나오는 바랑통 샘이 이 숲에 있다. 와스가 말한 숲과 같은 곳인지는 확정되지 않았다. 표시한 곳은 숲의 대략 한가운데다.", "en": "The spring of Barenton, named in the 1467 charter, lies in this forest. Whether it is the forest Wace meant is not settled. The mark shows the rough centre of the forest.", "ja": "1467年の文書にあるバラントンの泉がこの森にある。ワースの言う森と同じかは定まっていない。印は森のおおよその中央である。", "zh-TW": "1467年文書提到的巴朗通泉就在這座森林。是否就是瓦斯所說的森林，尚無定論。標示處為森林的大致中心。", "zh-CN": "1467年文书提到的巴朗通泉就在这座森林。是否就是瓦斯所说的森林，尚无定论。标示处为森林的大致中心。"}, "src": ["wace-rou", "wpfr-barenton", "calvez"]}
+   ],
+   "src": {"legend": ["yvain", "wpfr-barenton"], "history": ["wace-rou", "wpfr-barenton", "calvez"]}
+  },
+  {
+   "no": 7, "id": "camlann", "icon": "excalibur",
+   "title": {"ko": "캄란, 마지막 싸움", "en": "Camlann, the last battle", "ja": "カムラン、最後の戦い", "zh-TW": "卡姆蘭，最後一戰", "zh-CN": "卡姆兰，最后一战"},
+   "legend": {"ko": "아서는 모드레드와 맞선 마지막 싸움에서 깊은 상처를 입는다. 맬러리의 책에서 베디비어는 왕의 명으로 엑스칼리버를 물에 던진다. 물에서 나온 손이 검을 받아 쥐고 사라진다.", "en": "In the last battle, against Mordred, Arthur is gravely wounded. In Malory’s book Bedivere throws Excalibur into the water at the king’s command. A hand rises, takes the sword and is gone.", "ja": "モードレッドとの最後の戦いで、アーサーは深い傷を負う。マロリーの本では、ベディヴィアが王の命でエクスカリバーを水に投げ入れる。水から出た手が剣を受け取り、消えていく。", "zh-TW": "在與莫德雷德的最後一戰中，亞瑟身受重傷。在馬洛禮的書裡，貝德維爾奉王命把王者之劍投入水中。一隻手從水中伸出，接過劍後消失。", "zh-CN": "在与莫德雷德的最后一战中，亚瑟身受重伤。在马洛礼的书里，贝德维尔奉王命把王者之剑投入水中。一只手从水中伸出，接过剑后消失。"},
+   "history": {"ko": "10세기 『캄브리아 연대기』는 537년 캄란의 싸움에서 아서와 메드라우트가 쓰러졌다고만 적는다. 둘이 적이었는지는 쓰지 않았고 장소도 알 수 없다 [추정]. 이 싸움을 전설로 보는 역사학자가 많다.", "en": "The 10th-century Annales Cambriae says only that Arthur and Medraut fell at Camlann in 537. It does not say they were enemies, and the place is unknown [est.]. Many historians regard the battle as legend.", "ja": "10世紀の『カンブリア年代記』は、537年のカムランの戦いでアーサーとメドラウトが倒れたとだけ記す。二人が敵同士だったかは書かれず、場所もわからない [推定]。この戦いを伝説とみる歴史家は多い。", "zh-TW": "10世紀的《坎布里亞編年史》只寫537年卡姆蘭之戰中亞瑟與梅德勞特倒下。書中沒有說兩人是敵人，地點也不可考 [推定]。許多史家視這場戰役為傳說。", "zh-CN": "10世纪的《坎布里亚编年史》只写537年卡姆兰之战中亚瑟与梅德劳特倒下。书中没有说两人是敌人，地点也不可考 [推定]。许多史家视这场战役为传说。"},
+   "when": {
+    "story": {"y": [537], "est": true, "label": {"ko": "537년", "en": "537", "ja": "537年", "zh-TW": "537年", "zh-CN": "537年"}},
+    "text": {"y": [950, 1138, 1485], "label": {"ko": "10세기, 1138년경", "en": "10th c., c. 1138", "ja": "10世紀、1138年頃", "zh-TW": "10世紀、約1138年", "zh-CN": "10世纪、约1138年"}},
+    "site": {"y": [], "label": {"ko": "싸움터 미확인", "en": "Site not identified", "ja": "戦場は未確認", "zh-TW": "戰場未確認", "zh-CN": "战场未确认"}}
+   },
+   "places": [
+    {"id": "slaughterbridge", "tie": "estimated", "basis": {"ko": "제프리가 적은 캄블란강을 콘월의 캐멀강으로 보고 이은 곳이다.", "en": "Linked by reading Geoffrey’s river Camblan as the Camel in Cornwall.", "ja": "ジェフリーの記すカンブラン川を、コーンウォールのキャメル川とみて結びつけた場所。", "zh-TW": "把傑佛瑞所寫的坎布蘭河視為康瓦爾的卡默爾河，因而連結到此地。", "zh-CN": "把杰弗里所写的坎布兰河视为康沃尔的卡默尔河，因而联结到此地。"}, "src": ["hrb", "ue-slaughter"]},
+    {"id": "dozmary", "tie": "estimated", "basis": {"ko": "맬러리는 물가의 이름을 적지 않았다. 이 연못과 엑스칼리버를 잇는 이야기는 19세기 후반부터 보인다.", "en": "Malory does not name the water. Tales linking this pool with Excalibur appear from the later 19th century.", "ja": "マロリーは水辺の名を記していない。この池とエクスカリバーを結ぶ話は19世紀後半から見られる。", "zh-TW": "馬洛禮沒有寫出水域的名字。把這座池塘與王者之劍相連的故事，自19世紀後半才出現。", "zh-CN": "马洛礼没有写出水域的名字。把这座池塘与王者之剑相连的故事，自19世纪后半才出现。"}, "src": ["malory", "mazed"]},
+    {"id": "castlesteads", "tie": "estimated", "basis": {"ko": "하드리아누스 방벽의 로마 요새다. 옛 이름 캄보글란나가 캄란으로 이어졌다는 설이 있다.", "en": "A Roman fort on Hadrian’s Wall. One theory derives Camlann from its old name, Camboglanna.", "ja": "ハドリアヌスの長城のローマ要塞。古名カンボグランナがカムランになったという説がある。", "zh-TW": "哈德良長城沿線的羅馬要塞。有一說認為其古名坎博格蘭納演變為卡姆蘭。", "zh-CN": "哈德良长城沿线的罗马要塞。有一说认为其古名坎博格兰纳演变为卡姆兰。"}, "src": ["breeze", "roch-camlan"]}
+   ],
+   "src": {"legend": ["malory", "mazed"], "history": ["ac", "roch-camlan", "he-arthur", "wp-camlann"]}
+  },
+  {
+   "no": 8, "id": "avalon", "icon": "grail",
+   "title": {"ko": "아발론과 성배", "en": "Avalon and the Grail", "ja": "アヴァロンと聖杯", "zh-TW": "阿瓦隆與聖杯", "zh-CN": "阿瓦隆与圣杯"},
+   "legend": {"ko": "상처 입은 아서는 아발론섬으로 떠난다. 기사들이 찾던 성배는 12세기 말 크레티앵의 시에 처음 나오고, 로베르 드 보롱이 이를 최후의 만찬의 잔으로 그렸다. 아리마태아의 요셉이 성배를 글래스턴베리로 가져왔다는 이야기도 생겼다.", "en": "The wounded Arthur leaves for the isle of Avalon. The Grail his knights sought first appears in Chrétien’s poem in the late 12th century; Robert de Boron made it the cup of the Last Supper. Later tales had Joseph of Arimathea bring it to Glastonbury.", "ja": "傷ついたアーサーはアヴァロンの島へ去る。騎士たちが探した聖杯は12世紀末のクレティアンの詩に初めて現れ、ロベール・ド・ボロンが最後の晩餐の杯とした。アリマタヤのヨセフが聖杯をグラストンベリーへ運んだという話も生まれた。", "zh-TW": "負傷的亞瑟前往阿瓦隆島。騎士們尋找的聖杯最早見於12世紀末克雷蒂安的詩，羅貝爾·德·博隆把它寫成最後晚餐的杯子。後來又有亞利馬太的約瑟把聖杯帶到格拉斯頓伯里的故事。", "zh-CN": "负伤的亚瑟前往阿瓦隆岛。骑士们寻找的圣杯最早见于12世纪末克雷蒂安的诗，罗贝尔·德·博隆把它写成最后晚餐的杯子。后来又有亚利马太的约瑟把圣杯带到格拉斯顿伯里的故事。"},
+   "history": {"ko": "1184년에 불탄 글래스턴베리 수도원은 1191년 아서와 귀네비어의 무덤을 찾았다고 알렸다. 함께 나왔다는 납 십자가는 위조로 본다 [추정]. 유골은 1539년 수도원이 해산된 뒤 사라졌고, 성배로 확인된 유물은 없다.", "en": "Glastonbury Abbey burned in 1184; in 1191 its monks announced they had found the grave of Arthur and Guinevere. The lead cross said to be with it is thought a forgery [est.]. The bones vanished after the abbey was dissolved in 1539, and no object is confirmed as the Grail.", "ja": "1184年に焼けたグラストンベリー修道院は、1191年にアーサーとグィネヴィアの墓を見つけたと告げた。一緒に出たという鉛の十字架は偽作とみられる [推定]。遺骨は1539年の修道院解散のあと失われ、聖杯と確認された遺物はない。", "zh-TW": "格拉斯頓伯里修道院於1184年失火，1191年宣布找到亞瑟與桂妮薇兒的墓。據稱同時出土的鉛十字架，今日多認為是偽造 [推定]。1539年修道院解散後遺骨下落不明，也沒有任何文物被確認為聖杯。", "zh-CN": "格拉斯顿伯里修道院于1184年失火，1191年宣布找到亚瑟与桂妮薇儿的墓。据称同时出土的铅十字架，今日多认为是伪造 [推定]。1539年修道院解散后遗骨下落不明，也没有任何文物被确认为圣杯。"},
+   "when": {
+    "story": {"y": [537], "est": true, "label": {"ko": "캄란 직후", "en": "After Camlann", "ja": "カムランの直後", "zh-TW": "卡姆蘭戰後", "zh-CN": "卡姆兰战后"}},
+    "text": {"y": [1138, 1190], "label": {"ko": "1138년경, 12세기 말", "en": "c. 1138, late 12th c.", "ja": "1138年頃、12世紀末", "zh-TW": "約1138年、12世紀末", "zh-CN": "约1138年、12世纪末"}},
+    "site": {"y": [1191, 1278, 1539], "label": {"ko": "1191년, 1278년 재매장", "en": "1191; reburied 1278", "ja": "1191年、1278年に改葬", "zh-TW": "1191年、1278年改葬", "zh-CN": "1191年、1278年改葬"}}
+   },
+   "places": [
+    {"id": "glastonbury", "tie": "estimated", "basis": {"ko": "1191년에 나왔다는 십자가에 ‘아발론섬’이라는 글이 있었다고 한다. 그 전에는 아발론이 어디인지 알려지지 않았다. 무덤은 1278년 에드워드 1세 앞에서 다시 열렸다.", "en": "The cross reported in 1191 is said to have named “the isle of Avalon”. Before then no one knew where Avalon was. The tomb was opened again before Edward I in 1278.", "ja": "1191年に出たという十字架に「アヴァロン島」の文字があったという。それまでアヴァロンの場所は知られていなかった。墓は1278年、エドワード1世の前で再び開かれた。", "zh-TW": "據說1191年出土的十字架上寫有「阿瓦隆島」。在此之前，沒有人知道阿瓦隆在哪裡。1278年，墓在愛德華一世面前再度開啟。", "zh-CN": "据说1191年出土的十字架上写有“阿瓦隆岛”。在此之前，没有人知道阿瓦隆在哪里。1278年，墓在爱德华一世面前再度开启。"}, "src": ["rd-myth", "rd-royal"]}
+   ],
+   "src": {"legend": ["hrb", "perceval", "boron-joseph", "roch-grail"], "history": ["rd-myth", "rd-news", "aia-abbey"]}
+  }
+ ],
+ "sources": {
+  "gildas": {"kind": "text", "title": "Gildas, De Excidio et Conquestu Britanniae", "date": "6th c.", "checked": "via", "via": "he-arthur"},
+  "hb": {"kind": "text", "title": "Historia Brittonum (attributed to Nennius)", "date": "9th c.", "checked": "via", "via": "he-arthur"},
+  "ac": {"kind": "text", "title": "Annales Cambriae", "date": "10th c.", "checked": "via", "via": "roch-camlan"},
+  "hrb": {"kind": "text", "title": "Geoffrey of Monmouth, Historia Regum Britanniae", "date": "c. 1138", "url": "https://sacred-texts.com/neu/eng/gem/gem10.htm", "checked": "web"},
+  "wace-brut": {"kind": "text", "title": "Wace, Roman de Brut", "date": "1155", "checked": "via", "via": "wp-table"},
+  "wace-rou": {"kind": "text", "title": "Wace, Roman de Rou", "date": "c. 1160", "checked": "via", "via": "wpfr-barenton"},
+  "lancelot": {"kind": "text", "title": "Chrétien de Troyes, Lancelot, le Chevalier de la charrette", "date": "1170s", "checked": "via", "via": "roch-camelot"},
+  "yvain": {"kind": "text", "title": "Chrétien de Troyes, Yvain, le Chevalier au lion", "date": "c. 1180", "checked": "human"},
+  "perceval": {"kind": "text", "title": "Chrétien de Troyes, Perceval, le Conte du Graal", "date": "late 12th c.", "checked": "via", "via": "roch-grail"},
+  "boron-merlin": {"kind": "text", "title": "Robert de Boron, Merlin", "date": "c. 1200", "checked": "via", "via": "wp-excalibur"},
+  "boron-joseph": {"kind": "text", "title": "Robert de Boron, Joseph d’Arimathie", "date": "c. 1200", "checked": "via", "via": "roch-grail"},
+  "malory": {"kind": "text", "title": "Sir Thomas Malory, Le Morte d’Arthur", "date": "1485", "checked": "human"},
+  "leland": {"kind": "text", "title": "John Leland, on Cadbury", "date": "1542", "checked": "via", "via": "hillforts"},
+  "eh-tintagel": {"kind": "site", "title": "English Heritage, History of Tintagel Castle", "url": "https://www.english-heritage.org.uk/visit/places/tintagel-castle/history-and-legend/history/", "checked": "web"},
+  "eh-richard": {"kind": "site", "title": "English Heritage, Richard of Cornwall, King Arthur and Tintagel Castle", "url": "https://www.english-heritage.org.uk/visit/places/tintagel-castle/history-and-legend/richard-of-cornwall/", "checked": "web"},
+  "he-arthur": {"kind": "site", "title": "Historic England, The Legend of King Arthur", "url": "https://heritagecalling.com/2024/10/24/the-legend-of-king-arthur/", "checked": "web"},
+  "hillforts": {"kind": "site", "title": "Atlas of Hillforts of Britain and Ireland, EN3948 Cadbury Castle", "url": "https://hillforts.arch.ox.ac.uk/records/EN3948.html", "checked": "web"},
+  "pcw": {"kind": "site", "title": "People’s Collection Wales, King Arthur’s Round Table", "url": "https://www.peoplescollection.wales/content/king-arthurs-round-table", "checked": "web"},
+  "hw": {"kind": "site", "title": "Historic Winchester, Winchester through the ages", "url": "https://historicwinchester.co.uk/?p=1154", "checked": "web"},
+  "rd-myth": {"kind": "site", "title": "University of Reading, Glastonbury Abbey: Arthurian Myth", "url": "https://research.reading.ac.uk/glastonburyabbeyarchaeology/digital/arthurs-tomb-c-1331/arthurian-myth/", "checked": "web"},
+  "rd-royal": {"kind": "site", "title": "University of Reading, Glastonbury Abbey: Royal Connections", "url": "https://research.reading.ac.uk/glastonburyabbeyarchaeology/digital/arthurs-tomb-c-1331/royal-connections/", "checked": "web"},
+  "rd-news": {"kind": "site", "title": "University of Reading, New research rewrites history of Glastonbury Abbey (2015)", "url": "https://reading.ac.uk/news-and-events/releases/PR656144.aspx", "checked": "web"},
+  "aia-abbey": {"kind": "site", "title": "Archaeology Magazine, Legends of Glastonbury Abbey (2016)", "url": "https://archaeology.org/issues/march-april-2016/digs-discoveries/trenches-england-glastonbury-abbey/", "checked": "web"},
+  "roch-camelot": {"kind": "study", "title": "The Camelot Project, University of Rochester: Camelot", "url": "https://d.lib.rochester.edu/camelot/theme/camelot.html", "checked": "web"},
+  "roch-camlan": {"kind": "study", "title": "The Camelot Project, University of Rochester: Camlan", "url": "https://d.lib.rochester.edu/camelot/theme/camlan.html", "checked": "web"},
+  "roch-grail": {"kind": "study", "title": "The Camelot Project, University of Rochester: The Holy Grail", "url": "https://d.lib.rochester.edu/camelot/theme/holy-grail.html", "checked": "web"},
+  "ue-badbury": {"kind": "study", "title": "Encyclopaedia Romana, University of Chicago: Badbury Rings", "url": "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/Britannia/saxonadvent/badbury.html", "checked": "web"},
+  "ue-slaughter": {"kind": "study", "title": "Encyclopaedia Romana, University of Chicago: Slaughter Bridge", "url": "https://penelope.uchicago.edu/~grout/encyclopaedia_romana/Britannia/saxonadvent/slaughter.html", "checked": "web"},
+  "breeze": {"kind": "study", "title": "Andrew Breeze, British Battles 493–937, ch. 2 (2020)", "url": "https://www.cambridge.org/core/books/british-battles-493937/537-arthurs-death-at-camlan-or-castlesteads-cumbria/452DF9448553C3904F2CC05773F5175A", "checked": "web"},
+  "calvez": {"kind": "study", "title": "Marcel Calvez, on the identification of Brocéliande (HAL)", "url": "https://halshs.archives-ouvertes.fr/halshs-00525461v1/file/ForA_tde_BrocA_liandeFIGCalvezsansillustrations.pdf", "checked": "web"},
+  "mazed": {"kind": "study", "title": "Mazed Tales, Excalibur", "url": "https://mazedtales.org/tales/excalibur", "checked": "web"},
+  "whe-arthur": {"kind": "study", "title": "World History Encyclopedia, King Arthur", "url": "https://www.worldhistory.org/King_Arthur/", "checked": "web"},
+  "wp-excalibur": {"kind": "study", "title": "Wikipedia, Excalibur", "url": "https://en.wikipedia.org/wiki/Excalibur", "checked": "web"},
+  "wp-table": {"kind": "study", "title": "Wikipedia, Round Table", "url": "https://en.wikipedia.org/wiki/Round_Table", "checked": "web"},
+  "wp-cadbury": {"kind": "study", "title": "Wikipedia, Cadbury Castle, Somerset", "url": "https://en.wikipedia.org/wiki/Cadbury_Castle,_Somerset", "checked": "web"},
+  "wp-camlann": {"kind": "study", "title": "Wikipedia, Battle of Camlann", "url": "https://en.wikipedia.org/wiki/Battle_of_Camlann", "checked": "web"},
+  "wpfr-barenton": {"kind": "study", "title": "Wikipédia, Fontaine de Barenton", "url": "https://fr.wikipedia.org/wiki/Fontaine_de_Barenton", "checked": "web"}
+ }
+}
