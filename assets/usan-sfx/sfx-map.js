@@ -46,9 +46,11 @@
   function where() {
     if (hand) return hand;
     if (!map || !W.ROME) return null;
-    var i = W.ROME.cur(), s = map.scenes[i], k = 0; if (!s || !s.length) return null;
+    var i = W.ROME.cur(), s = map.scenes[i], k = 0, pins, pin; if (!s || !s.length) return null;
+    /* 엔진의 stage() 는 아직 열리지 않은 지점까지 셀 때가 있다. 화면에 열린 지점(ROME.scene().pins) 안에서 마지막 것을 이름으로 찾는다. 하나도 안 열렸으면 첫 지점 */
     try { k = W.EXPLORATION_GLOBE.v2.stage(); } catch (e) {}
-    return s[Math.max(0, Math.min(s.length - 1, k || 0))];
+    try { pins = W.ROME.scene(i).pins; pin = pins[Math.max(0, Math.min(pins.length - 1, k || 0))]; } catch (e) {}
+    return s.filter(function (x) { return pin && x.id === pin.id; })[0] || s[0];
   }
   /* 소리를 내도 되는 때: 지도가 재생 중이고 스피커가 켜져 있다 */
   function going() {
@@ -141,7 +143,7 @@
   ['rome:scene', 'exp:scene'].forEach(function (k) { D.addEventListener(k, function () { setTimeout(tick, 0); }); });
 
   W.USAN_SFX = {
-    version: '1.0.0', ready: ready, plan: function (t, y) { return plan(t, y); }, saver: saver,
+    version: '1.0.0', at: function () { var a = where(); return a ? a.id || '' : ''; }, ready: ready, plan: function (t, y) { return plan(t, y); }, saver: saver,
     scene: function (s) { hand = s || null; tick(); }, run: function (v) { handRun = !!v; tick(); },
     state: function () { return { on: A.enabled(), going: going(), tags: now.tags, year: now.year, use: now.use.map(function (u) { return u.id; }), why: now.why, saver: saver(), live: Object.keys(live) }; }
   };

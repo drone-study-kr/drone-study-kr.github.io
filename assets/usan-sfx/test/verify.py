@@ -189,9 +189,9 @@ def main():
                 good, seen, low = [], 0, None
                 for i in range(len(data) if size == (390, 844) else 2):
                     g.evaluate('i => document.querySelector(`#steps .step[data-era="${i}"]`).click()', i); g.wait_for_timeout(2600)
-                    s = g.evaluate('({ s: USAN_SFX.state(), d: USAN_AUDIO.state(), k: EXPLORATION_GLOBE.v2.stage(), v: USAN_SOUND.live() })')
-                    stop = data[i][min(s['k'], len(data[i]) - 1)]; want = [u['id'] for u in B.plan(M, stop['tags'], stop['year'])[0]]
-                    fine = s['s']['tags'] == stop['tags'] and s['s']['use'] == want and (not s['s']['going'] or [x for x in want if x in have] == s['s']['live'])
+                    s = g.evaluate('({ s: USAN_SFX.state(), d: USAN_AUDIO.state(), k: (c => { const P = ROME.scene(c).pins; return (P[Math.min(EXPLORATION_GLOBE.v2.stage(), P.length - 1)] || {}).id; })(ROME.cur()), siege: !!(window.SIEGE1453 && SIEGE1453.on() && SIEGE1453.state().gate), cur: ROME.cur() })')
+                    stop = next((x for x in data[i] if x['id'] == s['k']), data[i][0]); want = [u['id'] for u in B.plan(M, stop['tags'], stop['year'])[0]]
+                    fine = s['cur'] == i and (not s['siege'] or s['s']['tags'] == ['siege']) and s['s']['tags'] == stop['tags'] and s['s']['use'] == want and (not s['s']['going'] or [x for x in want if x in have] == s['s']['live'])
                     good.append(fine); seen += bool(s['s']['live'])
                     if s['d']['voice']:
                         low = s['d']['duckDb']

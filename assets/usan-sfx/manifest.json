@@ -399,11 +399,11 @@
  },
  "silent": {
   "voices": {
-   "ko": "현대 시장의 말소리가 들려 뺌",
-   "en": "Left silent: the recording has modern voices",
-   "ja": "現代の市場の話し声が入るため無音",
-   "zh-TW": "錄音含現代市集人聲，故靜音",
-   "zh-CN": "录音含现代市集人声，故静音"
+   "ko": "현대 시장 녹음뿐이라 비움",
+   "en": "Left silent: only modern market recordings",
+   "ja": "現代の市場の録音しかないため無音",
+   "zh-TW": "只有現代市集的錄音，故靜音",
+   "zh-CN": "只有现代市集的录音，故静音"
   },
   "no_recording": {
    "ko": "맞는 녹음 없음",
