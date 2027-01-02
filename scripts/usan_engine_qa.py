@@ -270,7 +270,8 @@ def sha256_file(path):
 # 잠글 기준값 이름(usan_qa.py 최상위 상수)과 '값이 커지면 완화되는지' 방향(+1 커지면 완화, -1 작아지면 완화)
 THRESHOLD_KEYS = ['LUFS', 'LUFS_TOL', 'TP_MAX', 'TP_TOL', 'SILENCE_DB', 'SILENCE_SEC', 'FILM_TOL', 'RATE_TOL',
                   'LOAD_LIMIT', 'DROP', 'RECOVER', 'BLACK_FPS', 'BLACK_VIEWS', 'BLACKOUT', 'LOADER_LOCK',
-                  'COSMIC', 'NO_PLAY', 'NO_BOX', 'SPEC_WORK', 'EXPLORER']
+                  'COSMIC', 'NO_PLAY', 'NO_BOX', 'SPEC_WORK', 'EXPLORER',
+                  'ZEN']          # ZEN: 기존 화면 규격 대신 S40 으로 보는 지도. 한 편 늘 때마다 검사 7종에서 빠지므로 예외와 같이 잠근다
 RELAX_DIR = {'LUFS_TOL': +1, 'TP_MAX': +1, 'TP_TOL': +1, 'SILENCE_DB': +1, 'SILENCE_SEC': -1,
              'FILM_TOL': +1, 'RATE_TOL': +1, 'LOAD_LIMIT': +1, 'BLACK_FPS': -1, 'DROP': +1, 'RECOVER': +1}
 LOCK_VERSION = 1

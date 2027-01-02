@@ -74,6 +74,8 @@ BLACK_FPS = 12
 # ────────────────────────────── 확정 규격 ──────────────────────────────
 # CLAUDE.md 8장의 표와 한 쌍이다. 새 규격은 두 곳에 같은 번호로 함께 넣는다. 한쪽만 있으면 --check-sync(자가 점검에 포함)가 실패한다.
 # 번호: (무엇을, 결과 제목을 알아보는 식). 리포트 제목 앞에 [번호]가 붙는다
+# 새 지도 화면(assets/shell/usn-zen.js, S40)을 쓰는 지도. 옛 막대 · ⚙ 자리를 재는 S01 · S08 · S09 · S10 · S11 · S14(⚙ 색) · S18 대신 S40 를 잰다. 한 편씩 사람의 승인을 받아 더한다
+ZEN = ('exploration-map.html', 'roman-empire-map.html')
 SPEC = {
     'H01': ('홈·로딩 화면에 한글 우산노트 워드마크 0건', r'^H01'),
     'H02': ('과학·우주와 3D 명작관 목록의 작품 중복 0건', r'^H02'),
@@ -132,6 +134,7 @@ SPEC = {
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
     'S39': ('지도 FPV: ▶ 직후 [FPV ON/OFF] 단추(data-usn-fpv)가 1초 안에 나타나 3~5초 뒤 페이드아웃. 시간은 assets/hud-config.json 의 fpvHintMs', r'^S39'),
+    'S40': ('새 지도 화면(assets/shell/usn-zen.js, 대항해시대 · 로마 제국 지도): 늘 보이는 단추 7개(탐색은 8개) · 48px, 지도는 화면 전체, 재생 중 3초 뒤 연도 · 사건명 · 자막만, UI 점유율 기본 15% · 감상 6% 이하, 학습 · 연표 · 더보기는 한 번에 하나인 바텀시트, 골드는 현재 연도와 고른 상태만', r'^S40'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT. 영상 파일은 출고 전 60fps 모든 프레임(scripts/usan_engine_qa.py --tier master)', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -238,11 +241,15 @@ def title_of(path):
     return re.split(r'\s+[—|·-]\s+', t)[0].strip()[:40]
 
 
+def is_zen(root, rel):
+    return rel in ZEN and 'shell/usn-zen.js' in open(os.path.join(root, rel), encoding='utf-8', errors='replace').read()
+
+
 def discover(root, scope, only):
     out = []
     def put(kind, rel):
         out.append(dict(kind=kind, path=rel, url='' if rel == 'index.html' else rel,
-                        name='메인' if rel == 'index.html' else title_of(os.path.join(root, rel))))
+                        name='메인' if rel == 'index.html' else title_of(os.path.join(root, rel)), zen=kind == 'map' and is_zen(root, rel)))
     if scope == 'all':
         put('main', 'index.html')
     if scope in ('all', 'maps'):
@@ -827,14 +834,16 @@ def judge_page(R, pg, S):
         R.add('UX', YEL if miss else GRN, tag, 'usannote.com 워터마크 안 보임: ' + ', '.join(lab[v] for v, _ in miss) if miss else 'usannote.com 워터마크 보임', '',
               shot=(miss[0][1] if miss else views[0][1])['shot'])
     # 위쪽 조작(CLAUDE.md 3장): 접힌 ⚙ 하나 → 홈 가로 한 줄 · 지도 패널 · 명작관과 스페셜 4×2 패널
-    nog = [(v, x) for v, x in views if not x['d'].get('gear')]
+    zen = pg.get('zen')                                         # 새 지도 화면: 위쪽 조작과 보조 옵션은 S40 가 잰다
+    nog = [] if zen else [(v, x) for v, x in views if not x['d'].get('gear')]
     if nog:
         R.add('UX', YEL, tag, '우측 상단 접힌 ⚙ 없음: ' + ', '.join(lab[v] for v, _ in nog), '처음에는 네모 ⚙ 하나만 보이고 나머지 단추는 접혀 있어야 합니다(assets/shell/usn-shell.js 의 USN_GEAR).', shot=nog[0][1]['shot'])
     key, what = {'main': ('row5', '가로 한 줄 단추'), 'map': ('bar', '패널')}.get(pg['kind'], ('box42', '4×2 박스'))
     miss = [(v, x) for v, x in views if not x['d'][key]]
-    R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
-          '' if miss else ' · '.join(views[0][1]['d'][key]), shot=(miss[0][1] if miss else views[0][1])['shot'])
-    if pg['kind'] == 'map':
+    if not zen:
+        R.add('UX', YEL if miss else GRN, tag, '우측 상단 %s 없음: %s' % (what, ', '.join(lab[v] for v, _ in miss)) if miss else '우측 상단 %s 있음' % what,
+              '' if miss else ' · '.join(views[0][1]['d'][key]), shot=(miss[0][1] if miss else views[0][1])['shot'])
+    if pg['kind'] == 'map' and not zen:
         if any(x['d']['caprot'] for _, x in views):
             R.add('규격', RED, tag, 'S01 위쪽 캡슐에 화면 전환 단추가 남아 있음', '세로 화면 · 가로 화면 칸은 없앴습니다. 전체화면 · 화면 회전은 오른쪽 아래 서명 옆(.usn-wz)에 둡니다.', shot=views[0][1]['shot'])
         wb = [(v, x) for v, x in views if sorted(q['k'] for q in x['d'].get('wctl', [])) != ['full', 'rot'] or any(not 36 <= q['h'] <= 44 for q in x['d'].get('wctl', []))]
@@ -844,7 +853,7 @@ def judge_page(R, pg, S):
                   ['%s: 단추 %s · 칸 %s' % (lab[v], ','.join(q['k'] for q in x['d'].get('wctl', [])) or '없음', ','.join(x['d'].get('cells', [])) or '없음') for v, x in wb + oc], shot=views[0][1]['shot'])
         elif views and not any(x['d']['caprot'] for _, x in views):
             R.add('규격', GRN, tag, 'S01 위쪽 캡슐에 화면 전환 단추 없음 · 서명 옆 [전체화면] [화면 회전] 있음', '지도 칸 6개(연표·단어집·범례·⚙ / 공유·언어) · 서명 옆 단추 높이 40px', shot=views[0][1]['shot'])
-    if pg['kind'] != 'main':
+    if pg['kind'] != 'main' and not zen:
         lack = ['%s: %s' % (lab[v], ', '.join(x['d']['panel'])) for v, x in views if x['d']['panel']]
         loose = ['%s: %s' % (lab[v], ', '.join(x['d']['loose'])) for v, x in views if x['d']['loose']]
         if lack or loose:
@@ -2205,7 +2214,7 @@ async def bar_spec(pw, args, R, base, pg):
 
 # 지도 명언 배너(S20) · 장면 전환(S21) · 명언이 뜨는 시각(A04). 390×844, 소리 켬, 1.25배속. 명언마다 말이 시작하기 직전으로 가서 재고, 그 장면 끝에서 다음 장면으로 넘긴다
 QUOTE_JS = '''t=>new Promise(ok=>{const a=document.getElementById('docentAudio'),s=document.getElementById('speechBar'),t0=performance.now();a.currentTime=Math.max(0,t-1.2);
- (function f(){const on=s.classList.contains('on')&&a.currentTime>=t-.1;if(!on&&performance.now()-t0<12000)return requestAnimationFrame(f);const at=a.currentTime;setTimeout(()=>{const r=s.getBoundingClientRect(),m=document.getElementById('mapbox').getBoundingClientRect(),f=document.getElementById('gvFooter'),b=Math.min(m.bottom,f&&getComputedStyle(f).position==='fixed'?f.getBoundingClientRect().top:innerHeight),T=Math.max(m.top,(document.querySelector('.top')||s).getBoundingClientRect().bottom),h=b-T,x=T+h*.2,y=T+h*.8;
+ (function f(){const on=s.classList.contains('on')&&a.currentTime>=t-.1;if(!on&&performance.now()-t0<12000)return requestAnimationFrame(f);const at=a.currentTime;setTimeout(()=>{const r=s.getBoundingClientRect(),m=document.getElementById('mapbox').getBoundingClientRect(),f=document.getElementById('gvFooter'),b=Math.min(m.bottom,f&&f.getClientRects().length&&getComputedStyle(f).position==='fixed'?f.getBoundingClientRect().top:innerHeight),T=Math.max(m.top,(document.querySelector('.top')||s).getBoundingClientRect().bottom),h=b-T,x=T+h*.2,y=T+h*.8;
  const C=(window.__qaCues||[])[ROME.cur()],n=a.currentTime,g=document.getElementById('gvCapMain').textContent,row=z=>{let k=0;while(k+1<C.length&&z>=C[k+1][0])k++;return C[k][2]},cap=!C||[n,n-.15].some(z=>row(z)===g);
  ok({on,cap,late:+(at-t).toFixed(2),box:[r.left,r.top,r.right,r.bottom].map(Math.round),cover:+(Math.max(0,Math.min(r.bottom,y)-Math.max(r.top,x))/(y-x)*100).toFixed(1),out:r.left<0||r.right>innerWidth+1,btn:[...s.querySelectorAll('button')].map(b=>b.className)})},400)})()})'''
 CUT_JS = '''()=>new Promise(ok=>{const a=document.getElementById('docentAudio'),v=EXPLORATION_GLOBE.v2,c=ROME.cur(),S=['#globeCanvas','#legend','.top','#gvCap','#gvFooter'],N=S.map(q=>document.querySelector(q)),t0=performance.now();
@@ -2291,7 +2300,7 @@ async def voice_spec(pw, args, R, base, pg):
 
 
 # 화면 틀 S15~S19. 상자 자리는 매 프레임 적어 두고, 장면을 넘기는 동안 한 가지였는지 본다
-FRAME_REC = """() => { const S = { '지도': '#mapbox', '범례': '#legend', '연표 창': '#timelinePanel', '설명 창': '.side', '하단 바': '#gvFooter', '재생 바': '#bar' }, L = window.__qaFrame = {}; cancelAnimationFrame(window.__qaRaf);
+FRAME_REC = """() => { const S = { '지도': '#mapbox', '범례': '#legend', '연표 창': '#timelinePanel', '설명 창': '.side', '하단 바': '#gvFooter', '재생 바': '#bar', '재생 막대': '#zen .z-bar', '위 줄': '#zen .z-top' }, L = window.__qaFrame = {}; cancelAnimationFrame(window.__qaRaf);
   const f = () => { const port = innerWidth < 960 && innerHeight > 520, study = document.documentElement.classList.contains('mv-sc');
     for (const k in S) { const e = document.querySelector(S[k]); if (!e || !e.getClientRects().length) continue; if (k === '범례' && (!study || innerHeight <= 520)) continue; if ((k === '설명 창' || k === '연표 창') && !study) continue;
       const r = e.getBoundingClientRect(), y = k.endsWith(' 바') ? 0 : scrollY; (L[k] = L[k] || []).push([r.left, r.top + y, r.width, k === '설명 창' && port ? 0 : r.height]); }
@@ -2488,10 +2497,15 @@ async def frame_spec(pw, args, R, base, pg):
                 move += ['%s: %s %s' % (at, k, ', '.join('%s %.0f~%.0fpx' % tuple(x) for x in v)) for k, v in await p.evaluate(FRAME_GET)]
                 corner += ['%s: %s' % (at, x) for x in await p.evaluate(CORNER_JS)]
                 g = await p.evaluate(GEAR_JS)
-                gear += ['%s: %s' % (at, x) for x in gear_bad(g)]
+                gear += [] if pg.get('zen') else ['%s: %s' % (at, x) for x in gear_bad(g)]
                 sign += ['%s: %s' % (at, x) for x in await p.evaluate(SIGN_JS)]
                 if mode == 'study':
+                    if pg.get('zen'):                             # 새 화면의 장면 설명은 학습 시트 안에 있다. 재는 기준은 같다
+                        await p.evaluate("() => { USN_ZEN.sheet('study'); document.querySelector('#zen-study .z-tabs button').click(); }")
+                        await p.wait_for_timeout(900)
                     size += ['%s: %s' % (at, x) for x in await p.evaluate(SIZE_JS)]
+                    if pg.get('zen'):
+                        await p.evaluate("() => USN_ZEN.sheet('')")
                     await p.evaluate('() => scrollTo(0, 0)')
             await c.close()
         s = slug[:-len('-map')]
@@ -2505,7 +2519,8 @@ async def frame_spec(pw, args, R, base, pg):
         await b.close()
     for k, v, no, ok in (('S15', move, '장면을 넘길 때 화면이 출렁임', '장면 전환 %d번 출렁임 0px' % n), ('S16', corner, '지도·3D 화면의 아래 모서리 라운드 누락', '아래 모서리 라운드 = 위'), ('S17', size, '장면 설명 크기 조절 위반', '장면 설명 크기 조절 왼쪽'),
                          ('S18', gear, '⚙ 여백이 다름', '⚙ 여백 대칭'), ('S19', sign, '서명 규격 위반', '서명 정상')):
-        R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
+        if k != 'S18' or not pg.get('zen'):
+            R.add('규격', RED if v else GRN, tag, '%s %s' % (k, '%s %d곳' % (no, len(v)) if v else ok), '', v)
 
 
 # 명작관·스페셜 상단 압축(S11). 접힌 모습 → ⚙ 가장자리를 눌러 펼침 → 손대지 않고 접힐 때까지. ⚙ 를 입힌 상자는 USN_GEAR.dress 가 만든다
@@ -2714,14 +2729,16 @@ FIND_ROWS = """() => { const cv = document.createElement('canvas'); cv.width = c
 FIND_TIME = """async L => { const out = []; for (const q of L) { let best = 1e9, n = 0; for (let i = 0; i < 3; i++) { const t = performance.now(), r = await USAN_SEARCH.searchQuery(q, { lang: 'ko', limit: 8 }); best = Math.min(best, performance.now() - t); n = r.total; } out.push([q, best, n]); } return out; }"""
 
 
-async def find_bad(p):
-    """S24 위반 목록. 접힌 모습에서 시작하고, 끝나면 창을 닫아 둔다"""
+async def find_bad(p, seat=True):
+    """S24 위반 목록. 접힌 모습에서 시작하고, 끝나면 창을 닫아 둔다. seat=False: 새 지도 화면(S40). 단추가 ⋯ 안에 있어 자리는 재지 않는다"""
     bad = []
-    for _ in range(20):                                          # 앞 검사에서 펼친 상자가 접힐 때까지
+    for _ in range(20 if seat else 0):                                          # 앞 검사에서 펼친 상자가 접힐 때까지
         a = await p.evaluate(FIND_JS)
         if not a or a['hit']:
             break
         await p.wait_for_timeout(300)
+    if not seat:
+        a = dict(find=[0, 0, 0, 0], gear=[8, 0, 0, 0], hit=True, same=True, name='찾기')
     if not a:
         return ['⚙ 왼쪽에 🔍 없음(assets/shell/usn-shell.js 의 findBtn)']
     f, g = a['find'], a['gear']
@@ -2898,7 +2915,8 @@ NOTE_JS = """rx => { const re = new RegExp('^(?:' + rx + ')$'), W = innerWidth, 
   if (!note) return null;
   const list = [['⚙', '.usn-gear-b'], ['🔍', '.usn-find-b'], ['머리글', '.top'], ['위쪽 단추', '.u3d-top a, .u3d-top button, .usn-tfold'], ['지점 단추', '#stagePick'], ['범례', '#legend']], out = [];
   const b = box(note); for (const [k, s] of list) for (const e of document.querySelectorAll(s)) if (seen(e)) { const x = box(e); if (x.l < b.r - .5 && x.r > b.l + .5 && x.t < b.b - .5 && x.b > b.t + .5) out.push(k); }
-  return { b, W, H, text: note.textContent.trim(), cut: note.scrollWidth > note.clientWidth + 1 && getComputedStyle(note).display !== 'inline', hit: [...new Set(out)] }; }"""
+  const z = document.querySelector('#zen .z-now'), zen = z && seen(z) ? box(z) : null; if (zen && zen.l < b.r - .5 && zen.r > b.l + .5 && zen.t < b.b - .5 && zen.b > b.t + .5) out.push('연도 · 제목');
+  return { b, W, H, zen, text: note.textContent.trim(), cut: note.scrollWidth > note.clientWidth + 1 && getComputedStyle(note).display !== 'inline', hit: [...new Set(out)] }; }"""
 
 
 def note_static(R, root):
@@ -2955,8 +2973,9 @@ async def note_spec(pw, args, R, base, pg, rels):
                             await p.wait_for_timeout(500)
                             d = await asyncio.wait_for(p.evaluate(NOTE_JS, NOTE_TEXT), 60)
                             why = ['안내 글이 보이지 않음'] if not d else [x for x in (
-                                '화면 세로 %.0f%% 자리(25%% 안이어야 함)' % (d['b']['b'] / h * 100) if d['b']['b'] > h * .25 else '',
-                                '왼쪽 끝에서 %.0fpx(12px 이어야 함)' % d['b']['l'] if not 11 <= d['b']['l'] <= 13 else '',
+                                '화면 세로 %.0f%% 자리(25%% 안이어야 함)' % (d['b']['b'] / h * 100) if d['b']['b'] > h * .25 and not d.get('zen') else '',
+                                '왼쪽 끝에서 %.0fpx(12px 이어야 함)' % d['b']['l'] if not 11 <= d['b']['l'] <= 13 and not d.get('zen') else '',
+                                '연도 · 제목 바로 아래 같은 왼쪽 선이 아님(왼쪽 %.0f · 아래로 %.0fpx)' % (d['b']['l'] - d['zen']['l'], d['b']['t'] - d['zen']['b']) if d.get('zen') and not (abs(d['b']['l'] - d['zen']['l']) <= 1 and 0 <= d['b']['t'] - d['zen']['b'] <= 12) else '',
                                 '폭이 넘침' if d['cut'] or d['b']['r'] > w - 56 else '',
                                 ' · '.join(d['hit']) + ' 와 겹침' if d['hit'] else '') if x]
                             if t and not why or t >= 9 and not await p.evaluate("() => !!document.querySelector('#speechBar.on')"):
@@ -2971,6 +2990,200 @@ async def note_spec(pw, args, R, base, pg, rels):
             R.add('규격', RED if bad else YEL if lost else GRN, tag, 'S22 장면 안내 글 자리가 어긋남 %d곳' % len(bad) if bad else 'S22 장면 안내 글을 확인하지 못함' if lost else 'S22 장면 안내 글이 왼쪽 위에 있음', '네 화면 × 5개국어 = %d번 확인' % n, bad + lost)
     finally:
         await b.close()
+# ────────────────────────────── 새 지도 화면 S40 ──────────────────────────────
+# 값은 모두 사람이 정했다(2027-01-02). 점유율: 화면 위 UI 의 상자를 1px 격자에 합쳐(겹침은 한 번만) 화면 넓이로 나눈다.
+# 바탕색이 있으면 상자 전체, 글만 있으면 글줄, 단추는 누르는 자리 전체. 지도 그림 안의 지명과 핀은 작품 내용이라 세지 않는다
+ZEN_MAX = dict(basic=15, watch=6)
+ZEN_GOLD = '214,182,116'
+ZEN_AREA = r"""()=>{const W=innerWidth,H=innerHeight,g=new Uint8Array(W*H),L=[];
+const vis=e=>{for(let n=e;n&&n.nodeType===1;n=n.parentElement){const c=getComputedStyle(n);if(c.display==='none'||c.visibility==='hidden'||+c.opacity<.05)return false}return true};
+const add=(r,w)=>{const x0=Math.max(0,Math.floor(r.left)),y0=Math.max(0,Math.floor(r.top)),x1=Math.min(W,Math.ceil(r.right)),y1=Math.min(H,Math.ceil(r.bottom));if(x1<=x0||y1<=y0)return;let n=0;for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++)if(!g[y*W+x]){g[y*W+x]=1;n++}if(n>60)L.push([w,n])};
+const MAP='.globe-overlay,#globeOverlay,.mon-l,.mon-ul,canvas,svg#map,#labels,.usn-ring,#usBoot,.utg-msg,#sgMsg';
+const alpha=c=>{const m=/rgba?\(([^)]+)\)/.exec(c);if(!m)return 0;const p=m[1].split(',');return p.length>3?+p[3]:1};
+const all=[...document.querySelectorAll('body *, #usnRoot *, #usnCap *')];
+/* 예전 배치: 지도 상자 밖은 모두 UI 가 쓰는 자리다 */
+const mb=document.querySelector('#mapbox').getBoundingClientRect(),y1=Math.min(H,mb.bottom),x0=Math.max(0,mb.left),x1=Math.min(W,mb.right),y0=Math.max(0,mb.top);
+add({left:0,top:0,right:W,bottom:y0},'지도밖');add({left:0,top:y1,right:W,bottom:H},'지도밖');add({left:0,top:y0,right:x0,bottom:y1},'지도밖');add({left:x1,top:y0,right:W,bottom:y1},'지도밖');
+for(const e of all){if(e.closest(MAP)&&!e.closest('#uw'))continue;if(['mapbox','globeLayer','board','usnRoot','zen','usnCap'].includes(e.id)||e.matches('.app,.stage-col,html,body'))continue;
+ const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.right<=0||r.bottom<=0||r.left>=W||r.top>=H||!vis(e))continue;const c=getComputedStyle(e),nm=(e.id?'#'+e.id:'.'+String(e.className.baseVal??e.className).split(' ')[0]);
+ if(e.matches('button,a[href],input')){add(r,nm);continue}
+ if(alpha(c.backgroundColor)>=.3||(c.backgroundImage!=='none'&&!/gradient/.test(c.backgroundImage))||parseFloat(c.borderTopWidth)>0&&alpha(c.borderTopColor)>.1&&c.borderTopStyle!=='none'){add(r,nm);continue}
+ if(c.backgroundImage!=='none'&&r.width*r.height<W*H*.6&&/rgb\(|#/.test(c.backgroundImage)&&!/rgba\([^)]*, 0\)/.test(c.backgroundImage)){add(r,nm);continue}
+ for(const n of e.childNodes)if(n.nodeType===3&&n.data.trim()){const q=document.createRange();q.selectNodeContents(n);for(const t of q.getClientRects())add(t,nm)}}
+const u=document.querySelector('.usn-umb');if(u&&vis(u))add(u.getBoundingClientRect(),'우산');
+let s=0;for(let i=0;i<g.length;i++)s+=g[i];
+const B=[...document.querySelectorAll('button,a[href],input')].filter(e=>{const r=e.getBoundingClientRect();return !e.closest(MAP)&&r.width>4&&r.height>4&&r.right>0&&r.bottom>0&&r.left<W&&r.top<H&&vis(e)&&getComputedStyle(e).pointerEvents!=='none'});
+return {pct:+(100*s/g.length).toFixed(1),buttons:B.length,top:L.sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]+' '+(100*x[1]/g.length).toFixed(2)).join(', ')}}"""
+ZEN_JS = r"""() => { const W = innerWidth, H = innerHeight, q = s => document.querySelector(s), R = document.documentElement, rgb = v => (v.match(/[\d.]+/g) || []).slice(0, 3).map(x => Math.round(+x)).join(',');
+  const seen = e => { if (!e || !e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
+  const box = e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(x => Math.round(x * 10) / 10); };
+  const btn = [...document.querySelectorAll('#zen .z-top button, #zen .z-bar button, #zen .z-compass')].filter(seen).map(e => ({ n: e.id || (e.getAttribute('aria-label') || '').slice(0, 14), b: box(e), hit: (r => { const t = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return t === e || e.contains(t); })(e.getBoundingClientRect()) }));
+  const more = [...document.querySelectorAll('button')].filter(e => seen(e) && !e.closest('#zen,.globe-overlay,#globeOverlay,.mon-l,.mon-ul,#usnPop,.usn-capt,.usn-joy,#speechBar,.hud-lock') && (r => r.width > 4 && r.height > 4 && r.right > 0 && r.left < W && r.bottom > 0 && r.top < H && !!document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2))(e.getBoundingClientRect())).map(e => e.id || e.className || e.textContent.trim().slice(0, 12));
+  const y = q('#zen .z-year'), t = q('#zen .z-event'), cy = getComputedStyle(y), ct = getComputedStyle(t), m = q('#mapbox').getBoundingClientRect(), cm = getComputedStyle(q('#mapbox'));
+  const gold = [...document.querySelectorAll('#zen *')].filter(e => seen(e) && [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()) && rgb(getComputedStyle(e).color) === 'GOLD' && !e.closest('.z-year,[aria-selected=true],[aria-pressed=true],[aria-checked=true],[aria-expanded=true],[aria-current]')).map(e => e.textContent.trim().slice(0, 12));
+  const S = ['.z-name', '.z-top button:first-child', '.z-top button:last-child', '.z-now', '.z-bar', '.z-compass', '#gvCap', '.usn-wm', '.usn-src', '#speechBar.on', '.usn-scene-note', '.z-sheet:not([hidden])'], B = {}, hit = [];
+  for (const k of S) { const e = q(k); if (!seen(e)) continue; let b = box(e); if (k === '#gvCap') { const c = window.USN_CAP && USN_CAP.rect('cap'); if (!c) continue; b = [c.l, c.t, c.r, c.b]; } if (b[2] - b[0] > 2) B[k] = b; }
+  const K = Object.keys(B); K.forEach((a, i) => { const x = B[a]; if (x[0] < -1 || x[1] < -1 || x[2] > W + 1 || x[3] > H + 1) hit.push(a + ' 화면 밖'); K.slice(i + 1).forEach(c => { const z = B[c]; if (Math.min(x[2], z[2]) - Math.max(x[0], z[0]) > 1 && Math.min(x[3], z[3]) - Math.max(x[1], z[1]) > 1) hit.push(a + ' × ' + c); }); });
+  const cut = [...document.querySelectorAll('#zen button,#zen .z-event,#zen .z-row')].filter(e => seen(e) && e.textContent.trim() && e.scrollWidth > e.clientWidth + 1 && !e.closest('.side,#langPop,.usn-opts')).map(e => e.textContent.trim().slice(0, 14));
+  return { W, H, btn, more, gold, hit, cut, year: [parseFloat(cy.fontSize), cy.fontFamily, rgb(cy.color), y.textContent], event: [parseFloat(ct.fontSize), rgb(ct.color), t.textContent], map: [m.left, m.top, m.right, m.bottom], edge: [cm.borderTopWidth, cm.borderTopLeftRadius], bar: rgb(getComputedStyle(q('#zen .z-bar')).backgroundColor), mode: USN_ZEN.mode(), hide: R.classList.contains('zen-hide'), sheets: [...document.querySelectorAll('#zen .z-sheet')].filter(seen).length }; }""".replace('GOLD', ZEN_GOLD)
+ZEN_IN = {'tl': ['.z-list button', '.z-list [aria-current]'], 'study': ['.z-tabs button:nth-child(4)', '#descSize', '#card .ctitle'],
+          'more': ['#uxAudioBtn', '.z-grid button:nth-child(8)', '#langPop', '.usn-opts [data-o=gfx]', '.usn-opts [data-o=g3d] .usn-sw', '.usn-opts [data-o=cap]', '.usn-opts [data-o=csz]', '.usn-opts [data-o=zoom]', '.usn-ends button', '.usn-shoot button']}
+
+
+def zen_judge(d, explore=False):
+    """ZEN_JS 가 잰 값 → 위반 목록. 조작이 보이는 화면에서 잰다"""
+    bad, n = [], len(d['btn'])
+    if n != (8 if explore else 7):
+        bad.append('늘 보이는 단추 %d개(%d개여야 함)' % (n, 8 if explore else 7))
+    bad += ['화면 위에 따로 떠 있는 단추 ' + ', '.join(map(str, d['more']))] if d['more'] else []
+    for x in d['btn']:
+        b = x['b']
+        if min(b[2] - b[0], b[3] - b[1]) < 47.5:
+            bad.append('%s 누르는 자리 %.0f×%.0f(48×48 이상)' % (x['n'], b[2] - b[0], b[3] - b[1]))
+        if not x['hit'] or b[0] < -1 or b[1] < -1 or b[2] > d['W'] + 1 or b[3] > d['H'] + 1:
+            bad.append('%s 가 화면 밖이거나 가려짐' % x['n'])
+    row = [x['b'] for x in d['btn'] if x['b'][1] > d['H'] / 2 and abs(x['b'][1] - max(z['b'][1] for z in d['btn'])) < 2]
+    gaps = [round(b[0] - a[2], 1) for a, b in zip(row, row[1:])]
+    if len(row) != 5 or not all(7.5 <= g <= 12.5 for g in gaps):
+        bad.append('아래 막대의 단추 %d개 · 간격 %s(5개 · 8~12px)' % (len(row), gaps))
+    if row and d['W'] < d['H'] and row[0][1] < d['H'] * .7:
+        bad.append('아래 막대가 화면 아래 30% 밖')
+    if not 24 <= d['year'][0] <= 28 or d['year'][2] != ZEN_GOLD or 'Hahmlet' not in d['year'][1] or not d['year'][3]:
+        bad.append('현재 연도가 24~28px 명조 골드가 아님 %s' % d['year'])
+    if not 18 <= d['event'][0] <= 20 or d['event'][1] != '241,240,235' or not d['event'][2]:
+        bad.append('사건 제목이 18~20px #F1F0EB 가 아님 %s' % d['event'])
+    m = d['map']
+    if abs(m[0]) > 1 or abs(m[1]) > 1 or abs(m[2] - d['W']) > 1 or abs(m[3] - d['H']) > 1 or d['edge'] != ['0px', '0px']:
+        bad.append('지도가 화면 전체가 아니거나 테두리·라운드가 있음 %s %s' % ([round(x) for x in m], d['edge']))
+    bad += ['막대 바탕이 #111D2E 가 아님(%s)' % d['bar']] if d['bar'] != '17,29,46' else []
+    return bad + (['골드를 다른 글에 씀: ' + ', '.join(d['gold'])] if d['gold'] else []) + ['겹침 ' + x for x in d['hit']] + ['글자 잘림 ' + x for x in d['cut']]
+
+
+ZEN_BAD = dict(W=390, H=844, btn=[dict(n='뒤로', b=[0, 0, 30, 30], hit=True)], more=['usn-wbtn'], gold=['사건'], hit=['.z-now × #gvCap'], cut=['연표'], year=[16, 'serif', '255,255,255', '1453'], event=[30, '214,182,116', '함락'], map=[8, 60, 382, 600], edge=['1px', '18px'], bar='0,0,0', mode='watch', hide=False, sheets=0)
+
+
+async def zen_spec(pw, args, R, base, pg):
+    """S40. 새 지도 화면. 세 화면은 한국어로 모든 상태를, 나머지 언어는 겹침과 잘림을 본다"""
+    tag, bad, sign, find, area = '%s (%s)' % (pg['name'], pg['path']), [], [], [], []
+    b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'], executable_path=args.chrome or None)
+    try:
+        for l in LANGS:
+            c = await b.new_context(viewport=dict(width=390, height=844), is_mobile=True, has_touch=True)
+            await c.add_init_script("try{localStorage.setItem('usannote_map_tut_v1','1');localStorage.setItem('usan_lang','%s');localStorage.setItem('usannote_mv2_mode_v1','study')}catch(e){}" % l)   # 다른 지도에서 쓰던 모드가 남아 있어도 감상으로 연다
+            p = await c.new_page()
+            await p.goto(base.rstrip('/') + '/' + pg['path'], wait_until='load', timeout=180000)
+            await p.wait_for_function("window.USN_ZEN && document.querySelector('#zen .z-year') && document.querySelector('#zen .z-year').textContent && !document.documentElement.classList.contains('us-boot')", timeout=180000)
+            await p.wait_for_timeout(1500)
+            press = "() => document.querySelector('#gvPlay').click()"
+            live = "() => document.querySelector('#gvPlay').getAttribute('aria-pressed') === 'true'"
+            for w, h in BAR_VIEWS:
+                at = '%d×%d %s' % (w, h, LANG_KO[l])
+                await p.set_viewport_size(dict(width=w, height=h))
+                await p.wait_for_timeout(1200)
+
+                async def look(explore=False):
+                    o = None
+                    for _ in range(5):                             # 자막이 내려오는 0.3초와 느린 서버. 다섯 번 모두 어기면 진짜다
+                        await p.evaluate('() => USN_ZEN.wake()')
+                        await p.wait_for_timeout(700)
+                        await p.evaluate('() => USN_ZEN.wake()')
+                        o = zen_judge(await p.evaluate(ZEN_JS), explore)
+                        if not o:
+                            break
+                    return o
+                bad += ['%s: %s' % (at, x) for x in await look()]
+                if l == 'ko':
+                    await sign_check(p, at, sign)
+                    k = (await p.evaluate(ZEN_AREA))['pct']
+                    area.append('%s 기본 %.1f%%' % (at, k))
+                    bad += ['%s: 기본 점유율 %.1f%% > %d%%' % (at, k, ZEN_MAX['basic'])] if k > ZEN_MAX['basic'] else []
+                    # 탐색: 지도를 끌면 나침반이 나오고, 누르면 처음 구도와 감상으로 돌아간다
+                    if await p.evaluate(live):
+                        await p.evaluate(press)
+                        await p.wait_for_timeout(500)
+                    await p.mouse.move(w * .5, h * .5); await p.mouse.down(); await p.mouse.move(w * .5 - 60, h * .5 + 10, steps=6); await p.mouse.up()
+                    await p.wait_for_timeout(1500)
+                    if await p.evaluate('() => USN_ZEN.mode()') != 'explore':
+                        bad.append('%s: 지도를 끌어도 탐색으로 바뀌지 않음' % at)
+                    else:
+                        bad += ['%s 탐색: %s' % (at, x) for x in await look(True)]
+                        await p.evaluate("() => document.querySelector('#zen .z-compass').click()")
+                        await p.wait_for_timeout(1200)
+                        if await p.evaluate("() => USN_ZEN.mode() !== 'watch' || MV2.current() !== 'watch'"):
+                            bad.append('%s: 나침반을 눌러도 처음 구도로 돌아가지 않음' % at)
+                    # 감상: 재생하고 손을 떼면 3초 뒤 조작이 물러난다
+                    await p.mouse.click(w * .5, h * .42)
+                    if not await p.evaluate(live):
+                        await p.evaluate(press)
+                    try:
+                        await p.wait_for_function("() => document.documentElement.classList.contains('zen-hide')", timeout=15000)
+                        await p.wait_for_timeout(900)
+                        d, k = await p.evaluate(ZEN_JS), (await p.evaluate(ZEN_AREA))['pct']
+                        if d['btn']:
+                            bad.append('%s 감상: 단추 %d개가 남음' % (at, len(d['btn'])))
+                        bad += ['%s 감상: 겹침 %s' % (at, x) for x in d['hit']]
+                        area.append('감상 %.1f%%' % k)
+                        bad += ['%s: 감상 점유율 %.1f%% > %d%%' % (at, k, ZEN_MAX['watch'])] if k > ZEN_MAX['watch'] else []
+                    except Exception:
+                        bad.append('%s: 재생하고 손을 떼도 조작이 물러나지 않음' % at)
+                    await p.evaluate('() => USN_ZEN.wake()')
+                    if await p.evaluate(live):
+                        await p.evaluate(press)
+                # 시트: 한 번에 하나, 다른 것과 겹치지 않고, 있어야 할 것이 들어 있다
+                for k, need in ZEN_IN.items():
+                    await p.evaluate("k => USN_ZEN.sheet(k)", k)
+                    o = None
+                    for _ in range(4):
+                        await p.wait_for_timeout(700)
+                        d = await p.evaluate(ZEN_JS)
+                        o = ['시트 %d개가 떠 있음' % d['sheets']] * (d['sheets'] != 1) + ['겹침 ' + x for x in d['hit']] + ['글자 잘림 ' + x for x in d['cut']] + ['골드를 다른 글에 씀: ' + ', '.join(d['gold'])] * bool(d['gold'])
+                        o += ['없음: ' + x for x in await p.evaluate("([k, L]) => L.filter(s => !document.querySelector('#zen-' + k + ' ' + s))", [k, need])]
+                        if not o:
+                            break
+                    bad += ['%s %s 시트: %s' % (at, {'tl': '연표', 'study': '학습', 'more': '더보기'}[k], x) for x in o]
+                await p.evaluate("() => USN_ZEN.sheet('')")
+            if l == 'ko':
+                await p.set_viewport_size(dict(width=390, height=844))
+                await p.wait_for_timeout(800)
+                find = await find_bad(p, False)
+            await c.close()
+        # 촬영 화면과 예전 화면에는 붙지 않는다
+        for q in ('?clean=1', '?zen=0'):
+            p = await b.new_page(viewport=dict(width=390, height=844))
+            await p.goto(base.rstrip('/') + '/' + pg['path'] + q, wait_until='load', timeout=180000)
+            await p.wait_for_timeout(2500)
+            if await p.evaluate("() => !!document.querySelector('#zen') || document.documentElement.classList.contains('usn-zen')"):
+                bad.append('%s 에도 새 화면이 붙음' % q)
+            await p.close()
+    finally:
+        await b.close()
+    R.add('규격', RED if bad else GRN, tag, 'S40 새 지도 화면 위반 %d곳' % len(bad) if bad else 'S40 새 지도 화면 정상: 단추 7개, 세 모드, 시트 3개', ' · '.join(area), bad)
+    R.add('규격', RED if sign else GRN, tag, 'H04 서명 고정 위반 %d건' % len(sign) if sign else 'H04 서명 고정: 자막이 1·2·3줄로 바뀌어도 이동 0px, 겹침 0', '세 화면 × 자막 길이 4가지', sign)
+    put_find(R, tag, find)
+
+
+def zen_static(R, root):
+    """S40. 승인한 편에만 붙고, 두 파일을 같은 ?v= 로 함께 부르며, 숨는 시간은 hud-config.json 한 곳에 있다"""
+    bad = []
+    for f in sorted(glob.glob(os.path.join(root, '**', '*.html'), recursive=True)):
+        rel = os.path.relpath(f, root).replace(os.sep, '/')
+        if rel.split('/')[0] in ('_backup', 'qa_out', 'node_modules'):
+            continue
+        s = open(f, encoding='utf-8', errors='replace').read()
+        v = [re.findall(r'shell/usn-zen\.%s\?v=([\w.]+)' % x, s) for x in ('css', 'js')]
+        if rel in ZEN and (len(v[0]) != 1 or v[0] != v[1]):
+            bad.append('%s: usn-zen.css 와 usn-zen.js 를 같은 ?v= 로 한 번씩 부르지 않음 %s' % (rel, v))
+        if rel not in ZEN and 'shell/usn-zen.' in s:
+            bad.append('%s: 승인하지 않은 편에 새 지도 화면이 붙음' % rel)
+    bad += ['%s: 파일 없음' % x for x in ZEN if not os.path.isfile(os.path.join(root, x))]
+    try:
+        t = json.load(open(os.path.join(root, 'assets/hud-config.json'), encoding='utf-8')).get('zenHideMs')
+    except Exception:
+        t = None
+    bad += ['assets/hud-config.json: zenHideMs 가 3000 이 아님(%s)' % t] if t != 3000 else []
+    R.add('규격', RED if bad else GRN, '사이트 전체', 'S40 새 지도 화면의 연결 위반 %d건' % len(bad) if bad else 'S40 새 지도 화면은 승인한 %d편에만 붙음' % len(ZEN), 'assets/shell/usn-zen.js · usn-zen.css', bad)
+
+
 # ────────────────────────────── 뒤로 가기 S23 ──────────────────────────────
 GEAR = """() => { const b = document.querySelector('#hdrCapsule,.usn-cap,#uwb .uwb-box'), g = b.querySelector('.usn-gear-b'), on = b.classList.contains('is-open'); if (!on) g.click(); return on; }"""
 GEAR2 = "() => document.querySelector(':is(#hdrCapsule,.usn-cap,#uwb .uwb-box) .usn-gear-b').click()"
@@ -2994,6 +3207,13 @@ BACK = {
             ('단어장', ['() => USANNOTE_WORDBOOK.open()'], 1, [('×', _c('.uwb-dlg [data-usn-close]'))]),
             ('전체화면 › 단어장(겹친 창)', [_c('.usn-wbtn[data-k=full]'), '() => USANNOTE_WORDBOOK.open()'], 2, []),   # 2027-01-01: 전체화면 단추는 서명 왼쪽 .usn-wz 로 옮겼다(S01)
             ('추천 영화 › 예고편(겹친 창)', [_c('.usn-films-b'), "() => document.querySelector('#usnFilms').shadowRoot.querySelector('button[data-film]').click()"], 2, [])],
+    'zen': [('학습 시트', [_c('#zen .z-bar button:last-child')], 1, [('×', _c('#zen-study .z-x')), ('Esc', 'esc'), ('단추', _c('#zen .z-bar button:last-child'))]),
+            ('연표 시트', [_c('#zen .z-bar button:nth-of-type(1)')], 1, [('×', _c('#zen-tl .z-x')), ('Esc', 'esc')]),
+            ('더보기 시트', [_c('#zen .z-top button:last-child')], 1, [('×', _c('#zen-more .z-x')), ('Esc', 'esc')]),
+            ('더보기 › 전체 설정(겹친 창)', [_c('#zen .z-top button:last-child'), "() => [...document.querySelectorAll('#zen .usn-ends button')].pop().click()"], 2, []),
+            ('단어장', ['() => USANNOTE_WORDBOOK.open()'], 1, [('×', _c('.uwb-dlg [data-usn-close]'))]),
+            ('전체화면 › 단어장(겹친 창)', [_c('.usn-wbtn[data-k=full]'), '() => USANNOTE_WORDBOOK.open()'], 2, []),
+            ('추천 영화 › 예고편(겹친 창)', [_c('.usn-films-b'), "() => document.querySelector('#usnFilms').shadowRoot.querySelector('button[data-film]').click()"], 2, [])],
     'work': [('단어장', [GEAR, _c('#uwb [data-u=book]')], 1, [('×', _c('.uwb-dlg [data-usn-close]')), ('Esc', 'esc')]),
              ('⚙ 설정', [GEAR, _c('#uwb [data-u=set]')], 1, [('바깥', 'out'), ('Esc', 'esc')]),
              ('언어', [GEAR, _c('#uwb [data-u=lang]')], 1, [('바깥', 'out')])],
@@ -3007,6 +3227,7 @@ async def back_spec(pw, args, R, base, pg):
     """S23. 390×844. 창을 열고 브라우저 back() → 같은 주소 그대로 그 창만 닫히는지, 다른 길로 닫아도 칸이 남지 않는지"""
     tag, root = '%s (%s)' % (pg['name'], pg['path']), base.rstrip('/') + '/'
     kind = pg['kind'] if pg['kind'] in BACK else 'work'
+    cases0 = BACK['zen' if pg.get('zen') else kind]
     b = await pw.chromium.launch(args=['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio'], executable_path=args.chrome or None)
     bad, good = [], []
     try:
@@ -3034,7 +3255,7 @@ async def back_spec(pw, args, R, base, pg):
                 for q in steps:
                     if await p.evaluate(q) is not True:          # GEAR 는 이미 펼쳐져 있으면 true 를 준다
                         await p.wait_for_timeout(650)
-            cases = BACK[kind]
+            cases = cases0
             if kind == 'work' and await p.evaluate("() => !document.querySelector('#uwb [data-u=book]')"):
                 cases = [x for x in cases if x[0] != '단어장']   # 단어장이 없는 편(폭풍 바다 쇼케이스)
                 good.append('단어장 없는 편')
@@ -3378,16 +3599,16 @@ async def custom_spec(pw, args, R, base, pg):
         R.add('규격', RED if v else GRN, tag, '%s %s' % (no, '%s %d건' % (no_t, len(v)) if v else ok), ' · '.join(note), v)
 # 3D 지구본 회전(S30)과 사진 저장·녹화(S31). 단추를 실제로 눌러 구도를 잡고, 저장된 파일의 화소에서 서명을 찾는다
 CAM_TX = dict(zip(LANGS, ('3D 지구본 회전', '3D Globe', '3D地球儀', '3D地球儀', '3D地球仪')))
-CAM_SET = """() => { const m = document.querySelector('.usn-cap'), s = m.querySelector('.usn-opts'); if (!m.classList.contains('is-open')) m.querySelector('.usn-gear-b').click();
+CAM_SET = """() => { const Z = window.USN_ZEN, m = document.querySelector(Z ? '#zen-more' : '.usn-cap'), s = m.querySelector('.usn-opts'); if (Z) Z.sheet('more'); else if (!m.classList.contains('is-open')) m.querySelector('.usn-gear-b').click();   /* S40: 같은 줄이 ⋯ 더보기 시트 안에 있다 */
   const wide = e => { const r = document.createRange(); r.selectNodeContents(e); const a = r.getBoundingClientRect(), q = e.closest('button,.usn-row').getBoundingClientRect(); return a.width > 0 && (a.left < q.left - .5 || a.right > q.right + .5); };
-  const b = [...s.querySelectorAll('b,small,span')].filter(e => e.textContent.trim() && e.getClientRects().length && wide(e)), r = m.querySelector('.usn-gear-p').getBoundingClientRect();
+  const b = [...s.querySelectorAll('b,small,span')].filter(e => e.textContent.trim() && e.getClientRects().length && wide(e)), r = (Z ? m : m.querySelector('.usn-gear-p')).getBoundingClientRect();
   return { sw: [...s.querySelectorAll('.usn-row:not([hidden]) .usn-sw')].map(e => e.getAttribute('aria-label')), shoot: [...s.querySelectorAll('.usn-shoot button')].filter(e => e.getClientRects().length).length, cut: b.map(e => e.textContent.trim().slice(0, 20)), out: r.width > 0 && (r.left < -.5 || r.right > innerWidth + .5 || r.bottom > innerHeight + .5) }; }"""
-CAM_END = "() => { const g = document.querySelector('.usn-cap').usnGear; if (g) g.fold(); else document.querySelector('.usn-cap .usn-gear-b').dispatchEvent(new MouseEvent('click', { bubbles: true })); }"
+CAM_END = "() => { if (window.USN_ZEN) { USN_ZEN.sheet(''); USN_ZEN.wake(); return; } const g = document.querySelector('.usn-cap').usnGear; if (g) g.fold(); else document.querySelector('.usn-cap .usn-gear-b').dispatchEvent(new MouseEvent('click', { bubbles: true })); }"
 CAM_JOY = """() => { const R = document.documentElement, W = innerWidth, H = innerHeight, j = document.querySelector('.usn-joy'); if (!j) return null;
   const seen = e => { if (!e.getClientRects().length) return false; let o = 1; for (let n = e; n && n.nodeType === 1; n = n.parentElement) { const c = getComputedStyle(n); o *= +c.opacity; if (c.visibility === 'hidden' || o < .06) return false; } return true; };
   const box = e => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; }, st = j.querySelector('.usn-stick'), hm = j.querySelector('.usn-home'), pz = j.querySelector('.usn-pinz'), hit = [];
   const lines = e => { const o = []; for (const n of [e, ...e.querySelectorAll('*')]) for (const t of n.childNodes) if (t.nodeType === 3 && t.data.trim() && seen(n)) { const r = document.createRange(); r.selectNodeContents(t); for (const q of r.getClientRects()) o.push({ l: q.left, t: q.top, r: q.right, b: q.bottom }); } return o; };
-  const list = [['서명', '.usn-wm'], ['경계 출처', '.usn-src'], ['⚙', '.usn-cap .usn-gear-b'], ['🔍', '.usn-find-b'], ['머리글', '.top'], ['안내 글', '.usn-scene-note'], ['명언', '#speechBar.on'], ['범례', '#legend'], ['지점 단추', '#stagePick'], ['영화 단추', '.usn-films-b'], ['하단 바', '#dock'], ['연표 창', '#timelinePanel'], ['상단 접기', '.usn-tfold'], ['전체화면·회전 단추', '.usn-wctl']];
+  const list = [['서명', '.usn-wm'], ['경계 출처', '.usn-src'], ['⚙', '.usn-cap .usn-gear-b'], ['🔍', '.usn-find-b'], ['머리글', '.top'], ['안내 글', '.usn-scene-note'], ['명언', '#speechBar.on'], ['범례', '#legend'], ['지점 단추', '#stagePick'], ['영화 단추', '.usn-films-b'], ['하단 바', '#dock'], ['연표 창', '#timelinePanel'], ['상단 접기', '.usn-tfold'], ['전체화면·회전 단추', '.usn-wctl'], ['연도 · 제목', '#zen .z-now'], ['재생 막대', '#zen .z-bar'], ['위 단추', '#zen .z-top button'], ['나침반', '#zen .z-compass']];
   for (const k of [st, hm, pz]) { const a = box(k); const t = (n, x) => { if (x.l < a.r - .5 && x.r > a.l + .5 && x.t < a.b - .5 && x.b > a.t + .5) hit.push(n); }; for (const [n, q] of list) for (const e of document.querySelectorAll(q)) if (seen(e)) t(n, box(e)); const c = document.querySelector('#gvCap'); if (c) lines(c).forEach(x => t('자막', x)); }
   const a = box(st), b = box(hm), z = box(pz), m = box(document.querySelector('#mapbox'));
   return { on: seen(st), size: Math.round(a.r - a.l), op: +getComputedStyle(st).opacity, hit: [...new Set(hit)], out: Math.min(a.l, b.l, z.l) < m.l || Math.max(a.r, b.r, z.r) > m.r + .5 || Math.min(a.t, b.t) < Math.max(0, m.t) || a.b > Math.min(H, m.b) + .5, cut: (q => q.right > b.r - 4 || q.width < 8)(hm.querySelector('span').getBoundingClientRect()), home: hm.textContent.trim(), at: [(a.l + a.r) / 2, (a.t + a.b) / 2] }; }"""
@@ -3510,7 +3731,7 @@ async def cam_spec(pw, args, R, base, pg):
                 await p.evaluate(CAM_SET)
                 await p.evaluate("() => document.querySelector('.usn-shoot [data-c=\"rec\"]').click()")
                 await p.wait_for_function('USN_CAPTURE.state().on && USN_CAPTURE.state().frames > 3', timeout=60000)
-                ui = await p.evaluate("() => ['.usn-joy', '.usn-cap', '.top', '#dock'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && !/opacity\\(0\\)/.test(getComputedStyle(e).filter); }).concat(document.querySelector('.usn-recbar.on') ? [] : ['정지 단추 없음'])")
+                ui = await p.evaluate("() => ['.usn-joy', '.usn-cap', '.top', '#dock', '#zen .z-bar', '#zen .z-top button'].filter(q => { const e = document.querySelector(q); return e && e.getClientRects().length && getComputedStyle(e).visibility !== 'hidden' && +getComputedStyle(e).opacity > .05 && !/opacity\\(0\\)/.test(getComputedStyle(e).filter); }).concat(document.querySelector('.usn-recbar.on') ? [] : ['정지 단추 없음'])")
                 if ui:
                     cap.append('녹화 중 화면에 남은 조작부: ' + ', '.join(ui))
                 await p.wait_for_timeout(2500)
@@ -3590,11 +3811,11 @@ async def run_browser(R, args, base, pages):
                 for k in range(2):
                     T = Report()
                     try:
-                        await asyncio.wait_for(bar_spec(pw, args, T, base, pg), 900)
+                        await asyncio.wait_for((zen_spec if pg.get('zen') else bar_spec)(pw, args, T, base, pg), 1700 if pg.get('zen') else 900)
                         break
                     except Exception as e:                       # 확인하지 못한 것도 막는다: 푸시 전 차단 검사
                         T = Report()
-                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S09 하단 재생 바를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
+                        T.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S40 새 지도 화면을 확인하지 못함(2회)' if pg.get('zen') else 'S09 하단 재생 바를 확인하지 못함(2회)', '정상이라는 뜻이 아닙니다. %s: %s' % (type(e).__name__, str(e)[:300]))
                 R.rows += T.rows
                 print('  하단 바 %s' % pg['path'], flush=True)
 
@@ -5277,6 +5498,7 @@ def run(args):
         film_clock_static(R, root)
         film_voice_static(R, root)
         custom_static(R, root)
+        zen_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
@@ -5323,6 +5545,7 @@ def run(args):
         film_clock_static(R, root)
         film_voice_static(R, root)
         custom_static(R, root)
+        zen_static(R, root)
         films_static(R, root)
         corner_static(R, root)
         engine_static(R, root)
@@ -5369,7 +5592,7 @@ def selftest(args):
 <nav id="axis" style="position:relative;width:300px;height:30px"><a data-bm="bad-map"><b class="ax-name" style="display:block;width:30px;overflow:hidden;white-space:nowrap">아주 긴 작품 이름</b><i style="position:absolute;left:100px;width:40px;height:5px;background:#123456"></i></a><span>500</span></nav><div id="trackPanel"><button id="trackNow" data-trk="all" style="height:30px;padding:0">통합</button><div id="trackMenu"><button class="trk-opt" data-trk="all" style="height:20px;padding:0"><span class="trk-dot"></span>통합</button></div></div>
 <button data-sub="wars" data-mark-theme="world" style="display:none">w</button><button id="hdrAmb">a</button><button id="ambientCtlBtn">c</button><div style="position:fixed;left:0;top:700px;width:200px;height:60px;overflow:auto"><div id="ambSt" style="padding-top:40px"><button class="amb-chip">바늘+숫자</button><button class="amb-chip">바늘만</button><button class="amb-chip">숫자만</button><button class="amb-chip">숨김</button></div></div>''' + '<p>화면 흔들림 CLS −97%</p><a href="gone.html">x</a><img src="img/none.webp"><div style="width:700px;height:20px">넓음</div></body></html>')
     scene = "{title:'장면',lede:'가나다라마바사아자차카타파하',quote:{t0:1,t1:99}}"
-    w('bad-map.html', head % '나쁜 지도' + '''<script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><i data-usn-fpv style="position:fixed;left:0;bottom:200px;width:60px;height:20px;pointer-events:none">FPV</i><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
+    w('bad-map.html', head % '나쁜 지도' + '''<!-- assets/shell/usn-zen.js --><script data-episode="episodes/badmap/episode.json"></script><span style="position:fixed;right:4px;top:400px">장면을 이해하기 위한 모식 재현</span><button class="usn-gear-b" style="position:fixed;right:0;top:396px;width:44px;height:30px">⚙</button><div class="usn-cap"><button data-k="rot" aria-label="가로·세로 전환">↻</button></div><div class="usn-quad" style="position:fixed;right:10px;bottom:90px;width:80px;height:80px">2×2</div><i data-usn-fpv style="position:fixed;left:0;bottom:200px;width:60px;height:20px;pointer-events:none">FPV</i><button aria-label="탐험 모드" onclick="document.getElementById('gvPlay').remove()">탐험</button><button id="gvPlay" aria-label="재생" style="height:20px;padding:0">재생</button>
 <svg class="oldwm" width="30" height="30" viewBox="0 0 64 64"><path fill="#F4C95D" d="M14 38c0-10 8-18 18-18s18 8 18 18z"/></svg><svg id="oldsign" width="30" height="30" viewBox="0 0 34 36"><path style="fill:#EDBE4F" d="M3 24C3 15.5 9 10.5 17 10.5S31 15.5 31 24z"/></svg>
 <div id="box" style="position:fixed;inset:60px 0 0;background:#aab"></div><div id="mapbox" style="position:fixed;left:0;top:300px;width:200px;height:90px;border-radius:18px 18px 0 0;pointer-events:none"></div><div id="descHead" style="position:absolute;left:0;top:500px;width:300px"><b>설명</b><button id="descMinus" style="margin-left:150px">−</button><button id="descReset">↺</button><button id="descPlus">+</button></div><div style="position:fixed;right:20px;bottom:30px"><p id="cap" style="width:200px;margin:0">자막</p><span class="usn-wm" style="position:absolute;border:2px solid #E5B94C;background:#0E1E36"><i class="usn-umb usan-bare"><svg width="24" height="21" viewBox="0 2 64 56"><path fill="#56779B" d="M8 30h48z"/></svg></i><b>usannote.com</b></span></div><script>
 setInterval(function(){var m=document.getElementById('mapbox');m.style.height=m.style.height==='90px'?'130px':'90px'},300);
@@ -5476,7 +5699,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
             'H11': r'\[H11\] 로딩 화면 번짐.*badloader\.html: 0·1 에 쪽의 스타일이 번짐: 테두리 1\.8px.*badloader\.html: svg 를 바로 움직임.*usl-s',
             'H10': r'메인.*\[H10\].*badround 13px.*\.card\.acc 0px ≠ 12px',
             'H06': r'\[H06\] 목록 카드에 공유 버튼 1개', 'H07': r'\[H07\].*잘림 20건', 'H08': r'\[H08\] 로딩 화면이 승인한 확정본과 다름.*usannote-loader\.js: 잠근 내용이 바뀜.*usannote-loader\.js: 우산 바깥의 둥근 띠.*usanSplash: 잠근 내용이 바뀜', 'S39': r'\[S39\] 지도 FPV 안내 위반.*bad-map\.html: (?:▶ 를 누르기 전부터 보임|확인하지 못함)', 'C01 색 이름': r'\[C01\].*BLOCK.*bad-map: theme-map navy ≠ 인트로·아웃트로 usannote_ burgundy', 'C01 색 값': r'\[C01\].*sci: color #5C8468 ≠ teal', 'C01 영상': r'\[C01\].*usannote_intro_gold\.mp4 ≠ teal', 'C01 탭': r'\[C01\].*홈 탭 wars: navy ≠ burgundy', 'C01 meta': r'\[C01\].*bad-3d: meta usan-theme world ≠ teal', 'C01 빠진 작품': r'\[C01\].*clay-3d: 매핑표', 'S03': r'\[S03\].*oldsel', 'S04': r'\[S04\]', 'T01 영어': r'8 million', '워터마크 없음': r'나쁜 작품.*워터마크 안 보임', '개발 수치': r'UX\|red\|메인.*CLS',
-            'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
+            'S40': r'사이트 전체\|\[S40\] 새 지도 화면의 연결 위반.*bad-map\.html: 승인하지 않은 편에.*exploration-map\.html: 파일 없음.*zenHideMs 가 3000 이 아님', 'S33': r'나쁜 지도.*\[S33\] 자막 커스텀\(USN_CAP\) 없음', 'S33 잠금': r'사이트 전체\|\[S33\] 🔒 사용자 커스텀 기능이 빠지거나 바뀜.*usn-caption\.js: 파일 없음', 'S34': r'나쁜 지도.*\[S34\] 유물 팝업\(USN_HERITAGE\) 없음', 'S34 자료': r'\[S34\] 유물 자료: 원본과 다르거나 없음', 'S35': r'나쁜 지도.*\[S35\]', 'S36': r'나쁜 지도.*\[S36\] 추천작 카드\(USN_NEXT\) 없음',
             'S27': r'\[S27\] 바로 재생되지 않는 추천 영화 3건.*lost: 재생할 영상 ID 가 없음.*검색 결과로 나가는 링크.*없는 이름 gone', 'S23 화면': r'메인.*\[S23\].*붙이지 않음', 'S23 직접': r'\[S23\].*specials/bad-3d\.html: 방문 기록을 직접', 'S23 빠짐': r'\[S23\].*specials/bad-3d\.html: 창이 있는데', 'S09': r'규격\|red\|나쁜 지도.*\[S09\] ▶ 재생 단추나 접기 단추가 보이지 않음.*높이 \d+px', 'S10': r'규격\|red\|나쁜 지도.*\[S10\] 상단 바 1열 고정 위반', 'S12': r'사이트 전체.*\[S12\].*화면 서명 채움 없음', 'S12 십자군': r'사이트 전체.*\[S12\].*crusades-3d\.html: 그림 안 서명 채움 없음', 'S25': r'사이트 전체.*\[S25\].*crusades-3d\.html: 그림 안 서명이 움직이는', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'나쁜 지도.*\[S19\].*글씨가 연회색', 'S25 화면': r'\[S25\] 화면의 서명 글씨가.*relics/index\.html 390×844: 글씨 색 rgb\(243, 227, 184\)', 'S28 화면': r'\[S28\].*화면\).*relics/index\.html 1440×900: 글자 "usannote\.com" #wm', 'S28 코드': r'\[S28\].*파일\).*relics/index\.html:\d+ 왼쪽 아래 자리 #wm', 'S28 따로 그림': r'\[S28\].*crusades-3d\.html:\d+ 서명을 따로 그림', 'S28 PDF': r'\[S28\].*old\.pdf: 왼쪽 아래 글자 표시 · 1쪽|\[S28\] 확인하지 못한 출력물.*old\.pdf', 'S28 공유 그림': r'\[S28\].*assets/og/old\.jpg: 왼쪽 아래에 옛 글자 표시', 'S13': r'\[S13\].*빠짐 6건', 'S15': r'나쁜 지도.*\[S15\] 장면을 넘길 때 화면이 출렁임.*지도 높이 90~130px', 'S16': r'나쁜 지도.*\[S16\].*#mapbox: 위 18px·18px ↔ 아래 0px·0px', 'S17': r'나쁜 지도.*\[S17\].*왼쪽 끝에 없음', 'S18': r'나쁜 지도.*\[S18\]', 'S19': r'나쁜 지도.*\[S19\].*position 이 absolute.*테두리',
             'S30': r'규격\|red\|나쁜 지도.*\[S30\] 3D 지구본 회전 스위치가 없음', 'S31': r'규격\|red\|나쁜 지도.*\[S31\] 사진 저장·녹화가 없음', 'S22 자리': r'규격\|red\|나쁜 지도.*\[S22\] 장면 안내 글 자리가 어긋남.*세로 5\d% 자리.*왼쪽 끝에서.*⚙ 와 겹침', 'S22 문구': r'사이트 전체\|\[S22\] 따로 적은 장면 안내 글 1곳.*bad-map\.html', 'P01': r'\[P01\].*manifest\.json 을 읽을 수 없음.*sw\.js: \.mp3 를', 'P02': r'\[P02\].*sitemap\.xml: 파일 없음', 'P03': r'\[P03\].*없는 파일 gone\.html', 'P04': r'\[P04\].*원본을 읽어 자료를 만들 수 없음', 'S24': r'나쁜 스페셜.*\[S24\].*🔍 없음', 'S26': r'메인.*\[S26\].*× 없음', 'S24 지도': r'나쁜 지도.*\[S24\].*🔍 없음', 'M01': r'나쁜 지도.*\[M01\] 육지 위에 배', 'M02': r'\[M02\] 바다 위에 병사', 'M03': r'\[M03\].*badtower 제자리에서 20px', 'M04': r'\[M04\].*설정값 20초',
             '자막 빈칸': r'빈칸.*일본어 없음', '한글 섞임': r'영어에 한글', '간체 섞임': r'번체에 간체', '숫자 줄임': r'83만', '숫자 불일치': r'830,000 ↔ 일본어 820,000', '타임코드 겹침': r'앞 자막과 1\.00초 겹침',
@@ -5495,6 +5718,8 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     ok_q, ok_c = dict(sc=1, on=True, late=.1, box=[8, 58, 342, 106], cover=0, out=False, btn=['ux-q-star', 'ux-q-off']), dict(to=2, st=[0, 1], fade=600, jump=0, remount=[])
     if any(voice_judge([ok_q], [ok_c])) or not voice_judge([dict(ok_q, cap=False)], [ok_c])[2] or not all(voice_judge([dict(ok_q, late=.6, box=[7, 337, 383, 442], cover=26.3)], [dict(ok_c, st=[0, 4, 0], fade=0)])):
         miss.append('S20·S21·A04 판정')
+    if len(zen_judge(ZEN_BAD)) != 11:
+        miss.append('S40 판정 %s' % zen_judge(ZEN_BAD))
     cell = lambda n, *r: dict(n=n, r=list(r), i=[(r[0] + r[2]) / 2 - 8, (r[1] + r[3]) / 2 - 8, (r[0] + r[2]) / 2 + 8, (r[1] + r[3]) / 2 + 8], hit=4, mid=True)
     r5 = lambda y=10, **k: dict(dict(W=390, head=[0, 0, 390, 68], plate=[12, y, 378, y + 48], brand=[], cells=[cell(n, 13 + 72.8 * i, y + 1, 85.8 + 72.8 * i, y + 47) for i, n in enumerate(('단어장', '멍 때리기', '언어', '⚙', '×'))]), **k)
     old22 = r5(plate=[286, 12, 378, 68], cells=[cell('단어장', 287, 13, 313.5, 39.5), cell('멍 때리기', 287, 40.5, 313.5, 67), cell('언어', 314.5, 40.5, 341, 67), cell('⚙', 312, 12, 342, 42), cell('×', 342, 13, 377, 67)])

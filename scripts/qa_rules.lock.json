@@ -120,6 +120,7 @@
     "S37": "e49e721a0bc98453",
     "S38": "36ae5d0eb6cab728",
     "S39": "5353bf13706a63a4",
+    "S40": "7ca9da7577a4ab29",
     "T01": "23325487aebdea5b",
     "T02": "d476cb68278cde15",
     "T03": "4dbd271e5d363b1b",
@@ -132,7 +133,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "ba4b5235bc9ae3933973e10b1a1afc574ce1751994f9fc96ee36b6143dfc70c8"
+   "sha": "6d80dd3791a92eb24ed5c866e754b2e80fbec06c6d6230d77501888ed9dbba6a"
   },
   "engine.consts": {
    "kind": "consts",
@@ -334,9 +335,13 @@
     "SILENCE_SEC": 1.5,
     "SPEC_WORK": "museum/100-inventions-3d.html",
     "TP_MAX": -1.5,
-    "TP_TOL": 0.1
+    "TP_TOL": 0.1,
+    "ZEN": [
+     "exploration-map.html",
+     "roman-empire-map.html"
+    ]
    },
-   "sha": "8e30afbdf252628dd7f5ee40dc1a57eaa2b0691ad240762c14d804aa7ae71216"
+   "sha": "3636769e94cc130a90733ce4822e19c9f776615b415da41e0cd73fa398994d18"
   },
   "qa.exempt": {
    "kind": "exempt",
@@ -451,6 +456,7 @@
     "S37": "a054ee59fdc95e82",
     "S38": "7c2eab314c7567af",
     "S39": "f15405ee9128e14f",
+    "S40": "2e03d8001fe3515e",
     "T01": "73746dfb9f4e642a",
     "T02": "ced31b8ccfd1092b",
     "T03": "b2329e827b2fc37a",
@@ -463,13 +469,13 @@
     "V02": "df5479c131df3937",
     "W03": "717d996b553fafc1"
    },
-   "sha": "d656d0613e1c4d9ca6965bed5f9318c8b01f7d26e5af982d6ffbe0362098fba8"
+   "sha": "2c27522f888c13ef62c76a15083173f175ac35ba58125e47f76513bceaa35922"
   }
  },
- "blocks_sha": "ba2d2285734faea96f15754ecc4e92d7448431199409296a2fd15cb00579d032",
+ "blocks_sha": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
  "files": {
-  "CLAUDE.md": "65c8f5759e91328065489ec2d5ed2d9a16c59c095261cf2ad2d94e8f89ce1824",
-  "scripts/usan_qa.py": "9ce339de706b1686946ee1ac3cfedf2b41906adb40a63588f5087d6b2220d434"
+  "CLAUDE.md": "2b2c17f2d9c3b0dfa1111576f9fe1d3788ad7e2a67cded09205d2c6979407f55",
+  "scripts/usan_qa.py": "cbcac341d91aca9c6b3768c477ec463bd5dc18241c6b897b75406af4ea53e576"
  },
  "history": [
   {
@@ -887,8 +893,35 @@
    "new": "ba2d2285734faea96f15754ecc4e92d7448431199409296a2fd15cb00579d032",
    "prev": "1edd0d5ebd40a020ced2cc55227c83227079c5235440bee2bd51936b3cc06bf6",
    "reason": "엔진 QA 편입"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 11:04:23 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "S40",
+     "kind": "added",
+     "text": "규칙 S40 추가"
+    },
+    {
+     "block": "qa.consts",
+     "id": "ZEN",
+     "kind": "added",
+     "text": "기준값 ZEN 추가 (['exploration-map.html', 'roman-empire-map.html'])"
+    },
+    {
+     "block": "qa.spec",
+     "id": "S40",
+     "kind": "added",
+     "text": "규칙 S40 추가"
+    }
+   ],
+   "new": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
+   "prev": "ba2d2285734faea96f15754ecc4e92d7448431199409296a2fd15cb00579d032",
+   "reason": "엔진 QA 편입"
   }
  ],
- "updated_at": "2027-01-02 10:35:52 KST",
+ "updated_at": "2027-01-02 11:04:23 KST",
  "version": 1
 }

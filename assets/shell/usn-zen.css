@@ -1,0 +1,156 @@
+/* 우산노트 · usn-zen.css v1.0 (2027-01-02 시범) — 박물관 · 교양 매거진 톤의 지도 화면
+   <html class="usn-zen"> 일 때만 듣는다. 클래스는 usn-zen.js 가 붙인다(주소 끝 ?zen=0 이면 붙지 않아 예전 화면 그대로다).
+   색은 아래 변수 한 곳. 골드(--zg)는 현재 연도와 고른 상태에만 쓴다 */
+html.usn-zen{ --zb:#0B1424; --zp:#111D2E; --zp2:#18273B; --zt:#F1F0EB; --zs:#ADB7C5; --zg:#D6B674; --zd:#8995A5; --zl:rgba(173,183,197,.16);
+  --zserif:Hahmlet,"Nanum Myeongjo","Noto Serif KR","Noto Serif JP","Noto Serif TC","Noto Serif SC",Georgia,serif;
+  --zsb:env(safe-area-inset-bottom,0px); --zst:env(safe-area-inset-top,0px); --zbar:46px; background:var(--zb); }
+
+/* ═ 1. 지도는 화면 전체 ═  틀 · 테두리 · 라운드 · 위아래 막대를 걷는다 */
+html.usn-zen:not(#_#_#_#_#_), html.usn-zen:not(#_#_#_#_#_) body{ height:100% !important; overflow:hidden !important; background:var(--zb) !important; overscroll-behavior:none; }
+html.usn-zen:not(.ux-fs):not(#_#_#_#_#_) body :is(.app,#board,.stage-col,#mapbox){ position:fixed !important; inset:0 !important; place-self:stretch !important; display:block !important; width:100% !important; height:100% !important; aspect-ratio:auto !important; min-height:0 !important; max-width:none !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; outline:0 !important; transform:none !important; background:var(--zb) !important; }
+html.usn-zen:not(#_#_#_#_#_) body #mapbox :is(#globeLayer,#globeCanvas,#sgCanvas){ border-radius:0 !important; }
+html.usn-zen:not(#_#_#_#_#_) body #mapbox::before, html.usn-zen:not(#_#_#_#_#_) body #mapbox::after{ display:none !important; }
+/* 예전 머리글은 보이지 않는 채로 높이만 남긴다: 엔진이 이 높이를 읽어 카메라가 연도 · 사건 제목 밑에 지점을 두지 않는다 */
+html.usn-zen:not(#_#_#_#_#_) body .top{ position:fixed !important; inset:0 0 auto 0 !important; display:block !important; height:calc(132px + var(--zst)) !important; min-height:0 !important; opacity:0 !important; pointer-events:none !important; border:0 !important; }
+html.usn-zen:not(#_#_#_#_#_) body .top *{ pointer-events:none !important; }
+html.usn-zen:not(#_#_#_#_#_) :is(#gvFooter,#dock,#mvRail,#mvTabs,#mvAuto,#modeTip,#legend,#timelinePanel,#vocPanel,#goldChip,#goldSide,#uxFsCtl,#uxChip,#wideBar,#gestureHint,#gvTut,#mapRs,#stagePick,.eraTag,.foot,.gv-chip,.gv-edge,.usn-cap,.usn-wctl,.usn-tfold,.usn-dfold,.usn-peek){ display:none !important; }
+html.usn-zen:not(#_#_#_#_#_) body #board > .side{ display:none !important; }
+html.usn-zen:not(.mv-playing) #uxAuTip.ux-au-tip, html.usn-zen:not(#_#_#_#_#_) #sgStage.on-map{ display:none !important; }   /* ▶ 를 누르면 소리가 함께 켜진다(A06). 막혔을 때만 안내한다 */
+html.usn-zen:not(#_#_#_#_#_) #uxAuTip{ min-height:44px; border:0 !important; background:var(--zp) !important; color:var(--zt) !important; box-shadow:none !important; }
+
+/* 첫 그림 */
+html.usn-zen #usBoot#usBoot{ background:var(--zb); color:var(--zt); }
+html.usn-zen #usBoot#usBoot .ub-bar{ display:none; }
+html.usn-zen #usBoot#usBoot .ub-top{ border:0; justify-content:center; padding:0 56px; } html.usn-zen #usBoot#usBoot .ub-top svg{ position:absolute; left:20px; } html.usn-zen #usBoot#usBoot .ub-top b{ font:500 15px/1.3 var(--zserif); }
+html.usn-zen #usBoot#usBoot .ub-map{ background-color:var(--zb); }
+
+/* ═ 2. 자막 · 명언 · 안내 글 · 서명 ═ */
+html.usn-zen:not(.usn-cm-cap):not(#_#_#_#_#_) body #mapbox #gvCap.gv-cap{ bottom:calc(var(--zcb,112px) + var(--zsb)) !important; left:20px !important; right:20px !important; transition:bottom .3s ease !important; }
+html.usn-zen:not(#_#_#_#_#_) body #mapbox #gvCap .gv-cap-main{ font-size:calc(15px * var(--text-scale,1)) !important; font-weight:500 !important; line-height:1.45 !important; letter-spacing:-.01em; color:var(--zt) !important; text-shadow:0 1px 2px rgba(6,11,20,.95),0 0 10px rgba(6,11,20,.75) !important; background:none !important; border:0 !important; text-wrap:balance; }
+html.usn-zen:not(#_#_#_#_#_) body #mapbox #gvCap .gv-cap-sub{ color:var(--zs) !important; }
+html.usn-zen:not(#_#_#_#_#_) body #mapbox #gvCap.gv-cap{ background:none !important; border:0 !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+@media (min-width:960px) and (min-height:521px){ html.usn-zen:not(#_#_#_#_#_) body #mapbox #gvCap .gv-cap-main{ font-size:calc(19px * var(--text-scale,1)) !important; } }
+/* 자막 옮기기(S33): 꾹 누르기는 언제나 듣고, [− ↺ + ⤡] 는 더보기에서 고르거나 자막을 들었을 때만 나온다 */
+html.usn-zen:not(.zen-cap) #usnCap .usn-capt{ display:none !important; }
+html.usn-zen #usnCap .usn-capt{ background:var(--zp) !important; border-color:var(--zl) !important; color:var(--zt) !important; } html.usn-zen #usnCap .usn-ring{ border-color:var(--zg); }
+/* 명언: 연도 · 제목 바로 아래 */
+html.usn-zen:not(.usn-cm-quote):not(#_#_#_#_#_) body #speechBar.speechbar{ top:var(--zq,140px) !important; left:20px !important; right:auto !important; width:min(calc(100vw - 40px),460px) !important; }
+html.usn-zen:not(#_#_#_#_#_) body #speechBar.speechbar{ border:0 !important; border-radius:12px !important; background:var(--zp) !important; box-shadow:none !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+html.usn-zen:not(#_#_#_#_#_) body #speechBar .sbl{ font-family:var(--zserif); color:var(--zt) !important; } html.usn-zen:not(#_#_#_#_#_) body #speechBar :is(.sbname,.sbname *,.sbc){ color:var(--zs) !important; }
+html.usn-zen:not(#_#_#_#_#_) body #speechBar :is(.ux-q-star,.ux-q-off){ border:0 !important; background:none !important; color:var(--zs) !important; }
+html.usn-zen:not(#_#_#_#_#_) body .usn-scene-note{ top:var(--zn,132px) !important; left:20px !important; max-width:calc(100% - 40px) !important; color:var(--zs) !important; }
+html.usn-zen:has(#speechBar.on) body .usn-scene-note{ opacity:0; }
+/* 경계 자료 출처(CC BY)는 서명과 같은 줄, 서명 왼쪽 */
+html.usn-zen:not(#_#_#_#_#_) .usn-src{ right:calc(132px + env(safe-area-inset-right,0px)) !important; bottom:calc(14px + var(--zsb)) !important; font-size:9.5px !important; color:var(--zs) !important; opacity:.62 !important; visibility:visible !important; transition:none !important; }
+html.usn-zen:not(#_#_#_#_#_) .usn-joy{ right:16px !important; bottom:calc(var(--zcb,112px) + var(--zch,46px) + 14px + var(--zsb)) !important; } html.zen-open .usn-joy{ visibility:hidden; }
+html.usn-zen .usn-toast.usn-toast{ top:calc(60px + var(--zst)) !important; border:0; background:var(--zp); color:var(--zt); } html.usn-zen #goldToast.gold-toast{ border:0 !important; background:var(--zp) !important; color:var(--zt) !important; }
+
+/* ═ 3. 화면 위의 조작 ═ */
+#zen{ position:absolute; inset:0; z-index:5; pointer-events:none; color:var(--zt); font-size:14px; line-height:1.45; }
+#zen button{ box-sizing:border-box; margin:0; padding:0; border:0; background:none; color:inherit; font:inherit; letter-spacing:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; touch-action:manipulation; }
+#zen button:active{ opacity:.78; } #zen button:focus-visible{ outline:2px solid var(--zg); outline-offset:-2px; border-radius:10px; }
+#zen button:disabled{ color:var(--zd); cursor:default; }
+#zen svg{ display:block; width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; } #zen svg .f{ fill:currentColor; stroke:none; }
+#zen .z-top{ position:absolute; top:calc(4px + var(--zst)); left:calc(8px + env(safe-area-inset-left,0px)); right:calc(8px + env(safe-area-inset-right,0px)); height:48px; display:grid; grid-template-columns:48px minmax(0,1fr) 48px; align-items:center; }
+#zen .z-top button{ width:48px; height:48px; display:grid; place-items:center; pointer-events:auto; filter:drop-shadow(0 1px 3px rgba(6,11,20,.9)); }
+#zen .z-name{ justify-self:center; max-width:100%; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:500 15px/1.4 var(--zserif); color:var(--zt); text-shadow:0 1px 3px rgba(6,11,20,.95); }
+#zen .z-now{ position:absolute; top:calc(60px + var(--zst)); left:calc(20px + env(safe-area-inset-left,0px)); max-width:min(calc(100% - 40px),560px); text-shadow:0 1px 2px rgba(6,11,20,.95),0 0 14px rgba(6,11,20,.8); }
+#zen .z-year{ display:block; width:max-content; max-width:100%; font:600 24px/1.25 var(--zserif); letter-spacing:-.01em; color:var(--zg); }
+#zen .z-event{ display:block; width:fit-content; margin-top:2px; font:500 18px/1.35 var(--zserif); letter-spacing:-.02em; color:var(--zt); word-break:keep-all; overflow-wrap:anywhere; text-wrap:balance; }
+#zen .z-bar{ position:absolute; left:50%; bottom:calc(var(--zbar) + var(--zsb)); translate:-50% 0; display:flex; gap:8px; padding:4px 8px; border-radius:16px; background:var(--zp); pointer-events:auto; }
+#zen .z-bar button{ width:48px; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border-radius:12px; color:var(--zt); }
+#zen .z-bar button span{ font-size:11px; line-height:1.2; color:var(--zs); white-space:nowrap; } #zen .z-bar button[aria-expanded="true"],#zen .z-bar button[aria-expanded="true"] span{ color:var(--zg); }
+/* 옮겨 온 원래 단추: 금색 원 · 테두리를 걷는다 */
+html.usn-zen:not(#_#_#_#_#_) #zen .z-bar :is(#gvPrev,#gvPlay,#gvNext){ position:relative !important; display:grid !important; place-items:center !important; width:48px !important; height:48px !important; min-width:0 !important; min-height:0 !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:12px !important; background:none !important; box-shadow:none !important; color:var(--zt) !important; opacity:1 !important; transform:none !important; animation:none !important; }
+html.usn-zen:not(#_#_#_#_#_) #zen .z-bar :is(#gvPrev,#gvNext) svg{ width:22px !important; height:22px !important; } html.usn-zen:not(#_#_#_#_#_) #zen .z-bar #gvPlay svg{ width:28px !important; height:28px !important; margin:0 !important; fill:currentColor !important; stroke:currentColor !important; }
+html.usn-zen:not(#_#_#_#_#_) #zen .z-bar button::before{ display:none; } html.usn-zen:not(#_#_#_#_#_) #zen .z-bar #gvPlay.z-cold svg{ display:none !important; } html.usn-zen:not(#_#_#_#_#_) #zen .z-bar #gvPlay.z-cold::before{ content:""; display:block; position:static; inset:auto; width:16px; height:20px; margin-left:4px; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%); border:0; border-radius:0; box-shadow:none; }
+#zen .z-prog{ position:absolute; left:16px; right:16px; top:0; height:2px; overflow:hidden; border-radius:1px; } #zen .z-prog i{ display:block; height:100%; width:100%; background:var(--zs); transform-origin:0 0; transform:scaleX(0); }
+/* 나침반 = 카메라 복귀 */
+#zen .z-compass{ position:absolute; right:calc(16px + env(safe-area-inset-right,0px)); bottom:calc(var(--zcb,112px) + var(--zch,46px) + 14px + var(--zsb)); width:48px; height:48px; display:none; place-items:center; border-radius:50%; background:var(--zp); color:var(--zt); pointer-events:auto; }
+#zen .z-compass{ opacity:1; } #zen .z-compass svg{ width:30px; height:30px; } html.zen-explore:not(.usn-pin):not(.zen-open) #zen .z-compass{ display:grid; }
+@media (min-width:960px) and (min-height:521px){ html.usn-zen{ --zbar:20px; } #zen .z-top{ top:10px; left:16px; right:16px; } #zen .z-name{ font-size:16px; } #zen .z-now{ top:72px; left:32px; } #zen .z-year{ font-size:28px; } #zen .z-event{ font-size:20px; } #zen .z-compass{ right:32px; }
+  html.usn-zen:not(.usn-cm-quote):not(#_#_#_#_#_) body #speechBar.speechbar, html.usn-zen:not(#_#_#_#_#_) body .usn-scene-note{ left:32px !important; } }
+@media (max-height:520px){ html.usn-zen{ --zbar:8px; } #zen .z-now{ top:calc(56px + var(--zst)); } html.usn-zen:not(#_#_#_#_#_) .usn-src{ right:calc(12px + env(safe-area-inset-right,0px)) !important; bottom:calc(42px + var(--zsb)) !important; }  html.usn-zen:not(#_#_#_#_#_) body .top{ height:96px !important; } }
+
+/* 감상: 손을 떼고 3초 뒤 연도 · 사건명 · 자막 · 서명만 남는다 */
+#zen .z-top,#zen .z-bar,#zen .z-compass{ transition:opacity .35s ease,visibility 0s; }
+html.zen-hide #zen :is(.z-top,.z-bar,.z-compass){ opacity:0; visibility:hidden; pointer-events:none; transition:opacity .5s ease,visibility 0s .5s; }
+html.zen-hide #mapbox{ cursor:none; } html.usn-zen.zen-hide:not(#_#_#_#_#_) .usn-src{ opacity:0 !important; }   /* 출처는 조작이 보일 때와 더보기 맨 아래에 있다 */
+html:is(.usn-rec,.usn-lock,.usn-hide-all) #zen{ visibility:hidden; } html:is(.usn-rec,.usn-lock) #zen *{ visibility:hidden !important; pointer-events:none !important; }
+html.usn-rec:not(#_) #zen .z-now{ visibility:visible !important; }
+
+/* ═ 4. 바텀시트 ═  막대 위에 붙어 한 덩어리가 된다. 열려 있는 동안 서명 줄까지 같은 바탕이라 겹쳐 보이는 것이 없다 */
+#zen .z-dock{ position:absolute; left:0; right:0; bottom:0; display:none; height:calc(var(--zbar) + 56px + var(--zsb)); background:var(--zp); }
+html.zen-open #zen .z-dock{ display:block; }
+#zen .z-sheet{ position:absolute; left:0; right:0; bottom:calc(var(--zbar) + 56px + var(--zsb)); display:flex; flex-direction:column; box-sizing:border-box; height:min(46vh,480px); border-radius:16px 16px 0 0; background:var(--zp); color:var(--zt); pointer-events:auto; overflow:hidden; animation:z-up .28s cubic-bezier(.22,1,.36,1); }
+#zen .z-sheet[hidden]{ display:none; } @keyframes z-up{ from{ transform:translateY(24px); opacity:0; } }
+#zen .z-head{ flex:none; display:flex; align-items:center; gap:4px; min-height:52px; padding:4px 4px 0 20px; } #zen .z-head h2{ flex:1; margin:0; font:500 16px/1.4 var(--zserif); color:var(--zt); } #zen .z-head .z-x{ width:48px; height:48px; display:grid; place-items:center; color:var(--zs); }
+#zen .z-tabs{ flex:1; display:flex; gap:4px; min-width:0; overflow-x:auto; scrollbar-width:none; margin-left:-12px; } #zen .z-tabs button{ flex:none; min-width:48px; height:48px; padding:0 12px; font-size:15px; font-weight:500; color:var(--zs); } #zen .z-tabs button[aria-selected="true"]{ color:var(--zg); }
+#zen .z-body{ flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:4px 20px 20px; scrollbar-width:thin; scrollbar-color:var(--zd) transparent; -webkit-overflow-scrolling:touch; } #zen .z-body [data-p][hidden]{ display:none !important; }
+html.zen-open #zen .z-bar{ background:none; } html.zen-open #zen .z-prog{ display:none; }
+@media (min-width:960px) and (min-height:521px){ #zen .z-sheet,#zen .z-dock{ left:50%; right:auto; width:min(800px,100%); translate:-50% 0; } #zen .z-sheet{ height:min(46vh,480px); } }
+/* 낮은 화면: 시트가 머리줄 바로 아래까지 올라오므로 연도 · 제목 · 자막은 시트가 닫힐 때까지 물러난다 */
+@media (max-height:520px){ #zen .z-sheet{ height:calc(100vh - 120px); } html.zen-open #zen .z-now,html.zen-open #gvCap{ visibility:hidden !important; } }
+
+/* 90도로 돌린 전체화면: 화면의 높이는 기기의 폭이다 */
+html.usn-zen.ux-land{ --zbar:8px; } html.ux-land #zen .z-sheet{ height:calc(100vw - 124px); left:50%; right:auto; width:min(720px,100%); translate:-50% 0; } html.ux-land #zen .z-dock{ left:50%; right:auto; width:min(720px,100%); translate:-50% 0; } html.ux-land #zen .z-now{ top:56px; } html.ux-land.zen-open #zen .z-now,html.ux-land.zen-open #gvCap{ visibility:hidden !important; } html.usn-zen.ux-land:not(#_#_#_#_#_) .usn-src{ right:12px !important; bottom:42px !important; }
+
+/* 연표 */
+#zen .z-list{ list-style:none; margin:0; padding:0; } #zen .z-list button{ display:grid; grid-template-columns:78px minmax(0,1fr); align-items:center; gap:12px; width:100%; min-height:48px; padding:6px 0; text-align:left; } #zen .z-list li+li button{ border-top:1px solid var(--zl); }
+#zen .z-list i{ font:500 15px/1.3 var(--zserif); color:var(--zs); } #zen .z-list span{ font-size:15px; color:var(--zt); word-break:keep-all; overflow-wrap:anywhere; min-width:0; } html:is(:lang(ja),:lang(zh)) #zen :is(.z-list span,.z-event){ word-break:normal; } html.zen-open:not(#_#_#_#_#_#_) body #mapbox #gvCap.gv-cap{ transition:none !important; } #zen .z-list [aria-current] :is(i,span){ color:var(--zg); }
+#zen .z-sub{ margin:0 0 8px; font-size:13px; color:var(--zs); }
+/* 빠른 칸 */
+#zen .z-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:4px; margin:0 -8px 8px; } #zen .z-grid button{ min-height:72px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; border-radius:12px; color:var(--zt); } #zen .z-grid span{ font-size:12px; line-height:1.25; color:var(--zs); text-align:center; word-break:keep-all; } #zen .z-grid b{ height:22px; font:500 16px/22px var(--zserif); }
+html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell{ position:relative !important; width:auto !important; height:auto !important; min-width:0 !important; min-height:72px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; color:var(--zt) !important; opacity:1 !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell svg{ width:22px !important; height:22px !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="true"]{ color:var(--zg) !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="true"] .ux-au-off, html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="false"] .ux-au-on{ display:none !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell::before{ display:none; }
+#zen .z-grid [aria-pressed="true"],html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell{ position:relative !important; width:auto !important; height:auto !important; min-width:0 !important; min-height:72px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; color:var(--zt) !important; opacity:1 !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell svg{ width:22px !important; height:22px !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="true"]{ color:var(--zg) !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="true"] .ux-au-off, html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell[aria-pressed="false"] .ux-au-on{ display:none !important; } html.usn-zen:not(#_#_#_#_#_) #zen #uxAudioBtn.z-cell::before{ display:none; }
+#zen .z-grid [aria-pressed="true"] span{ color:var(--zg); }
+@media (min-width:960px){ #zen .z-grid{ grid-template-columns:repeat(8,minmax(0,1fr)); } }
+#zen .z-row{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:52px; border-top:1px solid var(--zl); font-size:15px; } #zen .z-row>button{ min-height:48px; padding:0 0 0 16px; color:var(--zs); }
+#zen .z-seg{ display:flex; } #zen .z-seg button{ min-height:48px; padding:0 9px; font-size:14px; color:var(--zs); } #zen .z-seg button:last-child{ padding-right:0; } #zen .z-seg [aria-checked="true"]{ color:var(--zg); }
+#zen .z-src{ margin:16px 0 0; padding-top:12px; border-top:1px solid var(--zl); font-size:12px; color:var(--zd); }
+
+/* 공용 셸의 옵션 줄(rowsInit)을 그대로 옮겨 담는다 */
+#zen .usn-opts.usn-opts{ display:block; max-height:none; margin:0; padding:0; overflow:visible; -webkit-mask:none; mask:none; color:var(--zt); }
+#zen .usn-opts :is(.usn-row,.usn-askrow){ margin:0 !important; padding:10px 0 !important; border:0; border-top:1px solid var(--zl); } #zen .usn-opts .usn-row>b{ font-size:15px; font-weight:400; color:var(--zt); } #zen .usn-opts small{ color:var(--zd); }
+#zen .usn-opts [hidden]{ display:none; } #zen .usn-opts > *{ margin-left:0 !important; margin-right:0 !important; padding-left:0 !important; padding-right:0 !important; }
+#zen .usn-opts :is(.usn-seg button,.usn-step,.usn-step button,.usn-all,.usn-films-p){ border-color:var(--zl) !important; background:none !important; box-shadow:none !important; color:var(--zs) !important; font-weight:500 !important; } #zen .usn-opts :is(.usn-seg,.usn-step){ border-color:var(--zl) !important; }
+#zen .usn-opts .usn-seg [aria-checked="true"]{ color:var(--zg) !important; border-color:transparent !important; background:var(--zp2) !important; } #zen .usn-opts .usn-step button{ min-height:40px; color:var(--zt) !important; }
+#zen .usn-opts .usn-sw{ background:var(--zd) !important; border-color:transparent !important; } #zen .usn-opts .usn-sw[aria-checked="true"]{ background:var(--zs) !important; } #zen .usn-opts .usn-sw i{ background:var(--zp) !important; }
+html.usn-zen:not(#_#_#_#_#_) #zen .usn-askp .usn-ask{ border-color:var(--zl) !important; background:var(--zp2) !important; color:var(--zt) !important; box-shadow:none !important; }
+/* 언어 · 음성 · 자막 언어: 원래 창을 그대로 담는다 */
+#zen #langPop#langPop#langPop{ position:static !important; display:block !important; width:auto !important; max-width:none !important; max-height:none !important; margin:0 !important; padding:0 !important; transform:none !important; border:0 !important; background:none !important; box-shadow:none !important; color:var(--zt) !important; overflow:visible !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+#zen #langPop#langPop :is(.lang-opt,.aud-opt,.aud-mute,.fs-btn,usn-select){ min-height:44px; border-color:var(--zl) !important; background:none !important; color:var(--zt) !important; box-shadow:none !important; } #zen #langPop#langPop :is(.lang-opt,.aud-opt)[aria-checked="true"],#zen #langPop#langPop :is(.lang-opt,.aud-opt)[aria-checked="true"] *{ color:var(--zg) !important; } #zen #langPop#langPop [aria-disabled="true"],#zen #langPop#langPop [aria-disabled="true"] *{ color:var(--zd) !important; } #zen #langPop#langPop :is(h4,b,small){ color:var(--zs) !important; }
+
+/* 해설 · 지점: 학습 화면의 .side 를 그대로 옮겨 담는다 */
+#zen .z-side .side.side.side{ position:static !important; display:block !important; width:auto !important; height:auto !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; overflow:visible !important; transform:none !important; }
+#zen .z-side .side.side > *{ display:none !important; }
+#zen .z-side[data-v="desc"] .side.side > #card{ display:flex !important; } #zen .z-side[data-v="desc"] .side.side > #descHead{ display:flex !important; }
+#zen .z-side[data-v="stops"] .side.side > #mvStops{ display:block !important; } html.usn-zen:not(#_#_#_#_#_) #zen .z-side[data-v="stops"] #card{ display:none !important; }
+#zen #descHead#descHead{ position:static !important; box-sizing:border-box !important; height:44px !important; min-height:44px !important; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; } #zen #descHead#descHead > :not(#descSize){ display:none !important; }
+#zen #descHead#descHead #descSize{ display:flex !important; align-items:center; height:44px !important; margin:0 0 0 -14px !important; border:0 !important; background:none !important; } #zen #descHead#descHead #descSize button{ width:44px !important; height:44px !important; border:0 !important; background:none !important; color:var(--zs) !important; }
+#zen #card#card.card{ position:static !important; display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:14px !important; width:auto !important; max-width:68ch !important; max-height:none !important; margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; opacity:1 !important; transform:none !important; overflow:visible !important; animation:none !important; color:var(--zt) !important; }
+#zen #card#card .ctitle{ font:500 calc(20px * var(--text-scale,1))/1.4 var(--zserif) !important; color:var(--zt) !important; } #zen #card#card :is(.lede,.pts li,.facts dd,.exam p){ color:var(--zt) !important; } #zen #card#card :is(.kicker,.fchip,.figs-h,.figs-h span,figcaption small,figcaption span,.facts dt,.link,.link b,.exam span){ color:var(--zs) !important; }
+#zen #card#card .fchip{ border:0 !important; background:none !important; padding:0 !important; } #zen #card#card .exam{ border:0 !important; border-radius:12px !important; background:var(--zp2) !important; box-shadow:none !important; } #zen #card#card .fig-frame{ border-color:var(--zl) !important; box-shadow:none !important; background:none !important; } #zen #card#card .figs-h::after{ background:var(--zl) !important; }
+#zen #mvStops#mvStops{ padding:0 !important; } #zen #mvStops#mvStops > :is(.mv-k,h2){ display:none !important; } #zen #mvStops#mvStops ol{ display:block !important; margin:0 !important; padding:0 !important; list-style:none; } #zen #mvStops#mvStops li+li{ border-top:1px solid var(--zl); }
+#zen #mvStops#mvStops li button{ display:grid !important; grid-template-columns:28px minmax(0,1fr) auto; align-items:center; gap:8px; width:100%; min-height:48px; padding:0 !important; border:0 !important; background:none !important; text-align:left; font-size:15px; } #zen #mvStops#mvStops li button :is(u,em){ border:0 !important; background:none !important; box-shadow:none !important; outline:0 !important; text-decoration:none; font-style:normal; color:var(--zs) !important; } #zen #mvStops#mvStops li button span{ color:var(--zt) !important; } #zen #mvStops#mvStops li [aria-current="true"] *{ color:var(--zg) !important; }
+/* 단어집 · 범례 */
+#zen .voc-tools.voc-tools{ display:flex !important; gap:8px; padding:0 0 8px !important; border:0 !important; } #zen .voc-search.voc-search{ flex:1; min-width:0; min-height:44px; border:0 !important; border-radius:10px; background:var(--zp2) !important; color:var(--zt) !important; font-size:16px !important; padding:0 12px !important; } #zen .voc-add.voc-add{ min-height:44px; padding:0 12px; color:var(--zs); }
+#zen #vocBody#vocBody{ display:block !important; height:auto !important; max-height:none !important; padding:0 !important; overflow:visible !important; } #zen #vocBody#vocBody :is(.voc-row,.voc-sub,.voc-empty){ border:0 !important; border-top:1px solid var(--zl) !important; border-radius:0 !important; background:none !important; padding:10px 0 !important; margin:0 !important; } #zen #vocBody#vocBody .voc-row b{ font-size:15px !important; color:var(--zt) !important; } #zen #vocBody#vocBody :is(.vtt>span,.voc-sub *,.voc-empty){ font-size:13px !important; color:var(--zs) !important; } #zen #vocBody#vocBody .voc-badge{ display:none; } #zen #vocBody#vocBody .voc-star{ width:44px !important; height:44px !important; border:0 !important; background:none !important; color:var(--zs); } #zen #vocBody#vocBody .voc-book{ min-height:40px; border:0 !important; background:none !important; }
+#zen .z-leg{ display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); column-gap:24px; } #zen .z-leg span{ display:flex; align-items:center; gap:12px; min-height:44px; font-size:15px; color:var(--zt); } #zen .z-leg i.sw{ flex:none; width:14px; height:14px; }
+/* 큰 창(전체 설정)도 같은 색 */
+html.usn-zen #hybSet#hybSet{ background:var(--zp); border-color:var(--zl); }
+@media (prefers-reduced-motion:reduce){ #zen *,html.usn-zen #gvCap{ animation:none !important; transition:none !important; } }
+@media print{ #zen{ display:none; } }
+/* 테마(설정의 네이비 · 아이보리 · 다크 · 세피아)는 시트 색에만 듣는다. 서명이 놓이는 아래 막대는 언제나 짙은 색이다(H04 의 연회색 글씨가 읽히게). 지도 위의 글은 언제나 밝은 글자다 */
+html.usn-zen[data-hyb-theme="dark"] #zen :is(.z-sheet,.z-dock,.z-bar,.z-compass){ --zp:#0A101C; --zp2:#131B2A; }
+html.usn-zen[data-hyb-theme="ivory"] #zen .z-sheet{ --zp:#F4F0E6; --zp2:#E8E2D4; --zt:#1B2431; --zs:#4C5766; --zg:#7D5A1B; --zd:#6B7482; --zl:rgba(20,30,50,.14); }
+html.usn-zen[data-hyb-theme="sepia"] #zen .z-sheet{ --zp:#F3E8D0; --zp2:#E7D9BB; --zt:#33261A; --zs:#63523D; --zg:#7D5A1B; --zd:#7A6A55; --zl:rgba(74,54,24,.18); }
+#zen #card#card.card > *{ margin-top:0 !important; margin-bottom:0 !important; order:0 !important; } #zen #card#card .ctitle{ border:0 !important; padding:0 !important; } #zen #card#card .ctitle::after{ display:none !important; } #zen #descHead#descHead #descSize :is(button,button::before,button::after){ border:0 !important; box-shadow:none !important; background:none !important; } #zen #vocBody#vocBody :is(.voc-row b,.vtt>span,.voc-sub *){ font-weight:400 !important; } #zen #vocBody#vocBody .voc-row b{ font-weight:600 !important; }
+html.usn-zen .usn-joy{ --usn-navy:var(--zp); --usn-panel-a:var(--zp); --usn-line:var(--zl); --usn-gold:var(--zs); --usn-gold2:var(--zt); --usn-ink:var(--zt); --gear-bg:var(--zp); }
+/* AI 단추는 섀도 DOM 이라 색 변수로만 바꾼다 */
+html.usn-zen .usn-askp{ --usn-cat:#2C3D55; }
+html.usn-zen:not(#_#_#_#_#_) body #speechBar .sbname *{ padding:0 !important; border:0 !important; background:none !important; font-weight:400 !important; } html.usn-zen:not(#_#_#_#_#_) body #speechBar .sbname b{ font-weight:600 !important; }
+html.usn-zen:not(#_#_#_#_#_) body #speechBar .ux-q-off span{ border:0 !important; background:none !important; }
+/* 긴 명언은 두 줄까지(누르면 모두 펼쳐진다). 지도 가운데를 비운다(S20) */
+html.usn-zen:not(.usn-kb-quote):not(#_#_#_#_#_) body #speechBar:not(.usn-qopen) .sbl{ display:-webkit-box !important; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; } html.usn-zen:not(#_#_#_#_#_) body #speechBar:not(.usn-qopen) .sbname{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#zen #card#card .lede{ font-size:calc(14.5px * var(--text-scale,1)) !important; } #zen #card#card .kicker{ font-size:calc(12.5px * var(--text-scale,1)) !important; }
