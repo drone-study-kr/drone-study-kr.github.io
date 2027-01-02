@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>영토 전환 시험 화면 (One Earth 지구본)</title>
+<style>html,*{-webkit-tap-highlight-color:transparent!important}html,body{margin:0;height:100%;background:#04070f;color:#d8dbe2;font:500 14px/1.4 Pretendard,"Noto Sans KR",sans-serif;overflow:hidden}canvas{display:block;width:100%;height:100%;touch-action:none}
+#bar{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));max-width:640px;margin:auto;padding:10px 12px;border-radius:12px;background:rgba(10,18,32,.86);display:grid;gap:8px}#bar div{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+button{min-height:44px;padding:0 12px;border:1px solid rgba(214,182,116,.32);border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}button:active{opacity:.78}button[aria-pressed=true]{border-color:#d6b674;color:#f3dfae}input{flex:1;min-width:120px;min-height:44px;accent-color:#d6b674}#k{width:5.5em;text-align:right;font-variant-numeric:tabular-nums}#h{position:fixed;left:16px;top:14px;margin:0;font-size:16px}</style></head><body>
+<canvas id="gl"></canvas><p id="h"></p>
+<div id="bar"><div id="ids" role="group" aria-label="전환"></div><div><input id="s" type="range" min="0" max="1" step="0.0005" value="0" aria-label="진행률"><span id="k">0.0%</span></div><div id="rate" role="group" aria-label="배속"></div><div id="tier" role="group" aria-label="단계"></div></div>
+<script src="../../vendor/three-r170.iife.min.js"></script><script src="../../../one-earth/globe.js?v=6"></script><script src="territory.js?v=1.0"></script><script src="adapters/one-earth.js?v=1.0"></script>
+<script>
+/* 개발용. One Earth 의 지구본(one-earth/globe.js)을 그대로 불러 공용 연출을 얹는다. ?id=west-rome-476 &k=0.5 &td=low|mid|high &skin=dark|atlas|color &bare=1(조작 막대 없이) */
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), d = document, $ = function (i) { return d.getElementById(i); }, mobile = Math.min(innerWidth, innerHeight) < 620, last = 0, G, A, N = { 'carthage-146': '카르타고 함락', 'west-rome-476': '서로마 멸망' }, id = q.get('id') || 'carthage-146';
+  function group(box, L, cur, go) { box.textContent = ''; L.forEach(function (x) { var b = d.createElement('button'); b.type = 'button'; b.textContent = x[1]; b.setAttribute('aria-pressed', String(x[0] === cur())); b.onclick = function () { go(x[0]); [].forEach.call(box.children, function (c, i) { c.setAttribute('aria-pressed', String(L[i][0] === cur())); }); }; box.appendChild(b); }); }
+  function pick(x) { id = x; var F = A.show(id); $('h').textContent = N[id] || id; A.fly(0); return F; }
+  function size() { G.resize(innerWidth, innerHeight, Math.min(devicePixelRatio || 1, 1.5)); }
+  function loop(t) { requestAnimationFrame(loop); if (d.hidden) { last = 0; return; } var ms = last ? t - last : 16; last = t; if (w.LAB && LAB.hold) return; A.step(ms); show(); G.frame(Math.min(.1, ms / 1000)); }
+  function show() { var k = A.clock.k; if (d.activeElement !== $('s') || A.clock.playing) $('s').value = k; $('k').textContent = (k * 100).toFixed(1) + '%'; }
+  var w = window; Promise.all([fetch('../../../one-earth/data/world.json').then(function (r) { return r.json(); }), fetch('data/roman-empire.json').then(function (r) { return r.json(); })]).then(function (a) {
+    G = OE_GLOBE({ canvas: $('gl'), world: a[0], mobile: mobile, calm: true }); G.skin(q.get('skin') || 'dark', true); size(); addEventListener('resize', size);
+    function start(td) { if (A) A.dispose(); A = OE_TERRITORY(G, THREE, { data: a[1], tier: td, mobile: mobile }); pick(id); w.LAB.A = A; }
+    w.LAB = { G: G, hold: false }; start(q.get('td') || undefined); if (q.get('k')) A.seek(+q.get('k')); if (q.get('bare')) { $('bar').hidden = true; $('bar').style.display = 'none'; }
+    group($('ids'), A.list().map(function (F) { return [F.id, N[F.id] || F.id]; }), function () { return id; }, pick); $('s').oninput = function () { A.clock.pause(); A.seek(+this.value); show(); };
+    group($('rate'), [[-4, '◀ 4×'], [-2, '◀ 2×'], [-1, '◀ 1×'], [0, '⏸'], [1, '▶ 1×'], [2, '▶ 2×'], [4, '▶ 4×']], function () { return A.clock.playing ? A.clock.rate : 0; }, function (r) { r ? A.clock.play(r) : A.clock.pause(); });
+    group($('tier'), [['low', '저사양'], ['mid', '휴대폰'], ['high', '컴퓨터']], function () { return A.tier; }, function (td) { var k = A.clock.k; start(td); A.seek(k); });
+    var P = null; $('gl').onpointerdown = function (e) { P = [e.clientX, e.clientY]; this.setPointerCapture(e.pointerId); }; $('gl').onpointermove = function (e) { if (!P) return; var s = G.pose.d * .085; G.pose.lon -= (e.clientX - P[0]) * s; G.pose.lat += (e.clientY - P[1]) * s; P = [e.clientX, e.clientY]; G.touch(); }; $('gl').onpointerup = function () { P = null; }; $('gl').onwheel = function (e) { G.pose.d = Math.min(3, Math.max(.12, G.pose.d * Math.exp(e.deltaY * .001))); G.touch(); };
+    G.ready.then(function () { w.LAB.ready = true; }); requestAnimationFrame(loop);
+  });
+})();
+</script></body></html>

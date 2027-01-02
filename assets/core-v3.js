@@ -6998,12 +6998,15 @@ var HOLD=3600, MELT=900;
 function sumK(i){ if(!is3d()||explore()||narr(i)) return 1; if(pct(i)<OPEN) return 0; if(!X[i]) return 1; return clamp((now()-X[i]-HOLD)/MELT,0,1); }
 function staged(i){ return i>=0&&i<N&&sumK(i)<1; }
 
-/* ═ 영토 ═ */
-function region(i,nm){ var p=Math.min(100,pct(i)), L=D[i].regions[nm], cur=null, from=null, k=1, o=null, m=sumK(i); (L||[]).forEach(function(q){ if(p<q.s) return; if(q.until!=null&&p>=q.until+3) return; from=cur; cur=q.key; k=clamp((p-q.s)/((q.e-q.s)||1),0,1); o=q.o; if(q.until!=null&&p>=q.until){ from=q.key; cur=null; k=clamp((p-q.until)/3,0,1); o=null; } });
+/* ═ 영토 ═ 패배·멸망·병합(장면의 falls, 규격 usannote.territory/1)은 공용 연출 USAN_TERRITORY 가 그린다. 여기서는 재생 위치로 진행률만 정하고, 옛 주인 색(from)을 끝까지 넘긴다 */
+var TDT=window.USAN_TERRITORY; if(TDT&&TDT.off()) TDT=null;
+function fallOf(i,nm,q){ var F=TDT&&D[i].falls, n; for(n=0;F&&n<F.length;n++) if(F[n].to===q.key&&q.s===F[n].s&&F[n].regions.indexOf(nm)>=0) return F[n]; return null; }
+function owner(i,nm,p){ var c=null; (D[i].regions[nm]||[]).forEach(function(q){ if(p>=q.s&&(q.until==null||p<q.until)) c=q.key; }); return c; }
+function region(i,nm){ var p=Math.min(100,pct(i)), L=D[i].regions[nm], cur=null, from=null, k=1, o=null, m=sumK(i), fl=null; (L||[]).forEach(function(q){ if(p<q.s) return; if(q.until!=null&&p>=q.until+3) return; from=cur; cur=q.key; k=clamp((p-q.s)/((q.e-q.s)||1),0,1); o=q.o; fl=fallOf(i,nm,q); if(fl){ k=TDT.prog(fl,p); from=fl.from; o=null; } if(q.until!=null&&p>=q.until){ from=q.key; cur=null; k=clamp((p-q.until)/3,0,1); o=null; fl=null; } });
   if(m>0){ var w=SC[i].regions[nm]; w=w==='neutral'?null:w; if(w!==cur) return w||cur?{to:w,from:cur,k:m,o:null}:null; }
-  if(!cur&&!(from&&k<1)) return null; return {to:cur,from:k<1?from:null,k:k,o:o}; }
+  if(!cur&&!(from&&k<1)) return null; return {to:cur,from:k<1?from:null,k:k,o:o,fall:fl&&k<1?fl:null}; }
 var last=-1;
-window.USAN_STAGE={ on:function(i){ last=i; return staged(i); }, region:function(n){ return region(last,n); },
+window.USAN_STAGE={ on:function(i){ last=i; return staged(i); }, region:function(n){ return region(last,n); }, falls:TDT?function(i){ return D[i]&&D[i].falls||null; }:null, owner:owner, pct:pct,
   lane:function(a){ var d=D[last], q=a<d.lanes.length?d.lanes[a]:d.extra[a-d.lanes.length], p=pct(last), m=sumK(last), x=a>=d.lanes.length; if(!q) return {a:0,h:0}; var h=clamp((p-q.s)/((q.e-q.s)||1),0,1); if(h<=0) return m>0&&!x?{a:m,h:1}:{a:0,h:0}; var al=p>q.e+9?.42:1; if(p>q.e&&p<=q.e+9) al=1-.58*clamp((p-q.e-4)/5,0,1); if(q.until!=null) al*=1-clamp((p-q.until)/3,0,1); return x?{a:al*(1-m),h:h}:{a:al+(1-al)*m,h:h}; },
   front:function(f){ var q=D[last].fronts[f], p=pct(last); return q?clamp((p-q.s)/((q.e-q.s)||1),0,1):1; },
   alabel:function(a){ var q=D[last].lanes[a]; return !q||pct(last)>=q.s+(q.e-q.s)*.5; }, flabel:function(f){ var q=D[last].fronts[f]; return !q||pct(last)>=q.e; } };
@@ -11796,6 +11799,28 @@ function cutTerr(f){ return CUTS?f.replace('void main(){',CUT_GL+'void main(){')
 function cutRibV(f){ return CUTS?f.replace('out float vX;','out vec3 vG;out float vX;').replace('void main(){','void main(){vG=aC;'):f; }
 function cutRibF(f){ return CUTS?f.replace('in float vX;','in vec3 vG;in float vX;').replace('void main(){',CUT_GL+'void main(){').replace('a*=uC.a;','a*=uC.a;if(uCutW.x>0.){vec3 g=normalize(vG);a*=pow(cutK(degrees(vec2(atan(g.x,g.z),asin(clamp(g.y,-1.,1.)))),.45),1.7);}'):f; }
 function cutSet(nm){ if(!CUTS) return; var c=nm&&CUTS[nm]||[], w=[0,0,0,0]; ['uCutA','uCutB','uCutC','uCutD'].forEach(function(u,i){ var q=c[i]; set(u,q?q.slice(0,4):[0,0,0,0]); if(q) w[i]=q[4]; }); set('uCutW',w); }
+/* ═══ 영토 전환(USAN_TERRITORY) ═══ 장면의 falls 가 있는 편에서만 셰이더에 더한다. 없는 편은 글자 하나 달라지지 않는다.
+   번지는 차례 그림은 전환마다 한 장(R16F), 알갱이는 버퍼 하나. 화면은 진행률 k 로만 정해진다 */
+var TDX=window.USAN_TERRITORY, TDF={}, TDQ={}; if(!TDX||TDX.off()||!((EP.reveal||{}).scenes||[]).some(function(d){ return d&&d.falls&&d.falls.length; })) TDX=null;
+function tdSwap(s,a,b){ if(s.indexOf(a)<0){ if(window.console) console.warn('[territory] shader text moved: '+a.slice(0,40)); return s; } return s.replace(a,function(){ return b; }); }
+function tdTerr(s){ if(!TDX) return s; return tdSwap(tdSwap(s,'void main(){',TDX.GLSL+'void main(){'),'if(uC2.y>.5){float s=fract((','if(uTdK.y>.5){vec4 q=tdMix(P,vL,vec4(mix(uP0.rgb,uP1.rgb,m),uP0.a),vec4(k,al));k=q.rgb;al=q.a;}if(uC2.y>.5){float s=fract(('); }
+function tdRibV(s){ return !TDX||s.indexOf('vG')>=0?s:s.replace('out float vX;','out vec3 vG;out float vX;').replace('void main(){','void main(){vG=aC;'); }
+function tdRibF(s){ if(!TDX) return s; if(s.indexOf('in vec3 vG;')<0) s=s.replace('in float vX;','in vec3 vG;in float vX;');
+  s=tdSwap(s,'void main(){',TDX.GLSL+'uniform vec4 uTdL;void main(){vec4 cc=uC;if(uTdK.y>.5){vec3 P=normalize(vG);vec2 L=degrees(vec2(atan(P.x,P.z),asin(clamp(P.y,-1.,1.))));float gr;vec4 q=tdAt(P,L,gr);float al=uTdL.a*q.x*(1.-q.y)+uC.a*q.y;cc=vec4((uTdL.rgb*uTdL.a*q.x*(1.-q.y)+uC.rgb*uC.a*q.y)/max(al,1e-4),al);}'); return tdSwap(tdSwap(s,'a*=uC.a;','a*=cc.a;'),'o=vec4(uC.rgb,a);','o=vec4(cc.rgb,a);'); }
+function tdDust(){ return [DSH.HEAD+CAMU2()+TDX.MOTE+'layout(location=0)in vec4 a;layout(location=1)in vec4 b;uniform float uPx;out float vA,vT;flat out float vS;void main(){vS=a.w*6.283;vec4 q=tdMote(sph(a.xy),a,b);gl_PointSize=1.;gl_Position=vec4(2.,2.,0.,1.);vA=vT=0.;if(q.w<0.)return;vec3 P=sph(q.xy);float v=smoothstep(0.,.05,dot(P,uE)-1.);if(v<.01)return;vT=q.w;vA=tdFade(q.w)*v;gl_Position=proj(P*(1.+q.z));gl_PointSize=uPx*tdGrain(b)*(1.-.35*q.w);}',
+  DSH.HEAD+'in float vA,vT;flat in float vS;uniform vec4 uC,uTdK;out vec4 o;void main(){vec2 p=gl_PointCoord*2.-1.;float c=cos(vS),s=sin(vS);p=vec2(c*p.x-s*p.y,(s*p.x+c*p.y)*1.7);float r=dot(p,p);if(r>1.)discard;float a=vA*(1.-r)*uC.a*(.5+.5*uTdK.z),l=dot(uC.rgb,vec3(.30,.55,.15));vec3 k=mix(uC.rgb*1.25+vec3(l)*vec3(1.1,.5,.2),vec3(l)*vec3(1.5,1.4,1.28),smoothstep(0.,.45,vT));o=vec4(k*a,a);}']; }
+function tdPolys(L){ var o=[]; L.forEach(function(n){ if(GEO.regions[n]) (typeof GEO.regions[n]==='string'?decodeGeom(GEO.regions[n]):GEO.regions[n]).forEach(function(P){ o.push(P.map(function(r){ var a=[]; for(var i=0;i+1<r.length;i+=2) a.push([r[i],r[i+1]]); return a; })); }); }); return o; }
+function tdField(i,F){ var k=i+'/'+F.id; if(!TDF[k]){ var SG=window.USAN_STAGE; TDF[k]=TDX.bake({id:F.id,polys:tdPolys(F.regions),path:F.path,win:tdPolys(Object.keys(GEO.regions).filter(function(n){ return F.regions.indexOf(n)<0&&SG.owner(i,n,F.s)===F.to; }))}); } return TDF[k]; }
+function tdGet(i,F){ var b=state.buf, k=i+'/'+F.id; if(!b.td) b.td={}; if(!b.td[k]) b.td[k]=TDX.upload(gl,tdField(i,F),TDX.TIERS.high.motes,12); return b.td[k]; }
+/* 단계는 전환이 시작할 때 정하고 도중에는 바꾸지 않는다(되감아도 같은 그림) */
+function tdTier(i,F,k){ var id=i+'/'+F.id; if(!TDQ[id]||k<=0||k>=1) TDQ[id]=TDX.pick(Q2.name); return TDX.TIERS[TDQ[id]]; }
+function tdOn(i,F,k){ var G=tdGet(i,F), q=TDF[i+'/'+F.id]; tex('uTdF',G.tex,12); set('uTdB',q.uBox); set('uTdK',[k,tdTier(i,F,k).mode,TDX.KINDS[F.kind].ash,0]); }
+function tdOff(){ if(TDX) set('uTdK',[0,0,0,0]); }
+function tdMotes(i){ var SG=window.USAN_STAGE, L=SG&&SG.falls&&SG.on(i)?SG.falls(i):null; if(!L) return; var p=SG.pct(i); L.forEach(function(F){ var k=TDX.prog(F,p), Q=tdTier(i,F,k), n=Math.round(Q.motes*TDX.KINDS[F.kind].motes), A=REG_STATE[F.from]; if(k<=0||k>=1||!n||!A) return; var G=tdGet(i,F), q=TDF[i+'/'+F.id], far=Math.min(q.reach*.20,(state.dist-1)/RAD*.13), c=A.c1;
+    use('tdust'); camU(); set('uTdK',[k,Q.mode,TDX.KINDS[F.kind].ash,0]); set('uTdW',[q.dir[0],q.dir[1],far,far*RAD*.45]); set('uC',[c[0],c[1],c[2],.85]); set('uPx',(Q.mode>2?3.1:3.4)*state.dpr);
+    gl.bindBuffer(gl.ARRAY_BUFFER,G.buf); [0,1].forEach(function(j){ gl.enableVertexAttribArray(j); gl.vertexAttribPointer(j,4,gl.FLOAT,false,32,j*16); }); gl.drawArrays(gl.POINTS,0,Math.min(n,G.n)); }); }
+/* 차례 굽기는 장면이 자리 잡은 뒤 한가할 때 미리 한다 */
+var tdT=0; function tdWarm(i){ var SG=window.USAN_STAGE, L=SG&&SG.falls?SG.falls(i):null; if(!L||tdT) return; var w=L.filter(function(F){ return !TDF[i+'/'+F.id]; })[0]; if(w) tdT=setTimeout(function(){ tdT=0; try{ tdField(i,w); if(gl&&state.buf) tdGet(i,w); }catch(e){ if(window.console) console.warn('[territory]',e); } },700); }
 /* 영토 채움 — discovery-3d terr 의 정적 버전(점화 파동·점령 전환 없음) */
 function CAMU2(){ return DSH.CAMU.replace('uniform vec2 uTan;uniform float uT;','uniform vec2 uTan,uHf;uniform float uT,uWt;'); }
 function D_TERR_VS(){ return DSH.HEAD+CAMU2()+'layout(location=0)in vec2 a;out vec2 vL;void main(){vL=a;gl_Position=proj(sph(a));}'; }
@@ -11940,9 +11965,9 @@ function programs2(){
   /* 가까운 무대에서는 상세 음영이 있으므로 음영을 죽이지 않는다. 광역 그림(약 20km 간격)의 얼룩은 줄인다 */
   function closeUp(s){ return !CL&&!QUIET?s:s.replace('gain*=mix(.60,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));','gain*=mix(.70,1.05,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.04)/4.));').replace('float near=mix(.55,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.05)/3.6));','float near=mix(.16,1.,smoothstep(0.,1.,log2(max(length(uE)-1.,.01)/.10)/3.6));'); }
   ['sky','land','cloud','atm','ship','wake','glow','copy'].forEach(function(k){ n[k]=program(S[k][0],closeUp(S[k][1]),k); });
-  n.terr=program(D_TERR_VS(), cutTerr(qs(GX.terr(closeUp(makeTerrFS())))), 'terr');
+  n.terr=program(D_TERR_VS(), tdTerr(cutTerr(qs(GX.terr(closeUp(makeTerrFS()))))), 'terr'); if(TDX){ var td=tdDust(); n.tdust=program(td[0],td[1],'tdust'); }
   if(RVG){ n.rglow=program(GL_RIV_VS, GL_RGLOW_FS, 'rglow'); n.rcore=program(GL_RIV_VS, GL_RCORE_FS, 'rcore'); } if(MON){ n.mon=program(GL_MON_VS, GL_MON_FS, 'mon'); n.mdisc=program(GL_MDISC_VS, GL_MDISC_FS, 'mdisc'); }
-  n.rline=program(cutRibV(GL_RIB_VS), cutRibF(GL_RLINE_FS), 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
+  n.rline=program(tdRibV(cutRibV(GL_RIB_VS)), tdRibF(cutRibF(GL_RLINE_FS)), 'rline'); n.lane=program(GL_RIB_VS, GL_LANE_FS, 'lane'); n.arrow=program(GL_ARROW_VS, GL_ARROW_FS, 'arrow');
   n.unit=program(U_VS(),U_FS(),'unit');
   n.post=program(DSH.VQ, POST_FS(), 'post'); n.flat2=program(DSH.SH.flat2[0], DSH.SH.flat2[1], 'flat2'); n.blur=program(DSH.SH.blur[0], DSH.SH.blur[1], 'blur');
   PR=n; if(old) Object.keys(old).forEach(function(k){ try{ gl.deleteProgram(old[k].p); }catch(e){} });
@@ -12226,18 +12251,20 @@ if(TL){
     if(!rb || !rb.fillN) continue;
     var SG=window.USAN_STAGE, TT=SG&&SG.terr&&SG.on(i)?SG.terr(rr.name,rr.key):null; if(TT) st=REG_STATE[TT.b];
     var sgR=SG&&!SG.terr&&SG.on(i)?SG.region(rr.name,rr.key):null; if(SG&&!SG.terr&&SG.on(i)&&!sgR) continue; if(!sgR&&!st) continue; if(st&&st.off&&!(SG&&SG.on(i))) continue;
-    var al_=st?st.alpha:0;
+    var al_=st?st.alpha:0; tdOff();
     if(TT&&TT.k<1){ var pa=REG_STATE[TT.a]||st, ou=uvec(TT.o[0],TT.o[1]), wk=TT.o[0]+'/'+TT.o[1]; if(!rb.far||rb.farK!==wk){ var fv=CPU.regions[rr.name].fill2[0], mx=0; for(var fq=0;fq<fv.length;fq+=2){ var fu=uvec(fv[fq],fv[fq+1]); mx=Math.max(mx,Math.hypot(fu[0]-ou[0],fu[1]-ou[1],fu[2]-ou[2])); } rb.far=mx+.03; rb.farK=wk; }
       set('uW',[ou[0],ou[1],ou[2],TT.k*rb.far]); set('uWk',[.42*(1-TT.k),0,0,1]); set('uP0',[pa.c0[0],pa.c0[1],pa.c0[2],pa.alpha]); set('uP1',[pa.c1[0],pa.c1[1],pa.c1[2],0]); }
     else if(sgR&&sgR.c0){ if(WAR) st=sgR.to||sgR; if(!st) continue; if(sgR){ var sgW=sgR.wave||SG.wave(); set('uW',[sgW.o[0],sgW.o[1],sgW.o[2],sgW.r]); set('uWk',[sgW.k,0,0,1]); set('uP0',[sgR.c0[0],sgR.c0[1],sgR.c0[2],sgR.alpha]); set('uP1',[sgR.c1[0],sgR.c1[1],sgR.c1[2],0]); } else set('uWk',[0,0,0,0]); }
     else {if(sgR){ var A_=REG_STATE[sgR.from], Z_=REG_STATE[sgR.to]; st=Z_||A_; al_=Z_?Z_.alpha:0; if(!st) continue;
-      if(sgR.k<1&&sgR.o&&Z_){ var so_=uvec(sgR.o[0],sgR.o[1]); set('uW',[so_[0],so_[1],so_[2],Math.max(.0001,regReach(rr.name,sgR.o)*sgR.k)]); set('uWk',[.55,0,0,1]); var F_=A_||Z_; set('uP0',[F_.c0[0],F_.c0[1],F_.c0[2],A_?A_.alpha:0]); set('uP1',[F_.c1[0],F_.c1[1],F_.c1[2],0]); }
+      if(TDX&&sgR.fall&&A_&&Z_){ set('uWk',[0,0,0,0]); set('uP0',[A_.c0[0],A_.c0[1],A_.c0[2],A_.alpha]); set('uP1',[A_.c1[0],A_.c1[1],A_.c1[2],0]); tdOn(i,sgR.fall,sgR.k); }
+      else if(sgR.k<1&&sgR.o&&Z_){ var so_=uvec(sgR.o[0],sgR.o[1]); set('uW',[so_[0],so_[1],so_[2],Math.max(.0001,regReach(rr.name,sgR.o)*sgR.k)]); set('uWk',[.55,0,0,1]); var F_=A_||Z_; set('uP0',[F_.c0[0],F_.c0[1],F_.c0[2],A_?A_.alpha:0]); set('uP1',[F_.c1[0],F_.c1[1],F_.c1[2],0]); }
       else { set('uWk',[0,0,0,0]); if(sgR.k<1){ var k_=sgR.k; if(A_&&Z_) st={c0:A_.c0.map(function(v,q){ return v+(Z_.c0[q]-v)*k_; }),c1:A_.c1.map(function(v,q){ return v+(Z_.c1[q]-v)*k_; }),mix:Z_.mix,mottle:Z_.mottle,hatch:k_>.5?Z_.hatch:A_.hatch}; al_=(A_?A_.alpha:0)*(1-k_)+(Z_?Z_.alpha:0)*k_; } } } else set('uWk',[0,0,0,0]); }
     set('uC0',[st.c0[0],st.c0[1],st.c0[2],al_]);
     set('uC1',[st.c1[0],st.c1[1],st.c1[2],WAR?.42:st.mix]);
     set('uC2',[WAR?.32:st.mottle*(QUIET?.25:1), (sgR&&sgR.c0&&sgR.hatch!=null?sgR.hatch:st.hatch)?1:0, 0, 0]);
     cutSet(rr.name); bindLand2(rb.fill2); gl.drawArrays(gl.TRIANGLES, 0, rb.fillN);
   }
+  if(TDX){ tdWarm(i); if(!DBG.noTerr) tdMotes(i); }
   /* v2 order: clouds and haze lie UNDER borders, coast, treaty lines, hulls and every name */
   gl.bindVertexArray(emptyVAO); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   var alt=dist-1, cA=PSET().cloud*(EPG.cloud==null?.15:EPG.cloud)*clamp((alt-.8)/1.4,0,1)*Q2.k; if(cA>.004){ use('cloud'); camU(); set('uCa',cA); gl.drawArrays(gl.TRIANGLES,0,3); }
@@ -12277,16 +12304,16 @@ if(TL){
     if(st&&st.off&&!(SGb&&SGb.on(i))) continue;
     if(WAR&&sgB){ if(sgB.line[3]<.01) continue; st={line:sgB.line,bw:1.4}; }
     else if(sgB&&sgB.line){ if(!st) continue; var sgq=SGb.passed(rr.name), sgl=st.line; st={line:sgl.map(function(v,q){ return sgB.line[q]+(v-sgB.line[q])*sgq; }), bw:st.bw}; }
-    else if(sgB){ var Ab=REG_STATE[sgB.from], Zb=REG_STATE[sgB.to], kb=sgB.k; if(Ab&&Zb) st={line:Ab.line.map(function(v,q){ return v+(Zb.line[q]-v)*kb; }),bw:Zb.bw}; else if(Zb) st={line:Zb.line.slice(0,3).concat(Zb.line[3]*smooth01((kb-.35)/.65)),bw:Zb.bw}; else if(Ab) st={line:Ab.line.slice(0,3).concat(Ab.line[3]*(1-kb)),bw:Ab.bw}; }
+    else if(sgB){ var Ab=REG_STATE[sgB.from], Zb=REG_STATE[sgB.to], kb=sgB.k; if(TDX&&sgB.fall&&Ab&&Zb) st=Zb; else if(Ab&&Zb) st={line:Ab.line.map(function(v,q){ return v+(Zb.line[q]-v)*kb; }),bw:Zb.bw}; else if(Zb) st={line:Zb.line.slice(0,3).concat(Zb.line[3]*smooth01((kb-.35)/.65)),bw:Zb.bw}; else if(Ab) st={line:Ab.line.slice(0,3).concat(Ab.line[3]*(1-kb)),bw:Ab.bw}; }
     if(!st) continue;
     var useDash=(rr.key==='ott2' && rb.border2N);
     var bn=useDash?rb.border2N:rb.borderN; if(!bn&&!(rb.inner&&rb.inner.length)) continue;
     var ew=QUIET?GX.ATLAS.quiet.px:st.bw*GX.ATLAS.edge; set('uWidth', ew*wpp); set('uPx', ew); set('uDash', 0);
-    set('uC', QUIET?GX.quietEdge(st.line):GX.edge(st.line));
+    set('uC', QUIET?GX.quietEdge(st.line):GX.edge(st.line)); if(TDX){ tdOff(); if(sgB&&sgB.fall&&Ab){ tdOn(i,sgB.fall,sgB.k); set('uTdL',QUIET?GX.quietEdge(Ab.line):GX.edge(Ab.line)); } }
     cutSet(rr.name); bindRib(useDash?rb.border2:rb.border); gl.drawArrays(gl.TRIANGLES, 0, bn);
     if(rb.inner.length){ var me=sideOf(i,rr.name); rb.inner.forEach(function(q){ if(q.n&&sideOf(i,q.to)!==me){ bindRib(q.b); gl.drawArrays(gl.TRIANGLES, 0, q.n); } }); }
   }
-  cutSet();
+  cutSet(); tdOff();
   /* 4) 해안선 — discovery-3d 의 따뜻한 흙빛 헤어라인 */
   if(!DBG.noCoast){ var cw_=QUIET?GX.ATLAS.quiet.px:1.15, cc_=GX.ATLAS.coast; set('uWidth', cw_*wpp); set('uPx', cw_); set('uDash', 0); set('uC', QUIET?[cc_[0],cc_[1],cc_[2],cc_[3]*GX.ATLAS.quiet.coast]:cc_);
   bindRib(B.coast); gl.drawArrays(gl.TRIANGLES, 0, B.coastN); }
