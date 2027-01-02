@@ -3,7 +3,7 @@
 
 새 사실을 여기서 적지 않는다. 글과 연도는 이미 공개된 원본에서 읽고, 이 파일에는 '무엇을 어느 칸에 넣는가'와 좌표만 적는다.
   유적/건축  assets/monuments/data/*.json(글은 assets/heritage/heritage.json) · 세계 10대 건축물 · 사라진 고대 도시 · 내 연표의 유적
-  그림/미술  one-earth/data/art.json(사람의 확인이 필요한 새 글) · 100대 발명의 동굴 벽화
+  그림/미술  one-earth/data/art.json(사람이 2027-01-02에 확인) · 100대 발명의 동굴 벽화
   문학       one-earth/data/literary.json(tools/pull_literary.py 가 가지 feat/literary-atlas 에서 옮긴 장소)
   전투       내 연표에서 갈래가 전쟁인 사건 · 세계 12대 해전
   과학       100대 발명 · 전기의 밤 · 훈민정음
@@ -116,8 +116,12 @@ MO = book('mountaineering-3d')
 for n, s, lon, lat, y in ((1, 'montblanc', 6.8652, 45.8326, 1786), (2, 'northeast', 86.925, 28.02, 1924), (3, 'everest', 86.925, 27.9881, 1953)): t, yy, d = MO[s]; add('climb-' + s, 'exploration', lon, lat, y, 'usn:mountaineering-3d#%s' % s, 'exact' if s != 'northeast' else 'approx', t, yy, NO, d, **{'montblanc': {'country': 'FR', 'also': ['IT']}, 'everest': {'country': 'NP', 'also': ['CN']}}.get(s, {}), h='specials/mountaineering-3d.html?scene=%d' % n)
 
 # ───── 그림 · 문학 ─────
-for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'], new=1)
-for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), country=b.get('country'))
+for a in rd('one-earth/data/art.json')['items']: add('art-' + a['id'], 'art', a['lon'], a['lat'], a['year'], a['source'], a['certainty'], a['t'], a['y'], a['p'], a['d'], country=a['country'])
+# 화면의 배지 '문학적 가상': 이야기가 지어낸 곳이거나, 이야기 속 사건의 자리를 바다나 들에 어림해 놓은 곳. 저마다 설명 글(d)에 그렇게 적혀 있는 것만 고른다.
+# 소설에 나와도 실제로 있는 곳(런던, 샤토 디프)은 '실재', 실제 사건의 자리를 두고 의견이 갈리는 곳(적벽, 장판파)은 '추정'으로 둔다
+FICTION = {'moby-dick', 'nautilus'} | {'lit-' + i for i in ('odyssey-aeaea odyssey-cyclops odyssey-lotus odyssey-ogygia odyssey-scheria odyssey-scylla odyssey-sirens odyssey-thrin monte-cristo-auteuil monte-cristo-cave monte-cristo-helder moby-dick-japan moby-dick-midatl moby-dick-offing moby-dick-verde twenty-thousand-leagues-coral eighty-days-medicine treasure-island-atlantic treasure-island-hall treasure-island-home treasure-island-inn').split()}
+assert not FICTION - {b['id'] for b in rd('one-earth/data/literary.json')['items'] if b['certainty'] == 'inferred'}
+for b in rd('one-earth/data/literary.json')['items']: add(b['id'], 'literature', b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b.get('h'), m=b.get('m'), fiction=int(b['id'] in FICTION), country=b.get('country'))
 
 ITEMS.sort(key=lambda q: (q[0]['year'], q[0]['id'])); out = {}
 out['items.json'] = '{"_":"one-earth/tools/build_items.py 가 만든다. 손으로 고치지 않는다","schema":"usannote.place/1","items":[\n' + ',\n'.join(json.dumps(q[0], ensure_ascii=False, separators=(',', ':')) for q in ITEMS) + '\n]}\n'
