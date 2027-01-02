@@ -36,11 +36,11 @@
     "C01": "2ef0a5ed15948860",
     "E01": "b935707204941724",
     "E02": "ea0f33c26238fc75",
-    "F01": "6012d8a2b21b1723",
-    "F02": "34b805083a54aeff",
+    "F01": "ac880a2aa01c4079",
+    "F02": "c3b0532bb4e5e560",
     "F03": "27887906924b0313",
     "F04": "729744a4a32f6654",
-    "F05": "f1d42c9dc76b8780",
+    "F05": "eb8ba85361fc995e",
     "F06": "4aa0bea103374311",
     "F07": "21aa305d7b350184",
     "F08": "cb4492bae0a84dbf",
@@ -134,7 +134,7 @@
     "V02": "afec82f203d7b87b",
     "W03": "08c83946df96345c"
    },
-   "sha": "d52c69d0070f065b30ce1c7f9b5e505d260c47fc44440a58a46a4ec06ce13390"
+   "sha": "8bf9d392f7c7f800f2d200c3957d375bde4469cb9f804347e34c6f6443274801"
   },
   "engine.consts": {
    "kind": "consts",
@@ -474,9 +474,9 @@
    "sha": "5d9bf9e6bde1a1c9643b411c3dcc29bc07b450da02d3765fb2728677c96cae27"
   }
  },
- "blocks_sha": "aa942a5b1ed6a2983d419722e6a44869ad0f956dc34ef9cfdf11d98d8265584e",
+ "blocks_sha": "e3e6dda2b25bdcc50b8caa8c89f0bb0bddca689b28522ef70c22bc75ffcb9af8",
  "files": {
-  "CLAUDE.md": "445033de2c1fb30faced60c67a47b3fb85a725ff4dbfb387347848d91dc18a4f",
+  "CLAUDE.md": "38a7ede8ad1a9890c9ea5cf6a2b15fc61cc81b1111028bb508bd7e74c1b2673a",
   "scripts/usan_qa.py": "c33dadb2cb4d6754dde786c226cbe0093ac8d74e871ae1f903a21bd7a50e36dc"
  },
  "history": [
@@ -925,7 +925,34 @@
   },
   {
    "action": "update",
-   "at": "2027-01-02 11:43:03 KST",
+   "at": "2027-01-02 11:42:42 KST",
+   "changes": [
+    {
+     "block": "claude.spec",
+     "id": "F01",
+     "kind": "changed",
+     "text": "규칙 F01 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F02",
+     "kind": "changed",
+     "text": "규칙 F02 문구·정규식 변경"
+    },
+    {
+     "block": "claude.spec",
+     "id": "F05",
+     "kind": "changed",
+     "text": "규칙 F05 문구·정규식 변경"
+    }
+   ],
+   "new": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
+   "reason": "F01·F02·F05: 그래픽카드 없는 서버의 값은 참고(🟡)로만, 합격·불합격은 실제 GPU·실기기에서만 (2027-01-02 11:40 사람이 승인)"
+  },
+  {
+   "action": "update",
+   "at": "2027-01-02 12:44:50 KST",
    "changes": [
     {
      "block": "claude.spec",
@@ -940,11 +967,11 @@
      "text": "규칙 A07 추가"
     }
    ],
-   "new": "aa942a5b1ed6a2983d419722e6a44869ad0f956dc34ef9cfdf11d98d8265584e",
-   "prev": "23979899a74e7d84344d31ae53648ac25207ba0c2f8486be414691692769a87c",
-   "reason": "A07 추가(효과음·배경 음악). 기본 음량 0.013, 덕킹, 17종 ID 등의 값은 2027-01-02 사람이 대화에서 지정. 지우거나 늦춘 기준 없음"
+   "new": "e3e6dda2b25bdcc50b8caa8c89f0bb0bddca689b28522ef70c22bc75ffcb9af8",
+   "prev": "538a7064a60187bc560eead04bd1f29a810607274614849d0ca26338c358984e",
+   "reason": "A07(효과음·배경 음악) 다시 잠금: main의 잠금을 받은 뒤 이 브랜치가 더한 규격만 추가. 값은 2027-01-02 사람이 대화에서 지정"
   }
  ],
- "updated_at": "2027-01-02 11:43:03 KST",
+ "updated_at": "2027-01-02 12:44:50 KST",
  "version": 1
 }

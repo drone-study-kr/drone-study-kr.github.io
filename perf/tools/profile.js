@@ -1,0 +1,11 @@
+// CPU 프로필: node profile.js <out.json> <page...>  (스로틀 없음, 그리기만 비움). 함수별 자기 시간·포함 시간 상위를 남긴다
+const fs=require('fs'),path=require('path');const {chromium}=require(process.env.PW||'playwright');
+const [,,OUT,...PAGES]=process.argv,O='https://usannote.com/',HOOK=fs.readFileSync(path.join(__dirname,'hooks.js'),'utf8').trim().replace(/^\/\/.*\n/,'');
+(async()=>{const all={};for(const pg of PAGES){const b=await chromium.launch({channel:'chromium',args:['--no-sandbox','--no-proxy-server','--ignore-gpu-blocklist','--enable-unsafe-swiftshader','--ignore-certificate-errors-spki-list='+process.env.SPKI,`--host-resolver-rules=MAP usannote.com 127.0.0.1:${process.env.PORT||8443}, MAP * ~NOTFOUND`]});
+ const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true,locale:'ko-KR'});const p=await c.newPage();await p.addInitScript(`(${HOOK})({"noop":true})`);const s=await c.newCDPSession(p);
+ await s.send('Profiler.enable');await s.send('Profiler.setSamplingInterval',{interval:500});await s.send('Profiler.start');await p.goto(O+pg,{waitUntil:'commit'});
+ for(let i=0;i<300;i++){await new Promise(r=>setTimeout(r,200));if(await p.evaluate(()=>!!__P.ready||(document.readyState==='complete'&&!document.documentElement.classList.contains('usl')&&performance.now()>8000)).catch(()=>0))break}
+ const ready=await p.evaluate(()=>__P.ready);const {profile:f}=await s.send('Profiler.stop');const N=new Map(f.nodes.map(n=>[n.id,n])),self=new Map();f.samples.forEach((id,i)=>self.set(id,(self.get(id)||0)+(f.timeDeltas[i]||0)/1000));
+ const par=new Map();f.nodes.forEach(n=>(n.children||[]).forEach(k=>par.set(k,n.id)));const nm=n=>`${n.callFrame.functionName||'(익명)'} @${n.callFrame.url.replace(O,'').split('?')[0].split('/').pop()||'-'}:${n.callFrame.lineNumber+1}`;
+ const S={},T={};for(const [id,ms] of self){const n=N.get(id);S[nm(n)]=(S[nm(n)]||0)+ms;const seen=new Set();for(let x=id;x!=null;x=par.get(x)){const k=nm(N.get(x));if(!seen.has(k)){seen.add(k);T[k]=(T[k]||0)+ms}}}
+ const top=(o,n)=>Object.entries(o).filter(e=>!/^\((root|idle|program)\)/.test(e[0])).sort((a,b)=>b[1]-a[1]).slice(0,n).map(e=>[e[0],Math.round(e[1])]);all[pg]={ready,self:top(S,22),incl:top(T,45)};fs.writeFileSync(OUT,JSON.stringify(all,null,0));await b.close();console.log(pg,ready|0)}})()
