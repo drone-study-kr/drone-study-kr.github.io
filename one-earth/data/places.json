@@ -1,0 +1,250 @@
+{
+ "_": "장면 제목만으로는 어느 도시인지 알 수 없는 작품의 지명 5개국어. 가지 qa/my-earth-integration 의 확인된 지명을 옮겼다",
+ "items": {
+  "lost-cities-10-3d#s1": [
+   "차탈회위크",
+   "Çatalhöyük",
+   "チャタルホユック",
+   "加泰土丘",
+   "加泰土丘"
+  ],
+  "lost-cities-10-3d#s2": [
+   "모헨조다로",
+   "Mohenjo-daro",
+   "モヘンジョダロ",
+   "摩亨佐達羅",
+   "摩亨佐达罗"
+  ],
+  "lost-cities-10-3d#s3": [
+   "바빌론",
+   "Babylon",
+   "バビロン",
+   "巴比倫",
+   "巴比伦"
+  ],
+  "lost-cities-10-3d#s4": [
+   "토니스-헤라클레이온",
+   "Thonis-Heracleion",
+   "トニス・ヘラクレイオン",
+   "托尼斯-赫拉克利翁",
+   "托尼斯-赫拉克利翁"
+  ],
+  "lost-cities-10-3d#s5": [
+   "페트라",
+   "Petra",
+   "ペトラ",
+   "佩特拉",
+   "佩特拉"
+  ],
+  "lost-cities-10-3d#s6": [
+   "폼페이",
+   "Pompeii",
+   "ポンペイ",
+   "龐貝",
+   "庞贝"
+  ],
+  "lost-cities-10-3d#s7": [
+   "테오티우아칸",
+   "Teotihuacan",
+   "テオティワカン",
+   "特奧蒂瓦坎",
+   "特奥蒂瓦坎"
+  ],
+  "lost-cities-10-3d#s8": [
+   "티칼",
+   "Tikal",
+   "ティカル",
+   "蒂卡爾",
+   "蒂卡尔"
+  ],
+  "lost-cities-10-3d#s9": [
+   "그레이트 짐바브웨",
+   "Great Zimbabwe",
+   "グレート・ジンバブエ",
+   "大辛巴威",
+   "大津巴布韦"
+  ],
+  "lost-cities-10-3d#s10": [
+   "마추픽추",
+   "Machu Picchu",
+   "マチュ・ピチュ",
+   "馬丘比丘",
+   "马丘比丘"
+  ],
+  "first-ocean-crossings-3d#s0": [
+   "사훌",
+   "Sahul",
+   "サフル大陸",
+   "莎湖",
+   "莎湖"
+  ],
+  "first-ocean-crossings-3d#s1": [
+   "피지",
+   "Fiji",
+   "フィジー",
+   "斐濟",
+   "斐济"
+  ],
+  "first-ocean-crossings-3d#s2": [
+   "마다가스카르",
+   "Madagascar",
+   "マダガスカル",
+   "馬達加斯加",
+   "马达加斯加"
+  ],
+  "first-ocean-crossings-3d#s3": [
+   "랑스오메도스",
+   "L’Anse aux Meadows",
+   "ランス・オ・メドー",
+   "蘭塞奧茲牧草地",
+   "兰塞奥兹牧草地"
+  ],
+  "first-ocean-crossings-3d#s4": [
+   "하와이",
+   "Hawaii",
+   "ハワイ",
+   "夏威夷",
+   "夏威夷"
+  ],
+  "first-ocean-crossings-3d#s5": [
+   "마르키즈 제도",
+   "Marquesas",
+   "マルキーズ諸島",
+   "馬克薩斯群島",
+   "马克萨斯群岛"
+  ],
+  "first-ocean-crossings-3d#s7": [
+   "괌",
+   "Guam",
+   "グアム",
+   "關島",
+   "关岛"
+  ],
+  "first-ocean-crossings-3d#s8": [
+   "산루카르",
+   "Sanlúcar",
+   "サンルーカル",
+   "桑盧卡爾",
+   "桑卢卡尔"
+  ],
+  "first-ocean-crossings-3d#s9": [
+   "아카풀코",
+   "Acapulco",
+   "アカプルコ",
+   "阿卡普爾科",
+   "阿卡普尔科"
+  ],
+  "first-ocean-crossings-3d#s10": [
+   "타히티",
+   "Tahiti",
+   "タヒチ",
+   "大溪地",
+   "塔希提"
+  ],
+  "human-migration-3d#s0": [
+   "동아프리카",
+   "East Africa",
+   "東アフリカ",
+   "東非",
+   "东非"
+  ],
+  "human-migration-3d#s1": [
+   "바브엘만데브 해협",
+   "Bab-el-Mandeb",
+   "バブ・エル・マンデブ海峡",
+   "曼德海峽",
+   "曼德海峡"
+  ],
+  "human-migration-3d#s2": [
+   "사훌",
+   "Sahul",
+   "サフル大陸",
+   "莎湖",
+   "莎湖"
+  ],
+  "human-migration-3d#s3": [
+   "바초 키로",
+   "Bacho Kiro",
+   "バチョ・キロ",
+   "巴喬基羅",
+   "巴乔基罗"
+  ],
+  "human-migration-3d#s4": [
+   "일본 열도",
+   "Japanese islands",
+   "日本列島",
+   "日本列島",
+   "日本列岛"
+  ],
+  "human-migration-3d#s5": [
+   "야나 강",
+   "Yana River",
+   "ヤナ川",
+   "亞納河",
+   "亚纳河"
+  ],
+  "human-migration-3d#s6": [
+   "베링기아",
+   "Beringia",
+   "ベーリンジア",
+   "白令陸橋",
+   "白令陆桥"
+  ],
+  "human-migration-3d#s7": [
+   "화이트샌즈",
+   "White Sands",
+   "ホワイトサンズ",
+   "白沙",
+   "白沙"
+  ],
+  "human-migration-3d#s8": [
+   "티에라델푸에고",
+   "Tierra del Fuego",
+   "ティエラ・デル・フエゴ",
+   "火地島",
+   "火地岛"
+  ],
+  "human-migration-3d#s9": [
+   "피지",
+   "Fiji",
+   "フィジー",
+   "斐濟",
+   "斐济"
+  ],
+  "earth-at-night-3d#s1": [
+   "펄 스트리트 발전소",
+   "Pearl Street Station",
+   "パール・ストリート発電所",
+   "珍珠街發電廠",
+   "珍珠街发电厂"
+  ],
+  "earth-at-night-3d#s2": [
+   "티미쇼아라",
+   "Timișoara",
+   "ティミショアラ",
+   "蒂米什瓦拉",
+   "蒂米什瓦拉"
+  ],
+  "earth-at-night-3d#s3": [
+   "서울",
+   "Seoul",
+   "ソウル",
+   "首爾",
+   "首尔"
+  ],
+  "earth-at-night-3d#s5": [
+   "뉴욕",
+   "New York",
+   "ニューヨーク",
+   "紐約",
+   "纽约"
+  ],
+  "earth-at-night-3d#s7": [
+   "델리",
+   "Delhi",
+   "デリー",
+   "德里",
+   "德里"
+  ]
+ }
+}
