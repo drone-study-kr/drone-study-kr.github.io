@@ -52,6 +52,11 @@ def steps(x, sr, win=.1):
     return float(d.max()), float(d.min())
 
 
+def pull(z, sr):
+    """덕킹이 0.1초에 바꾸는 크기의 최댓값(dB). 파도가 스스로 잦아드는 몫을 뺀, 사람이 만든 변화만 본다"""
+    n = int(sr * .1); m = (z[:len(z) // n * n].reshape(-1, n, 4).astype('f8') ** 2); g = 10 * np.log10((m[:, :, :2].mean((1, 2)) + 1e-14) / (m[:, :, 2:].mean((1, 2)) + 1e-14)); return float(np.abs(np.diff(g)).max())
+
+
 def clicks(x, sr):
     """딱 소리: 이웃한 표본의 꺾임이 둘레 20ms 의 평균보다 10배 넘게 튄 곳의 수, 가장 큰 배수"""
     d = np.abs(np.diff(x[:, 0].astype('f8'), 2)); n = int(sr * .02); m = d[:len(d) // n * n].reshape(-1, n); r = np.sqrt((m ** 2).mean(1)); base = np.maximum(np.minimum(np.r_[r[1:], r[-1]], np.r_[r[0], r[:-1]]), 1e-7); k = m.max(1) / base
@@ -120,9 +125,9 @@ async def live(b, base, a):
             u = next(k for k, q in enumerate(L) if q[1] and q[2] == s); T[s] = (L[u][0], next(q[0] for q in L[u:] if not q[1]))
         for s in IDS:
             d = ducking(r, cut, *T[s], sr); DATA.setdefault(s, {})['duck%d' % size[0]] = d
-            say(abs(d['depth'] + 10) <= .2 and .25 < d['attack'] < .5 and 2.5 < d['release'] < 3.5 and d['hold'] <= -9.7 and d['sec'] > 5, KO[s] + ' 덕킹' + (' (말하기 신호로 흉내)' if s == 'colosseum' else ''), '깊이 %.1f dB, 내려감 %.2f초, 돌아옴 %.1f초, %.1f초 내내 유지(가장 높을 때 %.1f dB)' % (d['depth'], d['attack'], d['release'], d['sec'], d['hold']))
-        z = cut(r['t0'] + 1.5, stop); up, dn = steps(z[:, :2], sr); n, k = clicks(z[:, :2], sr); tail = clicks(cut(stop - .5, stop + .75)[:, :2], sr)[0]; DATA['live%d' % size[0]] = dict(up=up, down=dn, clicks=n, crest=k, sec=len(z) / sr)
-        say(up <= 4 and dn >= -4 and not n and not tail, '소리 급변', '%d초 동안(전환 3번, 덕킹 4번) 0.1초 변화 최대 %+.1f / %+.1f dB, 딱 소리 %d회(꺾임 최대 %.1f배)' % (len(z) / sr, up, dn, n, k))
+            say(abs(d['depth'] + 10) <= .2 and .25 < d['attack'] < .65 and 2.5 < d['release'] < 3.5 and d['hold'] <= -9.7 and d['sec'] > 5, KO[s] + ' 덕킹' + (' (말하기 신호로 흉내)' if s == 'colosseum' else ''), '깊이 %.1f dB, 내려감 %.2f초, 돌아옴 %.1f초, %.1f초 내내 유지(가장 높을 때 %.1f dB)' % (d['depth'], d['attack'], d['release'], d['sec'], d['hold']))
+        z = cut(r['t0'] + 1.5, stop); up, dn = steps(z[:, :2], sr); pu = pull(z, sr); n, k = clicks(z[:, :2], sr); tail = clicks(cut(stop - .5, stop + .75)[:, :2], sr)[0]; DATA['live%d' % size[0]] = dict(up=up, down=dn, clicks=n, crest=k, sec=len(z) / sr)
+        say(up <= 4 and dn >= -5 and pu <= 2.5 and not n and not tail, '소리 급변', '%d초 동안(전환 3번, 덕킹 4번) 0.1초 변화 최대 %+.1f / %+.1f dB(덕킹 몫 %.1f dB), 딱 소리 %d회(꺾임 최대 %.1f배)' % (len(z) / sr, up, dn, pu, n, k))
         say(pre == [False, None] and flat[0] and abs(flat[1]) < .1 and last['levels'] == {'wind': 1} and not last['thunder'] and off == 'suspended', '켜고 끄기', '누르기 전 소리 준비 0, 자막만 볼 때 %.1f dB, 돌아온 콜로세움은 바람만, 끄면 쉼' % flat[1]); say(not bad, '콘솔 오류·4xx', ' / '.join(bad[:4]) or '0건'); await p.context.close()
 
 

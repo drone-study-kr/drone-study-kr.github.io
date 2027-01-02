@@ -12,7 +12,7 @@
 ## 쓰는 법
 
 ```html
-<script src="/assets/audio-engine/usn-audio-mixer.js?v=1.0"></script>
+<script src="/assets/audio-engine/usn-audio-mixer.js?v=1.1"></script>
 <script>
 var mix = UsnAudioMixer.create();
 mix.attach(audio, { cues: episode.audio.cues.ko[장면] });   // 해설 <audio>. cues 는 없어도 된다
@@ -32,6 +32,20 @@ button.onclick = function () { mix.play('waves'); };         // 반드시 누른
 | `listen(fn)` `state()` `loudness()` | 바뀔 때마다 `fn(종류, 상태)`. 종류는 `start` `stop` `scene` `mode` `sleep` `sleepend` `duck` `hold` `context` |
 
 화면에 적을 이름은 `UsnAudioMixer.NAMES[이름][언어]`에 5개국어로 있다.
+
+## 소리를 만드는 법 (v1.1)
+
+v1.0의 바람과 파도는 잡음을 좁은 필터로 훑은 것이라 휘파람 같은 바람으로 들렸다. 사람이 듣고 인공적이라고 지적해 새로 만들었다.
+
+| 소리 | 흉내 내는 것 |
+|---|---|
+| 바람 | 난류의 흔들림(느릴수록 크다)을 따르는 돌풍. 세게 불수록 높은 소리가 더 많이 늘고, 7개의 넓은 띠가 따로 흔들린다. 센 바람에만 나뭇잎이 부딪는다 |
+| 파도 | 67초에 일곱 번, 크기와 간격이 모두 다르다. 부풀고, 몇 군데에서 잇달아 부서지고, 거품이 하나씩 터지며(방울 크기에 맞는 높이), 모래를 끌고 빠진다 |
+| 천둥 | 구불구불한 번개 길의 마디마다 낸 충격파가 거리만큼 늦게 닿는다 |
+| 우주 | 배음에 폭을 준 네 겹의 화음. 잡음을 쓰지 않고, 휴대폰 스피커로도 들리는 가운데 음이 있다 |
+| 폭풍우, 사막 | 새 바람과 천둥을 나눠 쓴다 |
+
+굽는 일은 Worker가 맡는다. `UsnAudioMixer.prepare(['waves'])`를 미리 부르면 누르는 즉시 소리가 난다. 부르지 않으면 첫 소리가 1초쯤 늦다. 재료는 메모리를 쓴다: 바람 14 MB, 파도 24 MB, 우주 17 MB, 천둥 5 MB.
 
 ## 정해 둔 값
 

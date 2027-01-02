@@ -1,4 +1,4 @@
-/* One Earth VR v1.1 (2027-01-02) — 독립 실험 페이지. vr/ 밖의 파일은 읽기만 한다
+/* One Earth VR v1.2 (2027-01-02) — 독립 실험 페이지. vr/ 밖의 파일은 읽기만 한다
    세 가지 보기   flat  PC · 휴대폰 화면(끌기 · 자이로 360도)   → view2d.js 의 flatCam
                   box   휴대폰을 눈에 대고 보는 좌우 스테레오    → view2d.js 의 boxCam + StereoCamera
                   xr    WebXR 헤드셋                            → comfort.js 의 vrCam(헤드셋만 움직인다)
@@ -46,7 +46,7 @@ async function go(next, first) {
   cur = s; id = next; scene.add(s.group); scene.fog = s.fog; renderer.toneMappingExposure = s.exposure; if (s.fog) aces(s.fog.color, s.exposure); s.sky = s.group.children.find(o => o.userData.sky);
   pads = s.pads.map(p => new Pad(scene, p)); names(); const p = s.pads[0]; stand(p.p, p.yaw, p.pitch); s.update && s.update(clock);
   try { await renderer.compileAsync(scene, view.flatCam); } catch (e) {} if (my !== token) return;
-  renderer.shadowMap.needsUpdate = true; narr.set(id, lang()); amb.to(id); label(); link(); $('load').className = ''; busy = false; slow = 0; frames = -20; if (panelsOn()) { seat(menu); } veil.to(guide.on ? .62 : 0, .6); if (first && mode === 'flat') setTimeout(() => { if (mode === 'flat' && !narr.on && !amb.on) tip(T('hint'), 5200); }, 700);
+  renderer.shadowMap.needsUpdate = true; narr.set(id, lang()); amb.to(id); label(); link(); $('load').className = ''; busy = false; slow = 0; frames = -20; amb.bake(); if (panelsOn()) { seat(menu); } veil.to(guide.on ? .62 : 0, .6); if (first && mode === 'flat') setTimeout(() => { if (mode === 'flat' && !narr.on && !amb.on) tip(T('hint'), 5200); }, 700);
 }
 const P0 = new THREE.Vector3();
 function stand(p, yaw, pitch) { P0.fromArray(p); if (mode === 'xr') rig.place(P0, yaw); else view.place(P0, yaw, pitch); }
@@ -202,4 +202,4 @@ narr.ready.then(label).catch(e => console.warn('One Earth VR:', e.message));
 const n = parseInt(QS.get('scene'), 10); narr.ready.catch(() => {}).then(() => go(IDS[n >= 1 && n <= 3 ? n - 1 : 0], true));
 
 /* 점검용(README 의 '자동 점검') */
-window.__OEVR = { version: '1.1', get mode() { return mode; }, get scene() { return id; }, get ready() { return !!cur && !busy; }, rig, view, veil, narr, amb, hands, menu, guide, sub, pads: () => pads, COMFORT, renderer, world: scene, floorAt: (x, z, y) => floorAt(cur.areas, x, z, y), jump: k => jump(pads.find(p => p.pad.id === k)), low };
+window.__OEVR = { version: '1.2', get mode() { return mode; }, get scene() { return id; }, get ready() { return !!cur && !busy; }, rig, view, veil, narr, amb, hands, menu, guide, sub, pads: () => pads, COMFORT, renderer, world: scene, floorAt: (x, z, y) => floorAt(cur.areas, x, z, y), jump: k => jump(pads.find(p => p.pad.id === k)), low };

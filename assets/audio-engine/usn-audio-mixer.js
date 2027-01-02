@@ -1,6 +1,8 @@
 /*!
- * usn-audio-mixer.js v1.0.0 · 우산노트 공용 환경음 믹서
+ * usn-audio-mixer.js v1.1.0 · 우산노트 공용 환경음 믹서
  * 음원 파일 0개, 외부 요청 0, 의존성 0. 환경음 8종을 브라우저 안에서 합성해 해설 밑에 깐다.
+ * v1.1: 바람·파도·천둥·우주를 새로 만들었다. 잡음을 좁은 필터로 훑던 방식(휘파람 같은 바람)을 버리고, 돌풍·부서지는 물마루·거품·번개 길을 하나씩 흉내 내 Worker 에서 굽는다
+ *   UsnAudioMixer.prepare(['wind'])  누르기 전에 미리 구워 둔다(AudioContext 를 만들지 않는다). 부르지 않아도 첫 play() 가 알아서 굽는다
  * 기본값 OFF: start() 를 부르기 전에는 AudioContext 도 만들지 않는다.
  *
  *   var mix = UsnAudioMixer.create();
@@ -17,7 +19,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (root) {
   'use strict';
 
-  var VERSION = '1.0.0', TAU = Math.PI * 2;
+  var VERSION = '1.1.0', TAU = Math.PI * 2;
   var TARGET_LUFS = -24;                       /* volume 1 에서 모든 환경음의 평균 음량. TRIM 이 맞춘다 */
   var SLEEP = [15, 30, 45, 60];
   var NIGHT_HZ = 1000;                         /* 밤의 서재 로우패스(24 dB/oct) */
@@ -37,7 +39,7 @@
     campfire: { ko: '밤 모닥불',   en: 'Night campfire',  ja: '夜の焚き火',    'zh-TW': '夜晚營火', 'zh-CN': '夜晚篝火' }
   };
   /* [기본, 밤의 서재] 음량 보정(dB). test/verify.py --calibrate 가 재어 준 값이다. 음색을 고치면 다시 잰다 */
-  var TRIM = { waves: [-5.3, -5.3], storm: [-10.5, -7.7], wind: [-2.0, -1.3], desert: [-2.5, 0.3], rain: [-8.9, -3.2], deepsea: [-5.4, -5.1], space: [-11.5, -11.2], campfire: [-5.0, -4.3] };
+  var TRIM = { waves: [-8.2, -10.7], storm: [-13.8, -8.8], wind: [-8.0, -8.5], desert: [-8.5, -7.6], rain: [-8.9, -3.2], deepsea: [-5.4, -5.1], space: [-7.6, -7.2], campfire: [-5.0, -4.3] };
 
   /* ───────── 작은 도구 ───────── */
   function clamp(v, a, b) { v = +v; return v !== v ? a : v < a ? a : v > b ? b : v; }
@@ -60,9 +62,148 @@
     if (this.exp) p.exponentialRampToValueAtTime(v, this.t1); else p.linearRampToValueAtTime(v, this.t1);
   };
 
+  /* ───────── 굽는 재료 ───────── 자연의 소리는 잡음을 필터로 훑어서는 나오지 않는다. 일어나는 일을 하나씩 흉내 내 긴 고리로 굽는다.
+     이 함수는 통째로 Worker 에 넘기므로 바깥의 것을 쓰지 않는다. 돌려주는 값: { sr, ch: [왼쪽, 오른쪽] }. 모두 끝과 처음이 이어진다 */
+  function Bakery() {
+    var TAU = Math.PI * 2;
+    function rng(a) { return function () { a = (a + 0x6D2B79F5) | 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function exp1(r) { return -Math.log(1 - r() * 0.9999); }
+    /* 난류의 흔들림: 느릴수록 크다(에너지가 주파수의 -5/3 제곱). 한 고리에서 제자리로 돌아온다. 평균 0, 편차 1 */
+    function gusts(r, sec, rate, lo, hi) {
+      var n = Math.round(sec * rate), x = new Float32Array(n), k, i, s = 0;
+      for (k = Math.max(1, Math.ceil(lo * sec)); k <= hi * sec; k += k < 40 ? 1 : k < 200 ? 3 : 11) { var f = k / sec, a = Math.pow(f, -5 / 6) * (k < 40 ? 1 : k < 200 ? 1.7 : 3.3) * (0.5 + r()), p = r() * TAU, c = Math.cos(TAU * k / n), d = Math.sin(TAU * k / n), u = Math.cos(p), v = Math.sin(p), t; for (i = 0; i < n; i++) { x[i] += a * u; t = u * c - v * d; v = u * d + v * c; u = t; } }
+      for (i = 0; i < n; i++) s += x[i] * x[i]; s = Math.sqrt(s / n) || 1; for (i = 0; i < n; i++) x[i] /= s; return x;
+    }
+    function white(r, n) { var x = new Float32Array(n), i; for (i = 0; i < n; i++) x[i] = r() * 2 - 1; return x; }
+    /* src 를 f 둘레의 넓은 띠로 걸러 g(느린 곡선, rate Hz)를 곱해 out 에 더한다. q 가 1 안팎이라 휘파람처럼 울리지 않는다 */
+    function band(out, src, sr, type, f, q, g, rate, amp) {
+      var n = src.length, w = TAU * f / sr, s = Math.sin(w), c = Math.cos(w), al = s / (2 * q), a0 = 1 + al, b0, b1, b2, a1 = -2 * c / a0, a2 = (1 - al) / a0, x1 = 0, x2 = 0, y1 = 0, y2 = 0, i, x, y, m = g.length, st = rate / sr, warm = Math.min(n, sr >> 1);
+      if (type === 'lp') { b0 = b2 = (1 - c) / 2 / a0; b1 = (1 - c) / a0; } else if (type === 'hp') { b0 = b2 = (1 + c) / 2 / a0; b1 = -(1 + c) / a0; } else { b0 = al / a0; b1 = 0; b2 = -b0; }
+      for (i = n - warm; i < n; i++) { x = src[i]; y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; }
+      for (i = 0; i < n; i++) { x = src[i]; y = b0 * x + b1 * x1 + b2 * x2 - a1 * y1 - a2 * y2; x2 = x1; x1 = x; y2 = y1; y1 = y; var t = i * st, k = t | 0, u = g[k % m]; out[i] += y * amp * (u + (g[(k + 1) % m] - u) * (t - k)); }
+    }
+    function level(ch, rms) { var s = 0, n = ch[0].length, c, i; for (c = 0; c < ch.length; c++) for (i = 0; i < n; i++) s += ch[c][i] * ch[c][i]; s = rms / Math.sqrt(s / n / ch.length); for (c = 0; c < ch.length; c++) for (i = 0; i < n; i++) ch[c][i] *= s; return ch; }
+
+    /* 여러 사람이 같은 음을 길게 내는 듯한 화음(PADsynth): 배음마다 폭을 조금 준 스펙트럼을 한 번에 소리로 바꾼다. 잡음은 섞지 않는다 */
+    function pad(seed, notes, H, roll, cents, hi) {
+      var N = 1 << 19, sr = 16000, r = rng(seed), re = new Float32Array(N), im = new Float32Array(N), M = new Float32Array(N / 2);
+      notes.forEach(function (v) { for (var h = 1; h <= H; h++) { var f = v[0] * h * Math.pow(1 + 0.00008 * h * h, 0.5), a = v[1] / Math.pow(h, roll) * (h > 1 && h % 2 === 0 ? 0.75 : 1) / (1 + Math.pow(f / hi, 4)), bw = (Math.pow(2, cents / 1200) - 1) * f, c = f / sr * N, w = Math.max(1.2, bw / sr * N), k, k0 = Math.floor(c - 4 * w), k1 = Math.ceil(c + 4 * w); if (f > 7000) break; for (k = k0; k <= k1; k++) { var d = (k - c) / w; M[k] += a / Math.sqrt(w) * Math.exp(-d * d); } if (h < 4) M[Math.round(c)] += a * 1.5;      /* 가운데 심이 있어야 음이 꺼졌다 켜지지 않는다 */ } });
+      /* 왼쪽은 실수부, 오른쪽은 허수부: 변환 한 번에 둘을 얻는다 */
+      for (var k = 1; k < N / 2; k++) if (M[k] > 1e-7) { var p = r() * TAU, q = p + (r() - 0.5) * 3.6, a = M[k], lr = a * Math.cos(p), li = a * Math.sin(p), rr = a * Math.cos(q), ri = a * Math.sin(q); re[k] += lr - ri; im[k] += li + rr; re[N - k] += lr + ri; im[N - k] += rr - li; }
+      fft(re, im); return { sr: sr, ch: level([re, im], 0.1) };
+    }
+    function fft(re, im) {
+      var N = re.length, i, j = 0, k, s, t; for (i = 1; i < N; i++) { k = N >> 1; while (j & k) { j ^= k; k >>= 1; } j ^= k; if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; } }
+      var C = new Float64Array(N / 2), S = new Float64Array(N / 2); for (i = 0; i < N / 2; i++) { C[i] = Math.cos(TAU * i / N); S[i] = Math.sin(TAU * i / N); }
+      for (s = 1; s < N; s <<= 1) { var st = N / (2 * s); for (i = 0; i < N; i += 2 * s) for (k = 0; k < s; k++) { var c = C[k * st], d = S[k * st], a = i + k, b = a + s, x = re[b] * c - im[b] * d, y = re[b] * d + im[b] * c; re[b] = re[a] - x; im[b] = im[a] - y; re[a] += x; im[a] += y; } }
+    }
+
+    return {
+      /* 트인 곳의 바람. 세게 불수록 커지기만 하는 것이 아니라 높은 소리가 더 많이 는다. 띠마다 따로 흔들리고, 돌풍은 한쪽 귀에 먼저 닿는다 */
+      wind: function () {
+        var sr = 24000, T = 71, n = T * sr, R = 100, m = T * R, r = rng(2027), slow = gusts(r, T, R, 0.02, 1.2), ch = [], c, b, i;
+        for (c = 0; c < 2; c++) {
+          var out = new Float32Array(n), own = gusts(r, T, R, 0.06, 4), U = new Float32Array(m), lag = c ? 23 : 0;
+          for (i = 0; i < m; i++) { var v = slow[(i + lag) % m] * 0.8 + own[i] * 0.42; v = 1.5 * Math.tanh(v / 1.5); U[i] = Math.exp(v * (v > 0 ? 0.25 : 0.34)); }
+          [70, 140, 280, 560, 1100, 2200, 4300].forEach(function (f, b) {
+            var fast = gusts(r, T, R, 0.4, 7 + b * 2), g = new Float32Array(m), p = 1.1 + 0.27 * b; for (var i = 0; i < m; i++) g[i] = Math.pow(U[i], p) * Math.exp(fast[i] * (0.30 - b * 0.02)); band(out, white(r, n), sr, 'bp', f, 0.75, g, R, Math.pow(10, [-1, 0, -3, -8, -15, -24, -35][b] / 20));
+          });
+          /* 나뭇잎: 바람이 셀 때만 성기게 부딪는 잔소리 */
+          var leaf = new Float32Array(n), env = new Float32Array(m), at = 0; for (i = 0; i < m; i++) env[i] = Math.pow(Math.min(1.9, U[(i + m - 30) % m]), 2.2);
+          while (true) { at += exp1(r) / (160 + 900 * env[Math.min(m - 1, (at * R) | 0)]); i = (at * sr) | 0; if (i >= n) break; leaf[i] += (r() < 0.5 ? -1 : 1) * Math.pow(r(), 2.5); }
+          band(out, leaf, sr, 'bp', 2600, 1.1, env, R, 0.11); band(out, leaf, sr, 'bp', 5200, 1.2, env, R, 0.055); ch.push(out);
+        }
+        return { sr: sr, ch: level(ch, 0.1) };
+      },
+
+      /* 가까운 물가. 파도 하나하나가 부풀고, 몇 군데에서 잇달아 부서지고, 거품이 터지며 모래를 타고 빠진다 */
+      shore: function () {
+        var sr = 32000, T = 67, n = T * sr, R = 200, m = T * R, r = rng(606), B = 6, ch = [new Float32Array(n), new Float32Array(n)], G = [], F = [new Float32Array(m), new Float32Array(m)], c, b, i;
+        for (c = 0; c < 2; c++) { G.push([]); for (b = 0; b < B; b++) G[c].push(new Float32Array(m)); }
+        function hump(g, t0, up, down, a) { var i0 = Math.floor((t0 - up) * R), len = Math.floor((up + down * 6) * R), i; for (i = 0; i < len; i++) { var t = i / R - up, e = t < 0 ? 0.5 - 0.5 * Math.cos(Math.PI * (t + up) / up) : Math.exp(-t / down) * (1 + t / down * 0.35); g[((i0 + i) % m + m) % m] += a * e; } }
+        [[4.0, .84], [12.6, .62], [20.3, 1], [31.2, .74], [39.0, .92], [49.8, .58], [57.4, .85]].forEach(function (w, k) {
+          var t0 = w[0], s = w[1], dir = r() < 0.5 ? -1 : 1, J = 5 + Math.round(s * 5), j, c;
+          for (c = 0; c < 2; c++) { hump(G[c][0], t0 + 0.2, 2.8, 1.3, 0.55 * s); hump(G[c][1], t0 + 0.3, 1.7, 1.1, 0.35 * s); }
+          for (j = 0; j < J; j++) {                                          /* 물마루가 옆으로 번지며 부서진다 */
+            var tj = t0 + 2.9 * Math.pow(j / J, 1.1) + r() * 0.25, a = s * (0.55 + 0.6 * r()) * (1 - 0.45 * j / J) * (j === 0 ? 0.4 : j === 1 ? 0.7 : 1), pan = Math.max(0.08, Math.min(0.92, 0.5 + dir * (j / J - 0.4) * 0.9 + (r() - 0.5) * 0.25)), up = (0.62 + r() * 0.4) * (j < 2 ? 1.9 : 1), d = 0.45 + r() * 0.6;
+            for (c = 0; c < 2; c++) { var q = a * Math.sqrt(c ? pan : 1 - pan), g = G[c]; hump(g[1], tj, up * 1.2, d * 1.5, q * 0.8); hump(g[2], tj, up, d * 1.2, q); hump(g[3], tj + 0.14, up * 1.1, d, q); hump(g[4], tj + 0.3, up * 1.25, d * 1.2, q * 0.9); hump(F[c], tj + 0.55, 0.8, 1.7 + s * 1.3, q * 0.8); }
+          }
+          for (c = 0; c < 2; c++) { hump(F[c], t0 + 3.6, 1.4, 1.5, 0.28 * s); hump(G[c][5], t0 + 4.3 + r() * 0.4, 1.7, 1.25, 0.6 * s); }      /* 모래를 끌며 빠지는 물 */
+        });
+        var amp = [1.05, 0.82, 0.55, 0.20, 0.06, 0.085], hz = [95, 210, 520, 1250, 3000, 1900], q = [0.8, 0.8, 0.7, 0.7, 0.6, 0.5];
+        for (c = 0; c < 2; c++) {
+          for (b = 0; b < B; b++) { var rough = gusts(r, T, R, 1, 26), g = G[c][b], fl = [0.32, 0.23, 0.13, 0.075, 0.045, 0.02][b]; for (i = 0; i < m; i++) g[i] = (Math.pow(g[i], 0.64) + fl) * Math.exp(rough[i] * 0.27); band(ch[c], white(r, n), sr, 'bp', hz[b], q[b], g, R, amp[b]); }
+        }
+        /* 거품: 물방울 하나가 터질 때마다 크기에 맞는 높이로 짧게 울린다(큰 방울은 낮고 길게). 물소리를 바람과 가르는 것이 이 소리다 */
+        for (c = 0; c < 2; c++) { var at = 0, out = ch[c], f = F[c]; while (true) {
+          var e = Math.pow(f[Math.min(m - 1, (at * R) | 0)], 0.8); at += exp1(r) / (25 + 3400 * e); i = (at * sr) | 0; if (i >= n) break;
+          var hzb = 500 * Math.pow(18, Math.pow(r(), 0.72)), de = 0.13 * hzb + 0.0072 * Math.pow(hzb, 1.5), k2 = Math.exp(-de / sr), w = TAU * hzb / sr, A = (0.0075 + 0.034 * Math.pow(r(), 5)) * Math.pow(1500 / (hzb + 700), 0.35), len = Math.min(3000, (5 / de * sr) | 0), c1 = 2 * k2 * Math.cos(w), c2 = k2 * k2, y1 = 0, y2 = -A * Math.sin(w), y, j; if (r() < 0.5) y2 = -y2;
+          for (j = 0; j < len; j++) { y = c1 * y1 - c2 * y2; y2 = y1; y1 = y; out[(i + j) % n] += y; } } }
+        return { sr: sr, ch: level(ch, 0.1) };
+      },
+
+      /* 멀리 이어지는 해안: 여러 파도가 겹쳐 둥글어진 낮은 울림. 높은 소리는 공기에 먹혔다 */
+      swell: function () {
+        var sr = 16000, T = 53, n = T * sr, R = 50, m = T * R, r = rng(808), ch = [], c;
+        for (c = 0; c < 2; c++) {
+          var out = new Float32Array(n), g = [0, 1, 2].map(function () { return new Float32Array(m); }), t = 0;
+          while (t < T - 1) { t += 1.6 + r() * 3.2; var a = 0.35 + r() * 0.65, up = 1.1 + r() * 1.4, dn = 1.2 + r() * 1.8, i, L = (up + dn * 5) * R; for (i = 0; i < L; i++) { var u = i / R - up, e = a * (u < 0 ? 0.5 - 0.5 * Math.cos(Math.PI * (u + up) / up) : Math.exp(-u / dn) * (1 + u / dn * 0.4)), k = (((t - up) * R | 0) + i + m) % m; g[0][k] += e; g[1][k] += e * e * 0.9; g[2][k] += e * e * e * 0.8; } }
+          [[150, 0.7, 1], [380, 0.6, 0.55], [900, 0.6, 0.22]].forEach(function (b, k) { var ro = gusts(r, T, R, 0.8, 12), x = g[k]; for (var i = 0; i < m; i++) x[i] = (x[i] + 0.15) * Math.exp(ro[i] * 0.22); band(out, white(r, n), sr, 'bp', b[0], b[1], x, R, b[2]); }); ch.push(out);
+        }
+        return { sr: sr, ch: level(ch, 0.1) };
+      },
+
+      /* 먼 천둥: 구불구불한 번개 길의 마디마다 낸 충격파가 거리만큼 늦게 닿아 저절로 우르릉거린다. 73초에 두 번 */
+      thunder: function () {
+        var sr = 8000, T = 73, n = T * sr, r = rng(1944), ch = [new Float32Array(n), new Float32Array(n)];
+        [[11, 4200, 1], [47, 5600, 0.8]].forEach(function (ev) {
+          var x = ev[1], y = 0, z = 0, hx = 0, hy = 0, P = [], k; for (k = 0; k < 520; k++) { hx = hx * 0.86 + (r() - 0.5); hy = hy * 0.86 + (r() - 0.5); if (z < 3800) z += 26 * (0.5 + r()); x += hx * (z < 3800 ? 20 : 34) + (z < 3800 ? 0 : 7); y += hy * (z < 3800 ? 20 : 34); P.push([x, y, z]); if (r() < 0.25) P.push([x + (r() - 0.5) * 260, y + (r() - 0.5) * 260, Math.max(60, z - r() * 300)]); }
+          var near = Math.min.apply(null, P.map(function (p) { return Math.hypot(p[0], p[1], p[2]); }));
+          [0, 1].forEach(function (c) {
+            var ec = new Float32Array(26 * sr), i; P.forEach(function (p) { var d = Math.hypot(p[0], p[1] + (c ? -9 : 9), p[2]), a = near / d * (0.25 + exp1(r)) * (r() < 0.5 ? 1 : 0.8), i0 = ((d - near) / 340 * sr) | 0, L = (0.006 + r() * 0.012) * sr | 0, j; for (j = 0; j < L; j++) if (i0 + j < ec.length) ec[i0 + j] += a * (1 - 2 * j / L); });
+            /* 땅과 구름에 되울린 꼬리 */
+            var w = new Float32Array(ec.length), k; for (i = 0; i < ec.length; i++) w[i] = ec[i]; for (k = 0; k < 90; k++) { var dl = (0.15 + Math.pow(r(), 1.4) * 5) * sr | 0, ga = 0.5 * Math.exp(-dl / sr / 1.6) * (r() < 0.5 ? -1 : 1); for (i = dl; i < w.length; i++) w[i] += ec[i - dl] * ga; }
+            var s1 = 0, s2 = 0, s3 = 0, at = (ev[0] * sr) | 0; for (i = 0; i < w.length; i++) { var t = i / sr, co = 1 - Math.exp(-TAU * (190 + 420 * Math.exp(-t / 2.2)) / sr); s1 += (w[i] - s1) * co; s2 += (s1 - s2) * co; s3 += (s2 - s3) * 0.02; ch[c][(at + i) % n] += (s2 - s3) * ev[2] * Math.min(1, t / 0.35) * Math.min(1, (26 - t) / 6); }
+          });
+        });
+        return { sr: sr, ch: level(ch, 0.05) };
+      },
+
+      /* 우주: 바닥에 깔리는 낮은 음, 그 위에서 아주 천천히 자리를 바꾸는 두 화음, 먼 데서 비치는 높은 음 */
+      padLow: function () { return pad(11, [[73.42, 1], [110, 0.75], [146.83, 0.5]], 14, 1.15, 9, 900); },
+      padA: function () { return pad(23, [[220, 1], [293.66, 0.9], [329.63, 0.7]], 7, 1.5, 11, 1700); },
+      padB: function () { return pad(37, [[196, 1], [246.94, 0.75], [293.66, 0.8]], 7, 1.5, 11, 1700); },
+      padHigh: function () { return pad(53, [[440, 1], [587.33, 0.8], [659.26, 0.6], [880, 0.35]], 3, 1.9, 13, 2600); }
+    };
+  }
+  /* 소리마다 구워야 하는 재료 */
+  var RAW = { wind: ['wind'], waves: ['shore', 'swell'], storm: ['wind', 'thunder'], desert: ['wind'], space: ['padLow', 'padA', 'padB', 'padHigh'], thunder: ['thunder'] };
+  var BAKED = {}, baking = {}, worker = null, bench = null;
+  function raw(ids) { var l = []; [].concat(ids).forEach(function (id) { (RAW[id] || []).forEach(function (k) { if (l.indexOf(k) < 0) l.push(k); }); }); return l; }
+  function bake(k) { if (!BAKED[k]) BAKED[k] = (bench = bench || Bakery())[k](); return BAKED[k]; }
+  /* Worker 를 쓸 수 없으면 한 재료씩 쉬어 가며 여기서 굽는다 */
+  function oven(k) {
+    if (BAKED[k]) return Promise.resolve(); if (baking[k]) return baking[k].p; var j = baking[k] = {}; j.p = new Promise(function (ok) { j.ok = function () { delete baking[k]; ok(); }; });
+    var slow = function () { setTimeout(function () { bake(k); j.ok(); }, 0); };
+    try {
+      if (worker === null) {
+        var u = URL.createObjectURL(new Blob(['var B=(' + Bakery + ')();onmessage=function(e){var o=B[e.data]();postMessage([e.data,o],[o.ch[0].buffer,o.ch[1].buffer])}'], { type: 'text/javascript' })); worker = new Worker(u);
+        worker.onmessage = function (e) { BAKED[e.data[0]] = e.data[1]; if (baking[e.data[0]]) baking[e.data[0]].ok(); };
+        worker.onerror = function () { worker = false; Object.keys(baking).forEach(function (q) { setTimeout(function () { if (baking[q]) { bake(q); baking[q].ok(); } }, 0); }); };
+      }
+      if (worker) worker.postMessage(k); else slow();
+    } catch (e) { worker = false; slow(); }
+    return j.p;
+  }
+  function prepare(ids) { return Promise.all(raw(ids || IDS).map(oven)); }
+
   /* ───────── 재료: 처음 쓸 때 한 번 만들어 문맥 안에서 나눠 쓴다 ───────── */
   function Stock(ctx) { this.ctx = ctx; this.b = {}; }
-  Stock.prototype.get = function (k) { return this.b[k] || (this.b[k] = MAKE[k](this.ctx)); };
+  Stock.prototype.get = function (k) {
+    if (this.b[k]) return this.b[k]; if (MAKE[k]) return (this.b[k] = MAKE[k](this.ctx));
+    var o = bake(k), b = this.b[k] = this.ctx.createBuffer(2, o.ch[0].length, o.sr); b.getChannelData(0).set(o.ch[0]); b.getChannelData(1).set(o.ch[1]); if (!this.ctx.startRendering) delete BAKED[k]; return b;      /* 옮겨 담았으면 원본은 버린다 */
+  };
+  Stock.prototype.has = function (id) { var me = this; return !!me.ctx.startRendering || raw(id).every(function (k) { return me.b[k] || BAKED[k]; }); };
 
   function buffer(ctx, ch, sec, sr, fill) {
     var n = Math.round(sec * sr), b = ctx.createBuffer(ch, n, sr), c;
@@ -111,32 +252,12 @@
     }),
     brown: noise(37, 11.9, function (w, s) { s[0] = s[0] * 0.997 + w * 0.045; return s[0]; }),
     drift: control(function (x) { var r = rng(5), h, p, i; for (h = 1; h <= 14; h++) { p = r() * TAU; for (i = 0; i < CTL; i++) x[i] += Math.sin(TAU * h * i / CTL + p) / Math.sqrt(h); } }),
-    /* 밀려와 부서지고 빠지는 파도 다섯 번. 간격과 크기가 모두 다르다 */
-    surf: control(function (x) {
-      [[0, .23, .9], [.19, .19, .62], [.37, .25, 1], [.6, .2, .7], [.79, .24, .84]].forEach(function (w) {
-        for (var i = 0; i < CTL; i++) { var u = i / CTL / w[1], s = u < .42 ? Math.pow(u / .42, 2.4) : Math.exp(-(u - .42) * 3.4); x[(Math.floor(w[0] * CTL) + i) % CTL] += s * w[2]; }
-      });
-    }),
     crackle: grains(71, 9.7, 13, function (r) { var big = r() < 0.05; return { f: 900 + r() * 3600, d: big ? 0.006 + r() * 0.009 : 0.0006 + r() * 0.0025, a: big ? 0.45 + r() * 0.4 : 0.05 + Math.pow(r(), 3) * 0.4, n: 0.65 }; }),
     drops: grains(83, 8.3, 70, function (r) { return { f: 1400 + r() * 3800, d: 0.002 + r() * 0.006, a: 0.04 + Math.pow(r(), 4) * 0.34, n: 0.25 }; }),
     bubbles: grains(97, 13.1, 1.5, function (r) { return { f: 190 + r() * 520, d: 0.03 + r() * 0.05, a: 0.1 + r() * 0.3, n: 0, up: 3 + r() * 5, at: 0.012 }; }),
     crickets: function (ctx) {
       return buffer(ctx, 2, 6.4, 24000, function (x, n, sr, c) {
         for (var k = 0; k < 8; k++) for (var j = 0; j < 3; j++) { var at = Math.round(((k + (c ? 0.43 : 0)) * 0.8 + j * 0.055 + 0.03) * sr), len = Math.round(0.042 * sr); for (var i = 0; i < len; i++) x[(at + i) % n] += Math.sin(TAU * (c ? 4520 : 4310) * i / sr) * Math.pow(Math.sin(Math.PI * i / len), 2) * 0.5; }
-      });
-    },
-    /* 먼 천둥: 47초에 두 번 낮게 구른다. 처음이 둥글어 놀라게 하지 않는다 */
-    thunder: function (ctx) {
-      return buffer(ctx, 2, 47, 8000, function (x, n, sr, c) {
-        var r = rng(131 + c), e = rng(139), s = 0;
-        [[6, 8.5, 1], [31, 10, .7]].forEach(function (h) {
-          var bumps = [], k; for (k = 0; k < 7; k++) bumps.push([0.5 + e() * h[1] * 0.55, 0.35 + e() * 0.9, 0.35 + e() * 0.65]);
-          for (var i = 0, len = h[1] * sr; i < len; i++) {
-            var t = i / sr, a = 0; s = s * 0.985 + (r() * 2 - 1) * 0.12;
-            for (k = 0; k < 7; k++) { var d = (t - bumps[k][0]) / bumps[k][1]; a += bumps[k][2] * Math.exp(-d * d); }
-            x[Math.floor(h[0] * sr) + i] = s * a * h[2] * Math.min(1, t / 0.6) * Math.min(1, (h[1] - t) / 2);
-          }
-        });
       });
     }
   };
@@ -151,9 +272,9 @@
     filt: function (type, hz, q) { var f = this.ctx.createBiquadFilter(); f.type = type; f.frequency.value = hz; f.Q.value = q == null ? 0.7 : q; try { f.frequency.automationRate = 'k-rate'; } catch (e) {} return f; },
     amp: function (v) { var g = this.ctx.createGain(); g.gain.value = v; return g; },
     osc: function (type, hz, cents) { var o = this.ctx.createOscillator(); o.type = type; o.frequency.value = hz; o.detune.value = cents || 0; o.start(this.t); this.src.push(o); return o; },
-    /* param 을 lo~hi 사이에서 sec 초짜리 곡선으로 흔든다. 밤에는 1.5배 느리게, 가운데 값 둘레로 폭을 30%(파도는 60%)로 줄인다 */
+    /* param 을 lo~hi 사이에서 sec 초짜리 곡선으로 흔든다. 밤에는 1.5배 느리게, 가운데 값 둘레로 폭을 30%로 줄인다 */
     move: function (param, name, sec, lo, hi) {
-      if (this.calm) { var m = (lo + hi) / 2, h = (hi - lo) * (name === 'surf' ? 0.3 : 0.15); sec *= 1.5; lo = m - h; hi = m + h; }
+      if (this.calm) { var m = (lo + hi) / 2, h = (hi - lo) * 0.15; sec *= 1.5; lo = m - h; hi = m + h; }
       param.value = lo; var g = this.amp(hi - lo); this.play(name, CTL / CTL_SR / sec).connect(g); g.connect(param);
     },
     line: function () { for (var i = 0; i < arguments.length - 1; i++) arguments[i].connect(arguments[i + 1]); arguments[arguments.length - 1].connect(this.out); return arguments[arguments.length - 1]; }
@@ -161,30 +282,25 @@
 
   /* ───────── 환경음 8종 ───────── k.calm 이면 불티·빗방울·천둥처럼 튀는 소리를 아예 만들지 않는다 */
   var SCENES = {
+    /* 가까운 물가와 멀리 이어지는 해안. 밤에는 먼 쪽만 또렷하고 가까운 파도는 벽 너머처럼 둥글다 */
     waves: function (k) {
-      [[47, 480, 1], [61, 620, 0.8]].forEach(function (w) {       /* 길이가 다른 두 물결이 어긋나며 겹친다 */
-        var f = k.filt('lowpass', 500), g = k.amp(0); k.move(f.frequency, 'surf', w[0], 320, w[1] * 4.2); k.move(g.gain, 'surf', w[0], 0.1, w[2]); k.line(k.play('pink', 0.97), f, g);
-      });
-      var h = k.filt('bandpass', 4200, 0.5), a = k.amp(0); k.move(a.gain, 'surf', 53, 0.01, 0.13); k.line(k.play('white'), h, a);   /* 거품 */
-      k.line(k.play('brown'), k.filt('lowpass', 150), k.amp(0.35));
+      if (k.calm) { k.line(k.play('swell'), k.amp(1)); k.line(k.play('swell', 0.81), k.amp(0.9)); k.line(k.play('swell', 0.66), k.amp(0.8)); k.line(k.play('shore', 0.94), k.filt('lowpass', 520), k.amp(0.22)); k.line(k.play('pink'), k.filt('lowpass', 320), k.amp(0.85)); return; }
+      k.line(k.play('shore'), k.amp(1)); k.line(k.play('swell'), k.amp(0.45));
     },
     storm: function (k) {
       var g = k.amp(0); k.move(g.gain, 'drift', 70, 0.35, 0.8); k.line(k.play('pink'), k.filt('highpass', 420), k.filt('lowpass', 7200), g);
-      [[310, 33, 1.6], [560, 47, 2.4]].forEach(function (w) { var f = k.filt('bandpass', w[0], w[2]), a = k.amp(0); k.move(f.frequency, 'drift', w[1], w[0] * 0.6, w[0] * 1.7); k.move(a.gain, 'drift', w[1] * 0.8, 0.15, 1.5); k.line(k.play('pink', 0.91), f, a); });
-      k.line(k.play('brown'), k.filt('lowpass', 120), k.amp(0.6));
-      if (!k.calm) { k.line(k.play('thunder'), k.filt('lowpass', 320), k.amp(0.55)); k.line(k.play('drops'), k.amp(0.35)); }
+      k.line(k.play('wind', 1.12), k.amp(k.calm ? 0.8 : 1.5)); k.line(k.play('wind', 0.87), k.amp(k.calm ? 0.8 : 1)); k.line(k.play('brown'), k.filt('lowpass', 120), k.amp(0.5));
+      if (!k.calm) { k.line(k.play('thunder'), k.amp(1.3)); k.line(k.play('drops'), k.amp(0.35)); }
     },
+    /* 길이와 빠르기가 다른 두 겹이 어긋나 같은 돌풍이 되풀이되지 않는다 */
     wind: function (k) {
-      [[260, 41, 2.2, 1.4], [480, 29, 3.5, 1.2], [820, 53, 5, 0.6]].forEach(function (w) {
-        var f = k.filt('bandpass', w[0], w[2]), a = k.amp(0); k.move(f.frequency, 'drift', w[1], w[0] * 0.55, w[0] * 1.6); k.move(a.gain, 'drift', w[1] * 1.3, 0.05, w[3]); k.line(k.play('pink', 0.9 + w[2] / 50), f, a);
-      });
-      k.line(k.play('pink'), k.filt('lowpass', 420), k.amp(0.3));
+      if (k.calm) { k.line(k.play('wind', 0.88), k.filt('lowpass', 700), k.amp(0.7)); k.line(k.play('wind', 0.73), k.filt('lowpass', 500), k.amp(0.7)); k.line(k.play('wind', 0.61), k.filt('lowpass', 500), k.amp(0.7)); k.line(k.play('pink'), k.filt('lowpass', 420), k.amp(0.6)); return; }
+      k.line(k.play('wind'), k.amp(1)); k.line(k.play('wind', 0.83), k.filt('lowpass', 1800), k.amp(0.5));
     },
     desert: function (k) {
-      var f = k.filt('bandpass', 380, 3), a = k.amp(0); k.move(f.frequency, 'drift', 37, 230, 640); k.move(a.gain, 'drift', 43, 0.1, 1.3); k.line(k.play('pink', 0.93), f, a);
-      var s = k.filt('bandpass', 3600, 0.8), b = k.amp(0), c = k.amp(0);                         /* 모래알: 두 곡선을 곱해 몰아쳤다 잦아든다 */
-      k.move(s.frequency, 'drift', 31, 2400, 5200); k.move(b.gain, 'drift', 23, 0.05, 1); k.move(c.gain, 'drift', 7.9, 0.15, 0.5); k.line(k.play('white'), s, b, c);
-      k.line(k.play('pink'), k.filt('lowpass', 300), k.amp(0.35));
+      k.line(k.play('wind', 1.06), k.amp(k.calm ? 0.6 : 1)); k.line(k.play('wind', 0.79), k.filt('lowpass', 1400), k.amp(0.6)); if (k.calm) { k.line(k.play('wind', 0.64), k.amp(0.6)); k.line(k.play('pink'), k.filt('lowpass', 600), k.amp(0.6)); }
+      var s = k.filt('bandpass', 3600, 0.6), b = k.amp(0), c = k.amp(0);                         /* 모래알: 두 곡선을 곱해 몰아쳤다 잦아든다 */
+      k.move(b.gain, 'drift', 23, 0.05, 1); k.move(c.gain, 'drift', 7.9, 0.1, 0.34); k.line(k.play('white'), s, b, c);
     },
     rain: function (k) {
       var g = k.amp(0); k.move(g.gain, 'drift', 80, 0.55, 0.85); k.line(k.play('pink'), k.filt('highpass', 350), k.filt('lowpass', 8200), g);
@@ -196,12 +312,10 @@
       [[150, 59, 5], [270, 43, 6], [440, 67, 7]].forEach(function (w, i) { var f = k.filt('bandpass', w[0], w[2]), a = k.amp(0); k.move(f.frequency, 'drift', w[1], w[0] * 0.75, w[0] * 1.3); k.move(a.gain, 'drift', w[1] * 0.7, 0.3, 1.7); k.line(k.play('pink', 0.7), f, a); });
       if (!k.calm) k.line(k.play('bubbles'), k.filt('lowpass', 900), k.amp(0.22));
     },
+    /* 잡음은 쓰지 않는다. 낮은 음 위에서 두 화음이 천천히 자리를 바꾸고, 휴대폰 스피커로도 들리는 가운데 음이 있다 */
     space: function (k) {
-      var lp = k.filt('lowpass', 600); k.move(lp.frequency, 'drift', 71, 380, 1100); lp.connect(k.out);
-      [[82.41, 5, .4], [110, -6, .4], [110, 7, .4], [164.81, 3, .36], [220, -5, .34], [329.63, 6, .26], [440, -4, .14]].forEach(function (v, i) {
-        var g = k.amp(0); k.move(g.gain, 'drift', 29 + i * 9, v[2] * 0.12, v[2] * 0.42); k.osc(i % 3 === 1 ? 'triangle' : 'sine', v[0], v[1]).connect(g); g.connect(lp);
-      });
-      var f = k.filt('bandpass', 700, 4), a = k.amp(0); k.move(f.frequency, 'drift', 83, 300, 1500); k.move(a.gain, 'drift', 61, 0.04, 0.5); k.line(k.play('pink'), f, a);
+      var lp = k.filt('lowpass', 1400, 0.5); k.move(lp.frequency, 'drift', 71, 900, 2600); lp.connect(k.out);
+      [['padLow', 41, 0.7, 1], ['padA', 53, 0.08, 0.85], ['padB', 67, 0.08, 0.85], ['padHigh', 37, 0, 0.3]].forEach(function (v) { var g = k.amp(0); k.move(g.gain, 'drift', v[1], v[2], v[3]); k.play(v[0]).connect(g); g.connect(lp); });
     },
     campfire: function (k) {
       var g = k.amp(0), h = k.amp(0); k.move(g.gain, 'drift', 5.3, 0.25, 1); k.move(h.gain, 'drift', 17, 0.5, 1); k.line(k.play('brown'), k.filt('lowpass', 420), g, h);          /* 너울대는 불길 */
@@ -210,11 +324,14 @@
     }
   };
   var IDS = Object.keys(SCENES);
+  /* 굽지 않고 그 자리에서 만드는 재료 */
+  var USES = { storm: ['pink', 'drift', 'brown', 'drops'], wind: ['pink'], waves: ['pink'], desert: ['white', 'drift', 'pink'], rain: ['pink', 'drift', 'drops'], deepsea: ['brown', 'pink', 'drift', 'bubbles'], space: ['drift'], campfire: ['brown', 'pink', 'drift', 'crackle', 'crickets'] };
 
   /* ───────── 믹서 ───────── */
   /**
    * o.volume      0~1 (1 = -24 LUFS)
    * o.duckDb      -12 ~ -8. 주지 않으면 기본 -10, 밤의 서재 -8
+   * o.attack      덕킹으로 내려가는 시간(초). 기본 0.35. 더 길게만 바꿀 수 있다
    * o.whenHidden  'pause'(기본. 화면을 벗어나면 멈추고 스스로 다시 틀지 않는다) | 'keep'(화면이 꺼져도 잇는다. usannote-audio-guard.js 가 있는 쪽에서는 문지기가 멈춘다)
    * o.context     이미 있는 AudioContext. 주지 않으면 첫 start() 에서 만든다
    * o.destination 나갈 곳. 기본은 context.destination
@@ -234,7 +351,7 @@
   var P = Mixer.prototype;
 
   P._tell = function (type) { var s = this.state(); this.fns.forEach(function (f) { f(type, s); }); };
-  P._cfg = function () { var c = Object.assign({}, MODE[this.mode]); if (this.o.duckDb != null) c.duckDb = +this.o.duckDb; c.duckDb = clamp(c.duckDb, -12, -8); return c; };
+  P._cfg = function () { var c = Object.assign({}, MODE[this.mode]); if (this.o.duckDb != null) c.duckDb = +this.o.duckDb; if (this.o.attack) c.attack = Math.max(c.attack, +this.o.attack); c.duckDb = clamp(c.duckDb, -12, -8); return c; };
 
   P._build = function () {
     if (this.ctx) return;
@@ -290,7 +407,10 @@
     return this.start();
   };
   P._sync = function () {
-    var me = this, t = this.ctx.currentTime, calm = this.mode === 'night', fade = this._cfg().fade, sum = 0, want = {};
+    var me = this, calm = this.mode === 'night', fade = this._cfg().fade, sum = 0, want = {}, late = Object.keys(this.levels).filter(function (id) { return !me.stock.has(id); }), t;
+    if (late.length) { prepare(late).then(function () { if (me.on && me.stock.has(late)) me._sync(); }); return; }      /* 굽는 동안에는 지금 나는 소리를 그대로 둔다 */
+    /* 재료를 먼저 다 담고 나서 시각을 읽는다. 담는 동안 시각이 흐르면 램프가 앞서가 딱 소리가 난다 */
+    Object.keys(this.levels).forEach(function (id) { (USES[id] || []).concat(RAW[id] || []).forEach(function (k) { me.stock.get(k); }); }); t = this.ctx.currentTime;
     Object.keys(this.levels).forEach(function (id) { sum += me.levels[id] * me.levels[id]; });
     Object.keys(this.levels).forEach(function (id) { want[id + (calm ? '*' : '')] = me.levels[id] / Math.max(1, Math.sqrt(sum)); });
     Object.keys(this.live).forEach(function (k) { if (!want[k]) { me._drop(me.live[k], fade, t); delete me.live[k]; } });
@@ -414,5 +534,5 @@
     if (this.ctx) { this.ctx.onstatechange = null; this.bus.disconnect(); if (!this.o.context) quiet(this.ctx.close()); }
   };
 
-  return { version: VERSION, create: function (o) { return new Mixer(o); }, SCENES: IDS, NAMES: NAMES, SLEEP: SLEEP, TARGET_LUFS: TARGET_LUFS, TRIM: TRIM, MODE: MODE };
+  return { version: VERSION, create: function (o) { return new Mixer(o); }, prepare: prepare, SCENES: IDS, NAMES: NAMES, SLEEP: SLEEP, TARGET_LUFS: TARGET_LUFS, TRIM: TRIM, MODE: MODE };
 });
