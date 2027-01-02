@@ -135,8 +135,7 @@
      [31.52,33.73,"한 시간이 60분인 것도요? 맞아요.","Even the 60-minute hour? That's right.","1時間が60分なのも？そのとおりです。","一小時60分鐘也是？沒錯。","一小时60分钟也是？没错。"],
      [34.42,36.55,"이상, 세계 4대 문명이었습니다.","Those were the four great civilizations.","以上、世界の四大文明でした。","以上就是世界四大文明。","以上就是世界四大文明。"]]
    ]}, 
-  "narration": {"*": "../../audio/docent/civ-{nn}.mp3"},
-  "duckDb": -10
+  "narration": {"*": "../../audio/docent/civ-{nn}.mp3"}
  },
  "clean": {
   "hook": "Writing began beside rivers.",
