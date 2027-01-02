@@ -1,0 +1,490 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "persian-wars",
+ "no": 6,
+ "status": "draft",
+ "title": {
+  "ko": "페르시아 전쟁 — 사르디스에서 세스토스까지",
+  "en": "The Persian Wars — From Sardis to Sestos",
+  "ja": "ペルシア戦争 — サルディスからセストスまで",
+  "zh-TW": "波希戰爭 — 從薩第斯到塞斯托斯",
+  "zh-CN": "希波战争 — 从萨迪斯到塞斯托斯"
+ },
+ "years": [-499, -478],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [21, 32, 37, 43],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "per": {
+   "name": {"ko": "페르시아", "en": "Persia", "ja": "ペルシア", "zh-TW": "波斯", "zh-CN": "波斯"},
+   "color": "#E0A458"
+  },
+  "gre": {
+   "name": {"ko": "그리스 연합", "en": "Greek allies", "ja": "ギリシア連合", "zh-TW": "希臘聯軍", "zh-CN": "希腊联军"},
+   "color": "#5B9BE6"
+  }
+ },
+ "units": {
+  "pfleet": {
+   "name": {"ko": "페르시아 함대", "en": "Persian fleet", "ja": "ペルシア艦隊", "zh-TW": "波斯艦隊", "zh-CN": "波斯舰队"},
+   "faction": "per"
+  },
+  "xerxes": {
+   "name": {"ko": "크세르크세스의 육군", "en": "Xerxes’ army", "ja": "クセルクセスの陸軍", "zh-TW": "薛西斯的陸軍", "zh-CN": "薛西斯的陆军"},
+   "faction": "per"
+  },
+  "mardonios": {
+   "name": {"ko": "마르도니오스의 군대", "en": "Mardonius’ army", "ja": "マルドニオスの軍", "zh-TW": "馬鐸尼斯的軍隊", "zh-CN": "马铎尼斯的军队"},
+   "faction": "per"
+  },
+  "ionian": {
+   "name": {"ko": "이오니아·아테네 군대", "en": "Ionians and Athenians", "ja": "イオニア・アテナイ軍", "zh-TW": "愛奧尼亞與雅典軍", "zh-CN": "爱奥尼亚与雅典军"},
+   "faction": "gre"
+  },
+  "athen": {
+   "name": {"ko": "아테네군", "en": "Athenian army", "ja": "アテナイ軍", "zh-TW": "雅典軍", "zh-CN": "雅典军"},
+   "faction": "gre"
+  },
+  "runner": {
+   "name": {"ko": "전령 페이디피데스", "en": "The runner Pheidippides", "ja": "伝令フェイディッピデス", "zh-TW": "信使斐迪庇第斯", "zh-CN": "信使斐迪庇第斯"},
+   "faction": "gre"
+  },
+  "gland": {
+   "name": {"ko": "그리스 연합 육군", "en": "Greek allied army", "ja": "ギリシア連合陸軍", "zh-TW": "希臘聯合陸軍", "zh-CN": "希腊联合陆军"},
+   "faction": "gre"
+  },
+  "gfleet": {
+   "name": {"ko": "그리스 연합 함대", "en": "Greek allied fleet", "ja": "ギリシア連合艦隊", "zh-TW": "希臘聯合艦隊", "zh-CN": "希腊联合舰队"},
+   "faction": "gre"
+  }
+ },
+ "places": {
+  "phaleron": {
+   "name": {"ko": "팔레론", "en": "Phaleron", "ja": "ファレロン", "zh-TW": "法勒隆", "zh-CN": "法勒隆"},
+   "ll": [23.700,37.925],
+   "kind": "port",
+   "anchor": [23.670,37.900]
+  },
+  "ephesus": {
+   "name": {"ko": "에페소스", "en": "Ephesus", "ja": "エフェソス", "zh-TW": "以弗所", "zh-CN": "以弗所"},
+   "ll": [27.341,37.941],
+   "kind": "port",
+   "anchor": [27.2129,37.9317]
+  },
+  "sardis": {
+   "name": {"ko": "사르디스", "en": "Sardis", "ja": "サルディス", "zh-TW": "薩第斯", "zh-CN": "萨迪斯"},
+   "ll": [28.040,38.488],
+   "kind": "city"
+  },
+  "tyre": {
+   "name": {"ko": "티레", "en": "Tyre", "ja": "ティルス", "zh-TW": "推羅", "zh-CN": "推罗"},
+   "ll": [35.196,33.269],
+   "kind": "port",
+   "anchor": [35.196,33.269]
+  },
+  "lade": {
+   "name": {"ko": "라데섬 앞바다", "en": "Off Lade", "ja": "ラデ島沖", "zh-TW": "拉德島外海", "zh-CN": "拉德岛外海"},
+   "ll": [27.220,37.560],
+   "kind": "naval",
+   "anchor": [27.170,37.560]
+  },
+  "miletus": {
+   "name": {"ko": "밀레토스", "en": "Miletus", "ja": "ミレトス", "zh-TW": "米利都", "zh-CN": "米利都"},
+   "ll": [27.278,37.530],
+   "kind": "city"
+  },
+  "samos": {
+   "name": {"ko": "사모스", "en": "Samos", "ja": "サモス", "zh-TW": "薩摩斯", "zh-CN": "萨摩斯"},
+   "ll": [26.944,37.690],
+   "kind": "port",
+   "anchor": [26.959,37.641]
+  },
+  "naxos": {
+   "name": {"ko": "낙소스", "en": "Naxos", "ja": "ナクソス", "zh-TW": "納克索斯", "zh-CN": "纳克索斯"},
+   "ll": [25.376,37.106],
+   "kind": "port",
+   "anchor": [25.376,37.106]
+  },
+  "eretria": {
+   "name": {"ko": "에레트리아", "en": "Eretria", "ja": "エレトリア", "zh-TW": "厄瑞特里亞", "zh-CN": "埃雷特里亚"},
+   "ll": [23.790,38.398],
+   "kind": "port",
+   "anchor": [23.790,38.398]
+  },
+  "marathon": {
+   "name": {"ko": "마라톤", "en": "Marathon", "ja": "マラトン", "zh-TW": "馬拉松", "zh-CN": "马拉松"},
+   "ll": [23.977,38.118],
+   "kind": "battle",
+   "anchor": [24.0477,38.0838]
+  },
+  "athens": {
+   "name": {"ko": "아테네", "en": "Athens", "ja": "アテナイ", "zh-TW": "雅典", "zh-CN": "雅典"},
+   "ll": [23.727,37.972],
+   "kind": "capital"
+  },
+  "sparta": {
+   "name": {"ko": "스파르타", "en": "Sparta", "ja": "スパルタ", "zh-TW": "斯巴達", "zh-CN": "斯巴达"},
+   "ll": [22.427,37.078],
+   "kind": "capital"
+  },
+  "abydos": {
+   "name": {"ko": "아비도스", "en": "Abydos", "ja": "アビュドス", "zh-TW": "阿拜多斯", "zh-CN": "阿拜多斯"},
+   "ll": [26.420,40.170],
+   "kind": "pass",
+   "anchor": [26.395,40.185]
+  },
+  "sestos": {
+   "name": {"ko": "세스토스", "en": "Sestos", "ja": "セストス", "zh-TW": "塞斯托斯", "zh-CN": "塞斯托斯"},
+   "ll": [26.385,40.220],
+   "kind": "pass",
+   "anchor": [26.395,40.205]
+  },
+  "doriscus": {
+   "name": {"ko": "도리스코스", "en": "Doriskos", "ja": "ドリスコス", "zh-TW": "多里斯庫斯", "zh-CN": "多里斯库斯"},
+   "ll": [26.220,40.870],
+   "kind": "port",
+   "anchor": [25.9866,40.7568]
+  },
+  "athos": {
+   "name": {"ko": "아토스 운하", "en": "Athos canal", "ja": "アトス運河", "zh-TW": "阿索斯運河", "zh-CN": "阿索斯运河"},
+   "ll": [23.925,40.377],
+   "kind": "pass",
+   "anchor": [23.930,40.405]
+  },
+  "athoswest": {
+   "name": {"ko": "아토스 운하 서쪽", "en": "West end of the Athos canal", "ja": "アトス運河の西口", "zh-TW": "阿索斯運河西口", "zh-CN": "阿索斯运河西口"},
+   "ll": [23.880,40.350],
+   "kind": "port",
+   "anchor": [23.880,40.350]
+  },
+  "therma": {
+   "name": {"ko": "테르메", "en": "Therma", "ja": "テルメ", "zh-TW": "塞爾邁", "zh-CN": "塞尔迈"},
+   "ll": [22.944,40.640],
+   "kind": "port",
+   "anchor": [22.9122,40.6088]
+  },
+  "thermopylae": {
+   "name": {"ko": "테르모필레", "en": "Thermopylae", "ja": "テルモピュライ", "zh-TW": "溫泉關", "zh-CN": "温泉关"},
+   "ll": [22.537,38.797],
+   "kind": "battle"
+  },
+  "artemision": {
+   "name": {"ko": "아르테미시온", "en": "Artemisium", "ja": "アルテミシオン", "zh-TW": "阿爾忒米西翁", "zh-CN": "阿尔忒弥西翁"},
+   "ll": [23.240,39.010],
+   "kind": "naval",
+   "anchor": [23.2697,39.0889]
+  },
+  "salamis": {
+   "name": {"ko": "살라미스 해협", "en": "Strait of Salamis", "ja": "サラミス海峡", "zh-TW": "薩拉米斯海峽", "zh-CN": "萨拉米斯海峡"},
+   "ll": [23.570,37.955],
+   "kind": "naval",
+   "anchor": [23.580,37.945]
+  },
+  "corinth": {
+   "name": {"ko": "코린토스 지협", "en": "Isthmus of Corinth", "ja": "コリントス地峡", "zh-TW": "科林斯地峽", "zh-CN": "科林斯地峡"},
+   "ll": [22.990,37.935],
+   "kind": "pass"
+  },
+  "larissa": {
+   "name": {"ko": "테살리아(라리사)", "en": "Thessaly (Larissa)", "ja": "テッサリア(ラリサ)", "zh-TW": "色薩利（拉里薩）", "zh-CN": "色萨利（拉里萨）"},
+   "ll": [22.420,39.640],
+   "kind": "city"
+  },
+  "plataea": {
+   "name": {"ko": "플라타이아이", "en": "Plataea", "ja": "プラタイアイ", "zh-TW": "普拉提亞", "zh-CN": "普拉提亚"},
+   "ll": [23.290,38.220],
+   "kind": "battle"
+  },
+  "aegina": {
+   "name": {"ko": "아이기나", "en": "Aegina", "ja": "アイギナ", "zh-TW": "埃伊納", "zh-CN": "埃伊纳"},
+   "ll": [23.430,37.747],
+   "kind": "port",
+   "anchor": [23.3837,37.7223]
+  },
+  "delos": {
+   "name": {"ko": "델로스", "en": "Delos", "ja": "デロス", "zh-TW": "提洛島", "zh-CN": "提洛岛"},
+   "ll": [25.268,37.400],
+   "kind": "port",
+   "anchor": [25.268,37.400]
+  },
+  "mycale": {
+   "name": {"ko": "미칼레", "en": "Mycale", "ja": "ミュカレ", "zh-TW": "米卡勒", "zh-CN": "米卡勒"},
+   "ll": [27.130,37.660],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["hdt"],
+   "anchor": [27.1123,37.5845]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [-499, -498],
+   "title": {"ko": "불타는 사르디스", "en": "Sardis in Flames", "ja": "燃えるサルディス", "zh-TW": "烈火中的薩第斯", "zh-CN": "烈火中的萨迪斯"},
+   "text": {
+    "ko": "밀레토스가 페르시아에 등을 돌리자 아테네가 20척, 에레트리아가 5척을 보냈다. 반란군은 에페소스에서 내륙으로 올라가 총독의 도시 사르디스를 태웠다.",
+    "en": "When Miletus rebelled against Persia, Athens sent twenty ships and Eretria five. The rebels marched inland from Ephesus and burned Sardis, the satrap’s city.",
+    "ja": "ミレトスがペルシアに背くと、アテナイが20隻、エレトリアが5隻を送った。反乱軍はエフェソスから内陸へ上り、総督の町サルディスを焼いた。",
+    "zh-TW": "米利都反叛波斯，雅典派出20艘船、厄瑞特里亞派出5艘。叛軍自以弗所深入內陸，焚毀總督之城薩第斯。",
+    "zh-CN": "米利都反叛波斯，雅典派出20艘船、埃雷特里亚派出5艘。叛军自以弗所深入内陆，焚毁总督之城萨迪斯。"
+   },
+   "camera": {
+    "center": [25.855,37.906],
+    "span": 5.46
+   },
+   "pins": [
+    {"place": "miletus", "date": {"y": -499}},
+    {"place": "ephesus", "date": {"y": -498}},
+    {"place": "sardis", "date": {"y": -498}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "ionian", "mode": "sea", "from": "phaleron", "to": "ephesus", "t": [0, 45], "path": [[23.670,37.900],[23.7364,37.7671],[23.7364,37.745],[23.9357,37.590],[24.0686,37.5679],[24.2679,37.745],[24.4229,37.7671],[24.7993,37.745],[24.9543,37.590],[25.2643,37.3464],[25.4193,37.3243],[25.9729,37.6564],[26.0615,37.7229],[26.5707,37.8336],[26.6593,37.8779],[27.2129,37.9317]]},
+    {"id": "r1-2", "unit": "ionian", "mode": "land", "from": "ephesus", "to": "sardis", "t": [52, 90], "certainty": "estimated", "source": ["hdt"], "path": [[27.341,37.941],[27.760,38.180],[28.040,38.488]]}
+   ],
+   "figures": [
+    {"label": {"ko": "그리스 본토에서 온 배", "en": "Ships from mainland Greece", "ja": "ギリシア本土から来た船", "zh-TW": "來自希臘本土的船隻", "zh-CN": "来自希腊本土的船只"}, "n": 25, "unit": "ships", "certainty": "confirmed", "source": ["hdt"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [-494, -494],
+   "title": {"ko": "라데섬 앞바다", "en": "Off the Island of Lade", "ja": "ラデ島の沖", "zh-TW": "拉德島外海", "zh-CN": "拉德岛外海"},
+   "text": {
+    "ko": "페르시아 편의 함대가 라데섬에서 이오니아 함대와 맞섰다. 사모스의 배들이 대열을 떠나자 전열이 무너졌고 밀레토스가 함락됐다.",
+    "en": "A fleet serving Persia faced the Ionians off Lade. When the Samian ships left the line it collapsed, and Miletus fell.",
+    "ja": "ペルシア側の艦隊がラデ島でイオニア艦隊と対した。サモスの船が列を離れると戦列は崩れ、ミレトスが陥落した。",
+    "zh-TW": "為波斯效力的艦隊在拉德島與愛奧尼亞艦隊對陣。薩摩斯船隻脫隊後戰線崩潰，米利都隨之陷落。",
+    "zh-CN": "为波斯效力的舰队在拉德岛与爱奥尼亚舰队对阵。萨摩斯船只脱队后战线崩溃，米利都随之陷落。"
+   },
+   "camera": {
+    "center": [30.763,35.455],
+    "span": 11.08
+   },
+   "pins": [
+    {"place": "lade", "date": {"y": -494}},
+    {"place": "miletus", "date": {"y": -494}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "pfleet", "mode": "sea", "from": "tyre", "to": "lade", "t": [0, 60], "certainty": "estimated", "source": ["hdt"], "path": [[35.196,33.269],[33.5269,33.8801],[31.8579,34.4911],[30.1888,35.1022],[28.5198,35.7133],[27.8632,35.7133],[27.6443,35.7862],[26.9146,36.5159],[26.7687,36.6618],[26.4039,37.1726],[26.3309,37.3914],[26.4768,37.5374],[26.9876,37.4644],[27.170,37.560]]},
+    {"id": "r2-2", "unit": "gfleet", "mode": "sea", "from": "samos", "to": "lade", "t": [30, 60], "path": [[26.959,37.641],[27.170,37.560]]}
+   ],
+   "figures": [
+    {"label": {"ko": "이오니아 함대(헤로도토스)", "en": "Ionian fleet (Herodotus)", "ja": "イオニア艦隊(ヘロドトス)", "zh-TW": "愛奧尼亞艦隊（希羅多德）", "zh-CN": "爱奥尼亚舰队（希罗多德）"}, "n": 353, "unit": "ships", "certainty": "estimated", "source": ["hdt"]},
+    {"label": {"ko": "페르시아 편 함대(헤로도토스)", "en": "Persian fleet (Herodotus)", "ja": "ペルシア側の艦隊(ヘロドトス)", "zh-TW": "波斯艦隊（希羅多德）", "zh-CN": "波斯舰队（希罗多德）"}, "n": 600, "unit": "ships", "certainty": "estimated", "source": ["hdt"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [-490, -490],
+   "title": {"ko": "마라톤 들판", "en": "The Plain of Marathon", "ja": "マラトンの野", "zh-TW": "馬拉松平原", "zh-CN": "马拉松平原"},
+   "text": {
+    "ko": "다티스의 함대가 에게해를 건너 낙소스와 에레트리아를 치고 마라톤에 내렸다. 아테네군은 플라타이아이의 도움을 받아 달려들어 이겼다.",
+    "en": "Datis crossed the Aegean, struck Naxos and Eretria and landed at Marathon. The Athenians, helped by Plataea, charged and won.",
+    "ja": "ダティスの艦隊はエーゲ海を渡り、ナクソスとエレトリアを襲ってマラトンに上陸した。アテナイ軍はプラタイアイの助けを得て突撃し、勝った。",
+    "zh-TW": "達提斯的艦隊橫渡愛琴海，襲擊納克索斯與厄瑞特里亞後登陸馬拉松。雅典軍在普拉提亞援助下衝鋒獲勝。",
+    "zh-CN": "达提斯的舰队横渡爱琴海，袭击纳克索斯与埃雷特里亚后登陆马拉松。雅典军在普拉提亚援助下冲锋获胜。"
+   },
+   "camera": {
+    "center": [24.690,37.738],
+    "span": 5.67
+   },
+   "pins": [
+    {"place": "samos", "date": {"y": -490}},
+    {"place": "naxos", "date": {"y": -490}},
+    {"place": "eretria", "date": {"y": -490}},
+    {"place": "marathon", "date": {"y": -490, "m": 9}, "certainty": "estimated", "source": ["marathon"]},
+    {"place": "sparta", "date": {"y": -490}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "pfleet", "mode": "sea", "from": "samos", "to": "naxos", "t": [0, 20], "path": [[26.959,37.641],[26.6612,37.5278],[26.4022,37.5278],[26.3158,37.4558],[26.0424,37.3263],[25.7402,37.2975],[25.6395,37.2975],[25.6251,37.2831],[25.5099,37.1968],[25.4955,37.1968],[25.376,37.106]], "jump": true},
+    {"id": "r3-2", "unit": "pfleet", "mode": "sea", "from": "naxos", "to": "marathon", "t": [24, 52], "path": [[25.376,37.106],[24.9044,37.5784],[24.4022,37.8768],[24.1227,38.1524],[24.085,38.1977],[24.0774,38.2128],[23.8848,38.3563],[23.790,38.398],[23.9138,38.311],[23.9512,38.3044],[23.9732,38.2912],[24.0766,38.2142],[24.0832,38.2032],[24.092,38.1658],[24.0898,38.1592],[24.0477,38.0838]]},
+    {"id": "r3-3", "unit": "runner", "mode": "land", "from": "athens", "to": "sparta", "t": [40, 62], "certainty": "estimated", "source": ["hdt"], "path": [[23.727,37.972],[23.570,38.070],[22.990,37.935],[22.710,37.630],[22.420,37.470],[22.427,37.078]]},
+    {"id": "r3-4", "unit": "athen", "mode": "land", "from": "athens", "to": "marathon", "t": [56, 76], "certainty": "estimated", "source": ["hdt"], "path": [[23.727,37.972],[23.870,38.010],[23.977,38.118]]}
+   ],
+   "figures": [
+    {"label": {"ko": "아테네와 플라타이아이군", "en": "Athenians and Plataeans", "ja": "アテナイ・プラタイアイ軍", "zh-TW": "雅典與普拉提亞軍", "zh-CN": "雅典与普拉提亚军"}, "n": 10000, "unit": "people", "certainty": "estimated", "source": ["marathon"]},
+    {"label": {"ko": "죽은 아테네 사람", "en": "Athenian dead", "ja": "アテナイの戦死者", "zh-TW": "雅典陣亡者", "zh-CN": "雅典阵亡者"}, "n": 192, "unit": "people", "certainty": "confirmed", "source": ["hdt"]},
+    {"label": {"ko": "죽은 페르시아군(헤로도토스)", "en": "Persian dead (Herodotus)", "ja": "ペルシア軍の戦死者(ヘロドトス)", "zh-TW": "波斯陣亡者（希羅多德）", "zh-CN": "波斯阵亡者（希罗多德）"}, "n": 6400, "unit": "people", "certainty": "estimated", "source": ["hdt"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [-480, -480],
+   "title": {"ko": "바다 위에 놓은 다리", "en": "A Bridge Laid on the Sea", "ja": "海に架けた橋", "zh-TW": "架在海上的橋", "zh-CN": "架在海上的桥"},
+   "text": {
+    "ko": "크세르크세스는 아비도스에서 배를 엮은 다리로 헬레스폰토스를 건넜다. 함대는 아토스곶을 파낸 운하로 지나갔다.",
+    "en": "At Abydos Xerxes crossed the Hellespont on a bridge of ships. His fleet passed the Athos peninsula through a canal cut across its neck.",
+    "ja": "クセルクセスはアビュドスで船をつないだ橋によりヘレスポントスを渡った。艦隊はアトス半島に掘った運河を通った。",
+    "zh-TW": "薛西斯在阿拜多斯以船隻相連的浮橋渡過赫勒斯滂，艦隊則穿越在阿索斯半島開鑿的運河。",
+    "zh-CN": "薛西斯在阿拜多斯以船只相连的浮桥渡过赫勒斯滂，舰队则穿越在阿索斯半岛开凿的运河。"
+   },
+   "camera": {
+    "center": [25.416,39.769],
+    "span": 6.56
+   },
+   "pins": [
+    {"place": "sardis", "date": {"y": -480, "m": 4}},
+    {"place": "abydos", "date": {"y": -480, "m": 5}},
+    {"place": "doriscus", "date": {"y": -480}},
+    {"place": "athos", "date": {"y": -480}},
+    {"place": "therma", "date": {"y": -480, "m": 7}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "xerxes", "mode": "land", "from": "sardis", "to": "abydos", "t": [0, 26], "path": [[28.040,38.488],[27.650,39.100],[27.000,39.570],[26.350,39.900],[26.420,40.170]]},
+    {"id": "r4-2", "unit": "xerxes", "mode": "bridge", "from": "abydos", "to": "sestos", "t": [28, 36], "path": [[26.420,40.170],[26.385,40.220]]},
+    {"id": "r4-3", "unit": "xerxes", "mode": "land", "from": "sestos", "to": "therma", "t": [38, 90], "certainty": "estimated", "source": ["hdt"], "path": [[26.385,40.220],[26.580,40.420],[26.684,40.4954],[26.7962,40.5526],[26.8248,40.5724],[26.900,40.680],[26.700,40.820],[26.220,40.870],[25.400,41.050],[24.280,41.010],[23.700,40.800],[22.944,40.640]]},
+    {"id": "r4-4", "unit": "pfleet", "mode": "sea", "from": "doriscus", "to": "athos", "t": [46, 60], "path": [[25.9866,40.7568],[25.7155,40.7322],[25.6781,40.7135],[24.8929,40.5265],[24.8368,40.4704],[24.6498,40.4143],[24.3133,40.433],[24.2572,40.4704],[24.0141,40.4517],[23.9954,40.4517],[23.930,40.405]], "jump": true},
+    {"id": "r4-5", "unit": "pfleet", "mode": "canal", "from": "athos", "to": "athoswest", "t": [62, 68], "path": [[23.925,40.377],[23.880,40.350]]},
+    {"id": "r4-6", "unit": "pfleet", "mode": "sea", "from": "athoswest", "to": "therma", "t": [70, 90], "path": [[23.880,40.350],[23.9649,40.193],[24.0058,40.152],[24.0207,40.1334],[24.0431,40.0403],[24.0505,40.0143],[24.0282,39.9584],[24.0207,39.9398],[24.0058,39.9249],[23.7267,39.8877],[23.7081,39.8803],[23.6113,39.8914],[23.4103,39.9287],[23.3619,39.9287],[23.3433,39.9324],[23.0083,40.2674],[22.8854,40.353],[22.8705,40.3605],[22.8557,40.3753],[22.7924,40.4907],[22.7924,40.5094],[22.7961,40.5205],[22.8184,40.5391],[22.837,40.5466],[22.8594,40.5577],[22.9122,40.6088]]}
+   ],
+   "figures": [
+    {"label": {"ko": "보병(헤로도토스, 부풀린 수)", "en": "Infantry (Herodotus, inflated)", "ja": "歩兵(ヘロドトス、誇張)", "zh-TW": "步兵（希羅多德，誇大）", "zh-CN": "步兵（希罗多德，夸大）"}, "n": 1700000, "unit": "people", "certainty": "estimated", "source": ["hdt"]},
+    {"label": {"ko": "보병(현대 추정)", "en": "Infantry (modern estimates)", "ja": "歩兵(現代の推定)", "zh-TW": "步兵（現代估計）", "zh-CN": "步兵（现代估计）"}, "n": 120000, "max": 300000, "unit": "people", "certainty": "estimated", "source": ["thermo", "wa"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [-480, -480],
+   "title": {"ko": "좁은 문과 좁은 바다", "en": "The Narrow Gate and the Narrow Sea", "ja": "狭い門と狭い海", "zh-TW": "狹窄的關口與海峽", "zh-CN": "狭窄的关口与海峡"},
+   "text": {
+    "ko": "레오니다스가 이끈 약 7,000명이 테르모필레를 막고, 함대는 아르테미시온에서 바닷길을 막았다. 사흘째 샛길로 돌아온 적에게 뒤가 뚫렸다.",
+    "en": "About 7,000 Greeks under Leonidas held Thermopylae while the fleet closed the sea at Artemisium. On the third day the enemy came round by a mountain path.",
+    "ja": "レオニダス率いる約7,000人がテルモピュライを、艦隊がアルテミシオンの海を塞いだ。三日目、間道を回った敵に背後を突かれた。",
+    "zh-TW": "列奧尼達率約7,000人扼守溫泉關，艦隊在阿爾忒米西翁封鎖海路。第三天，敵軍繞行小徑自後方突破。",
+    "zh-CN": "列奥尼达率约7,000人扼守温泉关，舰队在阿尔忒弥西翁封锁海路。第三天，敌军绕行小径自后方突破。"
+   },
+   "camera": {
+    "center": [23.450,39.134],
+    "span": 5.44
+   },
+   "pins": [
+    {"place": "thermopylae", "date": {"y": -480, "m": 8}, "certainty": "estimated", "source": ["thermo"]},
+    {"place": "artemision", "date": {"y": -480, "m": 8}, "certainty": "estimated", "source": ["hdt"]}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "xerxes", "mode": "land", "from": "therma", "to": "thermopylae", "t": [0, 50], "certainty": "estimated", "source": ["hdt"], "path": [[22.944,40.640],[22.8647,40.6751],[22.8566,40.6831],[22.8526,40.6872],[22.6952,40.6307],[22.5821,40.5338],[22.5458,40.5015],[22.5337,40.4853],[22.500,40.270],[22.300,39.890],[22.420,39.640],[22.380,39.290],[22.430,38.900],[22.537,38.797]]},
+    {"id": "r5-2", "unit": "gland", "mode": "land", "from": "corinth", "to": "thermopylae", "t": [5, 40], "certainty": "estimated", "source": ["hdt"], "path": [[22.990,37.935],[23.2168,38.0562],[23.2414,38.0703],[23.2555,38.0844],[23.319,38.322],[22.870,38.560],[22.537,38.797]]},
+    {"id": "r5-3", "unit": "pfleet", "mode": "sea", "from": "therma", "to": "artemision", "t": [20, 60], "path": [[22.9122,40.6088],[22.850,40.5466],[22.8091,40.5349],[22.7916,40.5174],[22.7916,40.4531],[23.3352,39.4008],[23.493,39.243],[23.5457,39.1904],[23.5398,39.1495],[23.5164,39.1261],[23.4638,39.0969],[23.2697,39.0889]]},
+    {"id": "r5-4", "unit": "gfleet", "mode": "sea", "from": "aegina", "to": "artemision", "t": [15, 50], "certainty": "estimated", "source": ["hdt"], "path": [[23.3837,37.7223],[23.4616,37.6411],[23.4728,37.6243],[23.4728,37.6187],[23.5233,37.6131],[24.000,37.580],[24.4187,37.8886],[24.5705,37.9832],[24.5793,38.0008],[24.5969,38.0602],[24.5991,38.0646],[24.5925,38.1504],[24.5903,38.1614],[24.3175,38.4342],[24.1591,38.6542],[23.8951,38.817],[23.2697,39.0889]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "고개를 지킨 그리스군", "en": "Greeks holding the pass", "ja": "峠を守ったギリシア軍", "zh-TW": "守關的希臘軍", "zh-CN": "守关的希腊军"}, "n": 7000, "unit": "people", "certainty": "estimated", "source": ["thermo"]},
+    {"label": {"ko": "그 가운데 스파르타 시민", "en": "Spartan citizens among them", "ja": "そのうちスパルタ市民", "zh-TW": "其中的斯巴達公民", "zh-CN": "其中的斯巴达公民"}, "n": 300, "unit": "people", "certainty": "confirmed", "source": ["hdt"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [-480, -480],
+   "title": {"ko": "살라미스의 아침", "en": "Morning at Salamis", "ja": "サラミスの朝", "zh-TW": "薩拉米斯的早晨", "zh-CN": "萨拉米斯的早晨"},
+   "text": {
+    "ko": "비워 둔 아테네가 불탔다. 거짓 밀서를 믿고 밤새 해협을 막은 페르시아 함대는 좁은 물길로 들어섰다가 그리스 함대의 충각에 무너졌다.",
+    "en": "Abandoned Athens burned. Misled by a false message, the Persian fleet guarded the strait all night, then entered the narrows and broke against Greek rams.",
+    "ja": "人の去ったアテナイが燃えた。偽の密書を信じて夜通し海峡を塞いだペルシア艦隊は、狭い水路に入りギリシア艦の衝角に崩れた。",
+    "zh-TW": "空城雅典陷入火海。波斯艦隊輕信假情報，徹夜封鎖海峽，駛入狹窄水道後敗於希臘戰船的撞角。",
+    "zh-CN": "空城雅典陷入火海。波斯舰队轻信假情报，彻夜封锁海峡，驶入狭窄水道后败于希腊战船的撞角。"
+   },
+   "camera": {
+    "center": [23.568,38.334],
+    "span": 2.64
+   },
+   "pins": [
+    {"place": "athens", "date": {"y": -480, "m": 9}},
+    {"place": "phaleron", "date": {"y": -480, "m": 9}},
+    {"place": "salamis", "date": {"y": -480, "m": 9}, "certainty": "estimated", "source": ["hdt"]}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "xerxes", "mode": "land", "from": "thermopylae", "to": "athens", "t": [0, 35], "path": [[22.537,38.797],[22.870,38.560],[23.319,38.322],[23.727,37.972]]},
+    {"id": "r6-2", "unit": "pfleet", "mode": "sea", "from": "artemision", "to": "phaleron", "t": [5, 50], "certainty": "estimated", "source": ["hdt"], "path": [[23.2697,39.0889],[23.8995,38.6916],[23.9589,38.6916],[23.9831,38.6916],[24.0667,38.685],[24.1173,38.6718],[24.1393,38.6674],[24.1547,38.6586],[24.4627,38.289],[24.5793,38.1724],[24.5925,38.1592],[24.5925,38.0932],[24.5969,38.0668],[24.5991,38.0624],[24.5815,38.0052],[24.5705,37.9832],[24.000,37.580],[23.754,37.781],[23.670,37.900]]},
+    {"id": "r6-3", "unit": "pfleet", "mode": "sea", "from": "phaleron", "to": "salamis", "t": [60, 78], "path": [[23.670,37.900],[23.580,37.945]]},
+    {"id": "r6-4", "unit": "gfleet", "mode": "sea", "from": "aegina", "to": "salamis", "t": [55, 76], "certainty": "estimated", "source": ["hdt"], "path": [[23.3837,37.7223],[23.4028,37.7741],[23.4028,37.785],[23.4028,37.7878],[23.4955,37.8641],[23.5201,37.8668],[23.5337,37.8723],[23.5582,37.8968],[23.580,37.945]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "그리스 함대", "en": "Greek fleet", "ja": "ギリシア艦隊", "zh-TW": "希臘艦隊", "zh-CN": "希腊舰队"}, "n": 370, "unit": "ships", "certainty": "estimated", "source": ["naval12"]},
+    {"label": {"ko": "페르시아 함대(현대 추정)", "en": "Persian fleet (modern estimates)", "ja": "ペルシア艦隊(現代の推定)", "zh-TW": "波斯艦隊（現代估計）", "zh-CN": "波斯舰队（现代估计）"}, "n": 600, "max": 800, "unit": "ships", "certainty": "estimated", "source": ["naval12"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [-479, -479],
+   "title": {"ko": "플라타이아이와 미칼레", "en": "Plataea and Mycale", "ja": "プラタイアイとミュカレ", "zh-TW": "普拉提亞與米卡勒", "zh-CN": "普拉提亚与米卡勒"},
+   "text": {
+    "ko": "테살리아에서 겨울을 난 마르도니오스가 다시 내려왔다. 연합군은 플라타이아이에서 그를 꺾었고, 함대는 에게해를 건너 미칼레에 닿았다.",
+    "en": "After wintering in Thessaly, Mardonius marched south again. The allies defeated him at Plataea, and the fleet crossed the Aegean to Mycale.",
+    "ja": "テッサリアで冬を越したマルドニオスが再び南下した。連合軍はプラタイアイで彼を破り、艦隊はエーゲ海を渡ってミュカレに至った。",
+    "zh-TW": "在色薩利過冬的馬鐸尼斯再度南下。聯軍在普拉提亞將其擊敗，艦隊則橫渡愛琴海抵達米卡勒。",
+    "zh-CN": "在色萨利过冬的马铎尼斯再度南下。联军在普拉提亚将其击败，舰队则横渡爱琴海抵达米卡勒。"
+   },
+   "camera": {
+    "center": [24.775,38.507],
+    "span": 5.89
+   },
+   "pins": [
+    {"place": "larissa", "date": {"y": -479}},
+    {"place": "plataea", "date": {"y": -479, "m": 8}, "certainty": "estimated", "source": ["hdt"]},
+    {"place": "delos", "date": {"y": -479}},
+    {"place": "mycale", "date": {"y": -479, "m": 8}, "certainty": "estimated", "source": ["hdt"]}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "mardonios", "mode": "land", "from": "larissa", "to": "athens", "t": [0, 28], "path": [[22.420,39.640],[22.430,38.900],[22.870,38.560],[23.319,38.322],[23.727,37.972]]},
+    {"id": "r7-2", "unit": "mardonios", "mode": "land", "from": "athens", "to": "plataea", "t": [34, 52], "path": [[23.727,37.972],[23.560,38.230],[23.290,38.220]]},
+    {"id": "r7-3", "unit": "gland", "mode": "land", "from": "corinth", "to": "plataea", "t": [36, 62], "path": [[22.990,37.935],[23.570,38.070],[23.290,38.220]], "jump": true},
+    {"id": "r7-4", "unit": "gfleet", "mode": "sea", "from": "aegina", "to": "mycale", "t": [50, 88], "path": [[23.3837,37.7223],[23.4272,37.6754],[23.4562,37.6537],[24.2606,37.5015],[24.2969,37.4942],[24.4925,37.5377],[24.8404,37.5377],[24.9274,37.5449],[25.268,37.400],[25.4943,37.3916],[25.5782,37.3749],[26.2656,37.3749],[26.5171,37.5257],[26.7854,37.4922],[27.1123,37.5845]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "그리스군(헤로도토스)", "en": "Greek army (Herodotus)", "ja": "ギリシア軍(ヘロドトス)", "zh-TW": "希臘軍（希羅多德）", "zh-CN": "希腊军（希罗多德）"}, "n": 110000, "unit": "people", "certainty": "estimated", "source": ["hdt"]}
+   ]
+  },
+  {
+   "no": 8,
+   "years": [-479, -478],
+   "title": {"ko": "끊어진 다리의 밧줄", "en": "The Cables of the Broken Bridge", "ja": "切れた橋の綱", "zh-TW": "斷橋的纜繩", "zh-CN": "断桥的缆绳"},
+   "text": {
+    "ko": "다리는 이미 폭풍에 끊겨 있었다. 아테네 함대는 겨울 내내 세스토스를 에워싸 차지하고, 다리에 쓴 밧줄을 신전에 바치려 싣고 돌아갔다.",
+    "en": "Storms had already broken the bridge. The Athenian fleet besieged Sestos into the winter, took it, and carried the cables home to dedicate in the temples.",
+    "ja": "橋はすでに嵐で壊れていた。アテナイ艦隊は冬までセストスを囲んで落とし、橋の綱を神殿に捧げるため持ち帰った。",
+    "zh-TW": "浮橋早已被風暴摧毀。雅典艦隊圍攻塞斯托斯直至冬季，攻下後將橋纜運回，獻於神廟。",
+    "zh-CN": "浮桥早已被风暴摧毁。雅典舰队围攻塞斯托斯直至冬季，攻下后将桥缆运回，献于神庙。"
+   },
+   "camera": {
+    "center": [25.391,38.776],
+    "span": 5.06
+   },
+   "pins": [
+    {"place": "abydos", "date": {"y": -479}},
+    {"place": "sestos", "date": {"y": -479}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "gfleet", "mode": "sea", "from": "mycale", "to": "abydos", "t": [0, 45], "path": [[27.1123,37.5845],[26.7751,37.4861],[26.5564,37.5298],[26.2503,37.4205],[25.966,37.3768],[25.8785,37.4205],[25.7036,37.661],[25.4849,38.4046],[25.3974,38.5139],[25.3755,38.6232],[25.8348,39.651],[25.8348,39.8041],[25.8348,39.8479],[25.8566,39.8697],[26.130,39.990],[26.3286,40.0896],[26.3726,40.1336],[26.3836,40.1424],[26.388,40.149],[26.395,40.185]]},
+    {"id": "r8-2", "unit": "gfleet", "mode": "sea", "from": "abydos", "to": "sestos", "t": [52, 60], "path": [[26.395,40.185],[26.395,40.205]]},
+    {"id": "r8-3", "unit": "gfleet", "mode": "sea", "from": "sestos", "to": "phaleron", "t": [70, 95], "path": [[26.395,40.205],[26.3836,40.1776],[26.388,40.1534],[26.388,40.149],[26.3682,40.127],[26.2076,40.0236],[26.1922,40.0192],[26.130,39.990],[25.9609,39.9141],[25.7917,39.7604],[25.7456,38.9147],[25.7456,38.2229],[25.5457,37.6848],[25.5457,37.4849],[25.5304,37.4234],[25.4535,37.3619],[25.3766,37.3311],[25.2229,37.3311],[25.0076,37.531],[24.9922,37.5464],[24.9769,37.5618],[24.7924,37.6848],[24.7155,37.7155],[24.3773,37.7616],[24.2696,37.7616],[24.1313,37.6386],[24.0544,37.5771],[23.9929,37.5771],[23.9006,37.6232],[23.7469,37.7309],[23.7315,37.7463],[23.6854,37.8539],[23.670,37.900]]}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "전령이 마라톤에서 아테네까지 달려 승리를 알리고 숨졌다.", "en": "A runner brought news of victory from Marathon to Athens and died.", "ja": "伝令がマラトンからアテナイまで走り、勝利を伝えて息絶えた。", "zh-TW": "信使從馬拉松跑到雅典報捷後力竭而死。", "zh-CN": "信使从马拉松跑到雅典报捷后力竭而死。"}, "adopted": {"ko": "헤로도토스에는 이 이야기가 없다. 그가 적은 것은 싸움 전에 페이디피데스가 도움을 청하러 아테네에서 스파르타까지 달린 일이다.", "en": "Herodotus does not tell this story. He records Pheidippides running from Athens to Sparta to ask for help before the battle.", "ja": "ヘロドトスにこの話はない。彼が記したのは、戦いの前にフェイディッピデスが援軍を求めてアテナイからスパルタへ走ったことである。", "zh-TW": "希羅多德並無此記載。他記錄的是戰前斐迪庇第斯自雅典奔赴斯巴達求援。", "zh-CN": "希罗多德并无此记载。他记录的是战前斐迪庇第斯自雅典奔赴斯巴达求援。"}, "certainty": "confirmed", "source": ["hdt", "plut"]},
+  {"claim": {"ko": "테르모필레를 지킨 것은 스파르타인 300명뿐이었다.", "en": "Only 300 Spartans defended Thermopylae.", "ja": "テルモピュライを守ったのはスパルタ人300人だけだった。", "zh-TW": "守衛溫泉關的只有300名斯巴達人。", "zh-CN": "守卫温泉关的只有300名斯巴达人。"}, "adopted": {"ko": "처음에는 여러 도시에서 온 약 7,000명이 있었다. 마지막 날에도 테스피아이 사람 약 700명과 테베 사람이 남아 있었다.", "en": "About 7,000 men from many cities stood there at first. Some 700 Thespians and a body of Thebans were still present on the last day.", "ja": "初めは諸都市の約7,000人がいた。最後の日にもテスピアイ人約700人とテーバイ人が残っていた。", "zh-TW": "起初有來自各城邦的約7,000人。最後一日仍有約700名特斯皮亞人與底比斯人留守。", "zh-CN": "起初有来自各城邦的约7,000人。最后一日仍有约700名特斯皮亚人与底比斯人留守。"}, "certainty": "estimated", "source": ["thermo", "hdt"]},
+  {"claim": {"ko": "크세르크세스의 군대는 백만 명이 넘었다.", "en": "Xerxes led more than a million men.", "ja": "クセルクセスの軍は百万人を超えた。", "zh-TW": "薛西斯的軍隊超過百萬。", "zh-CN": "薛西斯的军队超过百万。"}, "adopted": {"ko": "헤로도토스의 1,700,000명은 먹일 수도 움직일 수도 없는 수다. 현대 추정은 대체로 120,000~300,000명 사이다.", "en": "Herodotus’ 1,700,000 could not have been fed or moved. Modern estimates mostly fall between 120,000 and 300,000.", "ja": "ヘロドトスの1,700,000人は養うことも動かすこともできない数である。現代の推定はおおむね120,000〜300,000人である。", "zh-TW": "希羅多德所記1,700,000人在補給與調度上均無可能。現代估計多在120,000~300,000人之間。", "zh-CN": "希罗多德所记1,700,000人在补给与调度上均无可能。现代估计多在120,000~300,000人之间。"}, "certainty": "estimated", "source": ["iran", "thermo", "wa"]},
+  {"claim": {"ko": "살라미스에서 지자 페르시아군은 그리스에서 모두 물러났다.", "en": "After Salamis the Persians withdrew from Greece entirely.", "ja": "サラミスで敗れるとペルシア軍はギリシアから全て退いた。", "zh-TW": "薩拉米斯戰敗後，波斯軍全數撤離希臘。", "zh-CN": "萨拉米斯战败后，波斯军全数撤离希腊。"}, "adopted": {"ko": "왕은 돌아갔지만 마르도니오스의 군대는 테살리아에 남았고, 이듬해 아테네를 다시 차지했다. 땅에서의 싸움은 플라타이아이에서 끝났다.", "en": "The king went home, but Mardonius’ army stayed in Thessaly and occupied Athens again the next year. The land war ended at Plataea.", "ja": "王は帰ったが、マルドニオスの軍はテッサリアに残り、翌年アテナイを再び占領した。陸の戦いはプラタイアイで終わった。", "zh-TW": "國王雖返回，馬鐸尼斯的軍隊仍留在色薩利，翌年再度占領雅典。陸戰至普拉提亞方告結束。", "zh-CN": "国王虽返回，马铎尼斯的军队仍留在色萨利，翌年再度占领雅典。陆战至普拉提亚方告结束。"}, "certainty": "confirmed", "source": ["hdt", "etm"]}
+ ],
+ "sources": [
+  {"id": "hdt", "cite": "Herodotus, Histories 5.97–105, 6.6–20, 6.94–120, 7.22–60, 7.184–239, 8.1–96, 9.1–121", "checked": "reference"},
+  {"id": "marathon", "cite": "P. Krentz, The Battle of Marathon (2010); 병력 10,000명은 후대 기록", "checked": "reference"},
+  {"id": "plut", "cite": "Plutarch, Moralia 347C; Lucian, Pro lapsu 3", "checked": "reference"},
+  {"id": "thermo", "cite": "History Today, The Puzzles of Thermopylae", "url": "https://historytoday.com/node/54555", "checked": "web"},
+  {"id": "iran", "cite": "Encyclopaedia Iranica, Herodotus vii. Xerxes according to Herodotus", "url": "https://iranicaonline.org/articles/herodotus-vii", "checked": "web"},
+  {"id": "wa", "cite": "페르시아군 현대 추정치를 모은 글", "url": "https://www.worldatlas.com/ancient-world/the-real-history-behind-the-battle-of-thermopylae.html", "checked": "web"},
+  {"id": "naval12", "cite": "우산노트 세계 12대 해전(살라미스)", "url": "https://usannote.com/museum/naval-battles-12-3d.html", "checked": "repo"},
+  {"id": "etm", "cite": "우산노트 지구 타임머신(기원전 480~479년)", "url": "https://usannote.com/museum/earth-time-machine-3d.html", "checked": "repo"}
+ ]
+}

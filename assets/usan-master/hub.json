@@ -29,8 +29,8 @@
   },
   "modules": {
     "window":     { "name": "창 공통 3종", "kind": "script", "src": ["usan-window.js"], "global": "USAN_WINDOW", "min": "LOW", "v": "51aad0bd" },
-    "heritage":   { "name": "문화재 팝업과 도해", "kind": "script", "src": ["../heritage/usn-heritage.js"], "global": "USN_HERITAGE", "min": "LOW", "v": "8e08397b" },
-    "people":     { "name": "위인 초상화", "kind": "script", "src": ["../people/usn-people.js"], "global": "USN_PEOPLE", "needs": ["heritage"], "data": ["../people/people.json"], "min": "LOW", "v": "3f9f8d93" },
+    "heritage":   { "name": "문화재 팝업과 도해", "kind": "script", "src": ["../heritage/usn-heritage.js"], "global": "USN_HERITAGE", "min": "LOW", "v": "c21deb0e" },
+    "people":     { "name": "위인 초상화", "kind": "script", "src": ["../people/usn-people.js"], "global": "USN_PEOPLE", "needs": ["heritage"], "data": ["../people/people.json"], "min": "LOW", "v": "2f291e32" },
     "commanders": { "name": "2D 장수·유물", "kind": "script", "src": ["../commander-2d/parts.js", "../commander-2d/data.js", "../commander-2d/commander-2d.js"], "global": "C2D", "min": "LOW", "v": "15718d89" },
     "audio":      { "name": "효과음과 배경 음악", "kind": "script", "src": ["../usan-audio/usan-audio.js"], "global": "USAN_AUDIO", "data": ["../usan-audio/manifest.json"], "min": "LOW", "v": "da8bbb74" },
     "materials":  { "name": "PBR 재질(WebGL2)", "kind": "module", "src": ["../usan-materials/index.js"], "min": "LOW", "v": "2570ecb7" },
@@ -39,7 +39,7 @@
     "humans":     { "name": "GLB 인물", "kind": "module", "src": ["../usan-human/usan-human.js"], "data": ["../usan-human/models/manifest.json"], "needs": ["engine"], "min": "MEDIUM", "v": "b0622564" },
     "stage":      { "name": "3D 영상 명장면의 공용 무대", "kind": "module", "src": ["stages/film-stage.js"], "data": ["stages/war-shared.js"], "min": "MEDIUM", "v": "53bb9485" }
   },
-  "adapters": {"one-earth": "3b035e76", "map": "6bfe8f09", "film": "df44ca40"},
+  "adapters": {"one-earth": "3b035e76", "map": "00464e11", "film": "df44ca40"},
   "families": {
     "one-earth": { "name": "One Earth",        "adapter": "adapters/one-earth.js", "use": ["window", "heritage", "people"] },
     "map":       { "name": "지도",             "adapter": "adapters/map.js",       "use": ["window", "heritage", "people", "commanders"] },

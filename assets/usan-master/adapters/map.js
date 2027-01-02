@@ -61,7 +61,7 @@ function army(h, L) {
 }
 
 M.adapters.map = function (M, h) {
-  M.use('people').then(function (P) { if (!P) return; P.ready(function () { if (!P.count || P.count() > 0) wait(function () { return !!row('who', function (i) { return TX.open[i]; }, function () { var x = d.querySelector('#zen-more .z-x'); if (x) x.click(); P.list(); }); }, 40); }); });
+  M.use('people').then(function (P) { if (!P) return; P.ready(function () { if (!P.count || P.count() > 0) wait(function () { if ([].some.call(d.querySelectorAll('.usn-all'), function (b) { return TX.who.indexOf(b.textContent.trim()) >= 0; })) return true; /* 공용 셸이 이미 둔 편 */ return !!row('who', function (i) { return TX.open[i]; }, function () { var x = d.querySelector('#zen-more .z-x'); if (x) x.click(); P.list(); }); }, 40); }); });
   army(h);
   M.sound(function (k, val, go) { var r = null; wait(function () { return !!(r = row(k, val, go)); }, 40); }, function () { return w.USAN_DGATE && w.USAN_DGATE.state().playing && M.army && M.army.length ? h.sfx.map.army : null; });
 };

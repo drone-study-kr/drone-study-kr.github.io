@@ -151,6 +151,8 @@ def make_works():
             add(i, fam, p, series, **q)
     for x in load('scripts/master_sources.json')['works']:
         here = os.path.exists(os.path.join(ROOT, page_of(x['page'])))
+        k = re.search(r'\?map=([\w-]+)', x['page'])              # 한 쪽이 여러 편을 여는 화면은 그 편의 자료까지 있어야 있는 것이다
+        here = here and (not k or bool(glob.glob(os.path.join(ROOT, os.path.dirname(page_of(x['page'])), '**', k.group(1) + '.episode.json'), recursive=True)))
         o = dict(id=x['id'], family=x['family'], series=x['series'], page=x['page'], t=x['t'])
         if here:
             o['state'] = 'on' if TAG.search(read(page_of(x['page']))) else 'ready'
