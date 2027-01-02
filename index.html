@@ -3816,9 +3816,10 @@ html[data-lang] body .card.acc.c34 > .c34-sub > .c34-3d.is-ytlock .vid-play{ opa
 <style id="usan-hero-show">
 /* 2027-01-02: 홈 히어로 = One Earth 한 장. 지구본이 카드 전체의 배경이고 글과 단추는 맨 아래에 붙는다.
    히어로의 모양은 이 블록 한 곳에서만 정한다(움직임과 글은 usan-hero-show-js).
+   높이 --sc-h 는 One Earth 이전 홈 히어로와 같다: 폰 315 · 640px부터 360 · 1024 에서 388 · 1440 에서 461 · 눕힌 휴대폰 236px. 지구본은 스크립트가 이 높이에 맞춰 줄인다
    모서리: 네 귀퉁이 모두 --sc-r 하나. 테두리는 border 가 아니라 맨 위에 얹는 안쪽 선(::after)이라 어느 변도 두께가 다르지 않고, 아래에 붙는 띠나 게이지를 두지 않는다 */
 html section.astra-hero{
-  --sc-r:22px; --sc-h:calc(94vw - 33.84px + 74px);
+  --sc-r:22px; --sc-h:315px;
   position:relative; width:100%; max-width:760px; height:var(--sc-h); margin:14px auto 0; box-sizing:border-box; border:0; border-radius:var(--sc-r); overflow:hidden; isolation:isolate;
   background:#040811; box-shadow:0 18px 36px rgba(14,30,54,.22), 0 2px 6px rgba(14,30,54,.10);
   text-align:left; touch-action:pan-y; -webkit-user-select:none; user-select:none;
@@ -3832,11 +3833,11 @@ html .astra-hero.sc-ready .hero-media canvas{ opacity:1; }
 html .astra-hero .hero-media img{ position:absolute; left:50%; top:0; width:min(100%,520px); height:auto; transform:translateX(-50%); border:0; display:block; -webkit-mask-image:radial-gradient(closest-side,#000 86%,transparent); mask-image:radial-gradient(closest-side,#000 86%,transparent); }
 html .astra-hero .hero-media::after{ content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg, rgba(4,8,17,0) 60%, rgba(4,8,17,.46) 73%, rgba(4,8,17,.66) 82%, rgba(4,8,17,.88) 100%); }
 html .astra-hero .sc-hit{ position:absolute; inset:0; z-index:3; display:block; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; -webkit-user-drag:none; }
-html .astra-hero .hero-body{ position:absolute; left:0; right:0; bottom:0; z-index:4; padding:0 16px 16px; box-sizing:border-box; pointer-events:none; }
-html .astra-hero .sc-h{ margin:0; font-family:var(--sans); font-weight:800; font-size:29px; line-height:1.15; letter-spacing:-.015em; color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.85), 0 2px 14px rgba(3,8,17,.8); }
-html .astra-hero .sc-k{ margin:5px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.4; letter-spacing:-.02em; color:#F1E6CB; word-break:keep-all; text-wrap:balance; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 9px rgba(3,8,17,.85); }
+html .astra-hero .hero-body{ position:absolute; left:0; right:0; bottom:0; z-index:4; padding:0 16px 14px; box-sizing:border-box; pointer-events:none; }
+html .astra-hero .sc-h{ margin:0; font-family:var(--sans); font-weight:800; font-size:27px; line-height:1.15; letter-spacing:-.015em; color:#FFFFFF; text-shadow:0 1px 2px rgba(3,8,17,.85), 0 2px 14px rgba(3,8,17,.8); }
+html .astra-hero .sc-k{ margin:3px 0 0; font-family:var(--sans); font-size:14px; font-weight:600; line-height:1.4; letter-spacing:-.02em; color:#F1E6CB; word-break:keep-all; text-wrap:balance; text-shadow:0 1px 2px rgba(3,8,17,.95), 0 0 9px rgba(3,8,17,.85); }
 html:is([data-lang="ja"],[data-lang^="zh"]) .astra-hero .sc-k{ word-break:normal; line-break:strict; letter-spacing:0; }
-html .astra-hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px; pointer-events:auto; }
+html .astra-hero .hero-cta{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px; pointer-events:auto; }
 html .astra-hero .hero-btn{
   height:44px; min-width:0; margin:0; padding:0 10px; box-sizing:border-box; border-radius:8px; display:flex; align-items:center; justify-content:center; gap:7px;
   font-family:var(--sans); font-size:14.5px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent;
@@ -3853,8 +3854,8 @@ html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-off
   html .astra-hero .hero-btn-ghost:hover{ background:rgba(24,40,66,.66); }
 }
 /* 넓은 화면: 글은 왼쪽 아래, 지구본은 오른쪽에 통째로 */
-@media (min-width:600px){
-  html section.astra-hero{ --sc-h:clamp(380px,34vw,500px); }
+@media (min-width:640px){
+  html section.astra-hero{ --sc-h:360px; }
   html .astra-hero .hero-media::after{ background:linear-gradient(90deg, rgba(4,8,17,.72) 0%, rgba(4,8,17,.40) 30%, rgba(4,8,17,0) 52%); }
   html .astra-hero .hero-media img{ left:64%; height:100%; width:auto; }
   html .astra-hero .hero-body{ padding:0 26px 26px; }
@@ -3862,7 +3863,7 @@ html .astra-hero .hero-btn:focus-visible{ outline:2px solid #F4C95D; outline-off
   html .astra-hero .sc-k{ font-size:clamp(15px,1.35vw,19px); margin-top:7px; max-width:42%; }
   html .astra-hero .hero-cta{ width:292px; margin-top:18px; }
 }
-@media (min-width:900px){ html section.astra-hero{ max-width:100%; } }
+@media (min-width:900px){ html section.astra-hero{ max-width:100%; --sc-h:clamp(360px,calc(24.4vw + 138px),461px); } }
 /* 가로로 눕힌 휴대폰: 카드 전체가 한 화면에 들어온다 */
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px){
   html section.astra-hero{ --sc-h:236px; margin-top:10px; }
@@ -4034,7 +4035,7 @@ html[data-lang] body main :is(#mw3,#sci3,#mus3) li a::before{
 }
 html[data-lang] body main :is(#mw3,#sci3,#mus3) .bm-slot{ left:calc(var(--cs-bar) + 8px); }
 </style>
-<link rel="preload" as="image" href="./assets/hero-one-earth.webp?v=1" fetchpriority="high">
+<link rel="preload" as="image" href="./assets/hero-one-earth-map.webp?v=1" fetchpriority="high">
 <link rel="stylesheet" href="assets/usannote-wordbook.css?v=26">
 <link rel="stylesheet" href="assets/ambient/ambient-studio.css?v=3.3">
 <style id="usan-hdr-row-0101">
@@ -4313,12 +4314,12 @@ html body .theme-pop .tp-about-row .tp-amb{ cursor:pointer; font-family:inherit;
       <noscript><img src="./assets/hero-one-earth-still.webp?v=1" width="1000" height="1000" alt="One Earth 지구본"></noscript>
       <canvas id="heroGl" aria-hidden="true"></canvas>
     </div>
-    <a class="sc-hit" id="heroHit" href="./museum/earth-time-machine-3d.html" tabindex="-1" aria-hidden="true" draggable="false"></a>
+    <a class="sc-hit" id="heroHit" href="./one-earth/" tabindex="-1" aria-hidden="true" draggable="false"></a>
     <div class="hero-body">
       <h1 class="sc-h">One Earth</h1>
       <p class="sc-k" id="heroSub">하나의 지구, 한 번으로 끝내는 역사·문화</p>
       <div class="hero-cta">
-        <a class="hero-btn hero-btn-primary" id="heroStart" href="./museum/earth-time-machine-3d.html"><svg class="ug-badge" data-usn-globe="s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>열기</span></a>
+        <a class="hero-btn hero-btn-primary" id="heroStart" href="./one-earth/"><svg class="ug-badge" data-usn-globe="s" viewBox="0 0 24 24" aria-hidden="true" focusable="false"></svg><span>열기</span></a>
         <button type="button" class="hero-btn hero-btn-ghost" id="heroPreview"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.9 4.9v14.2L18.4 12z" fill="currentColor"/></svg><span>미리보기</span></button>
       </div>
     </div>
@@ -9997,8 +9998,8 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 
   /* ── ④ 실제 지도 미니 썸네일 (4:3 · assets/thumbs/*.webp) ── */
   var THUMB_BM = { 'exploration-map':1,'roman-empire-map':1,'world-civ-map':1,'history-map':1,'bible-map':1,'alexander-map':1,'crusades-map':1,'ww1-map':1,'ww2-map':1,'money-power-map':1,'mongol-empire-map':1 };
-  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/) */
-  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'cine1231', 'roman-empire-map':'cine1231', 'ww2-map':'20261231-1612', 'ww1-map':'cine1231', 'world-civ-map':'20270101-cut', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
+  /* 2026-12-31: 9편 시네마틱 하이라이트 컷으로 전면 교체 → 캐시버스터 v=cine1231 (이전 그림: _backup/thumbs-2026-12-31/). 2027-01-01: 성경·4대 문명은 실제 3D 컷신 캡처(이전 그림: _backup/thumbs-2027-01-01-before-cutscene/). 2027-01-02: 2차 대전(노르망디 역광)·대항해(노을 수면)·로마(도시)·4대 문명(피라미드)을 새로 그린 장면으로(이전 그림: _backup/thumbs-2027-01-02-before-cine2/) */
+  var THUMB_V = window.__thumbV = { 'alexander-map':'20270101a', 'exploration-map':'20270102-cine2', 'roman-empire-map':'20270102-cine2', 'ww2-map':'20270102-cine2', 'ww1-map':'cine1231', 'world-civ-map':'20270102-cine2', 'history-map':'cine1231', 'bible-map':'20270101-cut', 'crusades-map':'20261231-1612', 'money-power-map':'cine1231', 'mongol-empire-map':'20261231m' };
   function addThumbs(){
     var cards = D.querySelectorAll('.card.acc.c34[data-bm]');
     for (var i=0;i<cards.length;i++){
@@ -10085,7 +10086,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
 <script id="usan-hero-show-js">
 /* 2027-01-02: 메인 히어로 = One Earth 지구본 한 장(편을 6초마다 넘기던 쇼케이스와 게이지는 없앴다)
    ── 지구본: One Earth 박물관(da008c8c)의 '세계사' 색. 그림은 scripts/bake_hero_earth.py 가 굽고, 빛 · 대기 · 별은 아래 셰이더가 그린다
-   ── [열기] 가 여는 곳은 OPEN 한 곳에서 바꾼다. One Earth 박물관(one-earth/)은 아직 공개 전이라 지금은 공개된 지구 타임머신을 연다. 공개를 승인받으면 './one-earth/' 로 바꾸고 마크업의 주소 2곳도 함께 고친다
+   ── [열기] 와 지구본은 One Earth 박물관(OPEN)을 연다. main 에 먼저 올라간 소개 배너(정지 그림, '박물관 바로가기')를 이 한 장이 대신한다. 홈의 One Earth 입구는 여기 하나다
    ── [미리보기] 는 대항해시대 미리보기 창(PREVIEW)을 연다
    ── 새 영상 등록: assets/yt-links.json 의 videos 에 한 줄 추가하면 그 편 카드의 영상 보기가 켜진다
       { "map":"roman-empire-map", "id":"유튜브 ID 11자리", "published":"2027-01-03T18:00:00+09:00", "titles":{…5개국어}, "hooks":{…5개국어} }
@@ -10101,7 +10102,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   var LANGS = ['ko','en','ja','zh-TW','zh-CN'];
   function li(){ var i = LANGS.indexOf(D.documentElement.getAttribute('data-lang')); return i < 0 ? 0 : i; }
 
-  var OPEN = './museum/earth-time-machine-3d.html', PREVIEW = 'exploration-map';
+  var OPEN = './one-earth/', PREVIEW = 'exploration-map';
   var UI = {
     sub:  ['하나의 지구, 한 번으로 끝내는 역사·문화','One planet, all its history and culture in one go','ひとつの地球、これひとつで歴史と文化','一個地球，一次看懂歷史與文化','一个地球，一次看懂历史与文化'],
     open: ['열기','Open','開く','開啟','打开'],
@@ -10167,7 +10168,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
     sub.textContent = UI.sub[l];
     start.lastElementChild.textContent = UI.open[l]; start.setAttribute('aria-label', UI.open[l] + ' — One Earth');
     video.lastElementChild.textContent = UI.pre[l];
-    var to = OPEN + '?lang=' + LANGS[l].toLowerCase();             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
+    var to = OPEN + '?lang=' + LANGS[l];             /* 공유 주소(?lang=)로 들어온 사람도 보던 언어 그대로 */
     start.setAttribute('href', to); hit.setAttribute('href', to);
     if (W.__catFeatured) W.__catFeatured();
   }
@@ -10176,6 +10177,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   /* ── 지구본 ── 처음에는 아시아가 보이고 서쪽에서 동쪽으로 천천히 돈다 */
   var RM = W.matchMedia ? W.matchMedia('(prefers-reduced-motion: reduce)') : { matches:false };
   var SIDE = W.matchMedia ? W.matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)') : { matches:false };
+  var WIDE = W.matchMedia ? W.matchMedia('(min-width:640px)') : { matches:false };
   var LON0 = 100, LAT0 = 22, SPIN = 2.6, cam = { lon:LON0, lat:LAT0 }, vel = 0;
   var gl = null, U = {}, flat = false, texOk = false, img = null, VW = 0, VH = 0, d1 = 1, G = { x:0, y:0, r:1 };
   var VS = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
@@ -10233,13 +10235,13 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   glc.addEventListener('webglcontextlost', function(e){ e.preventDefault(); gl = null; goFlat(); });
   glc.addEventListener('webglcontextrestored', function(){ if (initGl()){ size(); upload(); } });
 
-  /* 지구는 언제나 통째로 보인다. 세로 화면은 폭에 꽉 차게 위로 붙이고, 넓은 화면은 높이에 맞춰 글의 오른쪽에 둔다 */
+  /* 지구는 언제나 통째로 보인다. 세로 화면은 카드 높이에 맞춰 위로 붙이고, 넓은 화면은 높이에 맞춰 글의 오른쪽에 둔다 */
   function size(){
     var w = media.clientWidth, h = media.clientHeight; if (!w || !h) return;
     VW = w; VH = h; d1 = Math.min(W.devicePixelRatio || 1, 1.5);
     if (SIDE.matches){ G.r = h * .455; G.x = w * .74; G.y = h * .5; }
-    else if (w >= 560){ G.r = Math.min(h * .462, w * .33); G.x = w - Math.max(G.r + 26, w * .36); G.y = h * .5; }
-    else { G.r = w * .464; G.x = w * .5; G.y = G.r + w * .034; }
+    else if (WIDE.matches){ G.r = Math.min(h * .462, w * .33); G.x = w - Math.max(G.r + 26, w * .36); G.y = h * .5; }
+    else { G.r = Math.min(w * .44, h * .4); G.x = w * .5; G.y = G.r + 9; }
     glc.width = Math.round(w * d1); glc.height = Math.round(h * d1);
     still(); draw(); wake();
   }
@@ -10307,7 +10309,7 @@ html:is([data-lang="ja"],[data-lang="zh-TW"],[data-lang="zh-CN"]) body #growthMo
   new MutationObserver(render).observe(D.documentElement, { attributes:true, attributeFilter:['data-lang'] });
   if (RM.addEventListener) RM.addEventListener('change', wake);
   if (initGl()){
-    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-one-earth.webp?v=1';
+    img = new Image(); img.decoding = 'async'; img.onload = upload; img.onerror = goFlat; img.src = './assets/hero-one-earth-map.webp?v=1';
   } else goFlat();
   if (W.fetch) fetch('./assets/yt-links.json', { cache:'no-cache' }).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
     if (j && j.slides && typeof j.slides === 'object') COPY = j.slides;
