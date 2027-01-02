@@ -21,7 +21,7 @@
 | `construct.js` | 건설 과정을 그린다. 지은 정도 p(0~1) ↔ 연도, 아직 놓이지 않은 삼각형은 부르지 않는다 |
 | `construct-sites.js` | 건설 과정이 있는 모형 6점의 모양과 '무엇이 언제 놓이는가'. 노트르담은 `assets/monuments/aaa`의 모형에 때만 더한다 |
 | `construct-build.js` · `construct-worker.js` | 위의 것을 작업자에서 묶고, 단계마다 그늘과 해를 따로 셈한다 |
-| `data/build.json` | 착공·완공 연도와 단계 글 5개국어. **공개 전에 사람이 확인한다** |
+| `data/build.json` | 착공·완공 연도와 단계 글 5개국어. 2027-01-02 사람이 승인했다. 바꿀 때는 다시 승인받는다 |
 | `app.js` · `earth.css` | 두 방향 탐색, 카드, 이름표, 5개국어 |
 | `data/items.json` · `text-*.json` | 만든 자료. 손으로 고치지 않는다 |
 | `data/art.json` · `korea-text.json` | 이번에 처음 적은 글(그림 15점, 한국사 34건의 번역). **공개 전에 사람이 확인한다** |
