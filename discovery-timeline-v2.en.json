@@ -7,7 +7,7 @@
   "fps": 30,
   "brand": "USANNOTE"
  },
- "voice": {"file": "audio/narration/discovery-3d-en.mp3", "md5": "68a40d2e"},
+ "voice": {"file": "audio/narration/discovery-3d-en.mp3", "md5": "68a40d2e", "hook": [0, 1.95], "title": [4.76, 57.76, 109.86, 175.07, 227.66, 279.26, 334.17, 394.66, 448.66, 524.26], "end": 581.02},
  "theme": {
   "capital": [
    -9.14,
@@ -1785,7 +1785,7 @@
     },
     {
      "year": 1434,
-     "at": 13.55, "say": [[13.85, 17.83], [18.89, 21.19]], "label": "Cape Bojador",
+     "at": 13.55, "say": [[13.85, 17.83], [18.56, 21.19]], "label": "Cape Bojador",
      "name": "Rounding the cape no ship could pass",
      "pin": [
       -14.5,
@@ -4465,7 +4465,7 @@
     },
     {
      "year": 1545,
-     "at": 44.65, "say": [[44.95, 50.37], [51.43, 55.26]], "label": "Potosí",
+     "at": 44.65, "say": [[44.95, 50.37], [50.65, 55.26]], "label": "Potosí",
      "name": "Cerro Rico, the mountain of silver",
      "pin": [
       -65.75,

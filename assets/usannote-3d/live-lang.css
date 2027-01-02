@@ -1,0 +1,24 @@
+/* 바깥 5개국어 단추 [KO EN JA ZH-TW ZH-CN] — assets/usannote-3d/live-lang.js. 색과 높이는 재생 막대의 다른 단추와 같다 */
+.u3d-langs{flex:none;display:inline-flex;box-sizing:border-box;border:1px solid var(--u3d-line);border-radius:12px;background:var(--u3d-navy);overflow:hidden;pointer-events:auto;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.u3d-lang5{flex:1 1 auto;min-width:46px;min-height:var(--u3d-touch);margin:0;padding:0 9px;border:0;background:transparent;color:var(--u3d-dim);font:inherit;font-size:12.5px;font-weight:700;letter-spacing:.01em;line-height:1;white-space:nowrap;cursor:pointer}
+.u3d-lang5+.u3d-lang5{border-left:1px solid var(--u3d-line)}
+.u3d-lang5[aria-pressed="true"]{background:var(--u3d-gold);color:#221805}
+.u3d-lang5:active{opacity:.78}
+#u3d-ui .u3d-lang5:focus-visible{outline-offset:-3px}
+@media (hover:hover){.u3d-lang5:hover{color:var(--u3d-ink)}.u3d-lang5[aria-pressed="true"]:hover{color:#221805}}
+/* 세로 휴대폰: 재생 막대 바로 위 한 줄(높이 44px + 간격 8px). 그 위에 있던 것들은 그만큼 올라간다 */
+@media (max-width:640px) and (orientation:portrait){
+  .u3d-lang5{flex:1 1 0}
+  .u3d-langs{position:absolute;display:flex;left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));bottom:calc(100% - 14px)}
+  #u3d-ui .u3d-bottom>.usn-films-b.usn-films-b{bottom:calc(100% + 40px)}
+  #u3d-ui.u3d-need-sound .u3d-bottom>.usn-films-b.usn-films-b{bottom:calc(100% + 96px)}
+  #u3dSoundHint{bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+  #u3d-ui #u3dWm{bottom:calc(122px + env(safe-area-inset-bottom,0px))}
+}
+/* 눕힌 휴대폰: 아래 막대에 넣으면 그림 아래쪽의 자막을 가린다. 영상 왼쪽의 빈 자리에 세로로 세운다 */
+@media (max-height:500px) and (orientation:landscape){
+  .u3d-langs{position:fixed;flex-direction:column;left:calc(10px + env(safe-area-inset-left,0px));top:calc(58px + env(safe-area-inset-top,0px));bottom:auto;right:auto;width:54px}
+  .u3d-lang5{flex:none;min-width:0;width:100%;min-height:clamp(38px,calc((100vh - 130px)/5),44px);padding:0;font-size:11.5px}
+  #u3d-ui .u3d-bottom>.usn-films-b.usn-films-b{left:calc(74px + env(safe-area-inset-left,0px))}
+  .u3d-lang5+.u3d-lang5{border-left:0;border-top:1px solid var(--u3d-line)}
+}

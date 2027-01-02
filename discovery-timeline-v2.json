@@ -2,7 +2,7 @@
  "version": 2,
  "lang": "ko",
  "meta": {"series": "USANNOTE 3D 역사 지도", "episode": "대항해시대 (1415 — 1600)", "fps": 30, "brand": "USANNOTE"},
- "voice": {"file": "audio/narration/discovery-3d-ko.mp3", "md5": "cce0b641"},
+ "voice": {"file": "audio/narration/discovery-3d-ko.mp3", "md5": "cce0b641", "hook": [0, 2.36], "title": [4.75, 57.77, 109.86, 175.06, 227.66, 279.27, 334.16, 394.66, 448.66, 524.27], "end": 581.01},
  "theme": {
   "capital": [-9.14, 38.71],
   "figure": 1.2,

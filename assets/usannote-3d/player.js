@@ -37,7 +37,7 @@
      · 그 밖의 언어(ja · zh-tw · zh-cn)는 P.audioLang[언어] 주소가 있으면 그 파일을 쓴다(없으면 P.audio 그대로)
      · 재생/일시정지·스크럽·1×/2× 배속·클린 토글 리로드(?clean=1&t=..) 모두 엔진 시계 window.__U3D.time 과 동기 */
   var audioSrc = (typeof P.audio === 'string' && P.audio) ? P.audio : null;
-  var pageLang = ''; try { pageLang = String((W.U3DLang && W.U3DLang.cur) || '').toLowerCase(); } catch (e) {}
+  var pageLang = ''; try { pageLang = String((W.U3DLang && W.U3DLang.cur) || W.__LANG5 || '').toLowerCase(); } catch (e) {}   /* 대항해시대는 lang.js 없이 __LANG5 로 알린다 */
   try { if (audioSrc && typeof P.audioEn === 'string' && P.audioEn && pageLang === 'en') audioSrc = P.audioEn; } catch (e) {}
   try { if (audioSrc && pageLang && pageLang !== 'ko' && pageLang !== 'en' && P.audioLang && typeof P.audioLang === 'object' && typeof P.audioLang[pageLang] === 'string' && P.audioLang[pageLang]) audioSrc = P.audioLang[pageLang]; } catch (e) {}
   var audio = null, sndBtn = D.getElementById('u3dSound'), sndHint = D.getElementById('u3dSoundHint');
@@ -53,7 +53,7 @@
   if (!audioSrc) {
     var slug = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
     var slot = (W.USAN_NARRATION || {})[slug];
-    var pageCur = ''; try { pageCur = String((W.U3DLang && W.U3DLang.cur) || '').toLowerCase(); } catch (e) {}
+    var pageCur = ''; try { pageCur = pageLang; } catch (e) {}
     if ((!slot || typeof slot !== 'string') && pageCur === 'en') {
       var enSlot = (W.USAN_NARRATION_EN || {})[slug];
       if (typeof enSlot === 'string' && enSlot) { slot = enSlot; narrLang = 'en'; narrFallback = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; }
@@ -68,6 +68,47 @@
       if (!slot) { slot = 'audio/narration/' + slug + '-ko.mp3'; narrWait = true; narrLang = 'ko'; narrFallback = null; }
       NARR = slot; audioSrc = slot; audioBlocked = true;
     }
+  }
+  /* ── 5개국어 즉시 전환 (2027-01-02 · window.__U3D_PAGE.live 를 켠 편: 로마 제국 · 대항해시대) ──
+     · 언어마다 <audio> 를 하나씩 두고, 단추를 누른 그 click 안에서 옛 소리를 멈추고 새 소리를 그림의 같은 자리부터 튼다. 페이지를 다시 열지 않는다
+     · 그림의 시각(film)은 언어와 상관없이 하나다. 녹음은 언어마다 길이와 쉼이 달라 assets/usannote-3d/sync/<편>.js 의 표(문장이 시작하는 시각)로 잇는다
+     · 표가 없는 편에서는 filmOf · voiceOf 가 받은 값을 그대로 돌려주어 예전과 같다 */
+  var SYNC = P.live && W.USAN_U3D_SYNC || null, LIVE = null, liveLang = pageLang || 'ko', voices = {}, curve = null;
+  if (SYNC && audioSrc) {
+    var page5 = (location.pathname.split('/').pop() || '').replace(/\.html$/, ''), more = P.audioLang || (W.USAN_NARRATION_LANG || {})[page5] || {};
+    LIVE = { ko: P.audio || 'audio/narration/' + page5 + '-ko.mp3', en: P.audioEn || (W.USAN_NARRATION_EN || {})[page5], ja: more.ja, 'zh-tw': more['zh-tw'], 'zh-cn': more['zh-cn'] };
+    if (!LIVE[liveLang]) liveLang = 'ko';
+    audioSrc = LIVE[liveLang]; narrLang = liveLang; narrWait = false; narrFallback = null;
+    if (NARR) NARR = audioSrc;
+  }
+  /* 점과 점 사이를 부드럽게 잇는 단조 곡선(뒤로 가지 않는다). 표의 바깥은 1배로 흐른다 */
+  function curveOf(l) {
+    var v = SYNC && SYNC.voice[l]; if (!v) return null;
+    var x = v, y = SYNC.film, n = x.length, s = [], m = [], i, a, b;
+    for (i = 0; i < n - 1; i++) s.push((y[i + 1] - y[i]) / (x[i + 1] - x[i]));
+    m[0] = s[0]; m[n - 1] = s[n - 2];
+    for (i = 1; i < n - 1; i++) { a = x[i] - x[i - 1]; b = x[i + 1] - x[i]; m[i] = (2 * b + a + b + 2 * a) / ((2 * b + a) / s[i - 1] + (b + 2 * a) / s[i]); }
+    return { x: x, y: y, m: m, n: n };
+  }
+  function seg(k, v) { var a = 0, b = k.length - 1, c; while (b - a > 1) { c = (a + b) >> 1; if (k[c] <= v) a = c; else b = c; } return a; }
+  function bend(c, i, u) { var h = c.x[i + 1] - c.x[i], u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * c.y[i] + (u3 - 2 * u2 + u) * h * c.m[i] + (3 * u2 - 2 * u3) * c.y[i + 1] + (u3 - u2) * h * c.m[i + 1]; }
+  function filmOf(a) {                                          /* 녹음의 초 → 그림의 초 */
+    var c = curve; if (!c) return a;
+    if (a <= c.x[0]) return c.y[0] + a - c.x[0];
+    if (a >= c.x[c.n - 1]) return c.y[c.n - 1] + a - c.x[c.n - 1];
+    var i = seg(c.x, a); return bend(c, i, (a - c.x[i]) / (c.x[i + 1] - c.x[i]));
+  }
+  function voiceOf(t) {                                         /* 그림의 초 → 녹음의 초 */
+    var c = curve; if (!c) return t;
+    if (t <= c.y[0]) return Math.max(0, c.x[0] + t - c.y[0]);
+    if (t >= c.y[c.n - 1]) return c.x[c.n - 1] + t - c.y[c.n - 1];
+    var i = seg(c.y, t), a = 0, b = 1, k, u = 0.5; for (k = 0; k < 22; k++) { u = (a + b) / 2; if (bend(c, i, u) < t) a = u; else b = u; }
+    return c.x[i] + u * (c.x[i + 1] - c.x[i]);
+  }
+  curve = curveOf(liveLang);
+  if (SYNC) {
+    W.__U3D_FILM = filmOf; W.__U3D_VOICE = voiceOf;
+    W.__U3D_PACE = function (t) { if (!curve) return 1; var a = voiceOf(t); return Math.max(0.2, Math.min(4, (filmOf(a + 0.05) - filmOf(a - 0.05)) / 0.1)); };
   }
   var NT = {
     ko: ['한국어 나레이션 켜기', '한국어 나레이션 끄기', '음성을 불러오지 못했습니다. 자막으로 이어지며, 누르면 다시 시도합니다'], en: ['Turn on Korean narration', 'Turn off Korean narration', 'Narration could not be loaded. Captions continue; press to try again'], ja: ['韓国語ナレーションをオン', '韓国語ナレーションをオフ', '音声を読み込めませんでした。字幕で続きます。押すと再試行します'],
@@ -111,15 +152,15 @@
     sndHint = D.createElement('button'); sndHint.type = 'button'; sndHint.id = 'u3dSoundHint'; ui.appendChild(sndHint);
   }
   /* 나레이션이 영상보다 짧으면 끝난 뒤에는 다시 틀지 않는다 */
-  function audioOver(t) { return !!(audio && isFinite(audio.duration) && audio.duration > 0 && t >= audio.duration - 0.05); }
+  function audioOver(t) { return !!(audio && isFinite(audio.duration) && audio.duration > 0 && voiceOf(t) >= audio.duration - 0.05); }
   if (audioSrc) {
     try {
       audio = new Audio();
-      audio.preload = NARR ? 'none' : 'auto';
+      audio.preload = NARR ? (LIVE ? 'metadata' : 'none') : 'auto';
       audio.setAttribute('playsinline', '');
       audio.src = audioSrc;
-      if (!NARR) audio.load();
-      W.__U3D_AUDIO = audio;
+      if (!NARR || LIVE) audio.load();
+      W.__U3D_AUDIO = audio; voices[liveLang] = audio;
     } catch (e) { audio = null; }
   }
   function rateNow() { var h = hook(); return (h && +h.rate === 2) ? 2 : 1; }
@@ -145,10 +186,12 @@
       audio.playbackRate = rateNow();
       var dur = total();
       t = Math.max(0, Math.min(+t || 0, dur > 0 ? dur : 1e9));
-      if (Math.abs((+audio.currentTime || 0) - t) > 0.12) audio.currentTime = t;
+      var at = voiceOf(t);
+      if (Math.abs((+audio.currentTime || 0) - at) > 0.12) audio.currentTime = at;
       if (forcePlay !== false && soundOn && !audioBlocked) {
-        var pr = audio.play();
+        var pr = audio.play(), mine = audio;
         if (pr && typeof pr.catch === 'function') pr.catch(function (err) {
+          if (mine !== audio) return;                           /* 그사이 다른 언어로 바꿨다 */
           if (err && (err.name === 'AbortError' || err.name === 'NotSupportedError')) return;   /* 못 받은 것은 error 처리기가 맡는다. 막힘(NotAllowedError)과 섞지 않는다 */
           audioBlocked = true; hinted = false; paintSound();
         });
@@ -177,6 +220,7 @@
 
   /* ── 시계는 하나 (규격 A04) ──  소리가 나오는 동안에는 audio.currentTime 이 영상의 시각이다.
      엔진의 tick 이 매 프레임 물어보고 그 값으로 자막과 장면을 그린다. 그래서 배속을 바꾸거나 화면이 버벅여도 자막이 목소리보다 늦지 않다.
+     언어마다 녹음의 길이가 다르므로 audio.currentTime 을 filmOf 로 그림의 초로 바꿔 돌려준다(한국어와 표가 없는 편은 그대로다).
      소리가 꺼졌거나 막혔거나 끝났으면 null 을 돌려주고, 영상은 제 시계로 간다
      · 건너뛰기(화살표·숫자 키)로 영상 시각이 바뀌면 소리를 그 자리로 옮긴다
      · 소리를 받는 동안은 1.5초까지 화면도 기다린다. 더 늦으면 영상이 먼저 가고, 받은 뒤 지금 자리부터 붙는다 */
@@ -185,14 +229,14 @@
   W.__U3D_CLOCK = function (t) {
     if (!audio || audioDead || !soundOn || audioBlocked || audio.paused || audio.ended || audioOver(t)) { clkGiven = -1; clkWait = 0; return null; }
     var now = performance.now(), moved = t !== clkGiven, busy = audio.seeking || audio.readyState < 3;
-    if (moved && Math.abs(audio.currentTime - t) > (busy ? 3 : 0.25) && (clkGiven >= 0 || now - clkSeek > 1500)) { clkSeek = now; try { audio.currentTime = t; } catch (e) {} }
+    if (moved && Math.abs(filmOf(audio.currentTime) - t) > (busy ? 3 : 0.25) && (clkGiven >= 0 || now - clkSeek > 1500)) { clkSeek = now; try { audio.currentTime = voiceOf(t); } catch (e) {} }
     if (busy || audio.seeking) {
       if (!clkWait) clkWait = now;
       if (now - clkWait < 1500) return (clkGiven = t);
       clkGiven = -1; return null;
     }
     clkWait = 0;
-    var a = audio.currentTime;
+    var a = filmOf(audio.currentTime);
     if (moved && Math.abs(a - t) > 0.25) { clkGiven = -1; return null; }
     return (clkGiven = a < t && t - a < 0.25 ? t : a);          /* 아주 조금 되돌아가는 떨림은 멈춘 것으로 본다 */
   };
@@ -211,12 +255,12 @@
     return h ? (h + ':' + pad(m) + ':' + pad(sec)) : (m + ':' + pad(sec));
   }
   function paintTime(t) {
-    var d = total();
-    var txt = fmt(t) + ' / ' + fmt(d);
+    var d = total(), z = curve ? voiceOf(0) : 0;                 /* 적는 시간은 그 언어로 들었을 때의 시간이다(로마 한국어 9:53, 일본어 10:21) */
+    var txt = fmt(curve ? voiceOf(t) - z : t) + ' / ' + fmt(curve ? voiceOf(d) - z : d);
     if (txt !== lastTimeText) { lastTimeText = txt; timeEl.textContent = txt; }
     var pct = d > 0 ? Math.max(0, Math.min(100, (t / d) * 100)) : 0;
     range.style.setProperty('--u3d-fill', pct.toFixed(2) + '%');
-    range.setAttribute('aria-valuetext', fmt(t) + ' / ' + fmt(d));
+    range.setAttribute('aria-valuetext', txt);
   }
   function paintPlay(p) {
     playBtn.setAttribute('data-playing', p ? '1' : '0');
@@ -342,7 +386,7 @@
     var v = +range.value;
     W.__seek(v);
     paintTime(v);
-    if (audio && !audioDead && soundOn && !audioBlocked) { try { audio.pause(); audio.currentTime = v; } catch (e) {} }
+    if (audio && !audioDead && soundOn && !audioBlocked) { try { audio.pause(); audio.currentTime = voiceOf(v); } catch (e) {} }
   });
   range.addEventListener('change', endScrub);
   addEventListener('pointerup', endScrub);
@@ -392,7 +436,7 @@
         }                                                        /* 재생 중에는 영상이 소리를 따라간다(__U3D_CLOCK). 여기서 소리를 되감지 않는다 */
       } else {
         if (!audio.paused) { try { audio.pause(); } catch (e) {} }
-        if (!dragging && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }
+        if (!dragging && Math.abs(filmOf(+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = voiceOf(t); } catch (e) {} }
       }
     }
   }
@@ -437,22 +481,52 @@
         try { audio.pause(); } catch (err) {}
       }
     });
+    var wire = function (audio_) {
     /* 길이를 읽기 전에 넣은 위치는 무시될 수 있으므로 읽은 뒤 한 번 더 맞춘다 */
-    audio.addEventListener('loadedmetadata', function () {
+    audio_.addEventListener('loadedmetadata', function () {
+      if (audio_ !== audio) return;
       loadTry = 0;
       var h = hook(), t = h ? +h.time || 0 : 0;
-      if (h && !audioOver(t) && Math.abs((+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = t; } catch (e) {} }
+      if (h && !audioOver(t) && Math.abs(filmOf(+audio.currentTime || 0) - t) > 0.25) { try { audio.currentTime = voiceOf(t); } catch (e) {} }
     });
     /* 받다가 끊기거나 처음부터 못 받으면 두 번까지 다시 받는다. 그래도 안 되면 영상과 자막만 이어 가고, 소리 단추를 '다시 시도'로 바꾼다 */
-    audio.addEventListener('error', function () {
+    audio_.addEventListener('error', function () {
+      if (audio_ !== audio) { if (voices[audio_.__lang] === audio_) delete voices[audio_.__lang]; return; }   /* 미리 받던 다른 언어: 누를 때 다시 받는다 */
       if (pend) { audioDead = true; paintSound(); return; }   /* 있는지 확인하는 중 */
       if (audio.error && (audio.error.code === 2 || audio.error.code === 4) && loadTry < 2) {
         loadTry++;
-        setTimeout(function () { audio.load(); var h = hook(); if (h && h.playing && soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }, 1500 * loadTry);
+        setTimeout(function () { if (audio_ !== audio) return; audio.load(); var h = hook(); if (h && h.playing && soundOn && !audioBlocked) syncAudioTo(+h.time || 0, true); }, 1500 * loadTry);
         return;
       }
       audioDead = true; audioBlocked = false; audioFail = !!NARR; paintSound();
     });
+    };
+    wire(audio);
+    if (LIVE) {
+      var make = function (l, pre) { var a = new Audio(); a.__lang = l; a.preload = pre; a.setAttribute('playsinline', ''); a.src = LIVE[l]; wire(a); voices[l] = a; return a; };
+      audio.__lang = liveLang;
+      /* 누른 click 안에서 부른다. 소리를 스스로 끈 사람(soundOn=false)에게는 글만 바뀌고 소리는 꺼진 채로 둔다 */
+      W.__U3D_SETVOICE = function (l) {
+        if (!LIVE[l] || l === liveLang) return false;
+        var h = hook(), t = h ? +h.time || 0 : 0, old = audio, on = !!(h && h.playing);
+        try { old.pause(); } catch (e) {}
+        liveLang = narrLang = l; curve = curveOf(l); if (NARR) NARR = LIVE[l];
+        audio = voices[l] || make(l, 'auto'); W.__U3D_AUDIO = audio;
+        audioDead = audioFail = pend = false; loadTry = 0; clkGiven = -1; clkWait = 0; clkSeek = -1e9; lastTimeText = '';
+        if (audio.error) audio.load();
+        if (soundOn && on) { audioBlocked = false; syncAudioTo(t, true); }
+        else { try { audio.playbackRate = rateNow(); audio.currentTime = voiceOf(t); } catch (e) {} }
+        paintTime(t); paintSound();
+        return true;
+      };
+      /* 나머지 언어는 길이와 앞부분만 미리 받아 둔다(데이터 절약을 켠 사람은 누를 때 받는다) */
+      var ahead = setInterval(function () {
+        if (!hook() || !W.__READY || audio.readyState < 1) return;
+        clearInterval(ahead);
+        if (navigator.connection && navigator.connection.saveData) return;
+        setTimeout(function () { Object.keys(LIVE).forEach(function (l) { if (LIVE[l] && !voices[l]) make(l, 'metadata').load(); }); }, 2500);
+      }, 500);
+    }
     if (narrWait) {
       audioDead = pend = true;
       var look = function (left) {
