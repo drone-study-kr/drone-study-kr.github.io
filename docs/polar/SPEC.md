@@ -107,20 +107,20 @@
 
 ## 5. One Earth 핀
 
-`one-earth/data/polar.json`에 62점(북극 36, 남극 26)이 있다. 칸은 `feat/one-earth-museum-pins`의 좌표 표준 `usannote.place/1`을 따른다.
+`one-earth/data/polar.json`에 62점(북극 36, 남극 26)이 있다. 칸은 One Earth의 좌표 표준 `usannote.place/1`(`one-earth/SCHEMA.md`)을 따른다.
 
 - 북위 60도 이북, 남위 54도 이남만 싣는다. 같은 자리를 되풀이하는 핀은 뺐다.
 - `disputed`는 표준에 없는 값이라 `certainty: inferred`로 적고 제목에 `[논쟁]`을 붙였다.
 - 모든 항목에 `new: 1`(사람의 확인을 기다리는 새 글)을 적었다.
 - `h`는 이 시리즈의 시험 화면 주소다. 정식 주소가 정해지면 `build_polar_maps.py`의 `earth()`에서 바꾼다.
 
-One Earth 브랜치와 합친 뒤 `one-earth/tools/build_items.py`의 `ITEMS.sort(` 바로 위에 한 줄을 더하고 다시 만든다.
+One Earth는 이미 main에서 공개 중이다. 아래 한 줄을 넣은 채 main에 합치면 핀이 바로 공개되므로 **이 브랜치에서는 연결하지 않았다.** 사람이 승인하면 `one-earth/tools/build_items.py`의 `ITEMS.sort(` 바로 위에 이 줄을 더하고 다시 만든다.
 
 ```python
 for b in rd('one-earth/data/polar.json')['items']: add(b['id'], b['category'], b['lon'], b['lat'], b['year'], b['source'], b['certainty'], b['t'], b['y'], b['p'], b['d'], h=b['h'], country=b['country'], new=1)
 ```
 
-임시 폴더에서 이렇게 합쳐 보았고 `check_items.py`가 586점, 위반 0건으로 통과했다. 그 브랜치에는 아무것도 올리지 않았다.
+임시 폴더에서 이렇게 합쳐 보았고 `check_items.py`가 586점, 위반 0건으로 통과했다. 임시 폴더는 지웠고 공개된 One Earth 자료는 그대로다.
 
 ## 6. 파일
 
