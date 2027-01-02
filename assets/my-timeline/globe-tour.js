@@ -222,7 +222,7 @@
       if (here) label(i, v, named ? a : 0, w, h);
     }
     for (; k < pins.length; k++) pins[k].style.visibility = 'hidden';
-    if (reach < 0) ui.lab.style.visibility = 'hidden';
+    if (reach < 0) { ui.lab.style.visibility = 'hidden'; E.xl = null; }
   }
   /* 이름표가 비켜야 하는 것들의 자리. 0.3초에 한 번만 잰다 */
   var wall = [], wallT = 0;
@@ -239,6 +239,8 @@
       return c[0] >= 7 && c[0] + L._w <= w - 7 && c[1] >= top && c[1] + L._h <= h - 8 && !walls().some(function (r) { return c[0] < r[2] + 4 && c[0] + L._w > r[0] - 4 && c[1] < r[3] + 4 && c[1] + L._h > r[1] - 4; });
     })[0], x = q ? q[0] : -999, y = q ? q[1] : -999; if (!q) a = 0;
     L.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; L.style.opacity = a.toFixed(2); if (v[0] < 0 || v[0] > w || v[1] < 0 || v[1] > h) a = 0; L.style.visibility = a > 0.02 ? 'visible' : 'hidden';
+    /* 경로선이 이 이름표도 비켜 가게 자리를 엔진에 알린다(규격 S41). 자리가 바뀌면 한 장 더 그린다 */
+    var z = E.xl, n = a > 0.02 ? [x, y, x + L._w, y + L._h] : null; if (G.layers.route && (!z !== !n || n && n.some(function (k, j) { return Math.abs(k - z[j]) > 0.5; }))) dirty = true; E.xl = n;
     /* 나라 이름이 핀 이름과 겹치면 나라 이름을 잠시 감춘다. 엔진이 다음 장에 자리를 새로 잡는다 */
     if (a > 0.02) [].forEach.call(D.querySelectorAll('#labels button'), function (b) {
       if (b.style.visibility !== 'visible') return; var q = b.getBoundingClientRect();
@@ -308,7 +310,7 @@
   }
   function leave() {
     if (!on) return; on = false; playing = false; cancelAnimationFrame(raf); fl.forEach(function (f) { f.stop(); });
-    W.USHELL.settle = null; G.state = raw.state; G.play = raw.play; G.pause = raw.pause; E.render = raw.render; W.USHELL.pose = raw.pose; E.setScale(1);
+    W.USHELL.settle = null; E.xl = null; G.state = raw.state; G.play = raw.play; G.pause = raw.pause; E.render = raw.render; W.USHELL.pose = raw.pose; E.setScale(1);
     lent.forEach(function (f) { f(); }); lent = []; if (keep.fixed) W.USHELL.auto = false; R.classList.remove('usn-pin'); veil = 1; ui.names.style.opacity = '';
     ['ev', 'route', 'cloud'].forEach(function (k) { G.layers[k] = keep[k]; var q = $('#menu input[name="' + k + '"]'); if (q) q.checked = !!keep[k]; });
     ui.play.onclick = keep.click[0]; ui.prev.onclick = keep.click[1]; ui.next.onclick = keep.click[2];

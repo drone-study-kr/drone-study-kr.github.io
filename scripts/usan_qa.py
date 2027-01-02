@@ -33,6 +33,7 @@ from datetime import datetime, timedelta, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import play_qa as PLAY, route_qa as ROUTE, view_qa as VIEW         # S37 재생 단추 · M05 길과 화살표 · S38 여러 화면
+import earth_qa as EARTH                                           # S41 지구 타임머신의 경로선과 지도 톤
 import anti_clay_qa as W03                                       # 탈점토·모자이크 게이트. 점토 계산은 그 파일에만 있다
 
 VERSION = '1.0'
@@ -127,6 +128,7 @@ SPEC = {
     'S36': ('다음 추천작 카드(assets/shell/usn-next.js): 장르 색, 같은 크기의 닫기, 저절로 넘어가지 않음, 7일 숨김과 설정에서 다시 켜기', r'^S36'),
     'S37': ('지도 전편 ▶/⏸: 재생 → 1초 → 일시정지 → 재생을 두 번 이어서 눌러도 진행과 자막이 되감기거나 왕복하지 않고, 아이콘 = 실제 재생 상태, 자막이 좌우 밖으로 잘리지 않음(scripts/play_qa.py)', r'^S37'),
     'S38': ('여러 화면(태블릿 768×1024·1024×768, 폴드 690×840, 노트북 1280×720, 와이드 1920×1080·2560×1440): 가로 넘침·자막과 단추 겹침·검은 여백·3D 시야 왜곡 0(scripts/view_qa.py)', r'^S38'),
+    'S41': ('지구 타임머신: 또렷한 경로는 동시에 4개 이하(진하기 .65~.85)·잔상 .12 이하, 1.0~1.5px 실선, 글자 둘레 8px 안에 선 0, 지도 밝기 40~55%(scripts/earth_qa.py)', r'^S41'),
     'V02': ('연속 프레임: 재생 중 검은 프레임·휘도 급변 0건, 점만 한 물체 0개, NaN 화소가 번지지 않음. 대상은 BLACKOUT', r'^V02'),
     'P01': ('설치와 오프라인: manifest.json 필수 값·아이콘 실제 크기, sw.js 문법·오프라인 화면·소리와 영상 제외', r'^P01'),
     'P02': ('사이트맵 주소 = 공개 페이지(scripts/build_sitemap.py)', r'^P02'),
@@ -2213,6 +2215,23 @@ async def view_spec(pw, args, R, base, pg):
           'S38 여러 화면 위반 %d건' % len(red) if red else 'S38 여러 화면 확인 필요 %d건' % len(yel) if yel else 'S38 여섯 화면에서 넘침·겹침·검은 여백·시야 왜곡 0', '태블릿 · 폴드 · 노트북 · 와이드 PC', red + yel)
 
 
+async def earth_only(args, R, base, pages):
+    """--spec 에서 S41 만 따로 본다(그 편의 다른 검사는 전편 검사에서 한다)"""
+    from playwright.async_api import async_playwright
+    for pg in [p for p in pages if p['path'] == EARTH.PAGE]:
+        async with async_playwright() as pw:
+            try:
+                await asyncio.wait_for(earth_spec(pw, args, R, base, pg), 1500)
+            except Exception as e:                               # 확인하지 못한 것도 막는다
+                R.add('규격', RED, '%s (%s)' % (pg['name'], pg['path']), 'S41 경로선과 지도 톤을 확인하지 못함', '정상이라는 뜻이 아닙니다.', ['%s: %s' % (type(e).__name__, str(e)[:300])])
+
+
+async def earth_spec(pw, args, R, base, pg):
+    """S41. 지구 타임머신의 연표를 끝까지 훑어 경로선을 세고, 글자 둘레와 지도 밝기를 화소로 잰다"""
+    bad, _ = await EARTH.page_scan(pw, base, args.chrome)
+    R.add('규격', RED if bad else GRN, '%s (%s)' % (pg['name'], pg['path']), 'S41 경로선·지도 톤 위반 %d건' % len(bad) if bad else 'S41 경로선 4개 이하, 글자 둘레 비움, 다크 맵 톤', '', bad)
+
+
 def route_static(R, root, pages):
     """M05 좌표. 이어지는 길의 끝점과 다음 길의 시작점이 한 점인지 파일로 본다"""
     name = {os.path.basename(p['path'])[:-5]: '%s (%s)' % (p['name'], p['path']) for p in pages if p['kind'] == 'map'}
@@ -3548,7 +3567,7 @@ async def run_browser(R, args, base, pages):
                 R.rows += T.rows
                 print('  사용자 커스텀 %s' % pg['path'], flush=True)
 
-        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
+        await asyncio.gather(*([home()] if any(p['kind'] == 'main' for p in pages) else []), *[twice(p, play_spec, 'S37', '재생 단추를', 1700) for p in pages if p['kind'] == 'map'], *[twice(p, route_spec, 'M05', '그린 길을', 900) for p in pages if p['kind'] == 'map'], *[twice(p, view_spec, 'S38', '여러 화면을', 1500) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE, 'exploration-map.html')], *[twice(p, earth_spec, 'S41', '경로선과 지도 톤을', 1500) for p in pages if p['path'] == EARTH.PAGE], *[bspec(p) for p in pages if p['kind'] == 'map'], *[fspec(p) for p in pages if p['kind'] == 'map'], *[cspec(p) for p in pages if p['kind'] == 'map'], *[kspec(p) for p in pages if os.path.basename(p['path'])[:-5] in BLACKOUT], *[nspec(p, x) for p in pages if p['kind'] == 'map' for x in [note_pages(os.path.abspath(args.root), p['path'])] if x], *([] if args.spec else [vspec(p) for p in pages if p['kind'] == 'map']), *([] if args.spec else [job(p, v) for p in pages for v in VIEWS] + [mspec(p) for p in pages if p['kind'] == 'map'] + [clay(p) for p in pages if p['kind'] != 'main']), *[wspec(p) for p in pages if p['kind'] not in ('main', 'map')], *[cuspec(p) for p in pages if p['kind'] == 'map' or p['kind'] != 'main' and (not args.spec or p['path'] == SPEC_WORK)], *[bkspec(p) for p in pages if not args.spec or p['kind'] == 'main' or p['path'] in (SPEC_WORK, BACK_PAGE)])
         if args.spec:
             return {}
     for pg in pages:
@@ -5092,6 +5111,7 @@ def run(args):
         return R, cnt
     if args.spec:
         asyncio.run(run_browser(R, args, base, [p for p in pages if p['kind'] in ('main', 'map') or p['path'] == SPEC_WORK]))
+        asyncio.run(earth_only(args, R, base, pages))
         old_mark_static(R, root)
         note_static(R, root)
         loader_spec(root, R)
@@ -5363,7 +5383,7 @@ g.linkProgram(p);g.useProgram(p);var v=[],i;for(i=0;i<40;i++)v.push(-1,-1,3,-1,-
     lf = 'var LFT=CL?{coast:1.00010,bord:1.00011,arc:1.0}:{coast:%s,bord:%s,arc:1.0032};'
     if not lift_bad(lf % ('1.0016', '1.0012')) or lift_bad(lf % ('1.0001', '1.0001')):
         miss.append('M06 선 높이')
-    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest())) if not ok]
+    miss += ['W03 ' + x for x in W03.selftest()] + [x for x, ok in (('S37 판정', PLAY.selftest()), ('M05 판정', ROUTE.selftest()), ('S38 판정', VIEW.selftest()), ('S41 판정', EARTH.selftest())) if not ok]
     if clean:
         miss.append('정상 페이지 오탐 %d' % len(clean))
     shutil.rmtree(d, ignore_errors=True)
