@@ -56,7 +56,7 @@
   var SPECIAL = { XZ: ['바다', 'At sea', '海', '海域', '海域'], XJ: ['예루살렘', 'Jerusalem', 'エルサレム', '耶路撒冷', '耶路撒冷'] }, ORDER = ['colosseum', 'giza', 'geunjeong', 'moby-dick', 'angkor', 'machu', 'taihe', 'notredame', 'nautilus', 'petra', 'parthenon', 'pantheon', 'eiffel', 'greatwall'], THUMB = { pantheon: 1, eiffel: 1 };
   function thumb(m) { return THUMB[m] ? 'img/ex-' + m + '.webp?v=1' : '../museum-lobby/img/ex-' + m + '.webp'; }
 
-  var items = [], by = {}, byM = {}, BUILD = null, LAND = {}, text = {}, V = '?v=5';
+  var items = [], by = {}, byM = {}, BUILD = null, LAND = {}, text = {}, V = '?v=6';
   function get(f) { return fetch('data/' + f + V).then(function (r) { if (!r.ok) throw new Error(f + ' ' + r.status); return r.json(); }); }
   function need(i) { return text[i] ? Promise.resolve() : get('text-' + LANGS[i] + '.json').then(function (x) { text[i] = x; }); }
   function T4(x) { return text[li][x.id]; } function land(c) { return (SPECIAL[c] || LAND[c].n)[li]; }

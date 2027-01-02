@@ -3,7 +3,7 @@
 스키마(필수 여덟 칸), 겹친 id, 나라와 좌표가 맞는지, 5개국어 빈칸과 언어 섞임, 여는 작품이 저장소에 있는지, 원본과 같은지를 본다"""
 import json, os, re, subprocess, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); D = os.path.join(ROOT, 'one-earth/data'); LANG = ['ko', 'en', 'ja', 'zh-TW', 'zh-CN']
-rd = lambda f: json.load(open(os.path.join(D, f), encoding='utf-8')); SC = rd('schema.json'); P = SC['properties']; KIND = {'string': str, 'number': (int, float), 'integer': int, 'array': list}
+rd = lambda f: json.load(open(os.path.join(D, f), encoding='utf-8')); SC = rd('schema.json'); P = SC['properties']; KIND = {'string': str, 'number': (int, float), 'integer': int, 'array': list, 'object': dict}
 def one(i):
     bad = ['필수 칸 없음: ' + k for k in SC['required'] if k not in i] + ['모르는 칸: ' + k for k in i if k not in P]
     for k, v in i.items():

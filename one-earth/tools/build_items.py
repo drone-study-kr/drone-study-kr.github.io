@@ -89,8 +89,13 @@ for f in sorted(os.listdir(os.path.join(ROOT, 'assets/monuments/data'))):
 
 # ───── 내 연표 ─────
 EV = rd('assets/my-timeline/events.json'); TX = [rd('assets/my-timeline/text-%s.json' % l) for l in LANG]; WORK = {w['k']: w['slug'] for w in EV['works']}
+# 함락된 도시(usannote.fall/1): 지도 핀의 fall 을 그대로 옮긴다. 뜻은 assets/usan-world/ruins.js 머리글
+FALL = {}
+for w in EV['works']:
+    p = os.path.join(ROOT, 'episodes', w['slug'][:-4], 'episode.json') if w['slug'].endswith('-map') else ''
+    if os.path.exists(p): FALL.update({w['k'] + q['id']: v if isinstance(v, dict) and v else {'smoke': .8} for s in json.load(open(p, encoding='utf-8'))['scenes'] for q in s['pins'] for v in [q.get('fall', q.get('conquered'))] if v not in (None, False)})
 def ev(i, cat, cert='approx', **k):
-    e = EV['ev'][i]; t = [x[i] for x in TX]; n = e[3]; slug = next((WORK[k] for k in (i[0],) if k in WORK), 'history-map'); add('ev-' + i, cat, e[4], e[5], e[0], 'usn:%s#%s' % (slug, i), cert, [a[0] for a in t], [a[1] for a in t], NO, [a[2] or KTX[i][n2 - 1] for n2, a in enumerate(t)], h='%s.html' % slug + ('?scene=%d' % n if n else ''), **k)
+    k.setdefault('fall', FALL.get(i)); e = EV['ev'][i]; t = [x[i] for x in TX]; n = e[3]; slug = next((WORK[k] for k in (i[0],) if k in WORK), 'history-map'); add('ev-' + i, cat, e[4], e[5], e[0], 'usn:%s#%s' % (slug, i), cert, [a[0] for a in t], [a[1] for a in t], NO, [a[2] or KTX[i][n2 - 1] for n2, a in enumerate(t)], h='%s.html' % slug + ('?scene=%d' % n if n else ''), **k)
 # 전투가 아닌 것(선전포고, 조약, 집결, 출발)과 다른 자료에 이미 있는 같은 사건은 넣지 않는다
 SKIP = set('os1b os1c os1e os3b os4d os5c os7a ts1d ts2e ts3e ts5b ts5e ts9b ts9d ts10a ts10e as1e as2a k60 k70 as4b as6a as7c as8c cs2a cs4a cs4d cs7c cs7d cs7e cs7f xs1e rs4b rs5b rs10c rs1e hj3a hn4c rs10e cs8g rs4a hc2b hc2d os5a ts6c ts6d'.split())
 UNSURE = {'he4a', 'he5a', 'he8a', 'k40', 'as7c', 'rs1c', 'rs4d', 'as8a'}   # 정확한 자리에 여러 의견이 있는 싸움터

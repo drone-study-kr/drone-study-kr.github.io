@@ -20,6 +20,15 @@
   "fiction": {"const": 1},
   "noyear": {"const": 1},
   "lm": {"const": 1},
-  "new": {"const": 1}
+  "new": {"const": 1},
+  "fall": {"type": "object", "additionalProperties": false, "properties": {
+   "y": {"type": "integer", "not": {"const": 0}},
+   "ll": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2},
+   "ruin": {"type": ["string", "boolean"]},
+   "hurt": {"type": "number", "minimum": 0, "maximum": 1},
+   "smoke": {"type": "number", "minimum": 0, "maximum": 1},
+   "at": {"type": "number", "minimum": 0, "maximum": 100},
+   "life": {"type": "number", "minimum": 5, "maximum": 60}
+  }}
  }
 }
