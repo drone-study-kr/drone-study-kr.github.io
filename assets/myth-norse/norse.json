@@ -1,0 +1,967 @@
+{
+ "schema": "usannote-myth-spec/1",
+ "id": "norse",
+ "status": "draft",
+ "theme": "religion_civ",
+ "title": {
+  "ko": "북유럽 신화: 아홉 세계",
+  "en": "Norse Myth: The Nine Worlds",
+  "ja": "北欧神話 九つの世界",
+  "zh-TW": "北歐神話：九個世界",
+  "zh-CN": "北欧神话：九个世界"
+ },
+ "layout": {
+  "certainty": "schematic",
+  "note": {
+   "ko": "세계의 위치와 크기는 이해를 돕는 모식도다. 에다에는 아홉 세계를 그린 지도가 없다.",
+   "en": "The positions and sizes are schematic. The Eddas contain no map of the nine worlds.",
+   "ja": "世界の位置と大きさは理解を助ける模式図である。エッダに九つの世界の地図はない。",
+   "zh-TW": "各世界的位置與大小只是示意。《埃達》裡並沒有九個世界的地圖。",
+   "zh-CN": "各世界的位置与大小只是示意。《埃达》里并没有九个世界的地图。"
+  }
+ },
+ "sources": {
+  "pe": {
+   "work": {
+    "ko": "『고 에다』(시 에다)",
+    "en": "Poetic Edda",
+    "ja": "『古エッダ』（詩のエッダ）",
+    "zh-TW": "《詩體埃達》",
+    "zh-CN": "《诗体埃达》"
+   },
+   "original": "Codex Regius, GKS 2365 4to",
+   "translator": "Henry Adams Bellows",
+   "died": 1939,
+   "published": 1923,
+   "publisher": "The American-Scandinavian Foundation, New York",
+   "url": "https://www.gutenberg.org/ebooks/73533"
+  },
+  "ye": {
+   "work": {
+    "ko": "『신 에다』(산문 에다)",
+    "en": "Younger Edda (Prose Edda)",
+    "ja": "『新エッダ』（散文のエッダ）",
+    "zh-TW": "《散文埃達》",
+    "zh-CN": "《散文埃达》"
+   },
+   "original": "Snorri Sturluson",
+   "translator": "Rasmus B. Anderson",
+   "died": 1936,
+   "published": 1880,
+   "publisher": "S. C. Griggs and Company, Chicago",
+   "url": "https://www.gutenberg.org/ebooks/18947"
+  }
+ },
+ "rights": {
+  "ko": "원전은 중세 문헌이다. 대조에 쓴 영역본 두 종은 1880년과 1923년에 나왔고, 번역자는 1936년과 1939년에 세상을 떠났다. 번역문은 옮겨 싣지 않았으며 설명은 모두 새로 썼다.",
+  "en": "The originals are medieval. The two English translations used for checking appeared in 1880 and 1923, and their translators died in 1936 and 1939. No translated text is reproduced; every description here is newly written.",
+  "ja": "原典は中世の文献である。照合に使った英訳二点は1880年と1923年の刊行で、訳者は1936年と1939年に没した。訳文は転載せず、説明はすべて新しく書いた。",
+  "zh-TW": "原典為中世紀文獻。用來核對的兩種英譯本分別出版於1880年與1923年，譯者於1936年與1939年過世。本頁未轉載譯文，說明全部重新撰寫。",
+  "zh-CN": "原典为中世纪文献。用来核对的两种英译本分别出版于1880年和1923年，译者于1936年和1939年去世。本页未转载译文，说明全部重新撰写。"
+ },
+ "works": {
+  "vsp": {
+   "src": "pe",
+   "unit": "st",
+   "name": {
+    "ko": "「무녀의 예언」",
+    "en": "Voluspo",
+    "ja": "「巫女の予言」",
+    "zh-TW": "〈女先知的預言〉",
+    "zh-CN": "《女先知的预言》"
+   }
+  },
+  "hav": {
+   "src": "pe",
+   "unit": "st",
+   "name": {
+    "ko": "「높으신 분의 말씀」",
+    "en": "Hovamol",
+    "ja": "「高き者の言葉」",
+    "zh-TW": "〈高人的箴言〉",
+    "zh-CN": "《高人的箴言》"
+   }
+  },
+  "grm": {
+   "src": "pe",
+   "unit": "st",
+   "name": {
+    "ko": "「그림니르의 노래」",
+    "en": "Grimnismol",
+    "ja": "「グリームニルの歌」",
+    "zh-TW": "〈格里姆尼爾之歌〉",
+    "zh-CN": "《格里姆尼尔之歌》"
+   }
+  },
+  "vaf": {
+   "src": "pe",
+   "unit": "st",
+   "name": {
+    "ko": "「바프스루드니르의 노래」",
+    "en": "Vafthruthnismol",
+    "ja": "「ヴァフスルーズニルの歌」",
+    "zh-TW": "〈瓦夫蘇魯特尼爾之歌〉",
+    "zh-CN": "《瓦夫苏鲁特尼尔之歌》"
+   }
+  },
+  "gyl": {
+   "src": "ye",
+   "unit": "sec",
+   "name": {
+    "ko": "「길피의 속임」",
+    "en": "The Fooling of Gylfe",
+    "ja": "「ギュルヴィたぶらかし」",
+    "zh-TW": "〈受騙的吉爾菲〉",
+    "zh-CN": "《受骗的吉尔菲》"
+   }
+  },
+  "skl": {
+   "src": "ye",
+   "unit": "part",
+   "name": {
+    "ko": "「시어법」, 로키와 난쟁이들의 내기",
+    "en": "The Poetical Diction, “Loke’s Wager with the Dwarfs”",
+    "ja": "「詩語法」ロキと小人の賭け",
+    "zh-TW": "〈詩語法〉洛基與矮人的賭約",
+    "zh-CN": "《诗语法》洛基与矮人的赌约"
+   }
+  }
+ },
+ "units": {
+  "st": {
+   "ko": "{n}연",
+   "en": "stanza {n}|stanzas {n}",
+   "ja": "第{n}節",
+   "zh-TW": "第{n}節",
+   "zh-CN": "第{n}节"
+  },
+  "sec": {
+   "ko": "{n}절",
+   "en": "section {n}|sections {n}",
+   "ja": "第{n}節",
+   "zh-TW": "第{n}節",
+   "zh-CN": "第{n}节"
+  },
+  "part": {
+   "ko": "",
+   "en": "",
+   "ja": "",
+   "zh-TW": "",
+   "zh-CN": ""
+  }
+ },
+ "worlds": [
+  {
+   "id": "asgard",
+   "kind": "world",
+   "at": [
+    0.5,
+    0.13
+   ],
+   "native": "Ásgarðr",
+   "name": {
+    "ko": "아스가르드",
+    "en": "Asgard",
+    "ja": "アースガルズ",
+    "zh-TW": "阿斯嘉特",
+    "zh-CN": "阿斯加德"
+   },
+   "role": {
+    "ko": "신들의 성",
+    "en": "Stronghold of the gods",
+    "ja": "神々の城",
+    "zh-TW": "眾神之城",
+    "zh-CN": "众神之城"
+   },
+   "text": {
+    "ko": "신들이 세계 한가운데에 세운 성이다. 땅과는 다리 비프로스트로 이어지고, 오딘의 전당 발할라가 이 안에 있다.",
+    "en": "The stronghold the gods built in the middle of the world. The bridge Bifrost links it to the earth, and Odin’s hall Valhalla stands within it.",
+    "ja": "神々が世界の中央に築いた城。大地とは橋ビフレストで結ばれ、オーディンの館ヴァルハラはこの中にある。",
+    "zh-TW": "眾神在世界中央建造的城。彩橋畢佛洛斯特連接大地，奧丁的殿堂瓦爾哈拉就在城內。",
+    "zh-CN": "众神在世界中央建造的城。彩桥比弗罗斯特连接大地，奥丁的殿堂瓦尔哈拉就在城内。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "9, 13"
+    },
+    {
+     "w": "grm",
+     "at": "8"
+    }
+   ],
+   "icon": "mjolnir"
+  },
+  {
+   "id": "valhalla",
+   "kind": "hall",
+   "at": [
+    0.5,
+    0.13
+   ],
+   "native": "Valhǫll",
+   "name": {
+    "ko": "발할라",
+    "en": "Valhalla",
+    "ja": "ヴァルハラ",
+    "zh-TW": "瓦爾哈拉",
+    "zh-CN": "瓦尔哈拉"
+   },
+   "role": {
+    "ko": "아스가르드 안의 전당",
+    "en": "A hall within Asgard",
+    "ja": "アースガルズの中の館",
+    "zh-TW": "阿斯嘉特城內的殿堂",
+    "zh-CN": "阿斯加德城内的殿堂"
+   },
+   "text": {
+    "ko": "싸우다 쓰러진 전사들이 모이는 오딘의 전당이다. 따로 떨어진 세계가 아니므로 아홉에 넣지 않는다.",
+    "en": "Odin’s hall, where warriors who fell in battle gather. It is not a world of its own, so it is not counted among the nine.",
+    "ja": "戦いで倒れた戦士が集うオーディンの館。独立した世界ではないので、九つには数えない。",
+    "zh-TW": "戰死的勇士聚集的奧丁殿堂。它不是獨立的世界，因此不列入九個之中。",
+    "zh-CN": "战死的勇士聚集的奥丁殿堂。它不是独立的世界，因此不列入九个之中。"
+   },
+   "refs": [
+    {
+     "w": "grm",
+     "at": "8-10, 23"
+    },
+    {
+     "w": "gyl",
+     "at": "39-42"
+    }
+   ],
+   "icon": "rune",
+   "inside": "asgard"
+  },
+  {
+   "id": "vanaheim",
+   "kind": "world",
+   "at": [
+    0.83,
+    0.25
+   ],
+   "native": "Vanaheimr",
+   "name": {
+    "ko": "바나헤임",
+    "en": "Vanaheim",
+    "ja": "ヴァナヘイム",
+    "zh-TW": "華納海姆",
+    "zh-CN": "华纳海姆"
+   },
+   "role": {
+    "ko": "바니르 신들의 땅",
+    "en": "Land of the Vanir",
+    "ja": "ヴァン神族の国",
+    "zh-TW": "華納神族之地",
+    "zh-CN": "华纳神族之地"
+   },
+   "text": {
+    "ko": "또 다른 신족인 바니르의 땅이다. 뇨르드는 이곳에서 자라, 두 신족이 화해할 때 볼모로 아스가르드에 왔다.",
+    "en": "Home of the Vanir, a second family of gods. Njord grew up here and came to Asgard as a hostage when the two families made peace.",
+    "ja": "もう一つの神族、ヴァン神族の国。ニョルズはここで育ち、二つの神族が和解したとき人質としてアースガルズに来た。",
+    "zh-TW": "另一支神族華納的土地。尼約德在此長大，兩支神族講和時以人質身分來到阿斯嘉特。",
+    "zh-CN": "另一支神族华纳的土地。尼约德在此长大，两支神族讲和时以人质身份来到阿斯加德。"
+   },
+   "refs": [
+    {
+     "w": "vaf",
+     "at": "39"
+    },
+    {
+     "w": "gyl",
+     "at": "23"
+    }
+   ],
+   "icon": "longship"
+  },
+  {
+   "id": "alfheim",
+   "kind": "world",
+   "at": [
+    0.17,
+    0.25
+   ],
+   "native": "Álfheimr",
+   "name": {
+    "ko": "알프헤임",
+    "en": "Alfheim",
+    "ja": "アールヴヘイム",
+    "zh-TW": "亞爾夫海姆",
+    "zh-CN": "亚尔夫海姆"
+   },
+   "role": {
+    "ko": "빛의 요정의 땅",
+    "en": "Land of the light elves",
+    "ja": "光の妖精の国",
+    "zh-TW": "光明精靈之地",
+    "zh-CN": "光明精灵之地"
+   },
+   "text": {
+    "ko": "해보다 아름답다는 빛의 요정이 산다. 신들은 프레이르의 첫 이가 났을 때 이곳을 선물로 주었다.",
+    "en": "Home of the light elves, said to be fairer than the sun. The gods gave it to Freyr as a gift for his first tooth.",
+    "ja": "太陽より美しいという光の妖精が住む。神々はフレイに最初の歯が生えた祝いとして、この国を贈った。",
+    "zh-TW": "據說比太陽還美的光明精靈住在這裡。弗雷長出第一顆牙時，眾神把此地送給他作禮物。",
+    "zh-CN": "据说比太阳还美的光明精灵住在这里。弗雷长出第一颗牙时，众神把此地送给他作礼物。"
+   },
+   "refs": [
+    {
+     "w": "grm",
+     "at": "5"
+    },
+    {
+     "w": "gyl",
+     "at": "17"
+    }
+   ],
+   "icon": "yggdrasil"
+  },
+  {
+   "id": "midgard",
+   "kind": "world",
+   "at": [
+    0.5,
+    0.53
+   ],
+   "native": "Miðgarðr",
+   "name": {
+    "ko": "미드가르드",
+    "en": "Midgard",
+    "ja": "ミズガルズ",
+    "zh-TW": "米德加爾特",
+    "zh-CN": "米德加尔特"
+   },
+   "role": {
+    "ko": "사람의 땅",
+    "en": "Land of humankind",
+    "ja": "人間の国",
+    "zh-TW": "人類之地",
+    "zh-CN": "人类之地"
+   },
+   "text": {
+    "ko": "사람이 사는 땅이다. 신들이 이미르의 눈썹으로 울타리를 둘렀고, 바깥 바다에는 제 꼬리를 문 큰 뱀이 누워 있다.",
+    "en": "Where people live. The gods fenced it with Ymir’s eyebrows, and in the sea around it lies a great serpent biting its own tail.",
+    "ja": "人間が住む地。神々はユミルの眉で囲いをめぐらし、外の海には自分の尾をかむ大蛇が横たわる。",
+    "zh-TW": "人類居住的土地。眾神用尤彌爾的眉毛圍起屏障，外海裡躺著咬住自己尾巴的巨蛇。",
+    "zh-CN": "人类居住的土地。众神用尤弥尔的眉毛围起屏障，外海里躺着咬住自己尾巴的巨蛇。"
+   },
+   "refs": [
+    {
+     "w": "grm",
+     "at": "41"
+    },
+    {
+     "w": "gyl",
+     "at": "8, 34"
+    }
+   ],
+   "icon": "longship"
+  },
+  {
+   "id": "jotunheim",
+   "kind": "world",
+   "at": [
+    0.83,
+    0.53
+   ],
+   "native": "Jǫtunheimar",
+   "name": {
+    "ko": "요툰헤임",
+    "en": "Jotunheim",
+    "ja": "ヨトゥンヘイム",
+    "zh-TW": "約頓海姆",
+    "zh-CN": "约顿海姆"
+   },
+   "role": {
+    "ko": "거인의 땅",
+    "en": "Land of the giants",
+    "ja": "巨人の国",
+    "zh-TW": "巨人之地",
+    "zh-CN": "巨人之地"
+   },
+   "text": {
+    "ko": "거인들의 땅이다. 신들은 대지를 둘러싼 바다의 바깥 기슭을 거인들에게 내주었다.",
+    "en": "Land of the giants. The gods left them the outer shores of the sea that rings the earth.",
+    "ja": "巨人たちの地。神々は大地を囲む海の外側の岸を巨人に与えた。",
+    "zh-TW": "巨人的土地。眾神把環繞大地之海的外側岸邊分給了他們。",
+    "zh-CN": "巨人的土地。众神把环绕大地之海的外侧岸边分给了他们。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "8"
+    }
+   ],
+   "icon": "mjolnir"
+  },
+  {
+   "id": "svartalfheim",
+   "kind": "world",
+   "at": [
+    0.17,
+    0.53
+   ],
+   "native": "Svartálfaheimr",
+   "name": {
+    "ko": "스바르트알프헤임",
+    "en": "Svartalfheim",
+    "ja": "スヴァルトアールヴヘイム",
+    "zh-TW": "斯瓦塔爾夫海姆",
+    "zh-CN": "斯瓦塔尔夫海姆"
+   },
+   "role": {
+    "ko": "검은 요정과 난쟁이의 땅",
+    "en": "Land of dark elves and dwarfs",
+    "ja": "黒い妖精と小人の国",
+    "zh-TW": "黑精靈與矮人之地",
+    "zh-CN": "黑精灵与矮人之地"
+   },
+   "text": {
+    "ko": "땅속의 나라다. 난쟁이들이 늑대를 묶을 끈 글레이프니르를 여기서 만들었다.",
+    "en": "A land below ground. Here the dwarfs made Gleipnir, the band that would hold the wolf.",
+    "ja": "地下の国。小人たちは狼を縛るひもグレイプニルをここで作った。",
+    "zh-TW": "位於地下的國度。矮人在此製作了綁住巨狼的繩索格萊普尼爾。",
+    "zh-CN": "位于地下的国度。矮人在此制作了绑住巨狼的绳索格莱普尼尔。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "17, 35"
+    }
+   ],
+   "icon": "mjolnir",
+   "note": {
+    "ko": "검은 요정과 난쟁이가 같은 무리인지는 의견이 갈린다.",
+    "en": "Opinions differ on whether dark elves and dwarfs are the same people.",
+    "ja": "黒い妖精と小人が同じ種族かどうかは見解が分かれる。",
+    "zh-TW": "黑精靈與矮人是否同族，看法不一。",
+    "zh-CN": "黑精灵与矮人是否同族，看法不一。"
+   },
+   "wrapJa": 5
+  },
+  {
+   "id": "niflheim",
+   "kind": "world",
+   "at": [
+    0.17,
+    0.82
+   ],
+   "native": "Niflheimr",
+   "name": {
+    "ko": "니플헤임",
+    "en": "Niflheim",
+    "ja": "ニヴルヘイム",
+    "zh-TW": "尼福爾海姆",
+    "zh-CN": "尼福尔海姆"
+   },
+   "role": {
+    "ko": "안개와 얼음의 땅",
+    "en": "Land of mist and ice",
+    "ja": "霧と氷の国",
+    "zh-TW": "霧與冰之地",
+    "zh-CN": "雾与冰之地"
+   },
+   "text": {
+    "ko": "땅이 생기기 전부터 있던 차가운 곳이다. 가운데에 있는 샘 흐베르겔미르에서 여러 강이 흘러나온다.",
+    "en": "A cold place older than the earth. Many rivers flow from Hvergelmir, the spring at its centre.",
+    "ja": "大地より前からあった寒い場所。中央の泉フヴェルゲルミルから多くの川が流れ出る。",
+    "zh-TW": "早於大地存在的寒冷之處。中央的赫瓦格密爾泉流出許多條河。",
+    "zh-CN": "早于大地存在的寒冷之处。中央的赫瓦格密尔泉流出许多条河。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "4"
+    }
+   ],
+   "icon": "rune"
+  },
+  {
+   "id": "muspelheim",
+   "kind": "world",
+   "at": [
+    0.83,
+    0.82
+   ],
+   "native": "Múspellsheimr",
+   "name": {
+    "ko": "무스펠헤임",
+    "en": "Muspelheim",
+    "ja": "ムスペルヘイム",
+    "zh-TW": "穆斯貝爾海姆",
+    "zh-CN": "穆斯贝尔海姆"
+   },
+   "role": {
+    "ko": "불의 땅",
+    "en": "Land of fire",
+    "ja": "炎の国",
+    "zh-TW": "火之地",
+    "zh-CN": "火之地"
+   },
+   "text": {
+    "ko": "불꽃이 타오르는 뜨거운 땅이다. 불타는 칼을 든 수르트가 경계를 지키며, 세상이 끝나는 날 그곳을 나선다.",
+    "en": "A land of flame and heat. Surt guards its border with a burning sword and will ride out at the world’s end.",
+    "ja": "炎が燃えさかる熱い国。燃える剣を持つスルトが境を守り、世界の終わりにそこを発つ。",
+    "zh-TW": "烈焰燃燒的炎熱之地。蘇爾特手持燃燒之劍守在邊界，世界終結時將從這裡出發。",
+    "zh-CN": "烈焰燃烧的炎热之地。苏尔特手持燃烧之剑守在边界，世界终结时将从这里出发。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "4"
+    },
+    {
+     "w": "vsp",
+     "at": "52"
+    }
+   ],
+   "icon": "rune"
+  },
+  {
+   "id": "hel",
+   "kind": "world",
+   "at": [
+    0.5,
+    0.86
+   ],
+   "native": "Hel",
+   "name": {
+    "ko": "헬",
+    "en": "Hel",
+    "ja": "ヘル",
+    "zh-TW": "赫爾",
+    "zh-CN": "赫尔"
+   },
+   "role": {
+    "ko": "죽은 이의 땅 · 이설 있음",
+    "en": "Land of the dead · disputed",
+    "ja": "死者の国・異説あり",
+    "zh-TW": "亡者之地・有異說",
+    "zh-CN": "亡者之地·有异说"
+   },
+   "text": {
+    "ko": "높은 담과 큰 문 안에 죽은 이들이 머무는 곳이다. 다스리는 이의 이름도 헬이다.",
+    "en": "The dead dwell here behind high walls and great gates. Its ruler is also called Hel.",
+    "ja": "高い壁と大きな門の内に死者がとどまる地。治める者の名もヘルという。",
+    "zh-TW": "亡者居住在高牆與大門之內。統治者也名叫赫爾。",
+    "zh-CN": "亡者居住在高墙与大门之内。统治者也名叫赫尔。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "34, 52"
+    },
+    {
+     "w": "grm",
+     "at": "31"
+    }
+   ],
+   "icon": "rune",
+   "note": {
+    "ko": "에다는 “아홉 세계”라고만 하고 목록을 적지 않았다. 벨로스는 아홉째를 난쟁이의 세계로 추정하면서도 확실하지 않다고 했다. 이 지도는 헬을 아홉째로 둔다.",
+    "en": "The Eddas speak of “nine worlds” without listing them. Bellows guessed the ninth was the world of the dwarfs but called it uncertain. This map places Hel ninth.",
+    "ja": "エッダは「九つの世界」と言うだけで一覧を示さない。ベローズは九つ目を小人の世界と推定しつつ、不確かだとした。この地図ではヘルを九つ目に置く。",
+    "zh-TW": "《埃達》只提到「九個世界」，沒有列出名單。貝洛斯推測第九個是矮人的世界，但也說並不確定。本圖把赫爾列為第九個。",
+    "zh-CN": "《埃达》只提到“九个世界”，没有列出名单。贝洛斯推测第九个是矮人的世界，但也说并不确定。本图把赫尔列为第九个。"
+   },
+   "disputed": true
+  },
+  {
+   "id": "yggdrasil",
+   "kind": "tree",
+   "at": [
+    0.5,
+    0.335
+   ],
+   "native": "Yggdrasill",
+   "name": {
+    "ko": "이그드라실",
+    "en": "Yggdrasil",
+    "ja": "ユグドラシル",
+    "zh-TW": "尤克特拉希爾",
+    "zh-CN": "尤克特拉希尔"
+   },
+   "role": {
+    "ko": "세계수",
+    "en": "The world tree",
+    "ja": "世界樹",
+    "zh-TW": "世界樹",
+    "zh-CN": "世界树"
+   },
+   "text": {
+    "ko": "온 세계 위로 가지를 뻗은 물푸레나무다. 꼭대기에는 독수리가 앉고, 뿌리는 니드호그가 갉는다.",
+    "en": "An ash tree whose branches reach over all the worlds. An eagle sits at the top, and Nidhogg gnaws the roots.",
+    "ja": "すべての世界の上に枝を広げるトネリコの木。頂には鷲がとまり、根はニーズヘッグがかじる。",
+    "zh-TW": "枝葉伸展到所有世界之上的梣樹。樹頂停著老鷹，樹根則被尼德霍格啃咬。",
+    "zh-CN": "枝叶伸展到所有世界之上的梣树。树顶停着老鹰，树根则被尼德霍格啃咬。"
+   },
+   "refs": [
+    {
+     "w": "vsp",
+     "at": "19"
+    },
+    {
+     "w": "grm",
+     "at": "32, 35"
+    },
+    {
+     "w": "gyl",
+     "at": "15"
+    }
+   ],
+   "icon": "yggdrasil"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "creation",
+   "no": 1,
+   "title": {
+    "ko": "이미르의 몸으로 만든 세계",
+    "en": "A World Made from Ymir",
+    "ja": "ユミルの体から生まれた世界",
+    "zh-TW": "用尤彌爾之軀造成的世界",
+    "zh-CN": "用尤弥尔之躯造成的世界"
+   },
+   "text": {
+    "ko": "땅도 하늘도 없던 때, 깊은 틈 긴눙가가프에서 니플헤임의 얼음과 무스펠헤임의 열기가 만나 거인 이미르가 생겼다. 보르의 아들들은 이미르를 쓰러뜨려 살로 땅을, 피로 바다를, 눈썹으로 미드가르드의 울타리를 만들었다.",
+    "en": "Before earth or sky, the ice of Niflheim met the heat of Muspelheim in the gulf called Ginnungagap, and the giant Ymir took shape. The sons of Bor killed him and made the land from his flesh, the sea from his blood and the fence of Midgard from his eyebrows.",
+    "ja": "大地も空もなかったころ、深い裂け目ギンヌンガガプでニヴルヘイムの氷とムスペルヘイムの熱が出会い、巨人ユミルが生まれた。ボルの息子たちはユミルを倒し、肉で大地を、血で海を、眉でミズガルズの囲いを作った。",
+    "zh-TW": "天地尚未出現時，尼福爾海姆的冰與穆斯貝爾海姆的熱在深淵金倫加相遇，巨人尤彌爾由此誕生。包爾的兒子們殺死尤彌爾，用血肉造出大地與海洋，用眉毛圍起米德加爾特。",
+    "zh-CN": "天地尚未出现时，尼福尔海姆的冰与穆斯贝尔海姆的热在深渊金伦加相遇，巨人尤弥尔由此诞生。包尔的儿子们杀死尤弥尔，用血肉造出大地与海洋，用眉毛围起米德加尔特。"
+   },
+   "refs": [
+    {
+     "w": "vsp",
+     "at": "3-4"
+    },
+    {
+     "w": "grm",
+     "at": "40-41"
+    },
+    {
+     "w": "gyl",
+     "at": "4-8"
+    }
+   ],
+   "focus": [
+    "niflheim",
+    "muspelheim",
+    "midgard"
+   ],
+   "routes": [
+    [
+     "niflheim",
+     "midgard",
+     -0.2
+    ],
+    [
+     "muspelheim",
+     "midgard",
+     0.2
+    ]
+   ],
+   "icon": "yggdrasil"
+  },
+  {
+   "id": "roots",
+   "no": 2,
+   "title": {
+    "ko": "세계수의 세 뿌리",
+    "en": "Three Roots of the World Tree",
+    "ja": "世界樹の三つの根",
+    "zh-TW": "世界樹的三條樹根",
+    "zh-CN": "世界树的三条树根"
+   },
+   "text": {
+    "ko": "이그드라실의 세 뿌리 아래에는 각각 헬과 서리 거인과 사람이 산다. 다람쥐 라타토스크는 줄기를 오르내리며 꼭대기에 앉은 독수리의 말을 아래의 니드호그에게 전한다.",
+    "en": "Beneath the three roots of Yggdrasil live Hel, the frost giants and humankind. The squirrel Ratatosk runs along the trunk, carrying the words of the eagle at the top down to Nidhogg below.",
+    "ja": "ユグドラシルの三つの根の下には、それぞれヘル、霜の巨人、人間が住む。リスのラタトスクは幹を上り下りし、頂の鷲の言葉を下のニーズヘッグに伝える。",
+    "zh-TW": "尤克特拉希爾的三條樹根下，分別住著赫爾、霜巨人與人類。松鼠拉塔托斯克沿著樹幹上下奔走，把樹頂老鷹的話傳給下方的尼德霍格。",
+    "zh-CN": "尤克特拉希尔的三条树根下，分别住着赫尔、霜巨人和人类。松鼠拉塔托斯克沿着树干上下奔走，把树顶老鹰的话传给下方的尼德霍格。"
+   },
+   "refs": [
+    {
+     "w": "grm",
+     "at": "31-32, 35"
+    },
+    {
+     "w": "gyl",
+     "at": "15"
+    }
+   ],
+   "focus": [
+    "yggdrasil",
+    "hel",
+    "jotunheim",
+    "midgard"
+   ],
+   "routes": [
+    [
+     "yggdrasil",
+     "hel",
+     0.3
+    ],
+    [
+     "yggdrasil",
+     "jotunheim",
+     -0.2
+    ],
+    [
+     "yggdrasil",
+     "midgard",
+     0
+    ]
+   ],
+   "icon": "yggdrasil",
+   "note": {
+    "ko": "『신 에다』는 다르게 적었다. 뿌리는 신들, 서리 거인, 니플헤임으로 뻗는다.",
+    "en": "The Younger Edda differs: its roots reach the gods, the frost giants and Niflheim.",
+    "ja": "『新エッダ』の記述は異なり、根は神々、霜の巨人、ニヴルヘイムへ伸びる。",
+    "zh-TW": "《散文埃達》的說法不同：樹根分別伸向眾神、霜巨人與尼福爾海姆。",
+    "zh-CN": "《散文埃达》的说法不同：树根分别伸向众神、霜巨人和尼福尔海姆。"
+   }
+  },
+  {
+   "id": "runes",
+   "no": 3,
+   "title": {
+    "ko": "오딘이 얻은 룬",
+    "en": "Odin Takes Up the Runes",
+    "ja": "オーディンが得たルーン",
+    "zh-TW": "奧丁取得盧恩符文",
+    "zh-CN": "奥丁取得卢恩符文"
+   },
+   "text": {
+    "ko": "오딘은 룬의 지식을 얻으려고 바람 부는 나무에서 아홉 밤을 견뎠다. 빵도 뿔잔도 건네는 이가 없었다. 그는 아래를 내려다보다 외침과 함께 룬을 집어 들었다.",
+    "en": "To win the knowledge of the runes, Odin endured nine nights on a windswept tree. No one brought him bread or a drinking horn. He looked down, and with a cry he took up the runes.",
+    "ja": "オーディンはルーンの知識を得るため、風の吹く木の上で九つの夜を耐えた。パンも角杯も差し出す者はいなかった。彼は下を見つめ、叫びとともにルーンをつかみ取った。",
+    "zh-TW": "奧丁為了取得盧恩符文的知識，在迎風的樹上熬過九個夜晚。沒有人送來麵包或角杯。他俯視下方，大喊一聲，拾起了符文。",
+    "zh-CN": "奥丁为了取得卢恩符文的知识，在迎风的树上熬过九个夜晚。没有人送来面包或角杯。他俯视下方，大喊一声，拾起了符文。"
+   },
+   "refs": [
+    {
+     "w": "hav",
+     "at": "139-140"
+    }
+   ],
+   "focus": [
+    "yggdrasil"
+   ],
+   "routes": [],
+   "icon": "rune",
+   "note": {
+    "ko": "시에는 나무의 이름이 나오지 않는다. 흔히 이그드라실로 본다.",
+    "en": "The poem does not name the tree. It is usually taken to be Yggdrasil.",
+    "ja": "詩に木の名は出てこない。一般にユグドラシルと考えられている。",
+    "zh-TW": "詩中沒有說出樹名，一般認為是尤克特拉希爾。",
+    "zh-CN": "诗中没有说出树名，一般认为是尤克特拉希尔。"
+   }
+  },
+  {
+   "id": "hammer",
+   "no": 4,
+   "title": {
+    "ko": "자루가 짧은 망치",
+    "en": "The Hammer with the Short Handle",
+    "ja": "柄の短い槌",
+    "zh-TW": "短柄的鎚子",
+    "zh-CN": "短柄的锤子"
+   },
+   "text": {
+    "ko": "로키는 난쟁이 브로크와 신드리가 더 나은 보물을 만들 수 없다는 데 자기 머리를 걸었다. 형제가 내놓은 망치는 던지면 어김없이 맞고 손으로 돌아왔다. 자루가 조금 짧은 것이 흠이었지만 신들은 이 망치를 으뜸으로 꼽았다.",
+    "en": "Loki wagered his head that the dwarfs Brokk and Sindri could not make finer treasures. The hammer they produced never missed and always returned to the hand. Its handle was a little short, yet the gods judged it the best of all.",
+    "ja": "ロキは、小人のブロックとシンドリにはこれ以上の宝は作れまいと、自分の首を賭けた。兄弟が差し出した槌は、投げれば必ず当たり、手に戻った。柄が少し短いのが難点だったが、神々はこれを第一の宝とした。",
+    "zh-TW": "洛基以自己的頭作賭注，認定矮人布洛克與辛德里做不出更好的寶物。兄弟倆獻上的鎚子百發百中，還會回到手中。雖然柄短了些，眾神仍評它為第一。",
+    "zh-CN": "洛基以自己的头作赌注，认定矮人布洛克和辛德里做不出更好的宝物。兄弟俩献上的锤子百发百中，还会回到手中。虽然柄短了些，众神仍评它为第一。"
+   },
+   "refs": [
+    {
+     "w": "skl",
+     "at": ""
+    }
+   ],
+   "focus": [
+    "asgard",
+    "svartalfheim"
+   ],
+   "routes": [
+    [
+     "svartalfheim",
+     "asgard",
+     -0.2
+    ]
+   ],
+   "icon": "mjolnir",
+   "note": {
+    "ko": "이 대목에는 망치의 이름과 대장간의 위치가 나오지 않는다. 지도에서는 난쟁이의 땅에 두었다.",
+    "en": "This passage names neither the hammer nor the place of the forge. The map sets it in the land of the dwarfs.",
+    "ja": "この場面に槌の名と鍛冶場の場所は出てこない。地図では小人の国に置いた。",
+    "zh-TW": "這一段沒有提到鎚子的名字與鍛造地點。本圖把它放在矮人之地。",
+    "zh-CN": "这一段没有提到锤子的名字和锻造地点。本图把它放在矮人之地。"
+   }
+  },
+  {
+   "id": "fenrir",
+   "no": 5,
+   "title": {
+    "ko": "늑대를 묶은 가는 끈",
+    "en": "A Thin Band for the Wolf",
+    "ja": "狼を縛った細いひも",
+    "zh-TW": "綁住巨狼的細繩",
+    "zh-CN": "绑住巨狼的细绳"
+   },
+   "text": {
+    "ko": "늑대 펜리르는 신들이 채운 사슬을 두 번이나 끊었다. 스키르니르는 스바르트알프헤임에서 난쟁이들이 고양이 발소리와 물고기의 숨으로 만든 끈을 받아 왔다. 티르는 늑대의 입에 손을 넣어 약속의 담보로 삼았고, 늑대가 묶이자 그 손을 잃었다.",
+    "en": "Twice the wolf Fenrir broke the chains the gods put on him. From Svartalfheim, Skirnir brought a band the dwarfs had made from things such as a cat’s footfall and a fish’s breath. Tyr put his hand in the wolf’s mouth as a pledge, and lost it when the wolf was bound.",
+    "ja": "狼のフェンリルは、神々がはめた鎖を二度断ち切った。スキールニルは、小人たちが猫の足音や魚の息から作ったひもをスヴァルトアールヴヘイムから持ち帰った。テュールは約束の証に狼の口へ手を入れ、狼が縛られるとその手を失った。",
+    "zh-TW": "巨狼芬里爾兩次掙斷眾神的鎖鏈。史基尼爾從斯瓦塔爾夫海姆帶回一條細繩，那是矮人用貓的腳步聲、魚的呼吸等物做成的。提爾把手伸進狼口作擔保，巨狼被綁住後，他失去了那隻手。",
+    "zh-CN": "巨狼芬里尔两次挣断众神的锁链。史基尼尔从斯瓦塔尔夫海姆带回一条细绳，那是矮人用猫的脚步声、鱼的呼吸等物做成的。提尔把手伸进狼口作担保，巨狼被绑住后，他失去了那只手。"
+   },
+   "refs": [
+    {
+     "w": "gyl",
+     "at": "25, 34-35"
+    }
+   ],
+   "focus": [
+    "asgard",
+    "svartalfheim"
+   ],
+   "routes": [
+    [
+     "asgard",
+     "svartalfheim",
+     0.2
+    ]
+   ],
+   "icon": "rune"
+  },
+  {
+   "id": "einherjar",
+   "no": 6,
+   "title": {
+    "ko": "발할라의 하루",
+    "en": "A Day in Valhalla",
+    "ja": "ヴァルハラの一日",
+    "zh-TW": "瓦爾哈拉的一天",
+    "zh-CN": "瓦尔哈拉的一天"
+   },
+   "text": {
+    "ko": "싸우다 쓰러진 전사들은 발할라에 모인다. 문은 540개이고 문마다 800명이 한꺼번에 나설 수 있다. 전사들은 날마다 뜰에서 겨루고, 저녁이면 나란히 앉아 다시 살아나는 멧돼지 세흐림니르의 고기를 먹는다.",
+    "en": "Warriors who fell in battle gather in Valhalla. It has 540 doors, and 800 fighters can march out of each at once. Every day they spar in the courtyard, and every evening they sit together and eat the boar Saehrimnir, which is whole again by the next meal.",
+    "ja": "戦いで倒れた戦士はヴァルハラに集う。扉は540あり、それぞれから800人が一度に出られる。戦士たちは毎日中庭で戦い、夕べには並んで座り、何度でもよみがえる猪セーフリームニルの肉を食べる。",
+    "zh-TW": "戰死的勇士聚集在瓦爾哈拉。殿堂有540道門，每道門可讓800人同時走出。勇士們每天在庭院比武，傍晚並肩而坐，享用會一再復活的野豬沙赫利姆尼爾。",
+    "zh-CN": "战死的勇士聚集在瓦尔哈拉。殿堂有540道门，每道门可让800人同时走出。勇士们每天在庭院比武，傍晚并肩而坐，享用会一再复活的野猪沙赫利姆尼尔。"
+   },
+   "refs": [
+    {
+     "w": "grm",
+     "at": "18, 23"
+    },
+    {
+     "w": "gyl",
+     "at": "39-42"
+    }
+   ],
+   "focus": [
+    "valhalla",
+    "asgard",
+    "midgard"
+   ],
+   "routes": [
+    [
+     "midgard",
+     "asgard",
+     -0.3
+    ]
+   ],
+   "icon": "longship"
+  },
+  {
+   "id": "baldr",
+   "no": 7,
+   "title": {
+    "ko": "발드르와 겨우살이",
+    "en": "Baldr and the Mistletoe",
+    "ja": "バルドルとヤドリギ",
+    "zh-TW": "巴德爾與槲寄生",
+    "zh-CN": "巴德尔与槲寄生"
+   },
+   "text": {
+    "ko": "프리그는 아들 발드르를 해치지 않겠다는 맹세를 만물에게서 받았지만 어린 겨우살이는 빠뜨렸다. 로키에게 속은 호드가 겨우살이를 던지자 발드르가 쓰러졌다. 헤르모드는 아홉 밤을 달려 헬에 닿았고, 만물이 울면 돌려보내겠다는 답을 들었다. 토크라는 거인 여인만 울지 않았다.",
+    "en": "Frigg made all things swear not to harm her son Baldr, but passed over the young mistletoe. Hod, tricked by Loki, threw it, and Baldr fell. Hermod rode nine nights to Hel and was told that Baldr could return if all things wept. Only a giantess named Thokk refused.",
+    "ja": "フリッグは息子バルドルを傷つけないと万物に誓わせたが、若いヤドリギだけは見過ごした。ロキにだまされたヘズがそれを投げ、バルドルは倒れた。ヘルモーズは九夜駆けてヘルに着き、万物が泣けば返すと告げられた。セックという女巨人だけが泣かなかった。",
+    "zh-TW": "弗麗嘉要萬物發誓不傷害兒子巴德爾，卻漏掉了幼小的槲寄生。霍德爾受洛基矇騙擲出槲寄生，巴德爾倒下。赫爾莫德奔馳九夜抵達赫爾，得到的答覆是萬物都哭泣便放他回去。只有名叫索克的女巨人不肯哭。",
+    "zh-CN": "弗丽嘉要万物发誓不伤害儿子巴德尔，却漏掉了幼小的槲寄生。霍德尔受洛基蒙骗掷出槲寄生，巴德尔倒下。赫尔莫德奔驰九夜抵达赫尔，得到的答复是万物都哭泣便放他回去。只有名叫索克的女巨人不肯哭。"
+   },
+   "refs": [
+    {
+     "w": "vsp",
+     "at": "32-34"
+    },
+    {
+     "w": "gyl",
+     "at": "50-53"
+    }
+   ],
+   "focus": [
+    "asgard",
+    "hel"
+   ],
+   "routes": [
+    [
+     "asgard",
+     "hel",
+     0.22
+    ]
+   ],
+   "icon": "yggdrasil"
+  },
+  {
+   "id": "ragnarok",
+   "no": 8,
+   "title": {
+    "ko": "라그나로크와 다시 솟은 땅",
+    "en": "Ragnarok and the Earth Reborn",
+    "ja": "ラグナロクと再び浮かぶ大地",
+    "zh-TW": "諸神黃昏與重新升起的大地",
+    "zh-CN": "诸神黄昏与重新升起的大地"
+   },
+   "text": {
+    "ko": "헤임달의 뿔나팔이 울리고, 무스펠의 무리가 지나자 비프로스트가 무너진다. 오딘은 늑대에게, 토르는 뱀의 독에 쓰러지고 수르트의 불이 땅을 덮는다. 그 뒤 바다에서 푸른 땅이 솟고 발드르가 돌아온다. 숲에 숨었던 리프와 리프트라시르가 사람의 대를 잇는다.",
+    "en": "Heimdall’s horn sounds, and Bifrost breaks beneath the riders of Muspel. Odin falls to the wolf and Thor to the serpent’s venom, and Surt’s fire covers the earth. Then a green land rises from the sea and Baldr returns. Lif and Lifthrasir, who had hidden in a wood, carry on the human line.",
+    "ja": "ヘイムダルの角笛が響き、ムスペルの軍勢が渡るとビフレストは崩れる。オーディンは狼に、トールは蛇の毒に倒れ、スルトの炎が大地を覆う。やがて海から緑の大地が浮かび、バルドルが戻る。森に隠れていたリーヴとリーヴスラシルが人の血筋をつなぐ。",
+    "zh-TW": "海姆達爾吹響號角，穆斯貝爾的大軍踏過，畢佛洛斯特隨之斷裂。奧丁死於巨狼，索爾死於蛇毒，蘇爾特的火焰覆蓋大地。其後翠綠的土地從海中升起，巴德爾歸來。躲在林中的利弗與利弗特拉希爾延續了人類的血脈。",
+    "zh-CN": "海姆达尔吹响号角，穆斯贝尔的大军踏过，比弗罗斯特随之断裂。奥丁死于巨狼，索尔死于蛇毒，苏尔特的火焰覆盖大地。其后翠绿的土地从海中升起，巴德尔归来。躲在林中的利弗与利弗特拉希尔延续了人类的血脉。"
+   },
+   "refs": [
+    {
+     "w": "vsp",
+     "at": "44-62"
+    },
+    {
+     "w": "vaf",
+     "at": "45"
+    },
+    {
+     "w": "gyl",
+     "at": "55-58"
+    }
+   ],
+   "focus": [
+    "muspelheim",
+    "asgard",
+    "midgard"
+   ],
+   "routes": [
+    [
+     "muspelheim",
+     "asgard",
+     0.2
+    ]
+   ],
+   "icon": "mjolnir"
+  }
+ ]
+}
