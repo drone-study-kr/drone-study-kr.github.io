@@ -1,0 +1,1672 @@
+{
+ "version": "1.0.0",
+ "made": "2027-01-02",
+ "languages": [
+  "ko",
+  "en",
+  "ja",
+  "zh-TW",
+  "zh-CN"
+ ],
+ "works": {
+  "hannibal": "한니발 전쟁",
+  "vikings": "바이킹의 바닷길",
+  "persian-wars": "페르시아 전쟁",
+  "napoleon": "나폴레옹 전쟁",
+  "ottoman": "오스만 제국의 길",
+  "black-death": "흑사병의 길",
+  "imjin": "임진왜란 7년",
+  "us-civil-war": "미국 남북전쟁",
+  "polo-zhenghe": "마르코 폴로와 정화",
+  "aztec-inca": "아스테카와 잉카"
+ },
+ "limits": {
+  "near_tris": 50000,
+  "map_tris": 12000,
+  "draws": 1
+ },
+ "texture": {
+  "files": [
+   "assets/mongol-fx/tex/pbr-a.webp",
+   "assets/mongol-fx/tex/pbr-n.webp"
+  ],
+  "note": "몽골 편의 재질판. 저장소의 make_textures.py 가 계산해 그린 그림이며 외부 사진은 없다"
+ },
+ "tools": [
+  {
+   "name": "NumPy",
+   "license": "BSD-3-Clause"
+  },
+  {
+   "name": "scikit-image",
+   "license": "BSD-3-Clause"
+  },
+  {
+   "name": "fast-simplification",
+   "license": "MIT"
+  }
+ ],
+ "tools_note": "굽기 도구로만 쓰고 파일에는 들어가지 않는다",
+ "map_bytes": 1600556,
+ "items": [
+  {
+   "id": "elephant",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    -262,
+    -146
+   ],
+   "works": [
+    "hannibal"
+   ],
+   "name": {
+    "ko": "카르타고의 전투 코끼리",
+    "en": "Carthaginian war elephant",
+    "ja": "カルタゴの戦象",
+    "zh-TW": "迦太基戰象",
+    "zh-CN": "迦太基战象"
+   },
+   "when": {
+    "ko": "기원전 3세기",
+    "en": "3rd century BC",
+    "ja": "紀元前3世紀",
+    "zh-TW": "西元前3世紀",
+    "zh-CN": "公元前3世纪"
+   },
+   "about": {
+    "ko": "어깨 높이 약 2.4m의 북아프리카 숲코끼리. 한니발의 코끼리가 탑을 실었는지는 확실하지 않아 탑을 따로 켠다.",
+    "en": "A North African forest elephant, about 2.4 m at the shoulder. Whether Hannibal’s elephants carried towers is uncertain, so the tower is a separate switch.",
+    "ja": "肩の高さ約2.4mの北アフリカのマルミミゾウ。ハンニバルの象が櫓を載せたかどうかは確かでないため、櫓は別に切り替える。",
+    "zh-TW": "肩高約2.4公尺的北非森林象。漢尼拔的戰象是否背負塔樓並不確定，因此塔樓可單獨開關。",
+    "zh-CN": "肩高约2.4米的北非森林象。汉尼拔的战象是否背负塔楼并不确定，因此塔楼可单独开关。"
+   },
+   "parts": {
+    "A": {
+     "ko": "탑",
+     "en": "Tower",
+     "ja": "櫓",
+     "zh-TW": "塔樓",
+     "zh-CN": "塔楼"
+    }
+   },
+   "size": [
+    4.65,
+    4.5,
+    1.44
+   ],
+   "near": {
+    "tris": 36965,
+    "verts": 20025,
+    "file": "models/elephant.bin",
+    "bytes": 542368
+   },
+   "map": {
+    "tris": 6270,
+    "verts": 4105
+   },
+   "draws": 1,
+   "basis": "숲코끼리 어깨 높이 2.15~2.45m(warhistory.org, Carthaginian Elephants of War)",
+   "note": "탑은 추정이다. 자마·트레비아 장면의 기본값은 끔",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "longship",
+   "new": 1,
+   "kind": "ship",
+   "years": [
+    789,
+    1066
+   ],
+   "works": [
+    "vikings"
+   ],
+   "name": {
+    "ko": "바이킹 롱십",
+    "en": "Viking longship",
+    "ja": "ヴァイキングのロングシップ",
+    "zh-TW": "維京長船",
+    "zh-CN": "维京长船"
+   },
+   "when": {
+    "ko": "9세기",
+    "en": "9th century",
+    "ja": "9世紀",
+    "zh-TW": "9世紀",
+    "zh-CN": "9世纪"
+   },
+   "about": {
+    "ko": "9세기 곡스타 배(길이 약 23.8m, 노 32자루)를 본떴다. 용머리는 이 배에서 나온 것이 아니라 재현이다.",
+    "en": "Modelled on the 9th-century Gokstad ship, about 23.8 m long with 32 oars. The dragon head is a reconstruction, not a find from that ship.",
+    "ja": "9世紀のゴクスタ船(全長約23.8m、櫂32本)がもと。竜頭はこの船の出土品ではなく復元である。",
+    "zh-TW": "仿自9世紀的戈克斯塔船（長約23.8公尺，槳32支）。龍首並非該船出土，而是復原。",
+    "zh-CN": "仿自9世纪的戈克斯塔船（长约23.8米，桨32支）。龙首并非该船出土，而是复原。"
+   },
+   "parts": {
+    "A": {
+     "ko": "돛",
+     "en": "Sail",
+     "ja": "帆",
+     "zh-TW": "帆",
+     "zh-CN": "帆"
+    },
+    "B": {
+     "ko": "노",
+     "en": "Oars",
+     "ja": "櫂",
+     "zh-TW": "槳",
+     "zh-CN": "桨"
+    }
+   },
+   "size": [
+    25.58,
+    12.8,
+    13.28
+   ],
+   "near": {
+    "tris": 18486,
+    "verts": 16037,
+    "file": "models/longship.bin",
+    "bytes": 367696
+   },
+   "map": {
+    "tris": 1926,
+    "verts": 1894
+   },
+   "draws": 1,
+   "basis": "곡스타 배 23.80 × 5.10m, 한쪽 널 16줄 · 노 16자루 · 방패 32장(오슬로 바이킹 배 박물관 전시품, Wikipedia·USC)",
+   "note": "용머리와 줄무늬 돛은 추정이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "trireme",
+   "new": 1,
+   "kind": "ship",
+   "years": [
+    -525,
+    -322
+   ],
+   "works": [
+    "persian-wars"
+   ],
+   "name": {
+    "ko": "아테네 삼단노선",
+    "en": "Athenian trireme",
+    "ja": "アテナイの三段櫂船",
+    "zh-TW": "雅典三列槳座戰船",
+    "zh-CN": "雅典三列桨座战船"
+   },
+   "when": {
+    "ko": "기원전 5세기",
+    "en": "5th century BC",
+    "ja": "紀元前5世紀",
+    "zh-TW": "西元前5世紀",
+    "zh-CN": "公元前5世纪"
+   },
+   "about": {
+    "ko": "복원선 올림피아스(길이 36.9m, 노 170자루)를 본떴다. 싸울 때는 돛이 아니라 노로 움직였다.",
+    "en": "Modelled on the reconstruction Olympias: 36.9 m long, 170 oars. In battle it moved by oar, not by sail.",
+    "ja": "復元船オリンピアス(全長36.9m、櫂170本)がもと。戦うときは帆ではなく櫂で進んだ。",
+    "zh-TW": "仿自復原船「奧林匹亞斯號」（長36.9公尺，槳170支）。作戰時靠划槳，而非風帆。",
+    "zh-CN": "仿自复原船“奥林匹亚斯号”（长36.9米，桨170支）。作战时靠划桨，而非风帆。"
+   },
+   "parts": {
+    "A": {
+     "ko": "돛",
+     "en": "Sail",
+     "ja": "帆",
+     "zh-TW": "帆",
+     "zh-CN": "帆"
+    },
+    "B": {
+     "ko": "노",
+     "en": "Oars",
+     "ja": "櫂",
+     "zh-TW": "槳",
+     "zh-CN": "桨"
+    }
+   },
+   "size": [
+    36.45,
+    13.2,
+    12.4
+   ],
+   "near": {
+    "tris": 12208,
+    "verts": 11393,
+    "file": "models/trireme.bin",
+    "bytes": 255720
+   },
+   "map": {
+    "tris": 3158,
+    "verts": 3700
+   },
+   "draws": 1,
+   "basis": "올림피아스 36.9 × 5.5m, 흘수 1.25m, 노 170(Hellenic Navy · Wikipedia)",
+   "note": "살라미스 장면은 노만 켠다. 페르시아 편 함대는 편 색으로 구분한다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "baochuan",
+   "new": 1,
+   "kind": "ship",
+   "years": [
+    1405,
+    1433
+   ],
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "정화의 보선",
+    "en": "Zheng He’s treasure ship",
+    "ja": "鄭和の宝船",
+    "zh-TW": "鄭和寶船",
+    "zh-CN": "郑和宝船"
+   },
+   "when": {
+    "ko": "1405~1433년",
+    "en": "1405–1433",
+    "ja": "1405〜1433年",
+    "zh-TW": "1405～1433年",
+    "zh-CN": "1405～1433年"
+   },
+   "about": {
+    "ko": "실제 크기는 밝혀지지 않았다. 길이 약 70m로 보는 추정을 따랐고, 돛대 수와 선루의 모양도 추정이다.",
+    "en": "The real size is unknown. This follows estimates of about 70 m; the number of masts and the shape of the cabins are also conjecture.",
+    "ja": "実際の大きさは分かっていない。全長約70mとする推定に従い、帆柱の数と船楼の形も推定である。",
+    "zh-TW": "實際尺寸不明。此處採用長約70公尺的推估，桅杆數量與船樓外形也屬推測。",
+    "zh-CN": "实际尺寸不明。此处采用长约70米的推估，桅杆数量与船楼外形也属推测。"
+   },
+   "parts": {
+    "A": {
+     "ko": "돛",
+     "en": "Sail",
+     "ja": "帆",
+     "zh-TW": "帆",
+     "zh-CN": "帆"
+    }
+   },
+   "size": [
+    75.46,
+    41.25,
+    18.75
+   ],
+   "near": {
+    "tris": 26060,
+    "verts": 22927,
+    "file": "models/baochuan.bin",
+    "bytes": 523376
+   },
+   "map": {
+    "tris": 4626,
+    "verts": 6119
+   },
+   "draws": 1,
+   "basis": "오천 료급 추정안 71.1 × 14.05m, 돛대 6~7(Wikipedia, Chinese treasure ship)",
+   "note": "지도에는 길이를 적지 않는다(docs/HISTORY_10_FACT_CHECK.md 의 보선 항목과 같다)",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "gunner_ram",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    1792,
+    1815
+   ],
+   "works": [
+    "napoleon"
+   ],
+   "name": {
+    "ko": "프랑스 포병 · 꽂을대",
+    "en": "French gunner with rammer",
+    "ja": "フランス砲兵・込め矢",
+    "zh-TW": "法國砲兵・推彈桿",
+    "zh-CN": "法国炮兵・推弹杆"
+   },
+   "when": {
+    "ko": "1792~1815년",
+    "en": "1792–1815",
+    "ja": "1792〜1815年",
+    "zh-TW": "1792～1815年",
+    "zh-CN": "1792～1815年"
+   },
+   "about": {
+    "ko": "1807년 무렵 이각모가 샤코로 바뀌었다. 장면의 해에 맞춰 모자를 바꾼다.",
+    "en": "Around 1807 the bicorne gave way to the shako. Switch the hat to match the year of the scene.",
+    "ja": "1807年ごろ二角帽がシャコー帽に替わった。場面の年に合わせて帽子を切り替える。",
+    "zh-TW": "1807年前後，雙角帽改為筒形軍帽。可依場景年份切換。",
+    "zh-CN": "1807年前后，双角帽改为筒形军帽。可按场景年份切换。"
+   },
+   "parts": {
+    "A": {
+     "ko": "이각모",
+     "en": "Bicorne",
+     "ja": "二角帽",
+     "zh-TW": "雙角帽",
+     "zh-CN": "双角帽"
+    }
+   },
+   "size": [
+    2.19,
+    1.96,
+    1.82
+   ],
+   "near": {
+    "tris": 10239,
+    "verts": 5495,
+    "file": "models/gunner_ram.bin",
+    "bytes": 149536
+   },
+   "map": {
+    "tris": 1857,
+    "verts": 1125
+   },
+   "draws": 1,
+   "basis": "1807년 이각모 → 샤코(Wikipedia, Uniforms of La Grande Armée). 키 1.72m",
+   "note": "1808년 뒤 장면(이베리아·러시아·워털루)은 이각모를 끈다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "gunner_match",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    1792,
+    1815
+   ],
+   "works": [
+    "napoleon"
+   ],
+   "name": {
+    "ko": "프랑스 포병 · 화승대",
+    "en": "French gunner with linstock",
+    "ja": "フランス砲兵・火縄竿",
+    "zh-TW": "法國砲兵・火繩桿",
+    "zh-CN": "法国炮兵・火绳杆"
+   },
+   "when": {
+    "ko": "1792~1815년",
+    "en": "1792–1815",
+    "ja": "1792〜1815年",
+    "zh-TW": "1792～1815年",
+    "zh-CN": "1792～1815年"
+   },
+   "about": {
+    "ko": "포구에 불을 댕기는 포병. 모자는 꽂을대 포병과 같이 바꾼다.",
+    "en": "The gunner who fires the piece. The hat switches the same way.",
+    "ja": "砲に点火する砲兵。帽子は込め矢の砲兵と同じように切り替える。",
+    "zh-TW": "負責點火的砲兵。帽子的切換方式與推彈桿砲兵相同。",
+    "zh-CN": "负责点火的炮兵。帽子的切换方式与推弹杆炮兵相同。"
+   },
+   "parts": {
+    "A": {
+     "ko": "이각모",
+     "en": "Bicorne",
+     "ja": "二角帽",
+     "zh-TW": "雙角帽",
+     "zh-CN": "双角帽"
+    }
+   },
+   "size": [
+    0.84,
+    1.96,
+    0.67
+   ],
+   "near": {
+    "tris": 9791,
+    "verts": 5258,
+    "file": "models/gunner_match.bin",
+    "bytes": 143056
+   },
+   "map": {
+    "tris": 1779,
+    "verts": 1082
+   },
+   "draws": 1,
+   "basis": "꽂을대 포병과 같다",
+   "note": "1808년 뒤 장면은 이각모를 끈다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "cannon12",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    1765,
+    1829
+   ],
+   "works": [
+    "napoleon"
+   ],
+   "name": {
+    "ko": "그리보발 12파운드 야포",
+    "en": "Gribeauval 12-pounder",
+    "ja": "グリボーバル12ポンド野砲",
+    "zh-TW": "格里博瓦爾12磅野戰砲",
+    "zh-CN": "格里博瓦尔12磅野战炮"
+   },
+   "when": {
+    "ko": "1765~1829년",
+    "en": "1765–1829",
+    "ja": "1765〜1829年",
+    "zh-TW": "1765～1829年",
+    "zh-CN": "1765～1829年"
+   },
+   "about": {
+    "ko": "그리보발 체계에서 가장 무거운 야포. 포병 두 사람과 함께 세운다.",
+    "en": "The heaviest field gun of the Gribeauval system. Place it with the two gunners.",
+    "ja": "グリボーバル体系で最も重い野砲。砲兵二人と並べて置く。",
+    "zh-TW": "格里博瓦爾體系中最重的野戰砲，可與兩名砲兵一同擺放。",
+    "zh-CN": "格里博瓦尔体系中最重的野战炮，可与两名炮兵一同摆放。"
+   },
+   "parts": {},
+   "size": [
+    4.49,
+    1.49,
+    2.7
+   ],
+   "near": {
+    "tris": 6496,
+    "verts": 6278,
+    "file": "models/cannon12.bin",
+    "bytes": 139592
+   },
+   "map": {
+    "tris": 2626,
+    "verts": 2742
+   },
+   "draws": 1,
+   "basis": "그리보발 체계 1765~1829년(Wikipedia). 포신과 바퀴의 세부 치수는 사진 비례로 잡은 어림",
+   "note": "남북전쟁의 1857년식 12파운드 포와는 다른 포다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "janissary",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    1389,
+    1683
+   ],
+   "works": [
+    "ottoman"
+   ],
+   "name": {
+    "ko": "예니체리",
+    "en": "Janissary",
+    "ja": "イェニチェリ",
+    "zh-TW": "耶尼切里",
+    "zh-CN": "耶尼切里"
+   },
+   "when": {
+    "ko": "15~17세기",
+    "en": "15th–17th century",
+    "ja": "15〜17世紀",
+    "zh-TW": "15～17世紀",
+    "zh-CN": "15～17世纪"
+   },
+   "about": {
+    "ko": "흰 펠트 모자 뵈르크와 허리의 야타간. 이른 장면은 창, 뒤 시기는 화승총으로 바꾼다.",
+    "en": "White felt börk and a yatagan at the sash. Use the spear for early scenes and the matchlock for later ones.",
+    "ja": "白いフェルト帽ベルクと腰のヤタガン。早い場面は槍、後の時期は火縄銃に切り替える。",
+    "zh-TW": "頭戴白氈帽，腰佩亞特坎彎刀。早期場景用長矛，後期改用火繩槍。",
+    "zh-CN": "头戴白毡帽，腰佩亚特坎弯刀。早期场景用长矛，后期改用火绳枪。"
+   },
+   "parts": {
+    "A": {
+     "ko": "화승총",
+     "en": "Matchlock",
+     "ja": "火縄銃",
+     "zh-TW": "火繩槍",
+     "zh-CN": "火绳枪"
+    }
+   },
+   "size": [
+    0.96,
+    2.68,
+    0.68
+   ],
+   "near": {
+    "tris": 8861,
+    "verts": 4593,
+    "file": "models/janissary.bin",
+    "bytes": 126832
+   },
+   "map": {
+    "tris": 1476,
+    "verts": 820
+   },
+   "draws": 1,
+   "basis": "복식은 모식 재현. 키 1.72m",
+   "note": "옷 빛깔은 편 색으로 물든다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "bombard",
+   "new": 1,
+   "kind": "unit",
+   "years": [
+    1453,
+    1480
+   ],
+   "works": [
+    "ottoman"
+   ],
+   "name": {
+    "ko": "오스만 거포",
+    "en": "Ottoman great bombard",
+    "ja": "オスマンの巨砲",
+    "zh-TW": "鄂圖曼巨砲",
+    "zh-CN": "奥斯曼巨炮"
+   },
+   "when": {
+    "ko": "1464년의 포",
+    "en": "Gun of 1464",
+    "ja": "1464年の砲",
+    "zh-TW": "1464年的火砲",
+    "zh-CN": "1464年的火炮"
+   },
+   "about": {
+    "ko": "1464년에 부은 청동 거포(길이 5.18m, 구경 약 63cm)를 본떴다. 1453년에 쓴 거포는 남아 있지 않다.",
+    "en": "Modelled on a bronze gun cast in 1464, 5.18 m long with a bore of about 63 cm. The guns used in 1453 do not survive.",
+    "ja": "1464年に鋳造された青銅の巨砲(全長5.18m、口径約63cm)がもと。1453年に使われた巨砲は残っていない。",
+    "zh-TW": "仿自1464年鑄造的青銅巨砲（長5.18公尺，口徑約63公分）。1453年使用的巨砲未能留存。",
+    "zh-CN": "仿自1464年铸造的青铜巨炮（长5.18米，口径约63厘米）。1453年使用的巨炮未能留存。"
+   },
+   "parts": {},
+   "size": [
+    7.54,
+    1.76,
+    5.03
+   ],
+   "near": {
+    "tris": 17620,
+    "verts": 14380,
+    "file": "models/bombard.bin",
+    "bytes": 335972
+   },
+   "map": {
+    "tris": 4660,
+    "verts": 4582
+   },
+   "draws": 1,
+   "basis": "다르다넬스 포 길이 5.18m, 구경 635mm, 16.8톤(Royal Armouries · Guinness · Wikipedia)",
+   "note": "받침과 흙바구니는 추정이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "theodosian",
+   "new": 1,
+   "kind": "site",
+   "years": [
+    413,
+    1453
+   ],
+   "works": [
+    "vikings",
+    "ottoman",
+    "black-death"
+   ],
+   "name": {
+    "ko": "테오도시우스 성벽",
+    "en": "Theodosian Walls",
+    "ja": "テオドシウスの城壁",
+    "zh-TW": "狄奧多西城牆",
+    "zh-CN": "狄奥多西城墙"
+   },
+   "when": {
+    "ko": "413년",
+    "en": "AD 413",
+    "ja": "413年",
+    "zh-TW": "413年",
+    "zh-CN": "413年"
+   },
+   "about": {
+    "ko": "해자, 낮은 벽, 외벽, 내벽으로 이어지는 한 구간. 내벽은 높이 약 12m, 탑은 18~20m이다.",
+    "en": "One stretch: moat, low wall, outer wall and inner wall. The inner wall is about 12 m high, its towers 18–20 m.",
+    "ja": "堀、低い壁、外壁、内壁と続く一区間。内壁は高さ約12m、塔は18〜20m。",
+    "zh-TW": "由護城河、矮牆、外牆到內牆的一段。內牆高約12公尺，塔樓高18～20公尺。",
+    "zh-CN": "由护城河、矮墙、外墙到内墙的一段。内墙高约12米，塔楼高18～20米。"
+   },
+   "parts": {},
+   "size": [
+    150.0,
+    24.65,
+    90.0
+   ],
+   "near": {
+    "tris": 24096,
+    "verts": 25120,
+    "file": "models/theodosian.bin",
+    "bytes": 546672
+   },
+   "map": {
+    "tris": 11980,
+    "verts": 16836
+   },
+   "draws": 1,
+   "basis": "내벽 높이 12m · 두께 약 5m, 탑 96기 · 높이 18~20m · 간격 약 70m, 외벽 8.5~9m, 해자 너비 20m(worldhistory.org · livius.org)",
+   "note": "문과 집의 배치는 모식이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "hagia",
+   "new": 1,
+   "kind": "site",
+   "years": [
+    537,
+    1700
+   ],
+   "works": [
+    "vikings",
+    "ottoman",
+    "black-death"
+   ],
+   "name": {
+    "ko": "하기아 소피아(아야 소피아)",
+    "en": "Hagia Sophia",
+    "ja": "ハギア・ソフィア",
+    "zh-TW": "聖索菲亞大教堂",
+    "zh-CN": "圣索菲亚大教堂"
+   },
+   "when": {
+    "ko": "537년",
+    "en": "AD 537",
+    "ja": "537年",
+    "zh-TW": "537年",
+    "zh-CN": "537年"
+   },
+   "about": {
+    "ko": "돔 꼭대기까지 약 55m. 미나렛은 1453년 뒤에 세워졌으므로 따로 켠다.",
+    "en": "About 55 m to the top of the dome. The minarets came after 1453, so they are a separate switch.",
+    "ja": "ドームの頂まで約55m。ミナレットは1453年より後に建てられたため、別に切り替える。",
+    "zh-TW": "至穹頂頂端約55公尺。宣禮塔建於1453年之後，因此可單獨開關。",
+    "zh-CN": "至穹顶顶端约55米。宣礼塔建于1453年之后，因此可单独开关。"
+   },
+   "parts": {
+    "A": {
+     "ko": "미나렛",
+     "en": "Minarets",
+     "ja": "ミナレット",
+     "zh-TW": "宣禮塔",
+     "zh-CN": "宣礼塔"
+    }
+   },
+   "size": [
+    92.0,
+    65.2,
+    100.0
+   ],
+   "near": {
+    "tris": 46545,
+    "verts": 34655,
+    "file": "models/hagia.bin",
+    "bytes": 833924
+   },
+   "map": {
+    "tris": 7750,
+    "verts": 9156
+   },
+   "draws": 1,
+   "basis": "82 × 73m, 높이 55m, 돔 지름 31~33m(worldhistory.org · Columbia MCID)",
+   "note": "860년·1347년·1453년 장면은 미나렛을 끈다. 미나렛 넷이 모두 선 모습은 16세기 후반부터다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "templo",
+   "new": 1,
+   "kind": "site",
+   "years": [
+    1487,
+    1521
+   ],
+   "works": [
+    "aztec-inca"
+   ],
+   "name": {
+    "ko": "템플로 마요르(테노치티틀란)",
+    "en": "Templo Mayor, Tenochtitlan",
+    "ja": "テンプロ・マヨール(テノチティトラン)",
+    "zh-TW": "大神廟（特諾奇提特蘭）",
+    "zh-CN": "大神庙（特诺奇提特兰）"
+   },
+   "when": {
+    "ko": "1487년",
+    "en": "1487",
+    "ja": "1487年",
+    "zh-TW": "1487年",
+    "zh-CN": "1487年"
+   },
+   "about": {
+    "ko": "높이 약 45m. 마주 보아 왼쪽(북)이 비의 신 틀랄록, 오른쪽(남)이 전쟁의 신 위칠로포치틀리의 신전이다.",
+    "en": "About 45 m high. Facing it, the shrine of the rain god Tlaloc is on the left (north) and that of the war god Huitzilopochtli on the right (south).",
+    "ja": "高さ約45m。正面から見て左(北)が雨の神トラロック、右(南)が戦の神ウィツィロポチトリの神殿。",
+    "zh-TW": "高約45公尺。面對神廟，左側（北）是雨神特拉洛克的神殿，右側（南）是戰神威齊洛波奇特利的神殿。",
+    "zh-CN": "高约45米。面对神庙，左侧（北）是雨神特拉洛克的神殿，右侧（南）是战神威齐洛波奇特利的神殿。"
+   },
+   "parts": {},
+   "size": [
+    114.0,
+    48.3,
+    111.0
+   ],
+   "near": {
+    "tris": 25138,
+    "verts": 21873,
+    "file": "models/templo.bin",
+    "bytes": 500968
+   },
+   "map": {
+    "tris": 4944,
+    "verts": 4539
+   },
+   "draws": 1,
+   "basis": "84 × 77m, 높이 약 45m(HMDB 현지 안내판), 북 = 틀랄록 · 남 = 위칠로포치틀리(INAH), 계단 114단은 디아스 델 카스티요가 틀라텔롤코 신전에 대해 적은 수(INAH)",
+   "note": "채색의 세부는 추정이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "machu",
+   "new": 1,
+   "kind": "site",
+   "years": [
+    1450,
+    1572
+   ],
+   "works": [
+    "aztec-inca"
+   ],
+   "name": {
+    "ko": "마추픽추",
+    "en": "Machu Picchu",
+    "ja": "マチュ・ピチュ",
+    "zh-TW": "馬丘比丘",
+    "zh-CN": "马丘比丘"
+   },
+   "when": {
+    "ko": "1450년",
+    "en": "1450",
+    "ja": "1450年",
+    "zh-TW": "1450年",
+    "zh-CN": "1450年"
+   },
+   "about": {
+    "ko": "해발 약 2,430m 산등성이에 세운 잉카의 도시. 산의 높이와 거리를 줄이고 집 수를 덜었다.",
+    "en": "An Inca city on a ridge about 2,430 m above the sea. The mountain is compressed and there are fewer houses than in reality.",
+    "ja": "標高約2,430mの尾根に築かれたインカの都市。山の高さと距離を縮め、家の数を減らした。",
+    "zh-TW": "建於海拔約2,430公尺山脊上的印加城市。山的高度與距離已縮小，房屋數量也有減少。",
+    "zh-CN": "建于海拔约2,430米山脊上的印加城市。山的高度与距离已缩小，房屋数量也有减少。"
+   },
+   "parts": {},
+   "size": [
+    224.45,
+    88.0,
+    287.31
+   ],
+   "near": {
+    "tris": 23164,
+    "verts": 22078,
+    "file": "models/machu.bin",
+    "bytes": 492416
+   },
+   "map": {
+    "tris": 3664,
+    "verts": 4850
+   },
+   "draws": 1,
+   "basis": "해발과 연대는 assets/heritage/heritage.json 의 확정 값. 지형은 실측이 아니라 모식",
+   "note": "10편 스펙에 마추픽추 핀이 아직 없다. 에스파냐군이 이곳에 온 것으로 그리지 않는다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "parthenon",
+   "new": 1,
+   "kind": "site",
+   "years": [
+    -432,
+    1687
+   ],
+   "works": [],
+   "name": {
+    "ko": "파르테논 신전",
+    "en": "Parthenon",
+    "ja": "パルテノン神殿",
+    "zh-TW": "帕德嫩神廟",
+    "zh-CN": "帕特农神庙"
+   },
+   "when": {
+    "ko": "기원전 432년",
+    "en": "432 BC",
+    "ja": "紀元前432年",
+    "zh-TW": "西元前432年",
+    "zh-CN": "公元前432年"
+   },
+   "about": {
+    "ko": "기원전 447년에 짓기 시작했다. 페르시아 전쟁 때에는 아직 없던 건물이다.",
+    "en": "Work began in 447 BC. It did not yet stand during the Persian Wars.",
+    "ja": "紀元前447年に着工した。ペルシア戦争のころにはまだなかった建物である。",
+    "zh-TW": "西元前447年動工。波希戰爭期間尚未存在。",
+    "zh-CN": "公元前447年动工。波希战争期间尚未存在。"
+   },
+   "parts": {},
+   "size": [
+    42.88,
+    20.63,
+    81.5
+   ],
+   "near": {
+    "tris": 44431,
+    "verts": 46709,
+    "file": "models/parthenon.bin",
+    "bytes": 1014112
+   },
+   "map": {
+    "tris": 11486,
+    "verts": 12760
+   },
+   "draws": 1,
+   "basis": "윗단 30.88 × 69.5m, 기둥 8 × 17, 높이 10.4m · 지름 1.9m(worldhistory.org · PBS)",
+   "note": "🔴 페르시아 전쟁 편의 장면(기원전 499~478년)에는 세우지 않는다. 뒷이야기나 다른 편에서만 쓴다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소에서 코드로 만든 모형",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "archer",
+   "new": 0,
+   "works": [
+    "ottoman",
+    "black-death",
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "초원의 활 기병",
+    "en": "Steppe horse archer",
+    "ja": "草原の弓騎兵",
+    "zh-TW": "草原弓騎兵",
+    "zh-CN": "草原弓骑兵"
+   },
+   "source": "assets/mongol-fx/cavalry.bin",
+   "draws": 1,
+   "note": "티무르군·킵차크 칸국·원의 기병. 달리는 무리는 USN_MGL.riders",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "lancer",
+   "new": 0,
+   "works": [
+    "ottoman",
+    "black-death",
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "초원의 창 기병",
+    "en": "Steppe lancer",
+    "ja": "草原の槍騎兵",
+    "zh-TW": "草原槍騎兵",
+    "zh-CN": "草原枪骑兵"
+   },
+   "source": "assets/mongol-fx/cavalry.bin",
+   "draws": 1,
+   "note": "위와 같다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "steppefoot",
+   "new": 0,
+   "works": [
+    "ottoman",
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "찰갑 보병",
+    "en": "Lamellar infantryman",
+    "ja": "小札鎧の歩兵",
+    "zh-TW": "札甲步兵",
+    "zh-CN": "札甲步兵"
+   },
+   "source": "assets/mongol-fx/cavalry.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "turtle",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "거북선",
+    "en": "Turtle ship",
+    "ja": "亀甲船",
+    "zh-TW": "龜甲船",
+    "zh-CN": "龟甲船"
+   },
+   "source": "assets/korea-fx/ships.bin",
+   "draws": 1,
+   "note": "길이 30m는 어림",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "panok",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "판옥선",
+    "en": "Panokseon",
+    "ja": "板屋船",
+    "zh-TW": "板屋船",
+    "zh-CN": "板屋船"
+   },
+   "source": "assets/korea-fx/ships.bin",
+   "draws": 1,
+   "note": "명량의 13척은 판옥선이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "atake",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "안택선(아타케부네)",
+    "en": "Atakebune",
+    "ja": "安宅船",
+    "zh-TW": "安宅船",
+    "zh-CN": "安宅船"
+   },
+   "source": "assets/korea-fx/ships.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "seki",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "관선(세키부네)",
+    "en": "Sekibune",
+    "ja": "関船",
+    "zh-TW": "關船",
+    "zh-CN": "关船"
+   },
+   "source": "assets/korea-fx/ships.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "sungnyemun",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "숭례문",
+    "en": "Sungnyemun Gate",
+    "ja": "崇礼門",
+    "zh-TW": "崇禮門",
+    "zh-CN": "崇礼门"
+   },
+   "when": {
+    "ko": "1398년",
+    "en": "1398",
+    "ja": "1398年",
+    "zh-TW": "1398年",
+    "zh-CN": "1398年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "gyeongbokgung",
+   "new": 0,
+   "works": [
+    "imjin"
+   ],
+   "name": {
+    "ko": "경복궁",
+    "en": "Gyeongbokgung Palace",
+    "ja": "景福宮",
+    "zh-TW": "景福宮",
+    "zh-CN": "景福宫"
+   },
+   "source": "assets/fx-modules/landmarks-3d.js",
+   "draws": 1,
+   "note": "1592년에 불탔다. 그 뒤 장면에는 세우지 않는다. 지금 모습(1867년 중건)을 본뜬 모형이다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "quanzhou-ship",
+   "new": 0,
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "취안저우의 배",
+    "en": "Quanzhou Ship",
+    "ja": "泉州の船",
+    "zh-TW": "泉州古船",
+    "zh-CN": "泉州古船"
+   },
+   "when": {
+    "ko": "1270년대",
+    "en": "1270s",
+    "ja": "1270年代",
+    "zh-TW": "1270年代",
+    "zh-CN": "1270年代"
+   },
+   "source": "assets/mongol-fx/mon/ship.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "karakorum",
+   "new": 0,
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "카라코룸",
+    "en": "Karakorum",
+    "ja": "カラコルム",
+    "zh-TW": "哈拉和林",
+    "zh-CN": "哈拉和林"
+   },
+   "when": {
+    "ko": "1235년",
+    "en": "1235",
+    "ja": "1235年",
+    "zh-TW": "1235年",
+    "zh-CN": "1235年"
+   },
+   "source": "assets/mongol-fx/mon/karakorum.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "samarkand-afrasiab",
+   "new": 0,
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "아프라시압 성벽",
+    "en": "Walls of Afrasiab",
+    "ja": "アフラシアブの城壁",
+    "zh-TW": "阿夫拉西阿卜城牆",
+    "zh-CN": "阿夫拉西阿卜城墙"
+   },
+   "when": {
+    "ko": "1220년 이전",
+    "en": "Before 1220",
+    "ja": "1220年以前",
+    "zh-TW": "1220年以前",
+    "zh-CN": "1220年以前"
+   },
+   "source": "assets/mongol-fx/mon/afrasiab.bin",
+   "draws": 1,
+   "note": "1220년 이전의 모습이다. 폴로가 지나던 때에는 무너져 있었다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "dadu-white-stupa",
+   "new": 0,
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "대도 백탑",
+    "en": "White Stupa of Dadu",
+    "ja": "大都の白塔",
+    "zh-TW": "大都白塔",
+    "zh-CN": "大都白塔"
+   },
+   "when": {
+    "ko": "1271~1279년",
+    "en": "1271–1279",
+    "ja": "1271〜1279年",
+    "zh-TW": "1271~1279年",
+    "zh-CN": "1271~1279年"
+   },
+   "source": "assets/mongol-fx/mon/stupa.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "baghdad-zumurrud",
+   "new": 0,
+   "works": [
+    "ottoman"
+   ],
+   "name": {
+    "ko": "주무루드 하툰 영묘",
+    "en": "Zumurrud Khatun Mausoleum",
+    "ja": "ズムッルド・ハトゥン廟",
+    "zh-TW": "祖穆魯德可敦陵墓",
+    "zh-CN": "祖穆鲁德可敦陵墓"
+   },
+   "when": {
+    "ko": "1202년",
+    "en": "1202",
+    "ja": "1202年",
+    "zh-TW": "1202年",
+    "zh-CN": "1202年"
+   },
+   "source": "assets/mongol-fx/mon/zumurrud.bin",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "forbidden-city",
+   "new": 0,
+   "works": [
+    "polo-zhenghe"
+   ],
+   "name": {
+    "ko": "자금성 태화전",
+    "en": "Forbidden City, Hall of Supreme Harmony",
+    "ja": "紫禁城 太和殿",
+    "zh-TW": "紫禁城太和殿",
+    "zh-CN": "紫禁城太和殿"
+   },
+   "when": {
+    "ko": "1420년",
+    "en": "1420",
+    "ja": "1420年",
+    "zh-TW": "1420年",
+    "zh-CN": "1420年"
+   },
+   "source": "assets/fx-modules/landmarks-3d.js",
+   "draws": 1,
+   "note": "1420년 완공. 1405~1419년 장면에는 세우지 않는다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "jupiter-temple",
+   "new": 0,
+   "works": [
+    "hannibal"
+   ],
+   "name": {
+    "ko": "유피테르 신전",
+    "en": "Temple of Jupiter",
+    "ja": "ユピテル神殿",
+    "zh-TW": "朱庇特神殿",
+    "zh-CN": "朱庇特神庙"
+   },
+   "when": {
+    "ko": "기원전 509년",
+    "en": "509 BC",
+    "ja": "紀元前509年",
+    "zh-TW": "西元前509年",
+    "zh-CN": "公元前509年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "notre-dame",
+   "new": 0,
+   "works": [
+    "black-death",
+    "napoleon"
+   ],
+   "name": {
+    "ko": "노트르담 대성당",
+    "en": "Notre-Dame de Paris",
+    "ja": "ノートルダム大聖堂",
+    "zh-TW": "巴黎聖母院",
+    "zh-CN": "巴黎圣母院"
+   },
+   "when": {
+    "ko": "1345년",
+    "en": "1345",
+    "ja": "1345年",
+    "zh-TW": "1345年",
+    "zh-CN": "1345年"
+   },
+   "source": "assets/fx-modules/landmarks-3d.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "cairo-citadel",
+   "new": 0,
+   "works": [
+    "ottoman",
+    "black-death",
+    "napoleon"
+   ],
+   "name": {
+    "ko": "카이로 성채",
+    "en": "Cairo Citadel",
+    "ja": "カイロの城塞",
+    "zh-TW": "開羅大城堡",
+    "zh-CN": "开罗大城堡"
+   },
+   "when": {
+    "ko": "1183년",
+    "en": "1183",
+    "ja": "1183年",
+    "zh-TW": "1183年",
+    "zh-CN": "1183年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "1183년의 성채. 지금 보이는 큰 모스크는 19세기 건물이므로 모형의 돔과 첨탑이 장면의 해와 맞는지 확인한다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "trebuchet",
+   "new": 0,
+   "works": [
+    "black-death"
+   ],
+   "name": {
+    "ko": "공성 투석기",
+    "en": "Trebuchet",
+    "ja": "投石機",
+    "zh-TW": "配重投石機",
+    "zh-CN": "配重投石机"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "카파의 포위(1345~1346년)",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "alx-persepolis",
+   "new": 0,
+   "works": [
+    "persian-wars"
+   ],
+   "name": {
+    "ko": "페르세폴리스 아파다나",
+    "en": "Apadana, Persepolis",
+    "ja": "ペルセポリスのアパダーナ",
+    "zh-TW": "波斯波利斯覲見殿",
+    "zh-CN": "波斯波利斯觐见殿"
+   },
+   "when": {
+    "ko": "기원전 515년 무렵 착공",
+    "en": "Begun c. 515 BC",
+    "ja": "紀元前515年頃 着工",
+    "zh-TW": "約西元前515年動工",
+    "zh-CN": "约公元前515年动工"
+   },
+   "source": "assets/alexander-fx/alexander-models.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "giza-pyramids",
+   "new": 0,
+   "works": [
+    "napoleon"
+   ],
+   "name": {
+    "ko": "기자 대피라미드",
+    "en": "Great Pyramid of Giza",
+    "ja": "ギザの大ピラミッド",
+    "zh-TW": "吉薩大金字塔",
+    "zh-CN": "吉萨大金字塔"
+   },
+   "when": {
+    "ko": "기원전 2560년",
+    "en": "2560 BC",
+    "ja": "紀元前2560年",
+    "zh-TW": "西元前2560年",
+    "zh-CN": "公元前2560年"
+   },
+   "source": "assets/fx-modules/landmarks-3d.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "brandenburg",
+   "new": 0,
+   "works": [
+    "napoleon"
+   ],
+   "name": {
+    "ko": "브란덴부르크 문",
+    "en": "Brandenburg Gate",
+    "ja": "ブランデンブルク門",
+    "zh-TW": "布蘭登堡門",
+    "zh-CN": "勃兰登堡门"
+   },
+   "when": {
+    "ko": "1791년",
+    "en": "1791",
+    "ja": "1791年",
+    "zh-TW": "1791年",
+    "zh-CN": "1791年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "caravel",
+   "new": 0,
+   "works": [
+    "aztec-inca"
+   ],
+   "name": {
+    "ko": "캐러벨선",
+    "en": "Caravel",
+    "ja": "キャラベル船",
+    "zh-TW": "卡拉維爾帆船",
+    "zh-CN": "卡拉维尔帆船"
+   },
+   "when": {
+    "ko": "1440년",
+    "en": "1440",
+    "ja": "1440年",
+    "zh-TW": "1440年",
+    "zh-CN": "1440年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "nao-santa-maria",
+   "new": 0,
+   "works": [
+    "aztec-inca"
+   ],
+   "name": {
+    "ko": "나오선(카라크)",
+    "en": "Nao (carrack)",
+    "ja": "ナオ船(カラック)",
+    "zh-TW": "拿屋船（克拉克帆船）",
+    "zh-CN": "拿屋船（克拉克帆船）"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "콜럼버스의 산타마리아호 모형을 시대가 가까운 큰 배로 쓴다",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  },
+  {
+   "id": "potosi",
+   "new": 0,
+   "works": [
+    "aztec-inca"
+   ],
+   "name": {
+    "ko": "포토시 은광",
+    "en": "Potosí Silver Mine",
+    "ja": "ポトシ銀山",
+    "zh-TW": "波托西銀礦",
+    "zh-CN": "波托西银矿"
+   },
+   "when": {
+    "ko": "1545년",
+    "en": "1545",
+    "ja": "1545年",
+    "zh-TW": "1545年",
+    "zh-CN": "1545年"
+   },
+   "source": "assets/monuments/monuments-models.js",
+   "draws": 1,
+   "note": "1545년 뒤의 장면에만",
+   "license": {
+    "author": "usannote.com",
+    "origin": "이 저장소의 기존 모형을 읽어서 쓴다",
+    "third_party": [],
+    "photos": 0,
+    "rights": "© 우산노트 · 이용 범위는 terms.html 2장을 따른다"
+   }
+  }
+ ]
+}
