@@ -16,6 +16,7 @@
 | 5. 오스만 제국의 길 — 쇠귀트에서 빈까지 | 9 | 29 | 2 | 25 | 4 |
 | 6. 페르시아 전쟁 — 사르디스에서 세스토스까지 | 8 | 29 | 4 | 29 | 4 |
 | 7. 임진왜란 7년 — 부산에서 노량까지 | 8 | 26 | 2 | 20 | 4 |
+| 8. 미국 남북전쟁 — 섬터 요새에서 애퍼매틱스까지 | 8 | 25 | 2 | 9 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -631,3 +632,70 @@
 10. 이순신, 『임진장초』 당포파왜병장; 김재근, 『거북선』(1992) — 문헌
 11. 최세진, 『훈몽자회』(1527) — 문헌
 12. 우산노트 세계 12대 해전(한산도·명량) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
+
+## 8. 미국 남북전쟁 — 섬터 요새에서 애퍼매틱스까지 · The American Civil War — From Fort Sumter to Appomattox · アメリカ南北戦争 — サムター要塞からアポマトックスまで · 美國南北戰爭 — 從薩姆特堡到阿波馬托克斯 · 美国南北战争 — 从萨姆特堡到阿波马托克斯
+
+### 수정 · Corrections
+
+**8-1** [추정] [3] [4]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 남북전쟁에서 죽은 사람은 620,000명이다. | 불완전한 명부를 더한 옛 추정이다. 인구 조사로 다시 계산한 값은 2011년 약 750,000명, 2024년 약 698,000명이다. 지도에는 698,000명(추정)을 쓴다. |
+| English | 620,000 people died in the Civil War. | That is an old estimate from incomplete rolls. Census-based work gave about 750,000 in 2011 and about 698,000 in 2024. The map uses 698,000 as an estimate. |
+| 日本語 | 南北戦争の死者は620,000人である。 | 不完全な名簿による古い推定である。国勢調査に基づく計算は2011年に約750,000人、2024年に約698,000人とした。地図では698,000人(推定)を使う。 |
+| 繁體中文 | 南北戰爭死亡人數為620,000人。 | 此為依不完整名冊所得的舊估計。以人口普查重算，2011年約750,000人，2024年約698,000人。本圖採用698,000人（估計）。 |
+| 简体中文 | 南北战争死亡人数为620,000人。 | 此为依不完整名册所得的旧估计。以人口普查重算，2011年约750,000人，2024年约698,000人。本图采用698,000人（估计）。 |
+
+**8-2** [5]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 1863년 1월 1일의 해방 선언으로 미국의 모든 노예가 자유로워졌다. | 선언은 반란 중인 지역에만 적용됐고 북부에 남은 노예주는 빠졌다. 전국의 노예제는 1865년 12월 수정 헌법 제13조로 없어졌다. |
+| English | The Emancipation Proclamation of 1 January 1863 freed every enslaved person in the United States. | It applied only to areas in rebellion and left out the slave states that stayed in the Union. The Thirteenth Amendment ended slavery nationwide in December 1865. |
+| 日本語 | 1863年一月一日の解放宣言でアメリカの全ての奴隷が自由になった。 | 宣言は反乱中の地域だけに適用され、連邦に残った奴隷州は除かれた。全国の奴隷制は1865年十二月の憲法修正第十三条で廃止された。 |
+| 繁體中文 | 1863年1月1日的《解放奴隸宣言》使美國所有奴隸獲得自由。 | 宣言僅適用於叛亂地區，留在聯邦的蓄奴州不在其內。全國性廢奴是在1865年12月由憲法第十三修正案實現。 |
+| 简体中文 | 1863年1月1日的《解放奴隶宣言》使美国所有奴隶获得自由。 | 宣言仅适用于叛乱地区，留在联邦的蓄奴州不在其内。全国性废奴是在1865年12月由宪法第十三修正案实现。 |
+
+**8-3** [1] [6]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 애퍼매틱스에서 리가 항복하면서 전쟁이 모두 끝났다. | 항복한 것은 리의 군대뿐이다. 존스턴은 4월 26일에 항복했고, 5월 12~13일에도 텍사스 팔미토 목장에서 싸움이 있었다. |
+| English | The whole war ended when Lee surrendered at Appomattox. | Only Lee’s army surrendered there. Johnston gave up on 26 April, and fighting took place at Palmito Ranch, Texas, on 12–13 May. |
+| 日本語 | アポマトックスでのリーの降伏で戦争は全て終わった。 | 降伏したのはリーの軍だけである。ジョンストンは四月二十六日に降伏し、五月十二〜十三日にもテキサスのパルミト牧場で戦いがあった。 |
+| 繁體中文 | 李將軍在阿波馬托克斯投降，戰爭便全部結束。 | 投降的只有李將軍的部隊。約翰斯頓於4月26日投降，5月12~13日德州帕爾米托牧場仍有戰鬥。 |
+| 简体中文 | 李将军在阿波马托克斯投降，战争便全部结束。 | 投降的只有李将军的部队。约翰斯顿于4月26日投降，5月12~13日得克萨斯帕尔米托牧场仍有战斗。 |
+
+**8-4** [7]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 남부 주들은 노예제와 상관없이 관세와 주의 권리 때문에 연방을 떠났다. | 사우스캐롤라이나, 미시시피, 조지아, 텍사스가 낸 탈퇴 이유서는 노예제를 지키는 일을 중심에 적었다. 장면 글은 이 문서를 따른다. |
+| English | The Southern states left over tariffs and states’ rights, not slavery. | The declarations of causes issued by South Carolina, Mississippi, Georgia and Texas put the protection of slavery at the centre. The scene text follows them. |
+| 日本語 | 南部諸州は奴隷制ではなく関税と州の権利のために連邦を離れた。 | サウスカロライナ、ミシシッピ、ジョージア、テキサスの離脱理由書は奴隷制の維持を中心に掲げた。場面の文はこれらの文書に従う。 |
+| 繁體中文 | 南方各州脫離聯邦是因關稅與州權，與奴隸制無關。 | 南卡羅來納、密西西比、喬治亞與德州發表的脫離理由書均以維護奴隸制為核心。場景文字依據這些文件。 |
+| 简体中文 | 南方各州脱离联邦是因关税与州权，与奴隶制无关。 | 南卡罗来纳、密西西比、佐治亚与得克萨斯发表的脱离理由书均以维护奴隶制为核心。场景文字依据这些文件。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 수치 | 샤일로의 사상자(양쪽) / Casualties at Shiloh (both sides) / シャイローの死傷者(両軍) / 夏伊洛傷亡（雙方） / 夏伊洛伤亡（双方） | 23,700명 | [1] |
+| 수치 | 앤티텀의 하루 사상자(양쪽) / One day’s casualties at Antietam (both sides) / アンティータム一日の死傷者(両軍) / 安提坦單日傷亡（雙方） / 安提坦单日伤亡（双方） | 22,700명 | [1] |
+| 수치 | 사상자와 실종·포로(양쪽) / Killed, wounded, captured or missing (both sides) / 死傷・捕虜・行方不明(両軍) / 傷亡、被俘與失蹤（雙方） / 伤亡、被俘与失踪（双方） | 51,000명 | [1] [2] |
+| 수치 | 사흘째 돌격한 남군 / Confederates in the third day’s charge / 三日目に突撃した南軍 / 第三天衝鋒的南軍 / 第三天冲锋的南军 | 12,500명 | [1] |
+| 수치 | 빅스버그에서 항복한 남군 / Confederates surrendered at Vicksburg / ビックスバーグで降伏した南軍 / 在維克斯堡投降的南軍 / 在维克斯堡投降的南军 | 29,500명 | [1] |
+| 수치 | 서배너로 간 병력 / Troops marching to Savannah / サバンナへ向かった兵 / 向薩凡納進軍的兵力 / 向萨凡纳进军的兵力 | 62,000명 | [1] |
+| 수치 | 4년 동안 전쟁으로 죽은 사람 / War deaths over four years / 四年間の戦争による死者 / 四年間因戰爭死亡的人數 / 四年间因战争死亡的人数 | 698,000명 | [3] |
+| 경로 | 그레인저의 부대 / Granger’s troops / グレンジャーの部隊 / 格蘭傑的部隊 / 格兰杰的部队 | 미시시피강 어귀 → 갤버스턴 | [6] |
+
+### 출처 · Sources
+
+1. American Battlefield Trust, 전투별 병력·사상자 자료 <https://www.battlefields.org> — 문헌
+2. National Park Service, Gettysburg NMP·Vicksburg NMP <https://www.nps.gov> — 문헌
+3. J. Barceló et al., New Estimates of US Civil War mortality from full-census records, PNAS 121(48) (2024) <https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11621511/> — 웹 확인
+4. J. D. Hacker, A Census-Based Count of the Civil War Dead(2011)를 소개한 글 <https://www.history.com/news/american-civil-war-deaths> — 웹 확인
+5. U.S. National Archives, The Emancipation Proclamation; 13th Amendment <https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation> — 문헌
+6. Texas State Historical Association, Handbook of Texas: Palmito Ranch, Juneteenth <https://www.tshaonline.org> — 문헌
+7. Declarations of Causes of Secession(1860–1861) <https://avalon.law.yale.edu/subject_menus/csapage.asp> — 문헌
