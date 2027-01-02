@@ -1,0 +1,555 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "hundred-years",
+ "no": 11,
+ "status": "draft",
+ "title": {
+  "ko": "백년전쟁 — 슬로이스에서 카스티용까지",
+  "en": "The Hundred Years’ War — From Sluys to Castillon",
+  "ja": "百年戦争 — スロイスからカスティヨンまで",
+  "zh-TW": "百年戰爭 — 從斯勒伊斯到卡斯蒂永",
+  "zh-CN": "百年战争 — 从斯勒伊斯到卡斯蒂永"
+ },
+ "years": [1337, 1453],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-7, 41, 8, 54],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "eng": {
+   "name": {"ko": "잉글랜드", "en": "England", "ja": "イングランド", "zh-TW": "英格蘭", "zh-CN": "英格兰"},
+   "color": "#D9655B"
+  },
+  "fra": {
+   "name": {"ko": "프랑스와 동맹", "en": "France and allies", "ja": "フランスと同盟国", "zh-TW": "法蘭西與盟友", "zh-CN": "法兰西与盟友"},
+   "color": "#5B9BE6"
+  }
+ },
+ "units": {
+  "eflt": {
+   "name": {"ko": "잉글랜드 함대", "en": "English fleet", "ja": "イングランド艦隊", "zh-TW": "英格蘭艦隊", "zh-CN": "英格兰舰队"},
+   "faction": "eng"
+  },
+  "earm": {
+   "name": {"ko": "잉글랜드군", "en": "English army", "ja": "イングランド軍", "zh-TW": "英格蘭軍", "zh-CN": "英格兰军"},
+   "faction": "eng"
+  },
+  "prince": {
+   "name": {"ko": "흑태자의 군대", "en": "The Black Prince’s army", "ja": "黒太子の軍", "zh-TW": "黑太子的軍隊", "zh-CN": "黑太子的军队"},
+   "faction": "eng"
+  },
+  "fflt": {
+   "name": {"ko": "프랑스 함대", "en": "French fleet", "ja": "フランス艦隊", "zh-TW": "法蘭西艦隊", "zh-CN": "法兰西舰队"},
+   "faction": "fra"
+  },
+  "farm": {
+   "name": {"ko": "프랑스군", "en": "French army", "ja": "フランス軍", "zh-TW": "法蘭西軍", "zh-CN": "法兰西军"},
+   "faction": "fra"
+  },
+  "cast": {
+   "name": {"ko": "카스티야 갤리 함대", "en": "Castilian galleys", "ja": "カスティーリャのガレー艦隊", "zh-TW": "卡斯提亞槳帆船隊", "zh-CN": "卡斯蒂利亚桨帆船队"},
+   "faction": "fra"
+  },
+  "guesc": {
+   "name": {"ko": "뒤 게클랭의 부대", "en": "Du Guesclin’s force", "ja": "デュ・ゲクランの部隊", "zh-TW": "蓋克蘭的部隊", "zh-CN": "盖克兰的部队"},
+   "faction": "fra"
+  },
+  "joan": {
+   "name": {"ko": "잔 다르크 일행", "en": "Joan of Arc’s party", "ja": "ジャンヌ・ダルクの一行", "zh-TW": "貞德一行", "zh-CN": "贞德一行"},
+   "faction": "fra"
+  }
+ },
+ "places": {
+  "paris": {
+   "name": {"ko": "파리", "en": "Paris", "ja": "パリ", "zh-TW": "巴黎", "zh-CN": "巴黎"},
+   "ll": [2.352,48.857],
+   "kind": "capital"
+  },
+  "orwell": {
+   "name": {"ko": "오웰강 어귀", "en": "Mouth of the Orwell", "ja": "オーウェル川河口", "zh-TW": "奧威爾河口", "zh-CN": "奥威尔河口"},
+   "ll": [1.285,51.945],
+   "kind": "port",
+   "anchor": [1.300,51.945]
+  },
+  "seine": {
+   "name": {"ko": "센강 어귀", "en": "Mouth of the Seine", "ja": "セーヌ川河口", "zh-TW": "塞納河口", "zh-CN": "塞纳河口"},
+   "ll": [0.100,49.460],
+   "kind": "port",
+   "anchor": [0.040,49.450]
+  },
+  "sluys": {
+   "name": {"ko": "슬로이스 앞바다", "en": "Off Sluys", "ja": "スロイス沖", "zh-TW": "斯勒伊斯外海", "zh-CN": "斯勒伊斯外海"},
+   "ll": [3.375,51.350],
+   "kind": "naval",
+   "anchor": [3.330,51.400]
+  },
+  "portsmouth": {
+   "name": {"ko": "포츠머스", "en": "Portsmouth", "ja": "ポーツマス", "zh-TW": "樸茨茅斯", "zh-CN": "朴茨茅斯"},
+   "ll": [-1.108,50.797],
+   "kind": "port",
+   "anchor": [-1.112,50.784]
+  },
+  "hougue": {
+   "name": {"ko": "생바스트라우그", "en": "Saint-Vaast-la-Hougue", "ja": "サン・ヴァースト・ラ・ウーグ", "zh-TW": "聖瓦斯特拉烏格", "zh-CN": "圣瓦斯特拉乌格"},
+   "ll": [-1.265,49.588],
+   "kind": "port",
+   "anchor": [-1.244,49.588],
+   "shore": [-1.267,49.594]
+  },
+  "caen": {
+   "name": {"ko": "캉", "en": "Caen", "ja": "カーン", "zh-TW": "康城", "zh-CN": "卡昂"},
+   "ll": [-0.371,49.183],
+   "kind": "city"
+  },
+  "poissy": {
+   "name": {"ko": "푸아시", "en": "Poissy", "ja": "ポワシー", "zh-TW": "普瓦西", "zh-CN": "普瓦西"},
+   "ll": [2.045,48.929],
+   "kind": "pass"
+  },
+  "crecy": {
+   "name": {"ko": "크레시", "en": "Crécy", "ja": "クレシー", "zh-TW": "克雷西", "zh-CN": "克雷西"},
+   "ll": [1.883,50.252],
+   "kind": "battle"
+  },
+  "calais": {
+   "name": {"ko": "칼레", "en": "Calais", "ja": "カレー", "zh-TW": "加萊", "zh-CN": "加来"},
+   "ll": [1.860,50.950],
+   "kind": "port",
+   "anchor": [1.838,50.988]
+  },
+  "bordeaux": {
+   "name": {"ko": "보르도", "en": "Bordeaux", "ja": "ボルドー", "zh-TW": "波爾多", "zh-CN": "波尔多"},
+   "ll": [-0.579,44.838],
+   "kind": "city"
+  },
+  "gironde": {
+   "name": {"ko": "지롱드강 어귀", "en": "Gironde estuary", "ja": "ジロンド川河口", "zh-TW": "吉倫特河口", "zh-CN": "吉伦特河口"},
+   "ll": [-1.030,45.625],
+   "kind": "port",
+   "anchor": [-1.1067,45.6137]
+  },
+  "narbonne": {
+   "name": {"ko": "나르본", "en": "Narbonne", "ja": "ナルボンヌ", "zh-TW": "納博訥", "zh-CN": "纳博讷"},
+   "ll": [3.004,43.184],
+   "kind": "city"
+  },
+  "tours": {
+   "name": {"ko": "투르", "en": "Tours", "ja": "トゥール", "zh-TW": "圖爾", "zh-CN": "图尔"},
+   "ll": [0.690,47.390],
+   "kind": "city"
+  },
+  "poitiers": {
+   "name": {"ko": "푸아티에 전장(모페르튀)", "en": "Poitiers battlefield (Maupertuis)", "ja": "ポワティエの戦場(モーペルテュイ)", "zh-TW": "普瓦捷戰場（莫佩爾蒂）", "zh-CN": "普瓦捷战场（莫佩尔蒂）"},
+   "ll": [0.418,46.533],
+   "kind": "battle"
+  },
+  "plymouth": {
+   "name": {"ko": "플리머스", "en": "Plymouth", "ja": "プリマス", "zh-TW": "普利茅斯", "zh-CN": "普利茅斯"},
+   "ll": [-4.143,50.360],
+   "kind": "port",
+   "anchor": [-4.143,50.360]
+  },
+  "bretigny": {
+   "name": {"ko": "브레티니", "en": "Brétigny", "ja": "ブレティニー", "zh-TW": "布雷蒂尼", "zh-CN": "布雷蒂尼"},
+   "ll": [1.596,48.413],
+   "kind": "city"
+  },
+  "chartres": {
+   "name": {"ko": "샤르트르", "en": "Chartres", "ja": "シャルトル", "zh-TW": "沙特爾", "zh-CN": "沙特尔"},
+   "ll": [1.488,48.447],
+   "kind": "city"
+  },
+  "santander": {
+   "name": {"ko": "산탄데르", "en": "Santander", "ja": "サンタンデール", "zh-TW": "桑坦德", "zh-CN": "桑坦德"},
+   "ll": [-3.804,43.462],
+   "kind": "port",
+   "anchor": [-3.806,43.453]
+  },
+  "rochelle": {
+   "name": {"ko": "라로셸", "en": "La Rochelle", "ja": "ラ・ロシェル", "zh-TW": "拉羅歇爾", "zh-CN": "拉罗谢尔"},
+   "ll": [-1.151,46.160],
+   "kind": "naval",
+   "anchor": [-1.167,46.141]
+  },
+  "pontvallain": {
+   "name": {"ko": "퐁발랭", "en": "Pontvallain", "ja": "ポンヴァラン", "zh-TW": "蓬瓦蘭", "zh-CN": "蓬瓦兰"},
+   "ll": [0.190,47.750],
+   "kind": "battle"
+  },
+  "troyes": {
+   "name": {"ko": "트루아", "en": "Troyes", "ja": "トロワ", "zh-TW": "特魯瓦", "zh-CN": "特鲁瓦"},
+   "ll": [4.074,48.297],
+   "kind": "city"
+  },
+  "southampton": {
+   "name": {"ko": "사우샘프턴", "en": "Southampton", "ja": "サウサンプトン", "zh-TW": "南安普敦", "zh-CN": "南安普敦"},
+   "ll": [-1.404,50.897],
+   "kind": "port",
+   "anchor": [-1.170,50.760]
+  },
+  "harfleur": {
+   "name": {"ko": "아르플뢰르", "en": "Harfleur", "ja": "アルフルール", "zh-TW": "阿夫勒爾", "zh-CN": "阿夫勒尔"},
+   "ll": [0.198,49.506],
+   "kind": "battle"
+  },
+  "somme": {
+   "name": {"ko": "솜강 도하 지점", "en": "Somme crossing", "ja": "ソンム川の渡河地点", "zh-TW": "索姆河渡河點", "zh-CN": "索姆河渡河点"},
+   "ll": [2.965,49.795],
+   "kind": "pass",
+   "certainty": "estimated",
+   "source": ["curry"]
+  },
+  "agincourt": {
+   "name": {"ko": "아쟁쿠르", "en": "Agincourt", "ja": "アジャンクール", "zh-TW": "阿金庫爾", "zh-CN": "阿金库尔"},
+   "ll": [2.142,50.463],
+   "kind": "battle"
+  },
+  "rouen": {
+   "name": {"ko": "루앙", "en": "Rouen", "ja": "ルーアン", "zh-TW": "盧昂", "zh-CN": "鲁昂"},
+   "ll": [1.093,49.443],
+   "kind": "city"
+  },
+  "vaucouleurs": {
+   "name": {"ko": "보쿨뢰르", "en": "Vaucouleurs", "ja": "ヴォークルール", "zh-TW": "沃庫勒爾", "zh-CN": "沃库勒尔"},
+   "ll": [5.666,48.603],
+   "kind": "city"
+  },
+  "chinon": {
+   "name": {"ko": "시농", "en": "Chinon", "ja": "シノン", "zh-TW": "希農", "zh-CN": "希农"},
+   "ll": [0.240,47.168],
+   "kind": "city"
+  },
+  "orleans": {
+   "name": {"ko": "오를레앙", "en": "Orléans", "ja": "オルレアン", "zh-TW": "奧爾良", "zh-CN": "奥尔良"},
+   "ll": [1.909,47.903],
+   "kind": "battle"
+  },
+  "patay": {
+   "name": {"ko": "파테", "en": "Patay", "ja": "パテー", "zh-TW": "帕泰", "zh-CN": "帕泰"},
+   "ll": [1.695,48.048],
+   "kind": "battle"
+  },
+  "reims": {
+   "name": {"ko": "랭스", "en": "Reims", "ja": "ランス", "zh-TW": "蘭斯", "zh-CN": "兰斯"},
+   "ll": [4.031,49.258],
+   "kind": "city"
+  },
+  "compiegne": {
+   "name": {"ko": "콩피에뉴", "en": "Compiègne", "ja": "コンピエーニュ", "zh-TW": "貢比涅", "zh-CN": "贡比涅"},
+   "ll": [2.826,49.418],
+   "kind": "battle"
+  },
+  "arras": {
+   "name": {"ko": "아라스", "en": "Arras", "ja": "アラス", "zh-TW": "阿拉斯", "zh-CN": "阿拉斯"},
+   "ll": [2.777,50.291],
+   "kind": "city"
+  },
+  "cherbourg": {
+   "name": {"ko": "셰르부르", "en": "Cherbourg", "ja": "シェルブール", "zh-TW": "瑟堡", "zh-CN": "瑟堡"},
+   "ll": [-1.622,49.639],
+   "kind": "port",
+   "anchor": [-1.605,49.669]
+  },
+  "formigny": {
+   "name": {"ko": "포르미니", "en": "Formigny", "ja": "フォルミニー", "zh-TW": "福爾米尼", "zh-CN": "福尔米尼"},
+   "ll": [-0.899,49.338],
+   "kind": "battle"
+  },
+  "castillon": {
+   "name": {"ko": "카스티용", "en": "Castillon", "ja": "カスティヨン", "zh-TW": "卡斯蒂永", "zh-CN": "卡斯蒂永"},
+   "ll": [-0.041,44.854],
+   "kind": "battle"
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [1337, 1340],
+   "title": {"ko": "항구를 메운 배", "en": "A Harbour Full of Ships", "ja": "港を埋めた船", "zh-TW": "塞滿港口的船", "zh-CN": "塞满港口的船"},
+   "text": {
+    "ko": "1337년 필리프 6세가 잉글랜드 왕의 영지 아키텐을 거두겠다고 선언했다. 1340년 6월 24일 에드워드 3세의 함대가 슬로이스에 묶여 있던 프랑스 함대를 무너뜨렸다.",
+    "en": "In 1337 Philip VI declared the English king’s duchy of Aquitaine forfeit. On 24 June 1340 Edward III’s fleet destroyed the French ships crowded together at Sluys.",
+    "ja": "1337年、フィリップ六世はイングランド王の領地アキテーヌの没収を宣言した。1340年六月二十四日、エドワード三世の艦隊がスロイスに固まっていたフランス艦隊を破った。",
+    "zh-TW": "1337年，腓力六世宣布沒收英格蘭國王的領地亞奎丹。1340年6月24日，愛德華三世的艦隊擊潰了擠在斯勒伊斯的法蘭西艦隊。",
+    "zh-CN": "1337年，腓力六世宣布没收英格兰国王的领地阿基坦。1340年6月24日，爱德华三世的舰队击溃了挤在斯勒伊斯的法兰西舰队。"
+   },
+   "camera": {
+    "center": [1.708,50.401],
+    "span": 5.4
+   },
+   "pins": [
+    {"place": "paris", "date": {"y": 1337, "m": 5, "d": 24}},
+    {"place": "orwell", "date": {"y": 1340, "m": 6, "d": 22}},
+    {"place": "sluys", "date": {"y": 1340, "m": 6, "d": 24}}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "fflt", "mode": "sea", "from": "seine", "to": "sluys", "t": [5, 45], "certainty": "estimated", "source": ["sumption"], "path": [[0.040,49.450],[0.1285,49.6881],[1.7149,51.0052],[3.330,51.400]]},
+    {"id": "r1-2", "unit": "eflt", "mode": "sea", "from": "orwell", "to": "sluys", "t": [50, 85], "path": [[1.300,51.945],[3.330,51.400]]}
+   ],
+   "figures": [
+    {"label": {"ko": "프랑스 함대", "en": "French fleet", "ja": "フランス艦隊", "zh-TW": "法蘭西艦隊", "zh-CN": "法兰西舰队"}, "n": 213, "unit": "ships", "certainty": "confirmed", "source": ["past", "sluyswk"]},
+    {"label": {"ko": "잉글랜드 함대", "en": "English fleet", "ja": "イングランド艦隊", "zh-TW": "英格蘭艦隊", "zh-CN": "英格兰舰队"}, "n": 120, "max": 160, "unit": "ships", "certainty": "estimated", "source": ["sluyswk", "sumption"]}
+   ]
+  },
+  {
+   "no": 2,
+   "years": [1346, 1347],
+   "title": {"ko": "노르망디에서 칼레까지", "en": "From Normandy to Calais", "ja": "ノルマンディーからカレーへ", "zh-TW": "從諾曼第到加萊", "zh-CN": "从诺曼底到加来"},
+   "text": {
+    "ko": "코탕탱반도에 내린 잉글랜드군이 센강과 솜강을 건너 8월 26일 크레시에서 프랑스군을 이겼다. 이어 칼레를 열한 달 에워싸 1347년 8월 항복을 받았다.",
+    "en": "Landing on the Cotentin, the English crossed the Seine and the Somme and beat the French at Crécy on 26 August. They then besieged Calais for eleven months until it yielded in August 1347.",
+    "ja": "コタンタン半島に上陸したイングランド軍はセーヌ川とソンム川を渡り、八月二十六日クレシーでフランス軍を破った。続いてカレーを十一か月囲み、1347年八月に降伏させた。",
+    "zh-TW": "英格蘭軍在科唐坦半島登陸，渡過塞納河與索姆河，8月26日在克雷西擊敗法蘭西軍，隨後圍攻加萊11個月，1347年8月迫其投降。",
+    "zh-CN": "英格兰军在科唐坦半岛登陆，渡过塞纳河与索姆河，8月26日在克雷西击败法兰西军，随后围攻加来11个月，1347年8月迫其投降。"
+   },
+   "camera": {
+    "center": [0.522,49.904],
+    "span": 4.58
+   },
+   "pins": [
+    {"place": "hougue", "date": {"y": 1346, "m": 7, "d": 12}},
+    {"place": "caen", "date": {"y": 1346, "m": 7, "d": 26}},
+    {"place": "poissy", "date": {"y": 1346, "m": 8}},
+    {"place": "crecy", "date": {"y": 1346, "m": 8, "d": 26}},
+    {"place": "calais", "date": {"y": 1347, "m": 8}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "eflt", "mode": "sea", "from": "portsmouth", "to": "hougue", "t": [0, 16], "path": [[-1.112,50.784],[-1.0453,50.6812],[-1.221,49.6269],[-1.244,49.588]], "jump": true},
+    {"id": "r2-2", "unit": "earm", "mode": "land", "from": "hougue", "to": "caen", "t": [18, 30], "path": [[-1.267,49.594],[-1.3081,49.5891],[-1.2941,49.4493],[-0.9867,49.1839],[-0.371,49.183]]},
+    {"id": "r2-3", "unit": "earm", "mode": "land", "from": "caen", "to": "poissy", "t": [33, 48], "path": [[-0.371,49.183],[1.090,49.220],[2.045,48.929]]},
+    {"id": "r2-4", "unit": "farm", "mode": "land", "from": "paris", "to": "crecy", "t": [50, 70], "path": [[2.352,48.857],[2.300,49.894],[1.834,50.105],[1.883,50.252]]},
+    {"id": "r2-5", "unit": "earm", "mode": "land", "from": "poissy", "to": "crecy", "t": [50, 70], "path": [[2.045,48.929],[2.080,49.430],[1.750,49.960],[1.735,50.158],[1.883,50.252]]},
+    {"id": "r2-6", "unit": "earm", "mode": "land", "from": "crecy", "to": "calais", "t": [76, 94], "path": [[1.883,50.252],[1.614,50.726],[1.860,50.950]]}
+   ],
+   "figures": [
+    {"label": {"ko": "크레시의 잉글랜드군", "en": "English at Crécy", "ja": "クレシーのイングランド軍", "zh-TW": "克雷西的英格蘭軍", "zh-CN": "克雷西的英格兰军"}, "n": 10000, "max": 15000, "unit": "people", "certainty": "estimated", "source": ["sumption"]},
+    {"label": {"ko": "크레시의 프랑스군", "en": "French at Crécy", "ja": "クレシーのフランス軍", "zh-TW": "克雷西的法蘭西軍", "zh-CN": "克雷西的法兰西军"}, "n": 20000, "max": 30000, "unit": "people", "certainty": "estimated", "source": ["sumption"]}
+   ]
+  },
+  {
+   "no": 3,
+   "years": [1355, 1360],
+   "title": {"ko": "사로잡힌 왕", "en": "The Captured King", "ja": "捕らわれた王", "zh-TW": "被俘的國王", "zh-CN": "被俘的国王"},
+   "text": {
+    "ko": "흑태자는 1355년 가을 보르도에서 나르본까지 약탈하며 오갔다. 이듬해 9월 19일 푸아티에에서 프랑스 왕 장 2세를 사로잡아 잉글랜드로 데려갔다.",
+    "en": "In autumn 1355 the Black Prince plundered his way from Bordeaux to Narbonne and back. On 19 September 1356 he captured King John II of France near Poitiers and took him to England.",
+    "ja": "黒太子は1355年秋、ボルドーからナルボンヌまで略奪しながら往復した。翌年九月十九日、ポワティエでフランス王ジャン二世を捕らえ、イングランドへ連れ帰った。",
+    "zh-TW": "1355年秋，黑太子自波爾多一路劫掠至納博訥後折返。次年9月19日，他在普瓦捷俘虜法王約翰二世，並帶往英格蘭。",
+    "zh-CN": "1355年秋，黑太子自波尔多一路劫掠至纳博讷后折返。次年9月19日，他在普瓦捷俘虏法王约翰二世，并带往英格兰。"
+   },
+   "camera": {
+    "center": [-0.912,46.772],
+    "span": 12.56
+   },
+   "pins": [
+    {"place": "bordeaux", "date": {"y": 1355, "m": 10, "d": 5}},
+    {"place": "narbonne", "date": {"y": 1355, "m": 11}},
+    {"place": "poitiers", "date": {"y": 1356, "m": 9, "d": 19}},
+    {"place": "plymouth", "date": {"y": 1357, "m": 5}, "certainty": "estimated", "source": ["sumption"]},
+    {"place": "bretigny", "date": {"y": 1360, "m": 5, "d": 8}}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "prince", "mode": "land", "from": "bordeaux", "to": "narbonne", "t": [0, 18], "path": [[-0.579,44.838],[0.100,43.900],[1.444,43.570],[2.350,43.213],[3.004,43.184]]},
+    {"id": "r3-2", "unit": "prince", "mode": "land", "from": "narbonne", "to": "bordeaux", "t": [21, 36], "path": [[3.004,43.184],[2.200,43.330],[1.000,43.700],[-0.100,44.350],[-0.579,44.838]]},
+    {"id": "r3-3", "unit": "prince", "mode": "land", "from": "bordeaux", "to": "tours", "t": [40, 54], "path": [[-0.579,44.838],[0.480,44.850],[1.261,45.833],[1.990,46.810],[1.350,47.250],[0.690,47.390]]},
+    {"id": "r3-4", "unit": "farm", "mode": "land", "from": "chartres", "to": "poitiers", "t": [48, 66], "certainty": "estimated", "source": ["sumption"], "path": [[1.488,48.447],[1.330,47.590],[1.000,47.130],[0.620,46.570],[0.418,46.533]], "jump": true},
+    {"id": "r3-5", "unit": "prince", "mode": "land", "from": "tours", "to": "poitiers", "t": [58, 68], "path": [[0.690,47.390],[0.540,46.820],[0.418,46.533]]},
+    {"id": "r3-6", "unit": "prince", "mode": "land", "from": "poitiers", "to": "bordeaux", "t": [71, 78], "path": [[0.418,46.533],[0.160,45.650],[-0.579,44.838]]},
+    {"id": "r3-7", "unit": "prince", "mode": "river", "from": "bordeaux", "to": "gironde", "t": [80, 84], "path": [[-0.579,44.838],[-0.560,45.000],[-0.700,45.250],[-1.1067,45.6137]]},
+    {"id": "r3-8", "unit": "prince", "mode": "sea", "from": "gironde", "to": "plymouth", "t": [85, 96], "path": [[-1.1067,45.6137],[-4.7868,48.0684],[-4.8276,49.1284],[-4.143,50.360]]}
+   ],
+   "figures": [
+    {"label": {"ko": "1356년의 잉글랜드·가스코뉴군", "en": "Anglo-Gascon army, 1356", "ja": "1356年のイングランド・ガスコーニュ軍", "zh-TW": "1356年的英格蘭與加斯科涅軍", "zh-CN": "1356年的英格兰与加斯科涅军"}, "n": 6000, "unit": "people", "certainty": "estimated", "source": ["bp1355"]},
+    {"label": {"ko": "푸아티에의 프랑스군", "en": "French at Poitiers", "ja": "ポワティエのフランス軍", "zh-TW": "普瓦捷的法蘭西軍", "zh-CN": "普瓦捷的法兰西军"}, "n": 11000, "unit": "people", "certainty": "estimated", "source": ["bp1355"]}
+   ]
+  },
+  {
+   "no": 4,
+   "years": [1370, 1373],
+   "title": {"ko": "텅 빈 들판을 지나", "en": "Across an Empty Country", "ja": "空の野を越えて", "zh-TW": "穿越空蕩的原野", "zh-CN": "穿越空荡的原野"},
+   "text": {
+    "ko": "샤를 5세와 뒤 게클랭은 큰 싸움을 피하고 성과 길목을 하나씩 되찾았다. 1373년 곤트의 존은 칼레에서 보르도까지 다섯 달을 걸었지만 도시 하나 얻지 못했다.",
+    "en": "Charles V and du Guesclin avoided great battles and won back castles one by one. In 1373 John of Gaunt marched five months from Calais to Bordeaux without gaining a single town.",
+    "ja": "シャルル五世とデュ・ゲクランは大きな戦いを避け、城と要路を一つずつ取り戻した。1373年、ジョン・オブ・ゴーントはカレーからボルドーまで五か月歩いたが、町一つ得られなかった。",
+    "zh-TW": "查理五世與蓋克蘭避免大會戰，逐一收復城堡與要道。1373年，岡特的約翰自加萊走了5個月到波爾多，卻未得一城。",
+    "zh-CN": "查理五世与盖克兰避免大会战，逐一收复城堡与要道。1373年，冈特的约翰自加来走了5个月到波尔多，却未得一城。"
+   },
+   "camera": {
+    "center": [-0.367,47.202],
+    "span": 13.12
+   },
+   "pins": [
+    {"place": "pontvallain", "date": {"y": 1370, "m": 12, "d": 4}},
+    {"place": "rochelle", "date": {"y": 1372, "m": 6, "d": 22}},
+    {"place": "calais", "date": {"y": 1373, "m": 8}},
+    {"place": "troyes", "date": {"y": 1373, "m": 9}},
+    {"place": "bordeaux", "date": {"y": 1373, "m": 12}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "guesc", "mode": "land", "from": "caen", "to": "pontvallain", "t": [0, 16], "path": [[-0.371,49.183],[-0.050,48.750],[0.100,48.200],[0.190,47.750]]},
+    {"id": "r4-2", "unit": "cast", "mode": "sea", "from": "santander", "to": "rochelle", "t": [20, 38], "path": [[-3.806,43.453],[-3.7321,43.501],[-1.4252,46.0412],[-1.3993,46.0671],[-1.167,46.141]]},
+    {"id": "r4-3", "unit": "eflt", "mode": "sea", "from": "plymouth", "to": "rochelle", "t": [22, 40], "path": [[-4.143,50.360],[-4.8071,48.4025],[-4.7691,48.0605],[-4.4272,47.7186],[-1.6536,46.3128],[-1.2736,46.2368],[-1.2356,46.1608],[-1.167,46.141]], "jump": true},
+    {"id": "r4-4", "unit": "earm", "mode": "land", "from": "calais", "to": "troyes", "t": [45, 66], "path": [[1.860,50.950],[2.600,50.250],[3.290,49.850],[3.550,49.300],[3.950,48.950],[4.074,48.297]]},
+    {"id": "r4-5", "unit": "earm", "mode": "land", "from": "troyes", "to": "bordeaux", "t": [69, 95], "path": [[4.074,48.297],[3.700,47.500],[3.333,46.566],[2.300,45.950],[1.533,45.159],[0.480,44.850],[-0.579,44.838]]}
+   ],
+   "figures": [
+    {"label": {"ko": "칼레를 떠난 병력", "en": "Troops leaving Calais", "ja": "カレーを発った兵", "zh-TW": "自加萊出發的兵力", "zh-CN": "自加来出发的兵力"}, "n": 9000, "unit": "people", "certainty": "estimated", "source": ["gaunt"]}
+   ]
+  },
+  {
+   "no": 5,
+   "years": [1415, 1415],
+   "title": {"ko": "진흙 밭의 화살", "en": "Arrows over the Mud", "ja": "泥の野の矢", "zh-TW": "泥濘中的箭矢", "zh-CN": "泥泞中的箭矢"},
+   "text": {
+    "ko": "헨리 5세는 아르플뢰르를 얻은 뒤 칼레로 향했다. 10월 25일 아쟁쿠르의 비에 젖은 밭에서 길을 막은 프랑스군을 이기고 바다를 건너 돌아갔다.",
+    "en": "After taking Harfleur, Henry V set out for Calais. On 25 October, in a rain-soaked field at Agincourt, he beat the French army that blocked his road, then sailed home.",
+    "ja": "ヘンリー五世はアルフルールを取った後カレーへ向かった。十月二十五日、雨にぬれたアジャンクールの畑で道をふさぐフランス軍を破り、海を渡って帰った。",
+    "zh-TW": "亨利五世攻下阿夫勒爾後前往加萊。10月25日，他在阿金庫爾雨後的泥地擊敗攔路的法蘭西軍，隨後渡海返國。",
+    "zh-CN": "亨利五世攻下阿夫勒尔后前往加来。10月25日，他在阿金库尔雨后的泥地击败拦路的法兰西军，随后渡海回国。"
+   },
+   "camera": {
+    "center": [0.780,50.215],
+    "span": 5.46
+   },
+   "pins": [
+    {"place": "southampton", "date": {"y": 1415, "m": 8, "d": 11}},
+    {"place": "harfleur", "date": {"y": 1415, "m": 9, "d": 22}},
+    {"place": "somme", "date": {"y": 1415, "m": 10, "d": 19}, "certainty": "estimated", "source": ["curry"]},
+    {"place": "agincourt", "date": {"y": 1415, "m": 10, "d": 25}},
+    {"place": "calais", "date": {"y": 1415, "m": 10, "d": 29}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "eflt", "mode": "sea", "from": "southampton", "to": "seine", "t": [0, 18], "path": [[-1.170,50.760],[-1.0839,50.7241],[0.040,49.450]], "jump": true},
+    {"id": "r5-2", "unit": "earm", "mode": "land", "from": "harfleur", "to": "somme", "t": [28, 54], "certainty": "estimated", "source": ["curry"], "path": [[0.198,49.506],[1.080,49.900],[1.780,50.040],[2.300,49.850],[2.965,49.795]], "jump": true},
+    {"id": "r5-3", "unit": "farm", "mode": "land", "from": "rouen", "to": "agincourt", "t": [44, 76], "certainty": "estimated", "source": ["curry"], "path": [[1.093,49.443],[2.290,49.930],[2.935,50.050],[2.350,50.420],[2.142,50.463]], "jump": true},
+    {"id": "r5-4", "unit": "earm", "mode": "land", "from": "somme", "to": "agincourt", "t": [57, 76], "certainty": "estimated", "source": ["curry"], "path": [[2.965,49.795],[2.640,50.140],[2.240,50.370],[2.142,50.463]]},
+    {"id": "r5-5", "unit": "earm", "mode": "land", "from": "agincourt", "to": "calais", "t": [80, 88], "path": [[2.142,50.463],[1.860,50.950]]},
+    {"id": "r5-6", "unit": "eflt", "mode": "sea", "from": "calais", "to": "southampton", "t": [90, 98], "path": [[1.838,50.988],[0.1096,50.7211],[-0.7601,50.7211],[-1.170,50.760]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "아쟁쿠르의 잉글랜드군", "en": "English at Agincourt", "ja": "アジャンクールのイングランド軍", "zh-TW": "阿金庫爾的英格蘭軍", "zh-CN": "阿金库尔的英格兰军"}, "n": 7000, "max": 9000, "unit": "people", "certainty": "estimated", "source": ["curry", "curryref"]},
+    {"label": {"ko": "아쟁쿠르의 프랑스군(커리)", "en": "French at Agincourt (Curry)", "ja": "アジャンクールのフランス軍(カリー)", "zh-TW": "阿金庫爾的法蘭西軍（柯里）", "zh-CN": "阿金库尔的法兰西军（柯里）"}, "n": 12000, "unit": "people", "certainty": "estimated", "source": ["curry", "curryref"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [1429, 1429],
+   "title": {"ko": "보쿨뢰르에서 온 소녀", "en": "The Girl from Vaucouleurs", "ja": "ヴォークルールから来た少女", "zh-TW": "來自沃庫勒爾的少女", "zh-CN": "来自沃库勒尔的少女"},
+   "text": {
+    "ko": "열일곱 살쯤의 잔 다르크가 시농으로 가서 왕세자를 만났다. 5월 8일 오를레앙의 포위가 풀렸고, 7월 17일 샤를 7세가 랭스에서 왕관을 썼다.",
+    "en": "Joan of Arc, about seventeen, travelled to Chinon to meet the Dauphin. The siege of Orléans was lifted on 8 May, and on 17 July Charles VII was crowned at Reims.",
+    "ja": "十七歳ほどのジャンヌ・ダルクがシノンへ行き、王太子に会った。五月八日にオルレアンの包囲が解け、七月十七日、シャルル七世がランスで戴冠した。",
+    "zh-TW": "約17歲的貞德前往希農謁見王太子。5月8日奧爾良解圍，7月17日查理七世在蘭斯加冕。",
+    "zh-CN": "约17岁的贞德前往希农谒见王太子。5月8日奥尔良解围，7月17日查理七世在兰斯加冕。"
+   },
+   "camera": {
+    "center": [2.953,48.213],
+    "span": 6.78
+   },
+   "pins": [
+    {"place": "vaucouleurs", "date": {"y": 1429, "m": 2}, "certainty": "estimated", "source": ["taylor"]},
+    {"place": "chinon", "date": {"y": 1429, "m": 2}, "certainty": "estimated", "source": ["taylor"]},
+    {"place": "orleans", "date": {"y": 1429, "m": 5, "d": 8}},
+    {"place": "patay", "date": {"y": 1429, "m": 6, "d": 18}},
+    {"place": "reims", "date": {"y": 1429, "m": 7, "d": 17}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "joan", "mode": "land", "from": "vaucouleurs", "to": "chinon", "t": [0, 20], "certainty": "estimated", "source": ["taylor"], "path": [[5.666,48.603],[4.600,48.150],[3.573,47.798],[2.631,47.686],[1.400,47.220],[0.240,47.168]]},
+    {"id": "r6-2", "unit": "joan", "mode": "land", "from": "chinon", "to": "orleans", "t": [25, 42], "path": [[0.240,47.168],[0.690,47.390],[1.330,47.590],[1.909,47.903]]},
+    {"id": "r6-3", "unit": "earm", "mode": "land", "from": "paris", "to": "patay", "t": [46, 58], "path": [[2.352,48.857],[1.880,48.200],[1.695,48.048]], "jump": true},
+    {"id": "r6-4", "unit": "joan", "mode": "land", "from": "orleans", "to": "patay", "t": [50, 60], "path": [[1.909,47.903],[1.695,48.048]]},
+    {"id": "r6-5", "unit": "joan", "mode": "land", "from": "patay", "to": "reims", "t": [65, 92], "path": [[1.695,48.048],[2.631,47.686],[3.573,47.798],[4.074,48.297],[4.363,48.957],[4.031,49.258]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 7,
+   "years": [1430, 1436],
+   "title": {"ko": "루앙의 광장", "en": "The Square at Rouen", "ja": "ルーアンの広場", "zh-TW": "盧昂的廣場", "zh-CN": "鲁昂的广场"},
+   "text": {
+    "ko": "잔은 1430년 5월 23일 콩피에뉴에서 부르고뉴군에 붙잡혀 잉글랜드에 넘겨졌고, 이듬해 5월 30일 루앙에서 화형당했다. 1435년 부르고뉴가 아라스에서 프랑스와 화해했다.",
+    "en": "Captured by Burgundians at Compiègne on 23 May 1430 and handed to the English, Joan was burned at Rouen on 30 May 1431. In 1435 Burgundy made peace with France at Arras.",
+    "ja": "ジャンヌは1430年五月二十三日コンピエーニュでブルゴーニュ軍に捕まり、イングランドに引き渡され、翌年五月三十日ルーアンで火刑に処された。1435年、ブルゴーニュはアラスでフランスと和解した。",
+    "zh-TW": "貞德於1430年5月23日在貢比涅被勃艮第軍俘虜，轉交英格蘭，次年5月30日在盧昂遭火刑。1435年，勃艮第在阿拉斯與法蘭西和解。",
+    "zh-CN": "贞德于1430年5月23日在贡比涅被勃艮第军俘虏，转交英格兰，次年5月30日在鲁昂遭火刑。1435年，勃艮第在阿拉斯与法兰西和解。"
+   },
+   "camera": {
+    "center": [2.195,49.097],
+    "span": 4.18
+   },
+   "pins": [
+    {"place": "compiegne", "date": {"y": 1430, "m": 5, "d": 23}},
+    {"place": "rouen", "date": {"y": 1431, "m": 5, "d": 30}},
+    {"place": "arras", "date": {"y": 1435, "m": 9, "d": 21}},
+    {"place": "paris", "date": {"y": 1436, "m": 4, "d": 13}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "joan", "mode": "land", "from": "compiegne", "to": "arras", "t": [0, 24], "certainty": "estimated", "source": ["taylor"], "path": [[2.826,49.418],[3.310,49.997],[2.777,50.291]], "jump": true},
+    {"id": "r7-2", "unit": "joan", "mode": "land", "from": "arras", "to": "rouen", "t": [28, 52], "certainty": "estimated", "source": ["taylor"], "path": [[2.777,50.291],[2.000,50.200],[1.834,50.105],[1.400,49.930],[1.080,49.880],[1.093,49.443]]},
+    {"id": "r7-3", "unit": "farm", "mode": "land", "from": "orleans", "to": "paris", "t": [68, 88], "certainty": "estimated", "source": ["sumption"], "path": [[1.909,47.903],[1.800,48.450],[2.352,48.857]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [1449, 1453],
+   "title": {"ko": "마지막 대포 소리", "en": "The Last Guns", "ja": "最後の砲声", "zh-TW": "最後的炮聲", "zh-CN": "最后的炮声"},
+   "text": {
+    "ko": "1449년부터 프랑스군이 포를 앞세워 노르망디와 가스코뉴를 되찾았다. 1453년 7월 17일 카스티용에서 탤벗이 전사했고, 잉글랜드에는 칼레만 남았다.",
+    "en": "From 1449 French armies, led by their artillery, recovered Normandy and Gascony. Talbot fell at Castillon on 17 July 1453, and only Calais stayed in English hands.",
+    "ja": "1449年からフランス軍は大砲を先頭にノルマンディーとガスコーニュを取り戻した。1453年七月十七日、カスティヨンでトールボットが戦死し、イングランドにはカレーだけが残った。",
+    "zh-TW": "自1449年起，法蘭西軍以火砲開路，收復諾曼第與加斯科涅。1453年7月17日，塔爾博特戰死於卡斯蒂永，英格蘭僅剩加萊。",
+    "zh-CN": "自1449年起，法兰西军以火炮开路，收复诺曼底与加斯科涅。1453年7月17日，塔尔博特战死于卡斯蒂永，英格兰仅剩加来。"
+   },
+   "camera": {
+    "center": [-1.238,47.811],
+    "span": 10.41
+   },
+   "pins": [
+    {"place": "rouen", "date": {"y": 1449, "m": 11, "d": 10}},
+    {"place": "cherbourg", "date": {"y": 1450, "m": 3, "d": 15}},
+    {"place": "formigny", "date": {"y": 1450, "m": 4, "d": 15}},
+    {"place": "bordeaux", "date": {"y": 1452, "m": 10, "d": 23}, "certainty": "estimated", "source": ["sumption"]},
+    {"place": "castillon", "date": {"y": 1453, "m": 7, "d": 17}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "farm", "mode": "land", "from": "paris", "to": "rouen", "t": [0, 12], "path": [[2.352,48.857],[1.480,49.090],[1.093,49.443]]},
+    {"id": "r8-2", "unit": "eflt", "mode": "sea", "from": "portsmouth", "to": "cherbourg", "t": [14, 24], "path": [[-1.112,50.784],[-1.0475,50.6741],[-1.605,49.669]], "jump": true},
+    {"id": "r8-3", "unit": "earm", "mode": "land", "from": "cherbourg", "to": "formigny", "t": [26, 36], "path": [[-1.622,49.639],[-1.460,49.510],[-1.240,49.300],[-0.899,49.338]], "jump": true},
+    {"id": "r8-4", "unit": "farm", "mode": "land", "from": "rouen", "to": "formigny", "t": [26, 36], "certainty": "estimated", "source": ["sumption"], "path": [[1.093,49.443],[0.230,49.145],[-0.371,49.183],[-0.899,49.338]]},
+    {"id": "r8-5", "unit": "eflt", "mode": "sea", "from": "plymouth", "to": "gironde", "t": [44, 60], "certainty": "estimated", "source": ["sumption"], "path": [[-4.143,50.360],[-4.8276,48.3538],[-4.7461,48.0276],[-1.1067,45.6137]], "jump": true},
+    {"id": "r8-6", "unit": "eflt", "mode": "river", "from": "gironde", "to": "bordeaux", "t": [62, 68], "path": [[-1.1067,45.6137],[-0.700,45.250],[-0.560,45.000],[-0.579,44.838]]},
+    {"id": "r8-7", "unit": "farm", "mode": "land", "from": "tours", "to": "castillon", "t": [66, 86], "certainty": "estimated", "source": ["sumption"], "path": [[0.690,47.390],[0.340,46.580],[0.160,45.650],[-0.041,44.854]], "jump": true},
+    {"id": "r8-8", "unit": "earm", "mode": "land", "from": "bordeaux", "to": "castillon", "t": [78, 88], "path": [[-0.579,44.838],[-0.041,44.854]], "jump": true}
+   ],
+   "figures": []
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "백년전쟁은 100년 동안 쉬지 않고 이어졌다.", "en": "The war was fought without a break for a hundred years.", "ja": "百年戦争は100年間休みなく続いた。", "zh-TW": "百年戰爭連續打了100年。", "zh-CN": "百年战争连续打了100年。"}, "adopted": {"ko": "1337년부터 1453년까지 116년에 걸친 여러 전쟁과 긴 휴전의 묶음이다. ‘백년전쟁’이라는 이름은 19세기 역사가들이 널리 쓰기 시작했다.", "en": "It was a series of wars and long truces over 116 years, from 1337 to 1453. The name came into general use with nineteenth-century historians.", "ja": "1337年から1453年まで116年にわたる複数の戦争と長い休戦のまとまりである。「百年戦争」の名は十九世紀の歴史家が広めた。", "zh-TW": "它是1337年至1453年間跨越116年的多場戰爭與長期休戰的總稱，「百年戰爭」之名自19世紀史家起才通行。", "zh-CN": "它是1337年至1453年间跨越116年的多场战争与长期休战的总称，“百年战争”之名自19世纪史家起才通行。"}, "certainty": "confirmed", "source": ["contamine", "sumption"]},
+  {"claim": {"ko": "아쟁쿠르에서 프랑스군은 잉글랜드군의 다섯 배가 넘었다.", "en": "The French outnumbered the English by more than five to one at Agincourt.", "ja": "アジャンクールのフランス軍はイングランド軍の五倍を超えた。", "zh-TW": "阿金庫爾的法蘭西軍是英格蘭軍的5倍以上。", "zh-CN": "阿金库尔的法兰西军是英格兰军的5倍以上。"}, "adopted": {"ko": "급여 기록을 조사한 앤 커리는 프랑스군 약 12,000명, 잉글랜드군 7,000~9,000명으로 본다. 프랑스군을 더 많게 보는 연구자도 있어 지도에는 추정으로 적는다.", "en": "From pay records Anne Curry puts the French at about 12,000 and the English at 7,000–9,000. Others still favour a larger French army, so the map marks the numbers as estimates.", "ja": "給与記録を調べたアン・カリーはフランス軍約12,000人、イングランド軍7,000〜9,000人とみる。フランス軍をより多くみる研究者もいるため、地図では推定とする。", "zh-TW": "安妮·柯里依薪餉紀錄估計法軍約12,000人、英軍7,000~9,000人。亦有學者認為法軍更多，故圖上標為推定。", "zh-CN": "安妮·柯里依薪饷记录估计法军约12,000人、英军7,000~9,000人。也有学者认为法军更多，故图上标为推定。"}, "certainty": "estimated", "source": ["curry", "curryref"]},
+  {"claim": {"ko": "손가락 V자는 아쟁쿠르의 궁수들이 만든 손짓이다.", "en": "The V-sign was invented by the archers of Agincourt.", "ja": "指のVサインはアジャンクールの弓兵が始めた。", "zh-TW": "V字手勢是阿金庫爾的弓箭手發明的。", "zh-CN": "V字手势是阿金库尔的弓箭手发明的。"}, "adopted": {"ko": "당대 기록에도 16세기 기록에도 그런 손짓은 없다. 20세기에 만들어진 이야기로 보이며 지도에 넣지 않는다.", "en": "No chronicle of the time, nor any sixteenth-century source, mentions it. It appears to be a twentieth-century tale, and the map leaves it out.", "ja": "当時の年代記にも十六世紀の史料にもそのしぐさの記述はない。二十世紀に生まれた話とみられ、地図には載せない。", "zh-TW": "當時的編年史與16世紀史料均無記載，應為20世紀才出現的說法，故不收入本圖。", "zh-CN": "当时的编年史与16世纪史料均无记载，应为20世纪才出现的说法，故不收入本图。"}, "certainty": "confirmed", "source": ["curry", "myth5"]},
+  {"claim": {"ko": "잔 다르크는 마녀로 판결받아 화형당했다.", "en": "Joan of Arc was burned as a convicted witch.", "ja": "ジャンヌ・ダルクは魔女と判決されて火刑になった。", "zh-TW": "貞德被判為女巫而遭火刑。", "zh-CN": "贞德被判为女巫而遭火刑。"}, "adopted": {"ko": "마지막 판결의 죄목은 이단에 다시 빠졌다는 것이었다. 처음 고발장에는 주술 혐의도 있었지만 판결의 근거가 되지 않았다. 1456년 재심에서 판결은 무효가 되었다.", "en": "The final sentence was for relapse into heresy. Sorcery appeared among the early charges but was not the ground of the verdict, which was annulled at a retrial in 1456.", "ja": "最後の判決の罪名は異端への再犯だった。最初の訴状には魔術の疑いもあったが、判決の根拠ではない。1456年の再審で判決は無効とされた。", "zh-TW": "最終判決的罪名是重陷異端。最初的指控雖含巫術，卻非判決依據。1456年重審宣告原判無效。", "zh-CN": "最终判决的罪名是重陷异端。最初的指控虽含巫术，却非判决依据。1456年重审宣告原判无效。"}, "certainty": "confirmed", "source": ["taylor"]}
+ ],
+ "sources": [
+  {"id": "sumption", "cite": "J. Sumption, The Hundred Years War, 5 vols (1990–2023)", "checked": "reference"},
+  {"id": "sluyswk", "cite": "Battle of Sluys — 배 수와 손실의 범위", "url": "https://en.wikipedia.org/wiki/Battle_of_Sluys", "checked": "web"},
+  {"id": "past", "cite": "The Past, 슬로이스 해전 기사 — 프랑스 함대 213척의 구성", "url": "https://the-past.com/?p=28572", "checked": "web"},
+  {"id": "bp1355", "cite": "Black Prince’s chevauchée of 1355 — 1355년과 1356년의 병력", "url": "https://en.wikipedia.org/wiki/Black_Prince%27s_chevauch%C3%A9e_of_1355", "checked": "web"},
+  {"id": "gaunt", "cite": "John of Gaunt’s chevauchée of 1373 — 출발 병력과 거리", "url": "https://en.wikipedia.org/wiki/John_of_Gaunt%27s_chevauch%C3%A9e_of_1373", "checked": "web"},
+  {"id": "curry", "cite": "University of Southampton, The truth about Agincourt (Anne Curry)", "url": "https://southampton.ac.uk/news/2016/05/the-truth-about-agincourt.page", "checked": "web"},
+  {"id": "curryref", "cite": "REF Impact Case Study, The Soldier in Later Medieval England, and the Battle of Agincourt", "url": "https://impact.ref.ac.uk/CaseStudies/CaseStudy.aspx?Id=44190", "checked": "web"},
+  {"id": "myth5", "cite": "Medievalists.net, Five Myths about the Battle of Agincourt", "url": "https://www.medievalists.net/2015/10/five-myths-about-the-battle-of-agincourt/", "checked": "web"},
+  {"id": "taylor", "cite": "C. Taylor (ed.), Joan of Arc: La Pucelle (2006) — 재판 기록 번역", "checked": "reference"},
+  {"id": "contamine", "cite": "P. Contamine, La guerre de Cent Ans (1968)", "checked": "reference"}
+ ]
+}
