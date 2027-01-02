@@ -1,0 +1,222 @@
+{
+ "colosseum": {
+  "info": [
+   {
+    "tris": 219222,
+    "draws": 11
+   },
+   {
+    "tris": 72208,
+    "draws": 11
+   },
+   {
+    "tris": 28351,
+    "draws": 9
+   }
+  ],
+  "lights": 190,
+  "ms": {
+   "geo": 229,
+   "vol": 67,
+   "all": 742
+  }
+ },
+ "giza": {
+  "info": [
+   {
+    "tris": 217142,
+    "draws": 10
+   },
+   {
+    "tris": 28178,
+    "draws": 10
+   },
+   {
+    "tris": 5905,
+    "draws": 10
+   }
+  ],
+  "lights": 9,
+  "ms": {
+   "geo": 680,
+   "vol": 76,
+   "all": 1114
+  }
+ },
+ "parthenon": {
+  "info": [
+   {
+    "tris": 179880,
+    "draws": 9
+   },
+   {
+    "tris": 52074,
+    "draws": 9
+   },
+   {
+    "tris": 12356,
+    "draws": 8
+   }
+  ],
+  "lights": 46,
+  "ms": {
+   "geo": 104,
+   "vol": 60,
+   "all": 490
+  }
+ },
+ "greatwall": {
+  "info": [
+   {
+    "tris": 90234,
+    "draws": 12
+   },
+   {
+    "tris": 21706,
+    "draws": 12
+   },
+   {
+    "tris": 7862,
+    "draws": 11
+   }
+  ],
+  "lights": 55,
+  "ms": {
+   "geo": 126,
+   "vol": 28,
+   "all": 573
+  }
+ },
+ "taihe": {
+  "info": [
+   {
+    "tris": 246686,
+    "draws": 16
+   },
+   {
+    "tris": 71004,
+    "draws": 16
+   },
+   {
+    "tris": 10918,
+    "draws": 16
+   }
+  ],
+  "lights": 74,
+  "ms": {
+   "geo": 147,
+   "vol": 96,
+   "all": 693
+  }
+ },
+ "geunjeong": {
+  "info": [
+   {
+    "tris": 178874,
+    "draws": 18
+   },
+   {
+    "tris": 54778,
+    "draws": 18
+   },
+   {
+    "tris": 12168,
+    "draws": 17
+   }
+  ],
+  "lights": 41,
+  "ms": {
+   "geo": 327,
+   "vol": 72,
+   "all": 926
+  }
+ },
+ "angkor": {
+  "info": [
+   {
+    "tris": 252842,
+    "draws": 11
+   },
+   {
+    "tris": 59040,
+    "draws": 11
+   },
+   {
+    "tris": 19134,
+    "draws": 10
+   }
+  ],
+  "lights": 136,
+  "ms": {
+   "geo": 147,
+   "vol": 103,
+   "all": 685
+  }
+ },
+ "machu": {
+  "info": [
+   {
+    "tris": 108152,
+    "draws": 12
+   },
+   {
+    "tris": 20074,
+    "draws": 12
+   },
+   {
+    "tris": 4912,
+    "draws": 9
+   }
+  ],
+  "lights": 38,
+  "ms": {
+   "geo": 206,
+   "vol": 51,
+   "all": 689
+  }
+ },
+ "petra": {
+  "info": [
+   {
+    "tris": 187000,
+    "draws": 8
+   },
+   {
+    "tris": 34514,
+    "draws": 8
+   },
+   {
+    "tris": 10398,
+    "draws": 8
+   }
+  ],
+  "lights": 42,
+  "ms": {
+   "geo": 829,
+   "vol": 70,
+   "all": 1235
+  }
+ },
+ "notredame": {
+  "info": [
+   {
+    "tris": 187008,
+    "draws": 15
+   },
+   {
+    "tris": 85354,
+    "draws": 15
+   },
+   {
+    "tris": 18095,
+    "draws": 14
+   }
+  ],
+  "lights": 126,
+  "ms": {
+   "geo": 131,
+   "vol": 98,
+   "all": 738
+  }
+ }
+}
