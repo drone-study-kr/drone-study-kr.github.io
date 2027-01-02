@@ -1,0 +1,7 @@
+out/
+work/
+bin/
+.venv/
+__pycache__/
+*.cube
+*.local.json

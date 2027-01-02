@@ -1,0 +1,171 @@
+{
+ "version": 1,
+ "slug": "2026-10-17_설악산_대청봉",
+ "longform": {
+  "clips": [
+   {"source": "정상능선.mp4", "in": 12, "out": 17, "speed": 1, "isDLog2": true, "lut": "auto", "type": "hook", "blurFaces": false},
+   {"source": "감자전.mp4", "in": 4, "out": 8, "speed": 1, "isDLog2": false, "lut": "auto", "type": "hook", "blurFaces": false},
+   {"source": "들머리.mp4", "in": 2, "out": 12, "speed": 1, "isDLog2": true, "lut": "auto", "type": "body", "blurFaces": false},
+   {"source": "계곡.mp4", "in": 5, "out": 21, "speed": 2, "isDLog2": true, "lut": "auto", "type": "broll", "blurFaces": false},
+   {"source": "능선길.mp4", "in": 3, "out": 13, "speed": 1, "isDLog2": true, "lut": "auto", "type": "body", "blurFaces": true},
+   {"source": "정상석.jpg", "in": 0, "out": 4, "speed": 1, "isDLog2": false, "lut": "auto", "type": "broll", "blurFaces": false},
+   {"source": "정상에서.mp4", "in": 1, "out": 10, "speed": 1, "isDLog2": true, "lut": "auto", "type": "body", "blurFaces": false, "look": {"exposure": -0.2}},
+   {"source": "식당.mp4", "in": 6, "out": 16, "speed": 1, "isDLog2": false, "lut": "auto", "type": "body", "blurFaces": true, "look": {"temperature": 4}},
+   {"source": "감자전.mp4", "in": 10, "out": 15, "speed": 1, "isDLog2": false, "lut": "auto", "type": "broll", "blurFaces": false, "sound": "ambience"},
+   {"source": "하산길.mp4", "in": 0, "out": 6, "speed": 1, "isDLog2": true, "lut": "auto", "type": "outro", "blurFaces": false}
+  ],
+  "audio": {"bgm": "잔잔한기타.mp3", "bgmVolume": 18, "ambienceVolume": 45},
+  "look": {"preset": "cinematic", "exposure": 0, "contrast": 0, "temperature": 0, "saturation": 0},
+  "burnIn": "none",
+  "captions": [
+   {
+    "start": 0.5,
+    "end": 4.5,
+    "text": {
+     "ko": "1,708m 대청봉에 부는 바람입니다.",
+     "en": "The wind on Daecheongbong, 1,708 m up.",
+     "ja": "標高1,708m、大青峰に吹く風です。",
+     "zh-TW": "海拔1,708公尺，大青峰上的風。",
+     "zh-CN": "海拔1,708米，大青峰上的风。"
+    }
+   },
+   {
+    "start": 5.2,
+    "end": 8.8,
+    "text": {
+     "ko": "내려와서 먹은 감자전도 나옵니다.",
+     "en": "And the potato pancake we had after coming down.",
+     "ja": "下山後に食べたジャガイモのチヂミも出てきます。",
+     "zh-TW": "下山後吃的馬鈴薯煎餅也會登場。",
+     "zh-CN": "下山后吃的土豆煎饼也会登场。"
+    }
+   },
+   {
+    "start": 9.5,
+    "end": 13.5,
+    "text": {
+     "ko": "새벽 네 시, 오색에서 출발합니다.",
+     "en": "Four in the morning. We set off from Osaek.",
+     "ja": "午前四時、五色から出発します。",
+     "zh-TW": "清晨四點，從五色出發。",
+     "zh-CN": "凌晨四点，从五色出发。"
+    }
+   },
+   {
+    "start": 14,
+    "end": 18.5,
+    "text": {"ko": "처음부터 돌계단이 길게 이어집니다.", "en": "Long stone steps, right from the start.", "ja": "最初から石段が長く続きます。", "zh-TW": "一開始就是長長的石階。", "zh-CN": "一开始就是长长的石阶。"}
+   },
+   {
+    "start": 19.5,
+    "end": 23,
+    "text": {
+     "ko": "물소리가 들리면 잠깐 쉽니다.",
+     "en": "When we hear water, we stop for a bit.",
+     "ja": "水の音が聞こえたら、少し休みます。",
+     "zh-TW": "聽到水聲就停下來歇一會兒。",
+     "zh-CN": "听到水声就停下来歇一会儿。"
+    }
+   },
+   {
+    "start": 27.5,
+    "end": 31.5,
+    "text": {"ko": "능선에 오르니 사람이 꽤 많네요.", "en": "Quite a few people up on the ridge.", "ja": "稜線に出ると、けっこう人がいますね。", "zh-TW": "上了稜線，人還真不少。", "zh-CN": "上了山脊，人还真不少。"}
+   },
+   {
+    "start": 32,
+    "end": 36.5,
+    "text": {
+     "ko": "바람이 차서 겉옷을 꺼냈습니다.",
+     "en": "The wind is cold, so the jackets come out.",
+     "ja": "風が冷たいので、上着を出しました。",
+     "zh-TW": "風很冷，把外套拿出來穿上。",
+     "zh-CN": "风很冷，把外套拿出来穿上。"
+    }
+   },
+   {
+    "start": 37.3,
+    "end": 40.7,
+    "text": {"ko": "정상석 앞에는 줄이 있었습니다.", "en": "There was a line at the summit stone.", "ja": "山頂の石碑の前には列ができていました。", "zh-TW": "頂峰石碑前排著隊。", "zh-CN": "顶峰石碑前排着队。"}
+   },
+   {
+    "start": 41.5,
+    "end": 45.5,
+    "text": {"ko": "구름이 동해 쪽으로 흘러갑니다.", "en": "Clouds drift off toward the East Sea.", "ja": "雲が東の海のほうへ流れていきます。", "zh-TW": "雲往東邊的海面飄去。", "zh-CN": "云往东边的海面飘去。"}
+   },
+   {
+    "start": 46,
+    "end": 49.5,
+    "text": {"ko": "이제 밥 먹으러 내려갑니다.", "en": "Now we head down to eat.", "ja": "では、ご飯を食べに下ります。", "zh-TW": "現在下山吃飯去。", "zh-CN": "现在下山吃饭去。"}
+   },
+   {
+    "start": 50.5,
+    "end": 54.5,
+    "text": {
+     "ko": "감자를 갈아서 바로 부쳐 주십니다.",
+     "en": "They grate the potatoes and fry it right away.",
+     "ja": "ジャガイモをすりおろして、すぐ焼いてくれます。",
+     "zh-TW": "馬鈴薯磨好就直接下鍋煎。",
+     "zh-CN": "土豆磨好就直接下锅煎。"
+    }
+   },
+   {
+    "start": 55,
+    "end": 59.5,
+    "text": {
+     "ko": "가장자리는 바삭하고 속은 쫀득합니다.",
+     "en": "Crisp at the edges, chewy in the middle.",
+     "ja": "縁はカリカリ、中はもちもちです。",
+     "zh-TW": "邊緣酥脆，中間有嚼勁。",
+     "zh-CN": "边缘酥脆，中间有嚼劲。"
+    }
+   },
+   {
+    "start": 60.5,
+    "end": 64.5,
+    "text": {
+     "ko": "간장에 청양고추를 넣어 찍어 먹습니다.",
+     "en": "We dip it in soy sauce with hot green chili.",
+     "ja": "青唐辛子入りの醤油につけて食べます。",
+     "zh-TW": "蘸加了青辣椒的醬油吃。",
+     "zh-CN": "蘸加了青辣椒的酱油吃。"
+    }
+   },
+   {
+    "start": 65.5,
+    "end": 70,
+    "text": {
+     "ko": "다음에는 백담사 쪽으로 걸어 보겠습니다.",
+     "en": "Next time we will walk the Baekdamsa side.",
+     "ja": "次は百潭寺のほうを歩いてみます。",
+     "zh-TW": "下次走百潭寺那一側。",
+     "zh-CN": "下次走百潭寺那一侧。"
+    }
+   }
+  ],
+  "meta": {
+   "title": {
+    "ko": "설악산 대청봉 새벽 산행, 오색에서 정상까지 걷고 감자전 먹기",
+    "en": "Seoraksan Daecheongbong Dawn Hike from Osaek, Then Potato Pancakes",
+    "ja": "雪岳山・大青峰の早朝登山：五色から山頂、下山後はジャガイモのチヂミ",
+    "zh-TW": "雪嶽山大青峰清晨登山：從五色登頂，下山吃馬鈴薯煎餅",
+    "zh-CN": "雪岳山大青峰凌晨登山：从五色登顶，下山吃土豆煎饼"
+   },
+   "description": {
+    "ko": "오색에서 새벽 네 시에 출발해 1,708m 대청봉까지 걸었습니다. 돌계단 구간, 계곡 쉼터, 능선 바람을 차례로 담았습니다. 내려와서는 감자를 바로 갈아 부친 감자전을 먹었습니다.\n산에 가기 전에 국립공원 누리집에서 입산 시간과 통제 구간을 확인하세요.",
+    "en": "We left Osaek at four in the morning and walked up to Daecheongbong at 1,708 m. The video follows the stone steps, a rest by the stream and the wind on the ridge. Afterwards we had potato pancakes made from freshly grated potatoes.\nCheck the national park website for entry hours and closed sections before you go.",
+    "ja": "午前四時に五色を出発し、標高1,708mの大青峰まで歩きました。石段、沢での休憩、稜線の風を順に収めています。下山後は、すりおろしたジャガイモをその場で焼いたチヂミを食べました。\n出かける前に、国立公園のサイトで入山時間と通行止めの区間を確認してください。",
+    "zh-TW": "清晨四點從五色出發，走到海拔1,708公尺的大青峰。影片依序記錄石階路段、溪邊休息處和稜線上的風。下山後吃了現磨現煎的馬鈴薯煎餅。\n出發前請到國家公園網站確認入山時間和封閉路段。",
+    "zh-CN": "凌晨四点从五色出发，走到海拔1,708米的大青峰。视频依次记录石阶路段、溪边休息处和山脊上的风。下山后吃了现磨现煎的土豆煎饼。\n出发前请到国家公园网站确认入山时间和封闭路段。"
+   },
+   "keywords": {
+    "ko": ["설악산", "대청봉", "오색 코스", "새벽 산행", "감자전", "등산 브이로그"],
+    "en": ["Seoraksan", "Daecheongbong", "Osaek trail", "dawn hike", "potato pancake", "Korea hiking vlog"],
+    "ja": ["雪岳山", "大青峰", "五色コース", "早朝登山", "ジャガイモチヂミ", "韓国登山"],
+    "zh-TW": ["雪嶽山", "大青峰", "五色路線", "清晨登山", "馬鈴薯煎餅", "韓國登山"],
+    "zh-CN": ["雪岳山", "大青峰", "五色路线", "凌晨登山", "土豆煎饼", "韩国登山"]
+   },
+   "relatedVideos": []
+  }
+ }
+}

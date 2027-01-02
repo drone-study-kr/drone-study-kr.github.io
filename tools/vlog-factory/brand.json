@@ -1,0 +1,26 @@
+{
+ "_": "모든 편이 함께 쓰는 고정값. edit.json 에서는 바꿀 수 없다. 바꿀 때는 사람이 정한다",
+ "fps": 30,
+ "sampleRate": 48000,
+ "longform": { "size": [1920, 1080], "caption": { "centerY": 950, "size": [46, 34], "maxWidth": 1700 } },
+ "shorts": { "size": [1080, 1920], "caption": { "centerY": 1248, "size": [60, 50], "maxWidth": 980 }, "badge": { "centerY": 260, "size": [78, 52], "maxWidth": 980 } },
+ "captionColors": ["#FFFFFF", "#FFD84A"],
+ "strokeRatio": 0.11,
+ "photoMark": { "opacity": 0.13, "angle": 30, "size": 64 },
+ "loudness": { "lufs": -14.0, "tolerance": 0.3, "truePeak": -1.5 },
+ "voice": { "highpass": 80, "denoiseDb": 8, "floorDb": -45, "levelLufs": -18, "maxGainDb": 14 },
+ "looks": {
+  "natural":   { "contrast": 0,  "saturation": 0,  "temperature": 0,  "tint": 0 },
+  "cinematic": { "contrast": 9,  "saturation": -4, "temperature": 0,  "tint": 1 },
+  "food":      { "contrast": 5,  "saturation": 8,  "temperature": 4,  "tint": 0 },
+  "mountain":  { "contrast": 8,  "saturation": 5,  "temperature": -2, "tint": 0.4 },
+  "night":     { "contrast": 4,  "saturation": -3, "temperature": -2, "tint": 0.7 }
+ },
+ "fonts": {
+  "ko":    ["NotoSansKR-Black.ttf", "NotoSansKR-Black.otf", "NotoSansCJKkr-Black.otf", "NotoSansCJK-Black.ttc#1", "NotoSansKR-Bold.ttf", "NotoSansKR-Bold.otf", "malgunbd.ttf"],
+  "en":    ["NotoSansKR-Black.ttf", "NotoSansKR-Black.otf", "NotoSansCJKkr-Black.otf", "NotoSansCJK-Black.ttc#1", "NotoSansKR-Bold.ttf", "NotoSansKR-Bold.otf", "malgunbd.ttf"],
+  "ja":    ["NotoSansJP-Black.ttf", "NotoSansJP-Black.otf", "NotoSansCJKjp-Black.otf", "NotoSansCJK-Black.ttc#0", "NotoSansJP-Bold.ttf", "YuGothB.ttc#0", "meiryob.ttc#0"],
+  "zh-TW": ["NotoSansTC-Black.ttf", "NotoSansTC-Black.otf", "NotoSansCJKtc-Black.otf", "NotoSansCJK-Black.ttc#3", "NotoSansTC-Bold.ttf", "msjhbd.ttc#0"],
+  "zh-CN": ["NotoSansSC-Black.ttf", "NotoSansSC-Black.otf", "NotoSansCJKsc-Black.otf", "NotoSansCJK-Black.ttc#2", "NotoSansSC-Bold.ttf", "NotoSansSC-Bold.otf", "msyhbd.ttc#0"]
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "_": "DJI 오즈모 포켓 4P 공식 변환 LUT. .cube 파일은 DJI 것이라 저장소에 올리지 않는다. 지문(sha256)이 다르면 쓰지 않는다",
+ "dlog2":            { "file": "DJI OSMO Pocket 4P D-Log2 to Rec.709 V1.0 size33.cube", "sha256": "ca19fb2da9ddb82261a6baa86a511ce22bb46a1d6ca5bf50ca4c4dbbd71eb1a1" },
+ "dlog2-fine":       { "file": "DJI OSMO Pocket 4P D-Log2 to Rec.709 V1.0 size65.cube", "sha256": "fa6537da3235c281da6e361806d3e9ee93f5532ad95471878c5d6c05157caa9c" },
+ "dlog2-vivid":      { "file": "DJI OSMO Pocket 4P D-Log2 to Rec.709 vivid V1.0 size33.cube", "sha256": "7d66f59d8020439795482fdfe2dba697d5ee272c3d63b802e3858015bdda830c" },
+ "dlog2-vivid-fine": { "file": "DJI OSMO Pocket 4P D-Log2 to Rec.709 vivid V1.0 size65.cube", "sha256": "32b9b49d52fde38f95cbc1d0a4f486fcbf176eb82d28481b25d4f9a0b006734e" },
+ "dlog":             { "file": "DJI OSMO Pocket 4P D-Log to Rec.709 V2.0 size33.cube", "sha256": "d029a958519a41f3fb98ce9ad11cc1f3fe9c7c8c48a91955136363bcc19847b9" },
+ "dlog-vivid":       { "file": "DJI OSMO Pocket 4P D-Log to Rec.709 vivid V2.0 size33.cube", "sha256": "95afff501afd0343c3c1a5f1cf7bc34c8d5ed5765474444b58e9db8a8b7e58fb" }
+}

@@ -1,0 +1,55 @@
+{
+ "version": 1,
+ "slug": "2026-10-17_설악산_감자전",
+ "shorts": {
+  "clips": [
+   {"source": "감자전_세로.mp4", "in": 3, "out": 5.4, "speed": 1, "isDLog2": false, "lut": "auto", "type": "hook", "blurFaces": false},
+   {"source": "감자갈기_세로.mp4", "in": 3, "out": 6, "speed": 1, "isDLog2": false, "lut": "auto", "type": "body", "blurFaces": false},
+   {"source": "팬에붓기_세로.mp4", "in": 0, "out": 4, "speed": 1, "isDLog2": false, "lut": "auto", "type": "broll", "blurFaces": false},
+   {"source": "뒤집기_세로.mp4", "in": 2, "out": 5.5, "speed": 1, "isDLog2": false, "lut": "auto", "type": "body", "blurFaces": true},
+   {"source": "간장찍기_세로.mp4", "in": 1, "out": 4.5, "speed": 1, "isDLog2": false, "lut": "auto", "type": "broll", "blurFaces": false},
+   {"source": "한입_세로.mp4", "in": 0, "out": 4.6, "speed": 1, "isDLog2": false, "lut": "auto", "type": "body", "blurFaces": false}
+  ],
+  "audio": {"bgm": "경쾌한우쿨렐레.mp3", "bgmVolume": 25, "ambienceVolume": 70},
+  "look": {"preset": "food", "exposure": 0, "contrast": 0, "temperature": 0, "saturation": 0},
+  "burnIn": "ko+zh-CN",
+  "title": {"ko": "산 아래 감자전", "en": "Potato Pancake Stop", "ja": "山のふもとのチヂミ", "zh-TW": "山腳下的煎餅", "zh-CN": "山脚下的土豆煎饼"},
+  "captions": [
+   {"start": 0.3, "end": 2, "text": {"ko": "이 소리 들리세요?", "en": "Can you hear that?", "ja": "この音、聞こえますか？", "zh-TW": "聽到這個聲音了嗎？", "zh-CN": "听到这个声音了吗？"}},
+   {"start": 2.3, "end": 4.8, "text": {"ko": "감자를 바로 갈아요", "en": "Potatoes, freshly grated", "ja": "ジャガイモをその場ですります", "zh-TW": "馬鈴薯現磨", "zh-CN": "土豆现磨"}},
+   {"start": 5.3, "end": 8.8, "text": {"ko": "팬에 얇게 펴고", "en": "Spread thin in the pan", "ja": "フライパンに薄く広げて", "zh-TW": "在鍋裡攤得薄薄的", "zh-CN": "在锅里摊得薄薄的"}},
+   {"start": 9.3, "end": 12.3, "text": {"ko": "한 번에 뒤집습니다", "en": "Flipped in one go", "ja": "一気に裏返します", "zh-TW": "一次翻面", "zh-CN": "一次翻面"}},
+   {"start": 12.8, "end": 15.8, "text": {"ko": "고추 간장에 콕", "en": "A dip in chili soy sauce", "ja": "唐辛子醤油にちょん", "zh-TW": "蘸一下辣椒醬油", "zh-CN": "蘸一下辣椒酱油"}},
+   {
+    "start": 16.3,
+    "end": 19.3,
+    "text": {"ko": "가장자리가 제일 바삭해요", "en": "The edges are the crispiest", "ja": "縁がいちばんカリカリです", "zh-TW": "邊緣最酥脆", "zh-CN": "边缘最酥脆"}
+   }
+  ],
+  "loop": {"in": 0.4, "out": 20.4, "blend": 0.3},
+  "meta": {
+   "title": {
+    "ko": "산 아래에서 먹은 감자전, 갈아서 바로 부칩니다",
+    "en": "Potato Pancake at the Foot of the Mountain, Grated and Fried on the Spot",
+    "ja": "山のふもとで食べたジャガイモのチヂミ、すりおろしてすぐ焼きます",
+    "zh-TW": "山腳下吃的馬鈴薯煎餅，現磨現煎",
+    "zh-CN": "山脚下吃的土豆煎饼，现磨现煎"
+   },
+   "description": {
+    "ko": "등산을 마치고 먹은 감자전입니다. 감자를 갈아 얇게 펴고 한 번에 뒤집습니다. 청양고추를 넣은 간장에 찍어 먹었습니다.",
+    "en": "A potato pancake after a day of hiking. The potatoes are grated, spread thin and flipped in one go. We dipped it in soy sauce with hot green chili.",
+    "ja": "登山のあとに食べたジャガイモのチヂミです。すりおろして薄く広げ、一気に裏返します。青唐辛子入りの醤油につけて食べました。",
+    "zh-TW": "登山後吃的馬鈴薯煎餅。馬鈴薯磨好攤薄，一次翻面。蘸加了青辣椒的醬油吃。",
+    "zh-CN": "登山后吃的土豆煎饼。土豆磨好摊薄，一次翻面。蘸加了青辣椒的酱油吃。"
+   },
+   "keywords": {
+    "ko": ["감자전", "등산 후 맛집", "강원도 음식", "한국 음식"],
+    "en": ["potato pancake", "gamjajeon", "Korean food", "Gangwon food"],
+    "ja": ["ジャガイモチヂミ", "カムジャジョン", "韓国料理", "江原道グルメ"],
+    "zh-TW": ["馬鈴薯煎餅", "韓國料理", "江原道美食", "登山美食"],
+    "zh-CN": ["土豆煎饼", "韩国料理", "江原道美食", "登山美食"]
+   },
+   "relatedVideos": []
+  }
+ }
+}
