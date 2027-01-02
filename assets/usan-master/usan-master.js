@@ -109,7 +109,6 @@ function legs(x) { var E = w.USN.episode, R = (E.reveal && E.reveal.scenes || {}
 function gone(L, p) { if (p < L[0].k[0][0]) return -1; var g = 0; L.forEach(function (q) { var k = q.k, u = 0, i; if (p < k[0][0]) return; if (p >= k[k.length - 1][0]) u = k[k.length - 1][1]; else for (i = 1; i < k.length; i++) if (p < k[i][0]) { u = k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (p - k[i - 1][0]) / ((k[i][0] - k[i - 1][0]) || 1); break; } g = (q.at + flat(q, u)) / L.all; }); g = Math.min(1, g); return { t: [p - g * 10, p - g * 10 + 10] }; }
 /* 잇는 법. 어느 편에 무엇을 쓰는지는 목록의 works[편].attach 에 있다 */
 var ATTACH = {
-  people: function () { return use('people'); }, heritage: function () { return use('heritage'); },
   /* 장수의 길은 지도가 그린 화살표를 그대로 따른다. 좌표를 따로 적지 않는다 */
   'commander-2d': function (list) { return use('commander-2d').then(function () { return until(function () { return w.USAN_DGATE && w.EXPLORATION_GLOBE && w.EXPLORATION_GLOBE.sg && w.EXPLORATION_GLOBE.sg.proj && D.getElementById('globeLayer') && w.USN && w.USN.episode; }, 60000); }).then(function () {
     var items = list.map(function (x) { var L = legs(x); return { id: x.id, scene: x.scene, sea: !!x.sea, path: [].concat.apply([], L.map(function (q) { return q.ll; })), get t() { var g = gone(L, w.USAN_DGATE.state().pct); return g < 0 ? [101, 102] : g.t; } }; }); api.sprites = w.C2D.attach({ items: items, avoid: '.usn-zt,.usn-cap,.usn-wz,#gvCap' }); if (!api.sprites) throw new Error('attach'); mods['commander-2d'] += ' · attached'; }); },

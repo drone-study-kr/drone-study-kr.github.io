@@ -1,5 +1,5 @@
 {
- "_": "위인 초상화 512×512 원형 메달리온(webp). kind: ok 당대 초상 · im 상상화(화면에 배지) · old 옛 초상을 다듬은 것 · own 인물이 아닌 도안. 새로 넣을 때는 scripts/quotes_manager.py portrait 를 쓰고 작가·연도·소장처·주소·권리를 적는다. old 는 512px 이상 원본을 구하면 바꾼다.",
+ "_": "위인 초상화 512×512 원형 메달리온(webp). kind: ok 당대 초상 · im 상상화(화면에 배지) · old 옛 초상을 다듬은 것 · own 인물이 아닌 도안. 새로 넣을 때는 scripts/quotes_manager.py portrait 를 쓰고 작가·연도·소장처·주소·권리를 적는다. old 는 512px 이상 원본을 구하면 바꾼다. 매트 톤·분야 색 띠·샴페인 골드 액자는 scripts/portrait_mat.py 가 입히고(얼굴은 고치지 않는다), 입히기 전 그림은 _backup/portraits_v2-before-mat/ 에 있다. 새 그림은 그곳에 넣고 그 도구를 돌린다.",
  "portraits": {
   "abraham": {"by": "우산노트", "year": "2026", "license": "자체 제작 (인체 조형 바탕: MakeHuman CC0 1.0)", "kind": "im", "made": "자체 조각 흉상을 유화·동판 질감으로 새김. 실제 얼굴 자료가 아닌 상상화"},
   "aemilianus": {"by": "우산노트", "year": "2026", "license": "자체 제작 (인체 조형 바탕: MakeHuman CC0 1.0)", "kind": "im", "made": "자체 조각 흉상을 유화·동판 질감으로 새김. 실제 얼굴 자료가 아닌 상상화"},

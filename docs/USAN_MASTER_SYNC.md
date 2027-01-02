@@ -1,6 +1,6 @@
 # USAN MASTER: 한 번 고치면 함께 바뀌는 허브
 
-공용 엔진과 One Earth 자료를 작품에 잇는 단 하나의 입구다. 자리는 `assets/usan-master/`, 가지는 `feat/usan-engine-master-sync`, 기준은 `main` `b4995c54`(2027-01-02)이다.
+공용 엔진과 One Earth 자료를 작품에 잇는 단 하나의 입구다. 자리는 `assets/usan-master/`, 가지는 `feat/usan-engine-master-sync`, 기준은 `main` `4e18d2fd`(2027-01-02)이다.
 
 **공개 전이다.** 시범 2편(로마 제국, 대항해시대)의 지도와 3D 영상, One Earth까지 다섯 쪽만 이었다.
 
@@ -68,8 +68,8 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 | `living` 지형·공기·바람 | 1.0.0 | `feat/usan-world-living-90` | `a09006f4` | 합침 | 불러오기와 판 확인까지 |
 | `materials` PBR 재질 | 2.0.0 | `feat/usan-pbr-materials` | `472e9a9e` | 합침 | 불러오기와 판 확인까지 |
 | `commander-2d` 장수·유물 | 1.1.0 | `feat/commander-2d-sprites` | `937f1095` | 합침 | `trial` |
-| `heritage` 유물 팝업·도해 | 1.2 | `feat/heritage-assets-upgrade` | `8105e15e` | 합침, 팝업은 두 가지를 묶은 새 판 | 초상화와 함께 `trial` |
-| `people` 위인 초상화 | 1.0 | `feat/wire-all-portraits-one-earth` | `94c6eea9` | 폴더만 | `trial` |
+| `heritage` 유물 팝업·도해 | 1.2 | `feat/heritage-assets-upgrade` | `8105e15e` | 합침, 팝업은 `main`과 묶은 새 판 | 쪽이 직접 부름 |
+| `people` 위인 초상화 | 1.0 | `main` | `4e18d2fd` | `main`에 이미 있음 | 쪽이 직접 부름. 허브는 판 잠금과 자료 주소만 |
 | `audio` 효과음 | 1.2.0 | `feat/usan-audio-v1` | `cd5fc654` | 폴더만 | `trial` |
 
 - 화면은 지문(SHA-384)이 맞는 첫 파일만 실행하고, 그 뒤 모듈이 스스로 말하는 판이 목록과 같은지 본다.
@@ -124,17 +124,17 @@ python3 scripts/build_master.py --check         # 🔴 가 0이면 모두 함께
 
 | 어디 | 내용 | 처리 |
 |---|---|---|
-| `assets/heritage/usn-heritage.js` | 유물 가지와 초상화 가지가 **서로 다른 내용을 같은 v1.1로** 올렸다. 나중에 합친 쪽이 앞의 것을 지운다 | 둘을 묶어 v1.2로 만듦 |
-| `feat/wire-all-portraits-one-earth` | `main`과 40여 개 파일이 부딪친다. 갈라진 뒤 `main`의 One Earth가 새 판으로 바뀌었다 | 통째로 합치지 않고 `assets/people/`, `assets/portraits/160/`만 가져옴 |
+| `assets/heritage/usn-heritage.js` | `main`(초상화)과 유물 가지가 **서로 다른 내용을 같은 v1.1로** 올렸다. 나중에 합친 쪽이 앞의 것을 지운다. `main`의 파일은 안에 적힌 판도 `1.0`이라 주석과 다르다 | 둘을 묶어 v1.2로 만듦 |
+| `feat/wire-all-portraits-one-earth` | 초상화는 작업하는 사이 `main`에 합쳐졌다. 남은 것은 One Earth 카드에 초상화를 잇는 부분이고, 그 뒤 `main`의 One Earth가 탐험·여행 모드로 바뀌어 그대로 합치면 부딪친다 | 가져오지 않음. 새 One Earth 위에 다시 얹어야 한다 |
 | `feat/usan-audio-v1` | `CLAUDE.md`의 규격 A07과 검사 잠금까지 고친다 | 소리 폴더와 `scripts/build_sfx.py`만 가져옴. 규격은 그 가지를 합칠 때 사람이 정한다 |
 | `STATUS.md` | 모든 가지가 맨 아래에 줄을 더한다 | 양쪽 기록을 모두 살림 |
 | 공용 파일의 `?v=` | `main`에서 이미 4개가 갈린다: `epic-map.js`, `war-cine-map.js`, `relic-link.js`, `usannote-logo-live.js` | 알리기만 함 |
 
 ### `main`에 합치기 전에 할 일
 
-- [ ] `usn-shell.js`가 부르는 `usn-heritage.js?v=1.0`을 `1.2`로 올리고, `usn-shell.js`를 부르는 모든 쪽의 `?v=`도 올린다. 모든 쪽이 바뀌므로 이 가지에서는 하지 않았다.
+- [ ] `usn-shell.js`가 부르는 `usn-heritage.js?v=1.1`을 `1.2`로 올리고, `usn-shell.js`를 부르는 모든 쪽의 `?v=`도 올린다. 모든 쪽이 바뀌므로 이 가지에서는 하지 않았다.
 - [ ] 유물 도해 85장이 함께 바뀐다. 사람이 그림을 본다.
-- [ ] `trial` 모듈마다 승인: 3D 영상의 위인 단추와 네임택, 장수 그림의 고증과 이름, 효과음을 넣을 장면.
+- [ ] `trial` 모듈마다 승인: 장수 그림의 고증과 이름, 효과음을 넣을 장면.
 - [ ] 장수 이름표가 지도의 지명과 겹치는 것을 고친다(`trial`에서 확인: 라 나비다드, 마젤란 해협).
 - [ ] 허브를 영구 규격으로 삼으려면 `CLAUDE.md` 8장과 `usan_qa.py`에 번호를 함께 더한다.
 - [ ] `python3 scripts/usan_qa.py --local --spec` 전체와 실제 휴대폰.

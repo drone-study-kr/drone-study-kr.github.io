@@ -6,7 +6,7 @@
   ① 그대로     고친 것이 없을 때: 허브가 이어지고, 작품이 받은 자료가 원본과 같다
   ② 한 번 고침  사본의 one-earth/data/edits.json 에 시험 글을 적고 build_master.py 한 번 → 작품 파일은 그대로인데 One Earth · 지도 · 영상 · 특집이 모두 바뀐다
   ③ 폴백       목록 없음 · 늦음 · 깨짐, 자료의 지문 다름, 모듈의 지문 다름, 작품 끔, ?master=off, 허브 파일 없음: 모두 원본으로 열린다
-  ④ 시험 모듈   ?master=trial 에서 초상화 · 장수 · 현장음이 붙고, 평소 주소에서는 붙지 않는다
+  ④ 시험 모듈   ?master=trial 에서 장수 · 현장음이 붙고, 평소 주소에서는 붙지 않는다
   ⑤ 재질 · 살아 있는 세계: 지문을 확인하고 불러와 판이 맞는지까지만(시범 2편에는 three.js 장면이 없어 붙이지 않는다)"""
 import base64, functools, http.server, io, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 from PIL import Image, ImageChops
@@ -119,9 +119,10 @@ def main():
             j = rj(t + '/episodes/roman-empire/episode.json'); p = j['scenes'][1]['pins'][2]; p['ll'] = [15, 40]; p['name'] = '그사이 바뀐 이름'; r.fulfill(status=200, content_type='application/json', body=json.dumps(j))
         x = Tab(br, ed, rules=[('**/episodes/roman-empire/episode.json*', drift)]).open('roman-empire-map.html'); x.wait(MAPOK); p = x.js('(%s)("s2c")' % PIN); s = x.js('USAN_MASTER.state()'); ok(p['ll'] == [15, 40] and p['name'] == '그사이 바뀐 이름' and 'ev-rs2c:ll' in s['conflicts'] and 'ev-rs2c:t:ko' in s['conflicts'], '③ 원본이 그사이 바뀜: 덮어쓰지 않고 conflicts 에 적음', s['conflicts']); x.close()
         # ④ 시험 모듈
-        x = Tab(br, site).open('roman-empire-map.html'); x.wait(MAPOK); x.p.wait_for_timeout(3000); s = x.js('USAN_MASTER.state()'); ok(set(s['modules'].values()) == {'trial'} and not x.js('!!(window.USN_PEOPLE||window.C2D||window.USAN_AUDIO)'), '④ 평소 주소에서는 승인 전 모듈을 받지 않음', s['modules']); x.close()
+        M0 = rj(ROOT + '/assets/usan-master/manifest.json')
+        x = Tab(br, site).open('roman-empire-map.html'); x.wait(MAPOK); x.p.wait_for_timeout(3000); s = x.js('USAN_MASTER.state()'); ok(set(s['modules'].values()) == {'trial'} and not x.js('!!(window.C2D||window.USAN_AUDIO)'), '④ 평소 주소에서는 승인 전 모듈을 받지 않음', s['modules']); x.close()
         for w, v, sc, sc_at in (('roman-empire-map', '1440x900', 1, 33), ('roman-empire-map', '390x844', 1, 33), ('exploration-map', '1440x900', 2, 58), ('exploration-map', '390x844', 5, 20)):
-            x = Tab(br, site, v).open(w + '.html', '&master=trial&scene=%d' % (sc + 1)); up = x.wait(MAPOK) and x.wait("(m=>/attached/.test(m['commander-2d'])&&/attached/.test(m.audio)&&/^ready/.test(m.people))(USAN_MASTER.state().modules)", 60000); s = x.js('USAN_MASTER.state()'); ok(up and not x.own() and not x.net, '④ %s %s: 초상화 · 장수 · 현장음이 붙음' % (w, v), [s['modules'], x.own()[:3], x.net[:3]])
+            x = Tab(br, site, v).open(w + '.html', '&master=trial&scene=%d' % (sc + 1)); up = x.wait(MAPOK) and x.wait("(m=>/attached/.test(m['commander-2d'])&&/attached/.test(m.audio))(USAN_MASTER.state().modules)", 60000); s = x.js('USAN_MASTER.state()'); ok(up and not x.own() and not x.net, '④ %s %s: 장수 · 현장음이 붙음' % (w, v), [s['modules'], x.own()[:3], x.net[:3]])
             if up:
                 x.js('USAN_DGATE.play()'); played = x.wait("USAN_DGATE.state().playing&&USAN_AUDIO.state().playing.length>0", 25000); snd = x.js('USAN_AUDIO.state().playing'); x.js('USAN_DGATE.seek(%d)' % sc_at); x.p.wait_for_timeout(2500)
                 best = (0, 0)
@@ -130,11 +131,11 @@ def main():
                     if best[1] > .5: break
                     x.p.wait_for_timeout(1500)
                 ink, seen = best; off = x.js('USAN_AUDIO.state().playing'); ok(ink > 120 and seen > .5, '④ %s %s: 장수가 화면에 보임' % (w, v), '그린 %d화소 가운데 %d%%가 보임' % (ink, seen * 100)); ok(played and not off, '④ %s %s: 재생 중에만 현장음' % (w, v), [snd, '멈춘 뒤', off]); x.p.screenshot(path='%s/4-%s-%s.png' % (OUT, w, v))
-                n = x.js("USN_PEOPLE.list(),document.querySelectorAll('.usn-pp-r button').length"); ok(n > 0, '④ %s %s: 위인 연표' % (w, v), n)
+                x.wait('window.USN_PEOPLE&&USN_PEOPLE.count()>0', 20000); n = x.js("USN_PEOPLE.list(),document.querySelectorAll('.usn-pp-r button').length"); ok(n > 0, '④ %s %s: 위인 연표' % (w, v), n)
             x.close()
         x = Tab(br, site).open('exploration-map.html', '&master=trial&scene=3'); x.wait(MAPOK); x.wait("/attached/.test(USAN_MASTER.state().modules['commander-2d'])", 60000); x.js('USAN_DGATE.seek(30)'); x.p.wait_for_timeout(3000); n = visible(x); ok(n[1] < .3, '④ 근접 항해 연출 중에는 연출이 장수를 덮음(둘이 겹쳐 보이지 않음)', '%d%%' % (n[1] * 100)); x.close()
         for w in ('roman-empire-3d', 'discovery-3d'):
-            x = Tab(br, site).open(w + '.html', '&master=trial'); up = x.wait(FILMOK, 180000) and x.wait("/^ready/.test(USAN_MASTER.state().modules.people)&&document.querySelector('.usn-pp-o')", 60000); ok(up and not x.own(), '④ %s: 위인 단추와 네임택 자리' % w, [x.js('USAN_MASTER.state().modules'), x.own()[:2]]); x.p.screenshot(path='%s/4-%s.png' % (OUT, w), timeout=90000); x.close()
+            x = Tab(br, site).open(w + '.html'); up = x.wait(FILMOK, 180000) and x.wait("document.querySelector('.usn-pp-o')", 60000); u = x.js("performance.getEntriesByType('resource').map(r=>r.name).filter(n=>/people\\.json/.test(n))"); ok(up and u and u[0].endswith('?v=' + M0['data']['assets/people/people.json']) and not x.own(), '④ %s: 쪽이 부르는 위인 모듈과 함께 돌고, 그 자료도 지문으로 받음' % w, [u, x.own()[:2]]); x.p.screenshot(path='%s/4-%s.png' % (OUT, w), timeout=90000); x.close()
         x = Tab(br, site, rules=[('**/commander-2d/data.js*', lambda r: r.fulfill(status=200, content_type='text/javascript', body='window.BAD=1'))]).open('roman-empire-map.html', '&master=trial'); x.wait(MAPOK); x.wait("/fallback/.test(USAN_MASTER.state().modules['commander-2d'])", 30000); s = x.js('USAN_MASTER.state()'); ok('fallback' in s['modules']['commander-2d'] and not x.js('!!window.BAD') and x.js('USN.loaded'), '④ 지문이 다른 모듈은 실행하지 않고 그것만 빠짐', s['modules']); x.close()
         # ⑤
         x = Tab(br, site).open('one-earth/index.html'); x.wait(EARTHOK); r = x.js("Promise.all(['materials','living'].map(k=>USAN_MASTER.use(k).then(m=>k+' '+m.VERSION,e=>'X '+e.message)))"); ok(r == ['materials 2.0.0', 'living 1.0.0'], '⑤ 재질 · 살아 있는 세계: 불러오기와 판 확인', r); x.close(); br.close()

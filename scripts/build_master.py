@@ -163,7 +163,7 @@ def audit(remote):
         if remote:
             n = git('log', '--oneline', '%s..origin/%s' % (m['commit'], m['branch']), '--', *m['paths'])
             if n: yel('%s: %s 에 아직 받지 않은 커밋 %d개 (%s)' % (k, m['branch'], len(n.split('\n')), n.split('\n')[0]))
-            base = git('merge-base', 'origin/main', m['commit'])
+            base = git('merge-base', 'origin/main', m['commit']) if m['branch'] != 'main' else None
             for f in (git('diff', '--name-only', base, m['commit']) or '').split('\n') if base else []:
                 if f and f != 'STATUS.md': touched.setdefault(f, set()).add(m['branch'])
     for f, b in sorted(touched.items()):

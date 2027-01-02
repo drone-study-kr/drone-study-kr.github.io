@@ -14,12 +14,12 @@
   "people": {
    "title": "위인 초상화와 이름 팝업",
    "version": "1.0",
-   "branch": "feat/wire-all-portraits-one-earth",
-   "commit": "94c6eea9",
-   "how": "folder",
-   "files": 153,
-   "bytes": 1128473,
-   "tree": "68b231497559487e896f3c04721655fcc63a25da0f6ead14bf7fa24566fb6409"
+   "branch": "main",
+   "commit": "4e18d2fd",
+   "how": "main",
+   "files": 305,
+   "bytes": 7383861,
+   "tree": "87bb3bed05dbaaa861deabb9db0c925ad4cfda0734f760420e6f2f925d67403b"
   },
   "commander-2d": {
    "title": "2D 지도 장수·유물",
@@ -98,5 +98,5 @@
   }
  },
  "reach": {},
- "rev": "882b30161a"
+ "rev": "d25beb1a60"
 }

@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "limits": { "moveKm": 60 },
   "modules": {
-    "heritage":     { "title": "유물 팝업과 도해", "version": "1.2", "probe": "USN_HERITAGE.version", "files": ["assets/heritage/usn-heritage.js"], "tree": ["assets/heritage/usn-heritage.js", "assets/heritage/heritage.json", "assets/heritage/img"], "global": ["USN_HERITAGE"], "branch": "feat/heritage-assets-upgrade", "commit": "8105e15e", "paths": ["assets/heritage"], "merged": "merge", "fork": { "assets/heritage/usn-heritage.js": "두 가지가 저마다 v1.1 로 고친 것을 합친 v1.2(사람 팝업 add · find + 1280×800 도해)" } },
-    "people":       { "title": "위인 초상화와 이름 팝업", "version": "1.0", "probe": "USN_PEOPLE.version", "needs": ["heritage"], "files": ["assets/people/usn-people.js"], "tree": ["assets/people", "assets/portraits/160"], "global": ["USN_PEOPLE"], "branch": "feat/wire-all-portraits-one-earth", "commit": "94c6eea9", "paths": ["assets/people", "assets/portraits/160"], "merged": "folder" },
+    "heritage":     { "title": "유물 팝업과 도해", "version": "1.2", "probe": "USN_HERITAGE.version", "files": ["assets/heritage/usn-heritage.js"], "tree": ["assets/heritage/usn-heritage.js", "assets/heritage/heritage.json", "assets/heritage/img"], "global": ["USN_HERITAGE"], "branch": "feat/heritage-assets-upgrade", "commit": "8105e15e", "paths": ["assets/heritage"], "merged": "merge", "fork": { "assets/heritage/usn-heritage.js": "main 의 v1.1(사람 팝업 add · find)과 유물 가지의 v1.1(1280×800 도해)을 합친 v1.2" } },
+    "people":       { "title": "위인 초상화와 이름 팝업", "version": "1.0", "probe": "USN_PEOPLE.version", "needs": ["heritage"], "files": ["assets/people/usn-people.js"], "tree": ["assets/people", "assets/portraits"], "global": ["USN_PEOPLE"], "branch": "main", "commit": "4e18d2fd", "paths": ["assets/people", "assets/portraits"], "merged": "main" },
     "commander-2d": { "title": "2D 지도 장수·유물", "version": "1.1.0", "probe": "C2D.V", "files": ["assets/commander-2d/parts.js", "assets/commander-2d/data.js", "assets/commander-2d/commander-2d.js", "assets/commander-2d/commander-2d-map.js"], "tree": ["assets/commander-2d"], "global": ["C2D", "C2D_DATA"], "branch": "feat/commander-2d-sprites", "commit": "937f1095", "paths": ["assets/commander-2d"], "merged": "merge" },
     "audio":        { "title": "효과음과 배경 음악", "version": "1.2.0", "probe": "USAN_AUDIO.version", "files": ["assets/usan-audio/usan-audio.js"], "tree": ["assets/usan-audio", "assets/sfx"], "global": ["USAN_AUDIO"], "branch": "feat/usan-audio-v1", "commit": "cd5fc654", "paths": ["assets/usan-audio", "assets/sfx"], "merged": "folder" },
     "materials":    { "title": "공용 PBR 재질", "version": "2.0.0", "type": "module", "files": ["assets/usan-materials/index.js"], "tree": ["assets/usan-materials"], "global": [], "branch": "feat/usan-pbr-materials", "commit": "472e9a9e", "paths": ["assets/usan-materials"], "merged": "merge" },
@@ -16,20 +16,18 @@
     "roman-empire-map": {
       "state": "on", "kind": "map", "page": "roman-empire-map.html", "source": "roman-empire-map", "episode": "episodes/roman-empire/episode.json",
       "attach": {
-        "people": { "state": "trial" },
         "commander-2d": { "state": "trial", "with": [ { "id": "hannibal", "scene": 1, "arrows": [0, 1] }, { "id": "caesar", "scene": 2, "arrows": [0, 1] } ] },
         "audio": { "state": "trial", "with": { "1": "war_army_march", "2": "war_distant_battle" } }
       }
     },
-    "roman-empire-3d": { "state": "on", "kind": "film", "page": "roman-empire-3d.html", "source": "roman-empire-map", "timeline": "@inline", "attach": { "people": { "state": "trial" } } },
+    "roman-empire-3d": { "state": "on", "kind": "film", "page": "roman-empire-3d.html", "source": "roman-empire-map", "timeline": "@inline" },
     "exploration-map": {
       "state": "on", "kind": "map", "page": "exploration-map.html", "source": "exploration-map", "episode": "episodes/exploration/episode.json",
       "attach": {
-        "people": { "state": "trial" },
         "commander-2d": { "state": "trial", "with": [ { "id": "columbus", "scene": 2, "arrows": [0, 1], "sea": true }, { "id": "magellan", "scene": 5, "arrows": [0], "sea": true } ] },
         "audio": { "state": "trial", "with": { "1": "sea_shore_wave", "2": "sea_wooden_hull", "5": "sea_wooden_hull" } }
       }
     },
-    "discovery-3d": { "state": "on", "kind": "film", "page": "discovery-3d.html", "source": "exploration-map", "timeline": "discovery-timeline-v2.json", "langs": ["", ".en", ".ja", ".zh-tw", ".zh-cn"], "attach": { "people": { "state": "trial" } } }
+    "discovery-3d": { "state": "on", "kind": "film", "page": "discovery-3d.html", "source": "exploration-map", "timeline": "discovery-timeline-v2.json", "langs": ["", ".en", ".ja", ".zh-tw", ".zh-cn"] }
   }
 }
