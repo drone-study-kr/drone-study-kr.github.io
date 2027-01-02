@@ -1,8 +1,8 @@
 {
  "batch": {
   "draws": 2,
-  "tris": 178225,
-  "models": 12
+  "tris": 206920,
+  "models": 14
  },
  "near": {
   "colosseum": {
@@ -48,6 +48,14 @@
   "parthenon": {
    "draws": 2,
    "tris": 52074
+  },
+  "pantheon": {
+   "draws": 1,
+   "tris": 36064
+  },
+  "eiffel": {
+   "draws": 1,
+   "tris": 42624
   },
   "greatwall": {
    "draws": 2,

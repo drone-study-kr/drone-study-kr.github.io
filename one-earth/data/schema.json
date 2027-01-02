@@ -10,7 +10,7 @@
   "lat": {"type": "number", "minimum": -90, "maximum": 90},
   "lon": {"type": "number", "minimum": -180, "maximum": 180},
   "country": {"type": "string", "pattern": "^[A-Z]{2}$"},
-  "category": {"enum": ["heritage", "art", "literature", "battle", "science", "exploration"]},
+  "category": {"enum": ["heritage", "art", "literature", "battle", "science", "exploration", "museum"]},
   "year": {"type": "integer", "not": {"const": 0}},
   "source": {"type": "string", "pattern": "^(usn:[a-z0-9-]+#.+|https://.+)$"},
   "certainty": {"enum": ["exact", "approx", "inferred"]},
@@ -18,6 +18,7 @@
   "m": {"type": "string"},
   "h": {"type": "string"},
   "noyear": {"const": 1},
+  "lm": {"const": 1},
   "new": {"const": 1}
  }
 }

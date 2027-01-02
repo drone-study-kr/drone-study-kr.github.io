@@ -522,5 +522,14 @@
 "night-s7":["The Largest Blackout","31 July 2012","Delhi","India’s grid collapsed two days in a row."],
 "inv-mrna":["Messenger RNA vaccine","2020","Mainz, Germany","It delivers a blueprint, not the virus, to wake the immune system."],
 "inv-ai":["Artificial intelligence","2022","San Francisco, USA","Named in 1956 and lifted by deep learning in 2012, it became a tool anyone could talk to in 2022."],
-"arch-sagrada":["Sagrada Família","Still under construction","Barcelona, Spain","Gaudí took his answer from the forest."]
+"arch-sagrada":["Sagrada Família","Still under construction","Barcelona, Spain","Gaudí took his answer from the forest."],
+"mus-korea":["National Museum of Korea","","Seoul","On this globe: Clearing After Rain on Mount Inwang"],
+"mus-louvre":["Musée du Louvre","","Paris","On this globe: Mona Lisa"],
+"mus-mauritshuis":["Mauritshuis","","The Hague","On this globe: Girl with a Pearl Earring"],
+"mus-moma":["Museum of Modern Art","","New York","On this globe: The Starry Night"],
+"mus-oslo":["National Museum","","Oslo","On this globe: The Scream"],
+"mus-palace":["Palace Museum","","Beijing","On this globe: Along the River During the Qingming Festival"],
+"mus-prado":["Museo del Prado","","Madrid","On this globe: Las Meninas"],
+"mus-rijks":["Rijksmuseum","","Amsterdam","On this globe: The Night Watch"],
+"mus-sofia":["Museo Reina Sofía","","Madrid","On this globe: Guernica"]
 }
