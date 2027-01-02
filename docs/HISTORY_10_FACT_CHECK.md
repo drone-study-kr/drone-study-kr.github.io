@@ -15,6 +15,7 @@
 | 4. 바이킹의 바닷길 — 린디스판에서 빈란드까지 | 8 | 28 | 2 | 40 | 4 |
 | 5. 오스만 제국의 길 — 쇠귀트에서 빈까지 | 9 | 29 | 2 | 25 | 4 |
 | 6. 페르시아 전쟁 — 사르디스에서 세스토스까지 | 8 | 29 | 4 | 29 | 4 |
+| 7. 임진왜란 7년 — 부산에서 노량까지 | 8 | 26 | 2 | 20 | 4 |
 
 ## 1. 한니발 전쟁 — 알프스에서 자마까지 · Hannibal’s War — From the Alps to Zama · ハンニバル戦争 — アルプスからザマまで · 漢尼拔戰爭 — 從阿爾卑斯山到扎馬 · 汉尼拔战争 — 从阿尔卑斯山到扎马
 
@@ -548,3 +549,85 @@
 6. 페르시아군 현대 추정치를 모은 글 <https://www.worldatlas.com/ancient-world/the-real-history-behind-the-battle-of-thermopylae.html> — 웹 확인
 7. 우산노트 세계 12대 해전(살라미스) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
 8. 우산노트 지구 타임머신(기원전 480~479년) <https://usannote.com/museum/earth-time-machine-3d.html> — 기존 편과 같은 값
+
+## 7. 임진왜란 7년 — 부산에서 노량까지 · The Imjin War — From Busan to Noryang · 文禄・慶長の役 — 釜山から露梁まで · 壬辰倭亂七年 — 從釜山到露梁 · 万历朝鲜战争七年 — 从釜山到露梁
+
+### 수정 · Corrections
+
+**7-1** [추정] [7] [12]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 이순신은 명량에 쇠사슬을 걸어 일본 배를 뒤엎었다. | 『난중일기』와 장계에는 쇠사슬이 나오지 않는다. 후대의 전승이며 연구자 사이에 논란이 있다. 지도에는 그리지 않는다. |
+| English | Yi strung an iron chain across Myeongnyang and capsized the Japanese ships. | Neither Yi’s war diary nor his reports mention a chain. It is a later tradition that scholars dispute, and the map does not draw it. |
+| 日本語 | 李舜臣は鳴梁に鉄鎖を張って日本の船を転覆させた。 | 『乱中日記』にも報告書にも鉄鎖は出てこない。後世の伝承で、研究者の間で議論がある。地図には描かない。 |
+| 繁體中文 | 李舜臣在鳴梁拉起鐵鏈掀翻日本船。 | 《亂中日記》與奏報中均未提及鐵鏈。此為後世傳說，學界尚有爭議，本圖不予繪出。 |
+| 简体中文 | 李舜臣在鸣梁拉起铁链掀翻日本船。 | 《乱中日记》与奏报中均未提及铁链。此为后世传说，学界尚有争议，本图不予绘出。 |
+
+**7-2** [6] [2]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 명량 해전에서 이순신의 배는 12척이었다. | “아직 열두 척이 있다”는 장계 때의 수다. 뒤에 한 척이 더해져 싸움에는 13척이 나섰다. 기존 편과 같은 값이다. |
+| English | Yi had twelve ships at Myeongnyang. | Twelve is the number in his earlier report to the throne. One more was added, and thirteen fought. Our other works use the same number. |
+| 日本語 | 鳴梁海戦での李舜臣の船は12隻だった。 | 「なお十二隻あり」は報告書の時点の数である。後に一隻が加わり、戦いには13隻が出た。既存の作品と同じ値である。 |
+| 繁體中文 | 鳴梁海戰時李舜臣有12艘船。 | 「尚有十二」是先前奏報時的數目，其後增加一艘，實際參戰為13艘，與既有作品一致。 |
+| 简体中文 | 鸣梁海战时李舜臣有12艘船。 | “尚有十二”是先前奏报时的数目，其后增加一艘，实际参战为13艘，与既有作品一致。 |
+
+**7-3** [추정] [10]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 거북선은 철판을 두른 세계 최초의 철갑선이었다. | 이순신의 장계에는 등에 쇠못을 꽂았다고만 적혀 있다. 철판을 덮었는지는 확인되지 않아 ‘철갑선’이라 적지 않는다. |
+| English | The turtle ship was the world’s first ironclad, covered in iron plates. | Yi’s report says only that iron spikes were set in the roof. Iron plating is unproven, so we do not call it an ironclad. |
+| 日本語 | 亀甲船は鉄板で覆われた世界初の装甲艦だった。 | 李舜臣の報告書には背に鉄の錐を植えたとだけある。鉄板で覆ったかは確かめられず、「装甲艦」とは書かない。 |
+| 繁體中文 | 龜船是覆蓋鐵板的世界首艘鐵甲艦。 | 李舜臣的奏報只說船背插有鐵錐，是否覆以鐵板無法證實，故不稱「鐵甲艦」。 |
+| 简体中文 | 龟船是覆盖铁板的世界首艘铁甲舰。 | 李舜臣的奏报只说船背插有铁锥，是否覆以铁板无法证实，故不称“铁甲舰”。 |
+
+**7-4** [11]
+
+| | 통설 | 채택 |
+|---|---|---|
+| 한국어 | 행주치마라는 말은 행주 대첩에서 나왔다. | 이 말은 전쟁보다 앞선 1527년의 『훈몽자회』에 이미 비슷한 꼴로 나온다. 지명에서 온 이야기는 뒤에 붙은 것이다. |
+| English | The Korean word for apron, haengju-chima, comes from the battle of Haengju. | A form of the word already appears in Hunmong jahoe of 1527, before the war. The link to the place name was added later. |
+| 日本語 | 朝鮮語の前掛け「ヘンジュチマ」は幸州の戦いに由来する。 | この語は戦争より前の1527年の『訓蒙字会』にすでに似た形で見える。地名と結びつけた話は後のものである。 |
+| 繁體中文 | 韓語「圍裙」一詞源自幸州之戰。 | 此詞早在戰前1527年的《訓蒙字會》中已有相近形式，與地名相連的說法是後人附會。 |
+| 简体中文 | 韩语“围裙”一词源自幸州之战。 | 此词早在战前1527年的《训蒙字会》中已有相近形式，与地名相连的说法是后人附会。 |
+
+### [추정] · Estimated
+
+| 종류 | 항목 (ko / en / ja / zh-TW / zh-CN) | 값 | 출처 |
+|---|---|---|---|
+| 수치 | 바다를 건넌 9개 부대의 편성 인원 / Nine divisions on the rolls / 渡海した九軍の編成人数 / 渡海九軍的編制人數 / 渡海九军的编制人数 | 158,700명 | [9] |
+| 연대 | 함흥 / Hamheung / 咸興 / 咸興 / 咸兴 | AD 1592.6 | [1] |
+| 연대 | 회령 / Hoeryeong / 会寧 / 會寧 / 会宁 | AD 1592.7 | [1] |
+| 수치 | 조선 함대 / Joseon fleet / 朝鮮艦隊 / 朝鮮艦隊 / 朝鲜舰队 | 56척 | [12] |
+| 경로 | 일본 수군 / Japanese fleet / 日本水軍 / 日本水軍 / 日本水军 | 부산진 → 견내량 | [3] |
+| 수치 | 평양으로 온 명군 / Ming troops sent to Pyongyang / 平壌へ来た明軍 / 前往平壤的明軍 / 前往平壤的明军 | 43,000명 | [1] |
+| 수치 | 진주성을 지킨 군사 / Garrison of Jinju / 晋州城の守備兵 / 晉州城守軍 / 晋州城守军 | 3,800명 | [1] |
+| 연대 | 한양 / Hanyang (Seoul) / 漢陽 / 漢陽 / 汉阳 | AD 1593.4 | [1] |
+| 연대 | 부산진 / Busanjin / 釜山鎮 / 釜山鎮 / 釜山镇 | AD 1593.5 | [1] |
+| 수치 | 진주를 친 일본군(편성 인원) / Japanese at Jinju (on the rolls) / 晋州を攻めた日本軍(編成人数) / 進攻晉州的日軍（編制人數） / 进攻晋州的日军（编制人数） | 93,000명 | [9] |
+| 수치 | 다시 건너온 일본군(편성 인원) / Second invasion force (on the rolls) / 再び渡った日本軍(編成人数) / 再次渡海的日軍（編制人數） / 再次渡海的日军（编制人数） | 141,500명 | [9] |
+| 경로 | 원균의 함대 / Won Gyun’s fleet / 元均の艦隊 / 元均艦隊 / 元均舰队 | 한산도 → 칠천량 | [1] |
+| 경로 | 이순신의 함대 / Yi Sun-sin’s fleet / 李舜臣の艦隊 / 李舜臣艦隊 / 李舜臣舰队 | 벽파진 → 전라우수영 | [2] |
+| 경로 | 일본 수군 / Japanese fleet / 日本水軍 / 日本水軍 / 日本水军 | 어란포 → 벽파진 | [2] |
+| 경로 | 이순신의 함대 / Yi Sun-sin’s fleet / 李舜臣の艦隊 / 李舜臣艦隊 / 李舜臣舰队 | 전라우수영 → 명량(울돌목) | [2] |
+| 경로 | 명군 / Ming army / 明軍 / 明軍 / 明军 | 한양 → 울산왜성 | [1] |
+| 경로 | 일본 수군 / Japanese fleet / 日本水軍 / 日本水軍 / 日本水军 | 사천왜성 → 노량 | [2] |
+| 경로 | 조선·명 연합 함대 / Joseon–Ming fleet / 朝鮮・明連合艦隊 / 朝鮮與明朝聯合艦隊 / 朝鲜与明朝联合舰队 | 순천왜성 → 노량 | [2] |
+
+### 출처 · Sources
+
+1. 『선조실록』『선조수정실록』 1592~1598년 기사 <http://sillok.history.go.kr> — 문헌
+2. 이순신, 『난중일기』 정유년 8~9월·무술년 기사 — 문헌
+3. 이순신, 『임진장초』 견내량파왜병장(1592년 7월 15일) — 문헌
+4. 한국민족문화대백과사전, 한산도대첩 <https://encykorea.aks.ac.kr/Article/E0061676> — 웹 확인
+5. 주간경향, 한산대첩 ‘정확한 위치’ 찾았다 — 59척 격파와 위치 논의 <https://weekly.khan.co.kr/article/201911081541061> — 웹 확인
+6. 한국민족문화대백과사전, 명량대첩 <https://encykorea.aks.ac.kr/Article/E0018250> — 웹 확인
+7. 명량해전 철쇄설을 비판한 논문 초록 <https://scholar.kyobobook.co.kr/article/detail/4010026201194> — 웹 확인
+8. 생글생글, ‘국제대전’ 임진왜란(고니시의 병력 18,700명) <https://sgsg.hankyung.com/article/2022070198551> — 웹 확인
+9. 参謀本部 編, 『日本戦史 朝鮮役』(1924); 『毛利家文書』의 군역 편성 — 문헌
+10. 이순신, 『임진장초』 당포파왜병장; 김재근, 『거북선』(1992) — 문헌
+11. 최세진, 『훈몽자회』(1527) — 문헌
+12. 우산노트 세계 12대 해전(한산도·명량) <https://usannote.com/museum/naval-battles-12-3d.html> — 기존 편과 같은 값
