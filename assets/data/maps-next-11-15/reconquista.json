@@ -1,0 +1,672 @@
+{
+ "schema": "usannote-map-spec/1",
+ "id": "reconquista",
+ "no": 12,
+ "status": "draft",
+ "title": {
+  "ko": "레콩키스타 — 지브롤터에서 그라나다까지",
+  "en": "The Reconquista — From Gibraltar to Granada",
+  "ja": "レコンキスタ — ジブラルタルからグラナダまで",
+  "zh-TW": "收復失地運動 — 從直布羅陀到格拉納達",
+  "zh-CN": "收复失地运动 — 从直布罗陀到格拉纳达"
+ },
+ "years": [711, 1493],
+ "theme": "burgundy",
+ "map": {
+  "tone": "space-dark",
+  "spec": "S41",
+  "bbox": [-12, 29, 27, 53],
+  "maxActiveRoutes": 4,
+  "lineStyle": "solid",
+  "lineWidth": [1.0, 1.5],
+  "ghostAlpha": 0.12,
+  "coast": "Natural Earth 1:10m",
+  "coordOrder": "lon,lat",
+  "pathPrecision": "schematic"
+ },
+ "factions": {
+  "mus": {
+   "name": {"ko": "알안달루스와 북아프리카", "en": "al-Andalus and North Africa", "ja": "アンダルスと北アフリカ", "zh-TW": "安達盧斯與北非", "zh-CN": "安达卢斯与北非"},
+   "color": "#4FA98C"
+  },
+  "chr": {
+   "name": {"ko": "북쪽의 그리스도교 왕국들", "en": "Christian kingdoms of the north", "ja": "北のキリスト教諸王国", "zh-TW": "北方基督教諸王國", "zh-CN": "北方基督教诸王国"},
+   "color": "#5B9BE6"
+  },
+  "exile": {
+   "name": {"ko": "떠나는 사람들", "en": "Those who left", "ja": "去る人々", "zh-TW": "離去的人們", "zh-CN": "离去的人们"},
+   "color": "#E0A458"
+  }
+ },
+ "units": {
+  "tariq": {
+   "name": {"ko": "타리크의 군대", "en": "Tariq’s army", "ja": "ターリクの軍", "zh-TW": "塔里克的軍隊", "zh-CN": "塔里克的军队"},
+   "faction": "mus"
+  },
+  "musa": {
+   "name": {"ko": "무사의 군대", "en": "Musa’s army", "ja": "ムーサーの軍", "zh-TW": "穆薩的軍隊", "zh-CN": "穆萨的军队"},
+   "faction": "mus"
+  },
+  "umay": {
+   "name": {"ko": "코르도바군", "en": "Army of Córdoba", "ja": "コルドバ軍", "zh-TW": "哥多華軍", "zh-CN": "科尔多瓦军"},
+   "faction": "mus"
+  },
+  "umflt": {
+   "name": {"ko": "코르도바 함대", "en": "Fleet of Córdoba", "ja": "コルドバ艦隊", "zh-TW": "哥多華艦隊", "zh-CN": "科尔多瓦舰队"},
+   "faction": "mus"
+  },
+  "almo": {
+   "name": {"ko": "무라비트·무와히드군", "en": "Almoravid and Almohad armies", "ja": "ムラービト・ムワッヒド軍", "zh-TW": "穆拉比特與穆瓦希德軍", "zh-CN": "穆拉比特与穆瓦希德军"},
+   "faction": "mus"
+  },
+  "frank": {
+   "name": {"ko": "프랑크군", "en": "Frankish army", "ja": "フランク軍", "zh-TW": "法蘭克軍", "zh-CN": "法兰克军"},
+   "faction": "chr"
+  },
+  "cast": {
+   "name": {"ko": "카스티야군", "en": "Castilian army", "ja": "カスティーリャ軍", "zh-TW": "卡斯提亞軍", "zh-CN": "卡斯蒂利亚军"},
+   "faction": "chr"
+  },
+  "cid": {
+   "name": {"ko": "엘시드의 부대", "en": "El Cid’s company", "ja": "エル・シッドの部隊", "zh-TW": "熙德的部隊", "zh-CN": "熙德的部队"},
+   "faction": "chr"
+  },
+  "port": {
+   "name": {"ko": "포르투갈군", "en": "Portuguese army", "ja": "ポルトガル軍", "zh-TW": "葡萄牙軍", "zh-CN": "葡萄牙军"},
+   "faction": "chr"
+  },
+  "north": {
+   "name": {"ko": "북해에서 온 함대", "en": "Fleet from the North Sea", "ja": "北海から来た艦隊", "zh-TW": "來自北海的船隊", "zh-CN": "来自北海的船队"},
+   "faction": "chr"
+  },
+  "geno": {
+   "name": {"ko": "제노바 함대", "en": "Genoese fleet", "ja": "ジェノヴァ艦隊", "zh-TW": "熱那亞艦隊", "zh-CN": "热那亚舰队"},
+   "faction": "chr"
+  },
+  "arag": {
+   "name": {"ko": "아라곤군", "en": "Aragonese army", "ja": "アラゴン軍", "zh-TW": "亞拉岡軍", "zh-CN": "阿拉贡军"},
+   "faction": "chr"
+  },
+  "boni": {
+   "name": {"ko": "보니파스의 함대", "en": "Bonifaz’s fleet", "ja": "ボニファスの艦隊", "zh-TW": "博尼法斯的艦隊", "zh-CN": "博尼法斯的舰队"},
+   "faction": "chr"
+  },
+  "boab": {
+   "name": {"ko": "무함마드 12세 일행", "en": "Muhammad XII’s household", "ja": "ムハンマド十二世の一行", "zh-TW": "穆罕默德十二世一行", "zh-CN": "穆罕默德十二世一行"},
+   "faction": "exile"
+  },
+  "seph": {
+   "name": {"ko": "추방된 유대인", "en": "Expelled Jews", "ja": "追放されたユダヤ人", "zh-TW": "被驅逐的猶太人", "zh-CN": "被驱逐的犹太人"},
+   "faction": "exile"
+  },
+  "seph2": {
+   "name": {"ko": "추방된 유대인의 배", "en": "Ships of the expelled", "ja": "追放された人々の船", "zh-TW": "被驅逐者的船", "zh-CN": "被驱逐者的船"},
+   "faction": "exile"
+  }
+ },
+ "places": {
+  "ceuta": {
+   "name": {"ko": "세우타", "en": "Ceuta", "ja": "セウタ", "zh-TW": "休達", "zh-CN": "休达"},
+   "ll": [-5.307,35.889],
+   "kind": "port",
+   "anchor": [-5.302,35.867]
+  },
+  "gibraltar": {
+   "name": {"ko": "지브롤터", "en": "Gibraltar", "ja": "ジブラルタル", "zh-TW": "直布羅陀", "zh-CN": "直布罗陀"},
+   "ll": [-5.347,36.140],
+   "kind": "port",
+   "anchor": [-5.325,36.140]
+  },
+  "algeciras": {
+   "name": {"ko": "알헤시라스", "en": "Algeciras", "ja": "アルヘシラス", "zh-TW": "阿爾赫西拉斯", "zh-CN": "阿尔赫西拉斯"},
+   "ll": [-5.450,36.130],
+   "kind": "port",
+   "anchor": [-5.422,36.130]
+  },
+  "guadalete": {
+   "name": {"ko": "과달레테", "en": "Guadalete", "ja": "グアダレーテ", "zh-TW": "瓜達萊特", "zh-CN": "瓜达莱特"},
+   "ll": [-5.930,36.600],
+   "kind": "battle",
+   "certainty": "estimated",
+   "source": ["collins"]
+  },
+  "cordoba": {
+   "name": {"ko": "코르도바", "en": "Córdoba", "ja": "コルドバ", "zh-TW": "哥多華", "zh-CN": "科尔多瓦"},
+   "ll": [-4.780,37.880],
+   "kind": "capital"
+  },
+  "toledo": {
+   "name": {"ko": "톨레도", "en": "Toledo", "ja": "トレド", "zh-TW": "托雷多", "zh-CN": "托莱多"},
+   "ll": [-4.020,39.860],
+   "kind": "capital"
+  },
+  "seville": {
+   "name": {"ko": "세비야", "en": "Seville", "ja": "セビリア", "zh-TW": "塞維亞", "zh-CN": "塞维利亚"},
+   "ll": [-5.990,37.390],
+   "kind": "city"
+  },
+  "merida": {
+   "name": {"ko": "메리다", "en": "Mérida", "ja": "メリダ", "zh-TW": "梅里達", "zh-CN": "梅里达"},
+   "ll": [-6.344,38.916],
+   "kind": "city"
+  },
+  "leon": {
+   "name": {"ko": "레온", "en": "León", "ja": "レオン", "zh-TW": "萊昂", "zh-CN": "莱昂"},
+   "ll": [-5.567,42.599],
+   "kind": "city"
+  },
+  "covadonga": {
+   "name": {"ko": "코바동가", "en": "Covadonga", "ja": "コバドンガ", "zh-TW": "科瓦東加", "zh-CN": "科瓦东加"},
+   "ll": [-5.055,43.309],
+   "kind": "battle"
+  },
+  "chasseneuil": {
+   "name": {"ko": "샤스뇌유", "en": "Chasseneuil", "ja": "シャスヌイユ", "zh-TW": "沙瑟訥伊", "zh-CN": "沙瑟讷伊"},
+   "ll": [0.374,46.651],
+   "kind": "city"
+  },
+  "zaragoza": {
+   "name": {"ko": "사라고사", "en": "Zaragoza", "ja": "サラゴサ", "zh-TW": "薩拉戈薩", "zh-CN": "萨拉戈萨"},
+   "ll": [-0.881,41.656],
+   "kind": "city"
+  },
+  "roncesvalles": {
+   "name": {"ko": "롱스보 고개", "en": "Roncevaux Pass", "ja": "ロンスヴォー峠", "zh-TW": "隆塞沃山口", "zh-CN": "隆塞沃山口"},
+   "ll": [-1.319,43.020],
+   "kind": "pass"
+  },
+  "narbonne": {
+   "name": {"ko": "나르본", "en": "Narbonne", "ja": "ナルボンヌ", "zh-TW": "納博訥", "zh-CN": "纳博讷"},
+   "ll": [3.004,43.184],
+   "kind": "city"
+  },
+  "barcelona": {
+   "name": {"ko": "바르셀로나", "en": "Barcelona", "ja": "バルセロナ", "zh-TW": "巴塞隆納", "zh-CN": "巴塞罗那"},
+   "ll": [2.177,41.383],
+   "kind": "port",
+   "anchor": [2.208,41.355]
+  },
+  "coria": {
+   "name": {"ko": "코리아", "en": "Coria", "ja": "コリア", "zh-TW": "科里亞", "zh-CN": "科里亚"},
+   "ll": [-6.537,39.985],
+   "kind": "city"
+  },
+  "alcacer": {
+   "name": {"ko": "알카세르두살", "en": "Alcácer do Sal", "ja": "アルカーセル・ド・サル", "zh-TW": "阿爾卡塞爾多薩爾", "zh-CN": "阿尔卡塞尔多萨尔"},
+   "ll": [-8.513,38.372],
+   "kind": "port",
+   "anchor": [-8.750,38.440]
+  },
+  "porto": {
+   "name": {"ko": "포르투", "en": "Porto", "ja": "ポルト", "zh-TW": "波多", "zh-CN": "波尔图"},
+   "ll": [-8.611,41.146],
+   "kind": "port",
+   "anchor": [-8.682,41.137]
+  },
+  "santiago": {
+   "name": {"ko": "산티아고 데 콤포스텔라", "en": "Santiago de Compostela", "ja": "サンティアゴ・デ・コンポステーラ", "zh-TW": "聖地亞哥德孔波斯特拉", "zh-CN": "圣地亚哥-德孔波斯特拉"},
+   "ll": [-8.545,42.881],
+   "kind": "city"
+  },
+  "sagrajas": {
+   "name": {"ko": "사그라하스(잘라카)", "en": "Sagrajas (Zallaqa)", "ja": "サグラハス(ザッラーカ)", "zh-TW": "薩格拉哈斯（宰拉蓋）", "zh-CN": "萨格拉哈斯（宰拉盖）"},
+   "ll": [-6.906,38.935],
+   "kind": "battle"
+  },
+  "burgos": {
+   "name": {"ko": "부르고스", "en": "Burgos", "ja": "ブルゴス", "zh-TW": "布哥斯", "zh-CN": "布尔戈斯"},
+   "ll": [-3.704,42.341],
+   "kind": "city"
+  },
+  "valencia": {
+   "name": {"ko": "발렌시아", "en": "Valencia", "ja": "バレンシア", "zh-TW": "瓦倫西亞", "zh-CN": "巴伦西亚"},
+   "ll": [-0.380,39.470],
+   "kind": "city"
+  },
+  "dartmouth": {
+   "name": {"ko": "다트머스", "en": "Dartmouth", "ja": "ダートマス", "zh-TW": "達特茅斯", "zh-CN": "达特茅斯"},
+   "ll": [-3.578,50.351],
+   "kind": "port",
+   "anchor": [-3.560,50.332]
+  },
+  "coimbra": {
+   "name": {"ko": "코임브라", "en": "Coimbra", "ja": "コインブラ", "zh-TW": "科英布拉", "zh-CN": "科英布拉"},
+   "ll": [-8.429,40.209],
+   "kind": "city"
+  },
+  "lisbon": {
+   "name": {"ko": "리스본", "en": "Lisbon", "ja": "リスボン", "zh-TW": "里斯本", "zh-CN": "里斯本"},
+   "ll": [-9.139,38.722],
+   "kind": "port",
+   "anchor": [-9.330,38.640]
+  },
+  "genoa": {
+   "name": {"ko": "제노바", "en": "Genoa", "ja": "ジェノヴァ", "zh-TW": "熱那亞", "zh-CN": "热那亚"},
+   "ll": [8.934,44.407],
+   "kind": "port",
+   "anchor": [8.925,44.395]
+  },
+  "almeria": {
+   "name": {"ko": "알메리아", "en": "Almería", "ja": "アルメリア", "zh-TW": "阿爾梅里亞", "zh-CN": "阿尔梅里亚"},
+   "ll": [-2.464,36.838],
+   "kind": "port",
+   "anchor": [-2.481,36.815]
+  },
+  "marrakesh": {
+   "name": {"ko": "마라케시", "en": "Marrakesh", "ja": "マラケシュ", "zh-TW": "馬拉喀什", "zh-CN": "马拉喀什"},
+   "ll": [-7.981,31.629],
+   "kind": "capital"
+  },
+  "navas": {
+   "name": {"ko": "라스 나바스 데 톨로사", "en": "Las Navas de Tolosa", "ja": "ラス・ナバス・デ・トロサ", "zh-TW": "拉斯納瓦斯-德托洛薩", "zh-CN": "拉斯纳瓦斯-德托洛萨"},
+   "ll": [-3.549,38.344],
+   "kind": "battle"
+  },
+  "salou": {
+   "name": {"ko": "살로우", "en": "Salou", "ja": "サロウ", "zh-TW": "薩洛", "zh-CN": "萨洛"},
+   "ll": [1.128,41.073],
+   "kind": "port",
+   "anchor": [1.116,41.057]
+  },
+  "mallorca": {
+   "name": {"ko": "마요르카(팔마)", "en": "Mallorca (Palma)", "ja": "マヨルカ(パルマ)", "zh-TW": "馬約卡（帕爾馬）", "zh-CN": "马略卡（帕尔马）"},
+   "ll": [2.650,39.570],
+   "kind": "port",
+   "anchor": [2.650,39.548]
+  },
+  "teruel": {
+   "name": {"ko": "테루엘", "en": "Teruel", "ja": "テルエル", "zh-TW": "特魯埃爾", "zh-CN": "特鲁埃尔"},
+   "ll": [-1.106,40.344],
+   "kind": "city"
+  },
+  "laredo": {
+   "name": {"ko": "라레도", "en": "Laredo", "ja": "ラレド", "zh-TW": "拉雷多", "zh-CN": "拉雷多"},
+   "ll": [-3.410,43.410],
+   "kind": "port",
+   "anchor": [-3.404,43.437]
+  },
+  "sanlucar": {
+   "name": {"ko": "과달키비르강 어귀", "en": "Mouth of the Guadalquivir", "ja": "グアダルキビル川河口", "zh-TW": "瓜達幾維河口", "zh-CN": "瓜达尔基维尔河口"},
+   "ll": [-6.352,36.779],
+   "kind": "port",
+   "anchor": [-6.394,36.791]
+  },
+  "malaga": {
+   "name": {"ko": "말라가", "en": "Málaga", "ja": "マラガ", "zh-TW": "馬拉加", "zh-CN": "马拉加"},
+   "ll": [-4.421,36.721],
+   "kind": "battle",
+   "shore": [-4.421,36.724]
+  },
+  "baza": {
+   "name": {"ko": "바사", "en": "Baza", "ja": "バサ", "zh-TW": "巴薩", "zh-CN": "巴萨"},
+   "ll": [-2.773,37.490],
+   "kind": "battle"
+  },
+  "santafe": {
+   "name": {"ko": "산타페", "en": "Santa Fe", "ja": "サンタ・フェ", "zh-TW": "聖菲", "zh-CN": "圣菲"},
+   "ll": [-3.719,37.189],
+   "kind": "city"
+  },
+  "granada": {
+   "name": {"ko": "그라나다", "en": "Granada", "ja": "グラナダ", "zh-TW": "格拉納達", "zh-CN": "格拉纳达"},
+   "ll": [-3.598,37.177],
+   "kind": "capital"
+  },
+  "laujar": {
+   "name": {"ko": "라우하르", "en": "Laujar", "ja": "ラウハル", "zh-TW": "勞哈爾", "zh-CN": "劳哈尔"},
+   "ll": [-2.890,36.993],
+   "kind": "city"
+  },
+  "adra": {
+   "name": {"ko": "아드라", "en": "Adra", "ja": "アドラ", "zh-TW": "阿德拉", "zh-CN": "阿德拉"},
+   "ll": [-3.020,36.749],
+   "kind": "port",
+   "anchor": [-3.030,36.728]
+  },
+  "cazaza": {
+   "name": {"ko": "카사사", "en": "Cazaza", "ja": "カササ", "zh-TW": "卡薩薩", "zh-CN": "卡萨萨"},
+   "ll": [-2.990,35.330],
+   "kind": "port",
+   "anchor": [-2.938,35.345],
+   "certainty": "estimated",
+   "source": ["harvey"]
+  },
+  "fez": {
+   "name": {"ko": "페스", "en": "Fez", "ja": "フェズ", "zh-TW": "費茲", "zh-CN": "非斯"},
+   "ll": [-4.977,34.063],
+   "kind": "capital"
+  },
+  "zamora": {
+   "name": {"ko": "사모라", "en": "Zamora", "ja": "サモラ", "zh-TW": "薩莫拉", "zh-CN": "萨莫拉"},
+   "ll": [-5.745,41.503],
+   "kind": "city"
+  },
+  "cartagena": {
+   "name": {"ko": "카르타헤나", "en": "Cartagena", "ja": "カルタヘナ", "zh-TW": "卡塔赫納", "zh-CN": "卡塔赫纳"},
+   "ll": [-0.984,37.600],
+   "kind": "port",
+   "anchor": [-1.000,37.566]
+  },
+  "naples": {
+   "name": {"ko": "나폴리", "en": "Naples", "ja": "ナポリ", "zh-TW": "那不勒斯", "zh-CN": "那不勒斯"},
+   "ll": [14.253,40.840],
+   "kind": "port",
+   "anchor": [14.249,40.822]
+  },
+  "salonica": {
+   "name": {"ko": "테살로니카", "en": "Thessalonica", "ja": "テッサロニキ", "zh-TW": "塞薩洛尼基", "zh-CN": "塞萨洛尼基"},
+   "ll": [22.944,40.640],
+   "kind": "port",
+   "anchor": [22.913,40.627]
+  }
+ },
+ "scenes": [
+  {
+   "no": 1,
+   "years": [711, 712],
+   "title": {"ko": "해협을 건넌 군대", "en": "Across the Strait in 711", "ja": "海峡を渡った軍", "zh-TW": "渡過海峽的軍隊", "zh-CN": "渡过海峡的军队"},
+   "text": {
+    "ko": "711년 타리크가 지브롤터에 내려 서고트 왕 로데리크를 과달레테에서 이기고 톨레도까지 나아갔다. 이듬해 무사가 뒤따라 세비야와 메리다로 향했다.",
+    "en": "In 711 Tariq landed at Gibraltar, beat the Visigothic king Roderic at the Guadalete and pressed on to Toledo. Musa followed the next year, heading for Seville and Mérida.",
+    "ja": "711年、ターリクがジブラルタルに上陸し、グアダレーテで西ゴート王ロデリックを破ってトレドまで進んだ。翌年ムーサーが続き、セビリアとメリダへ向かった。",
+    "zh-TW": "711年，塔里克在直布羅陀登陸，於瓜達萊特擊敗西哥德王羅德里克，直抵托雷多。次年穆薩跟進，前往塞維亞與梅里達。",
+    "zh-CN": "711年，塔里克在直布罗陀登陆，于瓜达莱特击败西哥特王罗德里克，直抵托莱多。次年穆萨跟进，前往塞维利亚与梅里达。"
+   },
+   "camera": {
+    "center": [-4.972,37.864],
+    "span": 6.99
+   },
+   "pins": [
+    {"place": "gibraltar", "date": {"y": 711, "m": 4}, "certainty": "estimated", "source": ["collins"]},
+    {"place": "guadalete", "date": {"y": 711, "m": 7}, "certainty": "estimated", "source": ["collins"]},
+    {"place": "toledo", "date": {"y": 711}, "certainty": "estimated", "source": ["collins"]},
+    {"place": "seville", "date": {"y": 712}, "certainty": "estimated", "source": ["collins"]},
+    {"place": "merida", "date": {"y": 712}, "certainty": "estimated", "source": ["collins"]}
+   ],
+   "routes": [
+    {"id": "r1-1", "unit": "tariq", "mode": "sea", "from": "ceuta", "to": "gibraltar", "t": [0, 10], "path": [[-5.302,35.867],[-5.2769,35.9151],[-5.325,36.140]]},
+    {"id": "r1-2", "unit": "tariq", "mode": "land", "from": "gibraltar", "to": "guadalete", "t": [13, 25], "certainty": "estimated", "source": ["collins"], "path": [[-5.347,36.140],[-5.3863,36.189],[-5.600,36.280],[-5.930,36.600]]},
+    {"id": "r1-3", "unit": "tariq", "mode": "land", "from": "guadalete", "to": "toledo", "t": [30, 52], "certainty": "estimated", "source": ["collins"], "path": [[-5.930,36.600],[-5.080,37.540],[-3.785,37.780],[-3.600,38.700],[-4.020,39.860]]},
+    {"id": "r1-4", "unit": "musa", "mode": "sea", "from": "ceuta", "to": "algeciras", "t": [55, 64], "path": [[-5.302,35.867],[-5.271,35.9107],[-5.422,36.130]]},
+    {"id": "r1-5", "unit": "musa", "mode": "land", "from": "algeciras", "to": "seville", "t": [67, 78], "certainty": "estimated", "source": ["collins"], "path": [[-5.450,36.130],[-5.980,36.700],[-5.990,37.390]]},
+    {"id": "r1-6", "unit": "musa", "mode": "land", "from": "seville", "to": "merida", "t": [82, 93], "certainty": "estimated", "source": ["collins"], "path": [[-5.990,37.390],[-6.250,38.200],[-6.344,38.916]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 2,
+   "years": [722, 801],
+   "title": {"ko": "북쪽 산과 피레네", "en": "Northern Hills and the Pyrenees", "ja": "北の山とピレネー", "zh-TW": "北方群山與庇里牛斯", "zh-CN": "北方群山与比利牛斯"},
+   "text": {
+    "ko": "722년 무렵 펠라요가 코바동가에서 버텼다. 778년 카롤루스 대제는 사라고사에서 돌아서다 롱스보에서 후위를 잃었고, 801년 그의 아들이 바르셀로나를 얻었다.",
+    "en": "Around 722 Pelayo held out at Covadonga. In 778 Charlemagne turned back from Zaragoza and lost his rearguard at Roncevaux. His son took Barcelona in 801.",
+    "ja": "722年ごろ、ペラーヨがコバドンガで持ちこたえた。778年、カール大帝はサラゴサから引き返す途中ロンスヴォーで後衛を失い、801年に息子がバルセロナを得た。",
+    "zh-TW": "約722年，佩拉約在科瓦東加堅守。778年，查理曼自薩拉戈薩折返，在隆塞沃折損後衛；801年，其子取得巴塞隆納。",
+    "zh-CN": "约722年，佩拉约在科瓦东加坚守。778年，查理曼自萨拉戈萨折返，在隆塞沃折损后卫；801年，其子取得巴塞罗那。"
+   },
+   "camera": {
+    "center": [-1.282,44.017],
+    "span": 10.71
+   },
+   "pins": [
+    {"place": "covadonga", "date": {"y": 722}, "certainty": "estimated", "source": ["collins", "alfonso3"]},
+    {"place": "zaragoza", "date": {"y": 778}},
+    {"place": "roncesvalles", "date": {"y": 778, "m": 8, "d": 15}},
+    {"place": "barcelona", "date": {"y": 801}}
+   ],
+   "routes": [
+    {"id": "r2-1", "unit": "umay", "mode": "land", "from": "leon", "to": "covadonga", "t": [0, 16], "certainty": "estimated", "source": ["collins"], "path": [[-5.567,42.599],[-5.350,43.000],[-5.055,43.309]]},
+    {"id": "r2-2", "unit": "frank", "mode": "land", "from": "chasseneuil", "to": "zaragoza", "t": [22, 44], "certainty": "estimated", "source": ["einhard"], "path": [[0.374,46.651],[-0.579,44.800],[-1.000,43.700],[-1.319,43.020],[-1.644,42.818],[-0.881,41.656]]},
+    {"id": "r2-3", "unit": "frank", "mode": "land", "from": "zaragoza", "to": "roncesvalles", "t": [48, 62], "path": [[-0.881,41.656],[-1.606,42.060],[-1.644,42.818],[-1.319,43.020]]},
+    {"id": "r2-4", "unit": "frank", "mode": "land", "from": "narbonne", "to": "barcelona", "t": [70, 90], "path": [[3.004,43.184],[2.850,42.650],[2.820,41.985],[2.177,41.383]], "jump": true}
+   ],
+   "figures": []
+  },
+  {
+   "no": 3,
+   "years": [985, 1002],
+   "title": {"ko": "어깨에 실린 종", "en": "Bells on Their Shoulders", "ja": "肩で運ばれた鐘", "zh-TW": "扛在肩上的鐘", "zh-CN": "扛在肩上的钟"},
+   "text": {
+    "ko": "코르도바의 재상 알만소르가 985년 바르셀로나를, 997년 산티아고를 쳤다. 산티아고의 종은 포로들이 져서 코르도바로 옮겼다고 전한다.",
+    "en": "Almanzor, chief minister of Córdoba, struck Barcelona in 985 and Santiago in 997. Captives are said to have carried the bells of Santiago to Córdoba.",
+    "ja": "コルドバの宰相アル・マンスールが985年にバルセロナを、997年にサンティアゴを攻めた。サンティアゴの鐘は捕虜が担いでコルドバへ運んだと伝わる。",
+    "zh-TW": "哥多華首輔曼蘇爾985年攻打巴塞隆納，997年攻打聖地亞哥。相傳聖地亞哥的鐘由俘虜扛回哥多華。",
+    "zh-CN": "科尔多瓦首辅曼苏尔985年攻打巴塞罗那，997年攻打圣地亚哥。相传圣地亚哥的钟由俘虏扛回科尔多瓦。"
+   },
+   "camera": {
+    "center": [-3.677,40.380],
+    "span": 14.63
+   },
+   "pins": [
+    {"place": "barcelona", "date": {"y": 985, "m": 7}},
+    {"place": "porto", "date": {"y": 997, "m": 7}, "certainty": "estimated", "source": ["santiago997"]},
+    {"place": "santiago", "date": {"y": 997, "m": 8}, "certainty": "estimated", "source": ["santiago997"]},
+    {"place": "cordoba", "date": {"y": 997}, "certainty": "estimated", "source": ["santiago997"]}
+   ],
+   "routes": [
+    {"id": "r3-1", "unit": "umay", "mode": "land", "from": "cordoba", "to": "barcelona", "t": [0, 26], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-4.780,37.880],[-3.471,37.993],[-1.130,37.990],[-0.420,38.950],[-0.450,39.480],[0.450,40.820],[1.200,41.180],[2.177,41.383]], "jump": true},
+    {"id": "r3-2", "unit": "umay", "mode": "land", "from": "cordoba", "to": "coria", "t": [34, 46], "certainty": "estimated", "source": ["santiago997"], "path": [[-4.780,37.880],[-5.750,38.900],[-6.537,39.985]], "jump": true},
+    {"id": "r3-3", "unit": "umflt", "mode": "sea", "from": "alcacer", "to": "porto", "t": [36, 58], "certainty": "estimated", "source": ["santiago997"], "path": [[-8.750,38.440],[-8.9307,38.4992],[-9.1106,38.3792],[-9.2605,38.4092],[-9.5304,38.7091],[-9.3805,39.6686],[-8.682,41.137]]},
+    {"id": "r3-4", "unit": "umay", "mode": "land", "from": "coria", "to": "porto", "t": [48, 60], "certainty": "estimated", "source": ["santiago997"], "path": [[-6.537,39.985],[-7.914,40.657],[-8.611,41.146]]},
+    {"id": "r3-5", "unit": "umay", "mode": "land", "from": "porto", "to": "santiago", "t": [64, 76], "certainty": "estimated", "source": ["santiago997"], "path": [[-8.611,41.146],[-8.540,41.800],[-8.545,42.881]]},
+    {"id": "r3-6", "unit": "umay", "mode": "land", "from": "santiago", "to": "cordoba", "t": [80, 97], "certainty": "estimated", "source": ["santiago997"], "path": [[-8.545,42.881],[-7.863,42.336],[-7.750,41.100],[-6.537,39.985],[-5.750,38.900],[-4.780,37.880]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 4,
+   "years": [1085, 1094],
+   "title": {"ko": "톨레도와 사막에서 온 기병", "en": "Toledo and the Desert Riders", "ja": "トレドと砂漠の騎兵", "zh-TW": "托雷多與沙漠騎兵", "zh-CN": "托莱多与沙漠骑兵"},
+   "text": {
+    "ko": "1085년 알폰소 6세가 톨레도를 얻자 남쪽 왕들은 북아프리카의 무라비트에게 도움을 청했다. 이듬해 알폰소가 사그라하스에서 졌다. 엘시드는 1094년 발렌시아를 차지했다.",
+    "en": "When Alfonso VI took Toledo in 1085, the southern kings called in the Almoravids of North Africa, who beat him at Sagrajas the next year. El Cid seized Valencia in 1094.",
+    "ja": "1085年にアルフォンソ六世がトレドを得ると、南の王たちは北アフリカのムラービト朝に助けを求めた。翌年アルフォンソはサグラハスで敗れた。エル・シッドは1094年にバレンシアを手に入れた。",
+    "zh-TW": "1085年阿方索六世取得托雷多，南方諸王向北非的穆拉比特求援，次年阿方索敗於薩格拉哈斯。1094年，熙德佔領瓦倫西亞。",
+    "zh-CN": "1085年阿方索六世取得托莱多，南方诸王向北非的穆拉比特求援，次年阿方索败于萨格拉哈斯。1094年，熙德占领巴伦西亚。"
+   },
+   "camera": {
+    "center": [-3.643,39.104],
+    "span": 11.33
+   },
+   "pins": [
+    {"place": "toledo", "date": {"y": 1085, "m": 5, "d": 25}},
+    {"place": "algeciras", "date": {"y": 1086}, "certainty": "estimated", "source": ["ocallaghan"]},
+    {"place": "sagrajas", "date": {"y": 1086, "m": 10, "d": 23}},
+    {"place": "valencia", "date": {"y": 1094, "m": 6}}
+   ],
+   "routes": [
+    {"id": "r4-1", "unit": "cast", "mode": "land", "from": "burgos", "to": "toledo", "t": [0, 16], "path": [[-3.704,42.341],[-3.760,41.100],[-4.020,39.860]]},
+    {"id": "r4-2", "unit": "almo", "mode": "sea", "from": "ceuta", "to": "algeciras", "t": [22, 32], "path": [[-5.302,35.867],[-5.271,35.9107],[-5.422,36.130]]},
+    {"id": "r4-3", "unit": "almo", "mode": "land", "from": "algeciras", "to": "sagrajas", "t": [35, 55], "path": [[-5.450,36.130],[-5.990,37.390],[-6.400,38.200],[-6.906,38.935]]},
+    {"id": "r4-4", "unit": "cast", "mode": "land", "from": "toledo", "to": "sagrajas", "t": [38, 55], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-4.020,39.860],[-5.300,39.400],[-6.906,38.935]]},
+    {"id": "r4-5", "unit": "cid", "mode": "land", "from": "burgos", "to": "zaragoza", "t": [62, 74], "certainty": "estimated", "source": ["fletcher"], "path": [[-3.704,42.341],[-2.450,41.900],[-0.881,41.656]]},
+    {"id": "r4-6", "unit": "cid", "mode": "land", "from": "zaragoza", "to": "valencia", "t": [78, 94], "certainty": "estimated", "source": ["fletcher"], "path": [[-0.881,41.656],[-1.106,40.344],[-0.550,39.850],[-0.380,39.470]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 5,
+   "years": [1147, 1147],
+   "title": {"ko": "리스본에 들른 배들", "en": "Ships That Stopped at Lisbon", "ja": "リスボンに寄った船", "zh-TW": "停靠里斯本的船", "zh-CN": "停靠里斯本的船"},
+   "text": {
+    "ko": "성지로 가던 잉글랜드·플랑드르·독일 배들이 포르투에 들렀다가 포르투갈 왕과 함께 리스본을 에워쌌다. 같은 가을 카스티야와 제노바는 알메리아를 쳤다.",
+    "en": "English, Flemish and German ships bound for the Holy Land put in at Porto, then joined the king of Portugal in besieging Lisbon. That autumn Castile and Genoa took Almería.",
+    "ja": "聖地へ向かうイングランド・フランドル・ドイツの船がポルトに寄り、ポルトガル王とともにリスボンを囲んだ。同じ秋、カスティーリャとジェノヴァはアルメリアを攻め取った。",
+    "zh-TW": "前往聖地的英格蘭、法蘭德斯與德意志船隻停靠波多，與葡萄牙國王一同圍攻里斯本。同年秋，卡斯提亞與熱那亞攻下阿爾梅里亞。",
+    "zh-CN": "前往圣地的英格兰、佛兰德与德意志船只停靠波尔图，与葡萄牙国王一同围攻里斯本。同年秋，卡斯蒂利亚与热那亚攻下阿尔梅里亚。"
+   },
+   "camera": {
+    "center": [-0.293,43.517],
+    "span": 23.92
+   },
+   "pins": [
+    {"place": "dartmouth", "date": {"y": 1147, "m": 5, "d": 23}},
+    {"place": "porto", "date": {"y": 1147, "m": 6, "d": 16}},
+    {"place": "lisbon", "date": {"y": 1147, "m": 10}},
+    {"place": "almeria", "date": {"y": 1147, "m": 10, "d": 17}}
+   ],
+   "routes": [
+    {"id": "r5-1", "unit": "north", "mode": "sea", "from": "dartmouth", "to": "porto", "t": [0, 28], "path": [[-3.560,50.332],[-8.2565,44.3866],[-9.3476,43.0388],[-8.8983,41.3058],[-8.682,41.137]]},
+    {"id": "r5-2", "unit": "north", "mode": "sea", "from": "porto", "to": "lisbon", "t": [34, 48], "path": [[-8.682,41.137],[-9.511,39.1491],[-9.511,38.7055],[-9.330,38.640]]},
+    {"id": "r5-3", "unit": "port", "mode": "land", "from": "coimbra", "to": "lisbon", "t": [32, 48], "path": [[-8.429,40.209],[-8.686,39.235],[-8.9827,39.0069],[-9.050,38.950],[-9.1297,38.7598],[-9.139,38.722]]},
+    {"id": "r5-4", "unit": "geno", "mode": "sea", "from": "genoa", "to": "almeria", "t": [56, 88], "certainty": "estimated", "source": ["ocallaghan"], "path": [[8.925,44.395],[6.159,42.778],[2.700,41.200],[-0.8264,37.4912],[-2.1451,36.6829],[-2.481,36.815]]},
+    {"id": "r5-5", "unit": "cast", "mode": "land", "from": "toledo", "to": "almeria", "t": [60, 88], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-4.020,39.860],[-3.550,38.700],[-3.471,37.993],[-3.000,37.300],[-2.464,36.838]], "jump": true}
+   ],
+   "figures": [
+    {"label": {"ko": "다트머스를 떠난 배", "en": "Ships leaving Dartmouth", "ja": "ダートマスを発った船", "zh-TW": "自達特茅斯出發的船", "zh-CN": "自达特茅斯出发的船"}, "n": 164, "max": 200, "unit": "ships", "certainty": "estimated", "source": ["phillips"]}
+   ]
+  },
+  {
+   "no": 6,
+   "years": [1211, 1212],
+   "title": {"ko": "산길을 넘은 세 왕", "en": "Three Kings over the Pass", "ja": "山道を越えた三人の王", "zh-TW": "翻越山道的三位國王", "zh-CN": "翻越山道的三位国王"},
+   "text": {
+    "ko": "카스티야와 아라곤의 왕이 톨레도에서 남으로 내려갔고, 나바라의 왕이 길에서 합류했다. 1212년 7월 16일 라스 나바스 데 톨로사에서 무와히드의 칼리파 나시르를 이겼다.",
+    "en": "The kings of Castile and Aragon marched south from Toledo, and the king of Navarre joined them on the way. On 16 July 1212, at Las Navas de Tolosa, they beat the Almohad caliph al-Nasir.",
+    "ja": "カスティーリャとアラゴンの王がトレドから南下し、ナバラの王が途中で加わった。1212年七月十六日、ラス・ナバス・デ・トロサでムワッヒド朝のカリフ、ナースィルを破った。",
+    "zh-TW": "卡斯提亞與亞拉岡國王自托雷多南下，納瓦拉國王中途加入，1212年7月16日在拉斯納瓦斯-德托洛薩擊敗穆瓦希德哈里發納西爾。",
+    "zh-CN": "卡斯蒂利亚与阿拉贡国王自托莱多南下，纳瓦拉国王中途加入，1212年7月16日在拉斯纳瓦斯-德托洛萨击败穆瓦希德哈里发纳西尔。"
+   },
+   "camera": {
+    "center": [-5.765,35.745],
+    "span": 14.4
+   },
+   "pins": [
+    {"place": "marrakesh", "date": {"y": 1211}, "certainty": "estimated", "source": ["ocallaghan"]},
+    {"place": "seville", "date": {"y": 1211}, "certainty": "estimated", "source": ["ocallaghan"]},
+    {"place": "toledo", "date": {"y": 1212, "m": 6, "d": 20}},
+    {"place": "navas", "date": {"y": 1212, "m": 7, "d": 16}}
+   ],
+   "routes": [
+    {"id": "r6-1", "unit": "almo", "mode": "land", "from": "marrakesh", "to": "ceuta", "t": [0, 22], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-7.981,31.629],[-6.840,33.970],[-5.900,35.300],[-5.3286,35.8834],[-5.307,35.889]], "jump": true},
+    {"id": "r6-2", "unit": "almo", "mode": "sea", "from": "ceuta", "to": "algeciras", "t": [25, 32], "path": [[-5.302,35.867],[-5.271,35.9107],[-5.422,36.130]]},
+    {"id": "r6-3", "unit": "almo", "mode": "land", "from": "algeciras", "to": "seville", "t": [35, 46], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-5.450,36.130],[-5.980,36.700],[-5.990,37.390]]},
+    {"id": "r6-4", "unit": "cast", "mode": "land", "from": "toledo", "to": "navas", "t": [55, 84], "path": [[-4.020,39.860],[-3.850,39.170],[-3.990,38.850],[-3.549,38.344]], "jump": true},
+    {"id": "r6-5", "unit": "almo", "mode": "land", "from": "seville", "to": "navas", "t": [55, 82], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-5.990,37.390],[-4.780,37.850],[-3.785,37.780],[-3.600,38.100],[-3.549,38.344]]}
+   ],
+   "figures": [
+    {"label": {"ko": "세 왕의 군대", "en": "The three kings’ army", "ja": "三王の軍", "zh-TW": "三王聯軍", "zh-CN": "三王联军"}, "n": 12000, "max": 14000, "unit": "people", "certainty": "estimated", "source": ["navaswk"]},
+    {"label": {"ko": "무와히드군", "en": "Almohad army", "ja": "ムワッヒド軍", "zh-TW": "穆瓦希德軍", "zh-CN": "穆瓦希德军"}, "n": 22000, "max": 30000, "unit": "people", "certainty": "estimated", "source": ["navaswk"]}
+   ]
+  },
+  {
+   "no": 7,
+   "years": [1229, 1248],
+   "title": {"ko": "섬과 강의 함대", "en": "Fleets of Island and River", "ja": "島と川の艦隊", "zh-TW": "海島與河上的艦隊", "zh-CN": "海岛与河上的舰队"},
+   "text": {
+    "ko": "아라곤의 하이메 1세는 바다로 마요르카를, 땅으로 발렌시아를 얻었다. 카스티야는 코르도바에 이어 1248년 강을 거슬러 온 함대와 함께 세비야를 얻었다.",
+    "en": "James I of Aragon took Mallorca by sea and Valencia by land. Castile won Córdoba, then Seville in 1248 with a fleet that came up the river.",
+    "ja": "アラゴンのハイメ一世は海からマヨルカを、陸からバレンシアを得た。カスティーリャはコルドバに続き、1248年に川をさかのぼった艦隊とともにセビリアを得た。",
+    "zh-TW": "亞拉岡的海梅一世由海路取得馬約卡，由陸路取得瓦倫西亞。卡斯提亞先得哥多華，1248年再憑溯河而上的艦隊取得塞維亞。",
+    "zh-CN": "阿拉贡的海梅一世由海路取得马略卡，由陆路取得巴伦西亚。卡斯蒂利亚先得科尔多瓦，1248年再凭溯河而上的舰队取得塞维利亚。"
+   },
+   "camera": {
+    "center": [-3.625,40.296],
+    "span": 15.69
+   },
+   "pins": [
+    {"place": "mallorca", "date": {"y": 1229, "m": 12, "d": 31}},
+    {"place": "cordoba", "date": {"y": 1236, "m": 6, "d": 29}},
+    {"place": "valencia", "date": {"y": 1238, "m": 10, "d": 9}},
+    {"place": "sanlucar", "date": {"y": 1247}, "certainty": "estimated", "source": ["ocallaghan"]},
+    {"place": "seville", "date": {"y": 1248, "m": 11, "d": 23}}
+   ],
+   "routes": [
+    {"id": "r7-1", "unit": "arag", "mode": "sea", "from": "salou", "to": "mallorca", "t": [0, 16], "path": [[1.116,41.057],[2.4298,39.4583],[2.5574,39.4583],[2.650,39.548]]},
+    {"id": "r7-2", "unit": "cast", "mode": "land", "from": "toledo", "to": "cordoba", "t": [20, 34], "path": [[-4.020,39.860],[-3.990,38.850],[-4.780,37.880]], "jump": true},
+    {"id": "r7-3", "unit": "arag", "mode": "land", "from": "teruel", "to": "valencia", "t": [38, 50], "certainty": "estimated", "source": ["llibre"], "path": [[-1.106,40.344],[-0.550,39.850],[-0.380,39.470]], "jump": true},
+    {"id": "r7-4", "unit": "boni", "mode": "sea", "from": "laredo", "to": "sanlucar", "t": [52, 78], "certainty": "estimated", "source": ["ocallaghan"], "path": [[-3.404,43.437],[-3.4623,43.509],[-3.7662,43.5596],[-7.6654,43.8128],[-8.577,43.7622],[-9.800,43.400],[-9.900,38.600],[-8.9941,37.0067],[-6.394,36.791]]},
+    {"id": "r7-5", "unit": "cast", "mode": "land", "from": "cordoba", "to": "seville", "t": [68, 90], "path": [[-4.780,37.880],[-5.646,37.471],[-5.990,37.390]]},
+    {"id": "r7-6", "unit": "boni", "mode": "river", "from": "sanlucar", "to": "seville", "t": [81, 92], "path": [[-6.394,36.791],[-6.250,36.950],[-6.080,37.200],[-5.990,37.390]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 8,
+   "years": [1487, 1492],
+   "title": {"ko": "마지막 왕국", "en": "The Last Kingdom", "ja": "最後の王国", "zh-TW": "最後的王國", "zh-CN": "最后的王国"},
+   "text": {
+    "ko": "카스티야와 아라곤의 군대가 말라가와 바사를 차례로 얻고 그라나다 앞에 산타페를 세웠다. 1492년 1월 2일 무함마드 12세(보압딜)가 그라나다를 넘겼다.",
+    "en": "The armies of Castile and Aragon took Málaga, then Baza, and built Santa Fe before Granada. Muhammad XII (Boabdil) handed over the city on 2 January 1492.",
+    "ja": "カスティーリャとアラゴンの軍はマラガ、バサを順に落とし、グラナダの前にサンタ・フェを築いた。1492年一月二日、ムハンマド十二世(ボアブディル)がグラナダを明け渡した。",
+    "zh-TW": "卡斯提亞與亞拉岡聯軍先後攻下馬拉加與巴薩，並在格拉納達城前建起聖菲。1492年1月2日，穆罕默德十二世（波伯迪爾）交出格拉納達。",
+    "zh-CN": "卡斯蒂利亚与阿拉贡联军先后攻下马拉加与巴萨，并在格拉纳达城前建起圣菲。1492年1月2日，穆罕默德十二世（波伯迪尔）交出格拉纳达。"
+   },
+   "camera": {
+    "center": [-3.777,37.300],
+    "span": 2.51
+   },
+   "pins": [
+    {"place": "malaga", "date": {"y": 1487, "m": 8, "d": 18}},
+    {"place": "baza", "date": {"y": 1489, "m": 12, "d": 4}},
+    {"place": "santafe", "date": {"y": 1491}},
+    {"place": "granada", "date": {"y": 1492, "m": 1, "d": 2}}
+   ],
+   "routes": [
+    {"id": "r8-1", "unit": "cast", "mode": "land", "from": "cordoba", "to": "malaga", "t": [0, 24], "certainty": "estimated", "source": ["harvey"], "path": [[-4.780,37.880],[-4.480,37.410],[-4.120,36.830],[-4.421,36.724]], "jump": true},
+    {"id": "r8-2", "unit": "cast", "mode": "land", "from": "cordoba", "to": "baza", "t": [30, 54], "certainty": "estimated", "source": ["harvey"], "path": [[-4.780,37.880],[-3.785,37.780],[-3.000,37.700],[-2.773,37.490]], "jump": true},
+    {"id": "r8-3", "unit": "cast", "mode": "land", "from": "cordoba", "to": "santafe", "t": [60, 80], "certainty": "estimated", "source": ["harvey"], "path": [[-4.780,37.880],[-4.150,37.300],[-3.719,37.189]], "jump": true},
+    {"id": "r8-4", "unit": "cast", "mode": "land", "from": "santafe", "to": "granada", "t": [84, 94], "path": [[-3.719,37.189],[-3.598,37.177]]}
+   ],
+   "figures": []
+  },
+  {
+   "no": 9,
+   "years": [1492, 1493],
+   "title": {"ko": "떠나는 사람들", "en": "Those Who Left", "ja": "去る人々", "zh-TW": "離去的人們", "zh-CN": "离去的人们"},
+   "text": {
+    "ko": "1492년 3월 31일 칙령으로 개종하지 않은 유대인은 넉 달 안에 떠나야 했다. 사람들은 포르투갈과 이탈리아, 오스만 제국으로 흩어졌다. 무함마드 12세도 이듬해 페스로 건너갔다.",
+    "en": "A decree of 31 March 1492 gave Jews who would not convert four months to leave. They scattered to Portugal, Italy and the Ottoman Empire. Muhammad XII crossed to Fez the next year.",
+    "ja": "1492年三月三十一日の勅令で、改宗しないユダヤ人は四か月以内に去らねばならなかった。人々はポルトガル、イタリア、オスマン帝国へ散った。ムハンマド十二世も翌年フェズへ渡った。",
+    "zh-TW": "1492年3月31日的敕令要求不改宗的猶太人在4個月內離境。人們散往葡萄牙、義大利與鄂圖曼帝國。穆罕默德十二世也於次年渡海前往費茲。",
+    "zh-CN": "1492年3月31日的敕令要求不改宗的犹太人在4个月内离境。人们散往葡萄牙、意大利与奥斯曼帝国。穆罕默德十二世也于次年渡海前往非斯。"
+   },
+   "camera": {
+    "center": [9.433,37.783],
+    "span": 37.94
+   },
+   "pins": [
+    {"place": "granada", "date": {"y": 1492, "m": 3, "d": 31}},
+    {"place": "toledo", "date": {"y": 1492, "m": 7}},
+    {"place": "naples", "date": {"y": 1492}, "certainty": "estimated", "source": ["expul"]},
+    {"place": "adra", "date": {"y": 1493, "m": 10}, "certainty": "estimated", "source": ["harvey"]},
+    {"place": "fez", "date": {"y": 1493}, "certainty": "estimated", "source": ["harvey"]}
+   ],
+   "routes": [
+    {"id": "r9-1", "unit": "seph", "mode": "land", "from": "toledo", "to": "zamora", "t": [0, 18], "certainty": "estimated", "source": ["expul"], "path": [[-4.020,39.860],[-4.700,40.660],[-5.745,41.503]]},
+    {"id": "r9-2", "unit": "seph2", "mode": "sea", "from": "cartagena", "to": "naples", "t": [10, 38], "certainty": "estimated", "source": ["expul"], "path": [[-1.000,37.566],[-0.8153,37.5367],[8.500,38.300],[14.2004,40.7576],[14.249,40.822]]},
+    {"id": "r9-3", "unit": "seph2", "mode": "sea", "from": "naples", "to": "salonica", "t": [42, 66], "certainty": "estimated", "source": ["expul"], "path": [[14.249,40.822],[14.4174,40.3174],[15.560,38.420],[15.655,38.2694],[15.630,38.230],[15.6111,38.0197],[15.620,38.000],[15.8486,37.7936],[22.498,36.3643],[23.0573,36.4264],[23.2437,36.4264],[24.4244,37.6072],[24.6108,37.980],[24.6108,38.1665],[23.1815,39.9065],[22.8087,40.4036],[22.8087,40.5279],[22.913,40.627]]},
+    {"id": "r9-4", "unit": "boab", "mode": "land", "from": "granada", "to": "laujar", "t": [64, 70], "certainty": "estimated", "source": ["harvey"], "path": [[-3.598,37.177],[-3.450,36.950],[-2.890,36.993]]},
+    {"id": "r9-5", "unit": "boab", "mode": "land", "from": "laujar", "to": "adra", "t": [72, 76], "certainty": "estimated", "source": ["harvey"], "path": [[-2.890,36.993],[-3.020,36.749]]},
+    {"id": "r9-6", "unit": "boab", "mode": "sea", "from": "adra", "to": "cazaza", "t": [79, 86], "certainty": "estimated", "source": ["harvey"], "path": [[-3.030,36.728],[-2.938,35.345]]},
+    {"id": "r9-7", "unit": "boab", "mode": "land", "from": "cazaza", "to": "fez", "t": [88, 97], "certainty": "estimated", "source": ["harvey"], "path": [[-2.990,35.330],[-3.350,34.700],[-4.000,34.210],[-4.977,34.063]]}
+   ],
+   "figures": [
+    {"label": {"ko": "추방된 유대인(현대 추정)", "en": "Jews expelled (modern estimates)", "ja": "追放されたユダヤ人(現代の推定)", "zh-TW": "被驅逐的猶太人（現代估計）", "zh-CN": "被驱逐的犹太人（现代估计）"}, "n": 40000, "max": 200000, "unit": "people", "certainty": "estimated", "source": ["expul", "pbs1492"]}
+   ]
+  }
+ ],
+ "facts": [
+  {"claim": {"ko": "레콩키스타는 처음부터 하나의 목표로 이어진 781년의 전쟁이다.", "en": "The Reconquista was a single war of 781 years with one aim from the start.", "ja": "レコンキスタは初めから一つの目標をもつ781年間の戦争だった。", "zh-TW": "收復失地運動自始便是目標一致、長達781年的戰爭。", "zh-CN": "收复失地运动自始便是目标一致、长达781年的战争。"}, "adopted": {"ko": "휴전과 동맹, 같은 종교끼리의 싸움이 섞인 긴 시기를 묶어 부르는 말이다. 엘시드도 사라고사의 무슬림 왕을 섬긴 적이 있다. 이 낱말은 18세기 말부터 19세기에 널리 쓰였다.", "en": "The word covers a long period of truces, cross-religious alliances and wars among co-religionists. El Cid himself served the Muslim king of Zaragoza. The term spread from the late eighteenth century into the nineteenth.", "ja": "休戦や同盟、同じ宗教どうしの争いが入りまじる長い時期をまとめた呼び名である。エル・シッドもサラゴサのムスリムの王に仕えたことがある。この語は十八世紀末から十九世紀に広まった。", "zh-TW": "這個名稱涵蓋了漫長的時期，其間有休戰、跨宗教結盟，也有同宗教者之間的戰爭。熙德也曾效力薩拉戈薩的穆斯林國王。此詞自18世紀末至19世紀才通行。", "zh-CN": "这个名称涵盖了漫长的时期，其间有休战、跨宗教结盟，也有同宗教者之间的战争。熙德也曾效力萨拉戈萨的穆斯林国王。此词自18世纪末至19世纪才通行。"}, "certainty": "confirmed", "source": ["riosaloma", "fletcher"]},
+  {"claim": {"ko": "722년 코바동가에서 무슬림군 187,000명이 졌다.", "en": "At Covadonga in 722 a Muslim army of 187,000 was defeated.", "ja": "722年、コバドンガで187,000人のムスリム軍が敗れた。", "zh-TW": "722年，187,000人的穆斯林軍在科瓦東加戰敗。", "zh-CN": "722年，187,000人的穆斯林军在科瓦东加战败。"}, "adopted": {"ko": "150년쯤 뒤에 쓰인 연대기의 과장이다. 전투의 해는 718년과 722년으로 갈리고, 규모는 작았던 것으로 본다.", "en": "The figure comes from a chronicle written some 150 years later. The date is given as 718 or 722, and the fight was probably small.", "ja": "約150年後に書かれた年代記の誇張である。戦いの年は718年と722年に分かれ、規模は小さかったとみられる。", "zh-TW": "此為約150年後編年史的誇大之辭。戰役年份有718年與722年兩說，規模應該不大。", "zh-CN": "此为约150年后编年史的夸大之辞。战役年份有718年与722年两说，规模应该不大。"}, "certainty": "estimated", "source": ["alfonso3", "collins"]},
+  {"claim": {"ko": "롱스보에서 롤랑의 후위를 친 것은 무슬림군이다.", "en": "Muslims attacked Roland’s rearguard at Roncevaux.", "ja": "ロンスヴォーでローランの後衛を襲ったのはムスリム軍である。", "zh-TW": "在隆塞沃襲擊羅蘭後衛的是穆斯林軍。", "zh-CN": "在隆塞沃袭击罗兰后卫的是穆斯林军。"}, "adopted": {"ko": "프랑크 왕국의 기록은 바스크인이 습격했다고 적었다. 무슬림군으로 바뀐 것은 11세기 무렵의 서사시 「롤랑의 노래」에서다.", "en": "Frankish writers say the attackers were Basques. They became Muslims in the Song of Roland, an epic of about the eleventh century.", "ja": "フランク王国の記録は、襲ったのはバスク人だと記す。ムスリム軍に変わったのは十一世紀ごろの叙事詩『ローランの歌』である。", "zh-TW": "法蘭克史料記載襲擊者為巴斯克人。改成穆斯林軍的是約11世紀的史詩《羅蘭之歌》。", "zh-CN": "法兰克史料记载袭击者为巴斯克人。改成穆斯林军的是约11世纪的史诗《罗兰之歌》。"}, "certainty": "confirmed", "source": ["einhard"]},
+  {"claim": {"ko": "라스 나바스 데 톨로사에서 수십만 명이 싸웠다.", "en": "Hundreds of thousands fought at Las Navas de Tolosa.", "ja": "ラス・ナバス・デ・トロサでは数十万人が戦った。", "zh-TW": "拉斯納瓦斯-德托洛薩有數十萬人交戰。", "zh-CN": "拉斯纳瓦斯-德托洛萨有数十万人交战。"}, "adopted": {"ko": "당대 기록의 수는 부풀려졌다. 알비라 카브레르는 그리스도교군 12,000~14,000명, 무와히드군 22,000~30,000명으로 추정한다.", "en": "Figures from the time are inflated. Alvira Cabrer estimates 12,000–14,000 Christians and 22,000–30,000 Almohads.", "ja": "当時の記録の数は誇張である。アルビラ・カブレールはキリスト教軍12,000〜14,000人、ムワッヒド軍22,000〜30,000人と推定する。", "zh-TW": "當時記載的數字屬誇大。阿爾維拉·卡布雷爾估計基督教軍12,000~14,000人、穆瓦希德軍22,000~30,000人。", "zh-CN": "当时记载的数字属夸大。阿尔维拉·卡布雷尔估计基督教军12,000~14,000人、穆瓦希德军22,000~30,000人。"}, "certainty": "estimated", "source": ["navaswk", "navasmus"]},
+  {"claim": {"ko": "무함마드 12세는 고갯마루에서 그라나다를 돌아보며 울었고, 어머니가 그를 꾸짖었다.", "en": "Muhammad XII wept as he looked back at Granada from a pass, and his mother rebuked him.", "ja": "ムハンマド十二世は峠でグラナダを振り返って泣き、母に叱られた。", "zh-TW": "穆罕默德十二世在山口回望格拉納達落淚，遭母親斥責。", "zh-CN": "穆罕默德十二世在山口回望格拉纳达落泪，遭母亲斥责。"}, "adopted": {"ko": "당대의 기록에는 없고 16세기 이후의 글에서 퍼진 이야기다. 지도에는 그가 지나간 길만 그린다.", "en": "No record of the time has it. The tale spread through writings of the sixteenth century and later, so the map draws only his road.", "ja": "当時の記録にはなく、十六世紀以後の書物で広まった話である。地図には彼が通った道だけを描く。", "zh-TW": "當時文獻並無記載，此說經16世紀以後的著作流傳。本圖只繪出他走過的路。", "zh-CN": "当时文献并无记载，此说经16世纪以后的著作流传。本图只绘出他走过的路。"}, "certainty": "estimated", "source": ["harvey"]}
+ ],
+ "sources": [
+  {"id": "collins", "cite": "R. Collins, The Arab Conquest of Spain, 710–797 (1989)", "checked": "reference"},
+  {"id": "ocallaghan", "cite": "J. F. O’Callaghan, Reconquest and Crusade in Medieval Spain (2003)", "checked": "reference"},
+  {"id": "riosaloma", "cite": "M. F. Ríos Saloma, La Reconquista: una construcción historiográfica (2011)", "checked": "reference"},
+  {"id": "alfonso3", "cite": "Crónica de Alfonso III (9세기 말) — 코바동가의 수", "checked": "reference"},
+  {"id": "einhard", "cite": "Einhard, Vita Karoli Magni 9; Annales regni Francorum(개정본) 778년 — 바스크인의 습격", "checked": "reference"},
+  {"id": "santiago997", "cite": "Santiago de Compostela campaign — 997년 원정의 길과 함대", "url": "https://en.wikipedia.org/wiki/Santiago_de_Compostela_campaign", "checked": "web"},
+  {"id": "fletcher", "cite": "R. Fletcher, The Quest for El Cid (1989)", "checked": "reference"},
+  {"id": "phillips", "cite": "J. Phillips, The Second Crusade (2007); De expugnatione Lyxbonensi", "checked": "reference"},
+  {"id": "navaswk", "cite": "Battle of Las Navas de Tolosa — 알비라 카브레르의 병력 추정", "url": "https://en.wikipedia.org/wiki/Battle_of_Las_Navas_de_Tolosa", "checked": "web"},
+  {"id": "navasmus", "cite": "Battle of Las Navas de Tolosa Museum — 당대 기록과 현대 추정의 차이", "url": "https://www.visit-andalucia.com/battle-of-navas-tolosa-museum-jaen/", "checked": "web"},
+  {"id": "llibre", "cite": "Llibre dels fets del rei En Jaume (13세기)", "checked": "reference"},
+  {"id": "harvey", "cite": "L. P. Harvey, Islamic Spain, 1250 to 1500 (1990)", "checked": "reference"},
+  {"id": "expul", "cite": "Expulsion of Jews from Spain — 추방된 사람 수의 범위", "url": "https://en.wikipedia.org/wiki/Expulsion_of_Jews_from_Spain", "checked": "web"},
+  {"id": "pbs1492", "cite": "PBS, Expelled from Spain: July 31, 1492", "url": "https://www.pbs.org/wnet/exploring-hate/2022/07/26/expelled-from-spain-july-31-1492", "checked": "web"}
+ ]
+}
