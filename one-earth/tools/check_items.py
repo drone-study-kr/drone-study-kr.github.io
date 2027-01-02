@@ -10,6 +10,7 @@ def one(i):
         r = P.get(k, {})
         if 'type' in r and (not isinstance(v, KIND[r['type']]) or isinstance(v, bool)): bad.append('%s 형식' % k); continue
         if 'enum' in r and v not in r['enum'] or 'const' in r and v != r['const'] or 'pattern' in r and not re.search(r['pattern'], v) or 'minimum' in r and v < r['minimum'] or 'maximum' in r and v > r['maximum'] or 'not' in r and v == r['not']['const']: bad.append('%s 값: %r' % (k, v))
+    if i.get('fiction') and (i.get('category') != 'literature' or i.get('certainty') != 'inferred'): bad.append('fiction 은 문학이면서 inferred 인 항목에만 쓴다')
     return bad
 def main(items, text):
     import importlib.util; argv, sys.argv = sys.argv, ['x', '--check']; bad = []; seen = set(); C = rd('countries.json')
@@ -40,7 +41,7 @@ if __name__ == '__main__':
     I = rd('items.json')['items']; T = {l: rd('text-%s.json' % l) for l in LANG}
     if '--selftest' in sys.argv:
         g = dict(I[0]); n = 0
-        for f in (lambda d: d.pop('lat'), lambda d: d.pop('certainty'), lambda d: d.update(lat=91), lambda d: d.update(country='Korea'), lambda d: d.update(category='전투'), lambda d: d.update(year=0), lambda d: d.update(source='위키'), lambda d: d.update(certainty='maybe'), lambda d: d.update(lat=str(d['lat']))):
+        for f in (lambda d: d.pop('lat'), lambda d: d.pop('certainty'), lambda d: d.update(lat=91), lambda d: d.update(country='Korea'), lambda d: d.update(category='전투'), lambda d: d.update(year=0), lambda d: d.update(source='위키'), lambda d: d.update(certainty='maybe'), lambda d: d.update(lat=str(d['lat'])), lambda d: d.update(fiction=1)):
             d = dict(g); f(d); n += bool(one(d))
-        assert n == 9 and not one(g), n; print('자가 점검 통과: 일부러 어긴 9가지를 모두 찾음'); sys.exit(0)
+        assert n == 10 and not one(g), n; print('자가 점검 통과: 일부러 어긴 10가지를 모두 찾음'); sys.exit(0)
     bad = main(I, T); print('\n'.join('🔴 ' + x for x in bad[:60])); print('%d점 · 위반 %d건' % (len(I), len(bad))); sys.exit(1 if bad else 0)
