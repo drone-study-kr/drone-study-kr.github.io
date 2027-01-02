@@ -18,12 +18,12 @@ function hint(button, engine, o) {
 }
 
 /* 한 장씩 뽑기. o: { engine, draw(구도, 시각들, 크기) 그리기, canvas, mode, more, fps, seconds, ratio, short, script(초, 모드) 조종 입력, path 기록한 길 파일, sign 서명 색(없으면 서명 없음), each(장, 그림판) 한 장이 끝날 때마다(Promise 가능) }
-   → { frames, cues:[이벤트], size } . 끝나면 엔진의 시계와 자리는 시작할 때로 돌아간다 */
+   → { frames, start:{ mode, environment }, cues:[이벤트], size, fps } . 끝나면 엔진의 시계와 자리는 시작할 때로 돌아간다 */
 function capture(o) {
   var E = o.engine, fps = o.fps || 30, s = size(o.ratio || '16:9', o.short), sec = o.seconds || 15, n = Math.round(sec * fps), i = 0, cv, g, mark = null, stopped = false, was = { mode: E.mode(), on: E.active(), lod: E.lod.bias }; if (FPS.indexOf(fps) < 0) throw new Error('USAN_FPV: 초당 24 · 30 · 60장입니다');
   cv = document.createElement('canvas'); cv.width = s.w; cv.height = s.h; g = cv.getContext('2d', { alpha: false }); E.hush(true); if (o.script) E.script(o.script); else E.script(function () { return {}; });
-  var more = Object.assign({}, o.more, (o.mode || was.mode) === 'CINEMATIC' ? { seconds: o.loop || sec } : null); E.reset(o.mode || was.mode, more); if (o.path) E.replay(o.path);
-  function done() { var cues = E.hush(false) || []; E.script(null); E.lod.bias = was.lod; if (o.after) o.after(was); return { frames: i, cues: cues, size: s, fps: fps }; }
+  var more = Object.assign({}, o.more, (o.mode || was.mode) === 'CINEMATIC' ? { seconds: o.loop || sec } : null); E.reset(o.mode || was.mode, more); E.hush(true); /* 앞 모드를 닫으며 난 이벤트는 목록에 넣지 않는다 */ var start = { mode: E.mode(), environment: E.state().environment }; if (o.path) E.replay(o.path);
+  function done() { var cues = E.hush(false) || []; E.script(null); E.lod.bias = was.lod; if (o.after) o.after(was); return { frames: i, cues: cues, start: start, size: s, fps: fps }; }
   function next() {
     if (i >= n || stopped) return Promise.resolve(done()); var P = i ? E.update(1 / fps) : E.pose, t = i / fps; P.veil = 0; if (!i) o.draw(P, { t: 0, world: E.now().world, still: true }, s); /* 첫 장은 두 번 그린다: 그림자와 셰이더가 자리를 잡은 뒤부터 뽑는다 */ o.draw(P, { t: t, world: E.now().world, still: true }, s); g.drawImage(o.canvas, 0, 0, s.w, s.h); if (o.sign) { mark = mark || root.UsanWatermark(o.sign); mark(g, t, s.w - Math.min(s.w, s.h) * .031, s.h - Math.min(s.w, s.h) * .024, Math.min(s.w, s.h) * .023); }
     return Promise.resolve(o.each ? o.each(i++, cv, n) : i++).then(next);

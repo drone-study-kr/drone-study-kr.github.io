@@ -32,6 +32,8 @@ root.lang = lang; if (CLEAN) { root.classList.add('clean'); if (q.get('wm') === 
 var cv = $('gl'), low = q.get('q') === 'low' || q.get('q') !== 'high' && COARSE, V;
 try { V = await W.UFPV_SCENE.build(await W.USAN_WORLD.three('webgl'), cv, WORLD, { assets: new URL('../', HERE).href, low: low, keep: q.get('keep') === '1' }); } catch (e) { console.error(e); $('fail').textContent = t('fail'); $('fail').hidden = false; return; }
 
+cv.addEventListener('webglcontextrestored', function () { location.reload(); });   /* 그래픽이 끊겼다 돌아오면 처음부터 다시 그린다 */
+
 /* ═ 엔진 ═ */
 var input = F.input(cv, { host: $('stage') }), E = F.create({ world: WORLD.of, input: input, calm: CALM, context: { work: 'fpv-demo', scene: 'island', era: null, year: 1100, reached: 1200 } }), log = [], playing = false, ratio = q.get('ratio') || null, file = null, busy = false, job = null, wm = true, level = 0, pace = F.pacer(COARSE ? 1000 / 30 : 1000 / 60), over = 0, last = 0, lastPose = null, sceneName = 'island';
 E.on('*', function (e) { log.push(e); if (log.length > 200) log.shift(); }); E.on('onPinClick', function (e) { say(t('hitPin', { n: e.pin.n, y: E.context.label(e.pin.year) })); }); E.on('onFpvToggle', paint); E.on('onModeChange', function () { paint(); });
@@ -88,7 +90,7 @@ function panel() {
   var R = E.recording(); seg([['rec', t(R ? 'recStop' : 'rec'), !E.active() || E.replaying()], ['play', t(E.replaying() ? 'stop' : 'replay'), !file || !!R], ['save', t('saveP'), !file], ['load', t('loadP')]], null, function (k) { if (k === 'rec') { if (R) file = E.stopRecord() || file; else E.record(); } else if (k === 'play') { if (E.replaying()) E.stopReplay(); else { if (!E.active()) fpv(true); E.replay(file, { end: paint }); } } else if (k === 'save') { give(new Blob([JSON.stringify(file)], { type: 'application/json' }), 'usan-fpv-path.json'); } else load(); panel(); });
   P.appendChild(el('div', '', '')).style.height = '4px'; sw('clean', wm, function (v) { wm = v; }); seg([['shot', t('shot'), busy], ['mp4', busy ? t('stop') : t('mp4')]], null, function (k, b) { if (k === 'shot') shoot(); else if (busy) { if (job) job.stop(); } else movie(b); });
   head('perf'); perfBox = el('div', 'perf'); ['frame', 'engine', 'draw calls', 'triangles', 'JS heap', 'clip'].forEach(function (k) { var x = el('div'); x.append(el('b', '', '-'), D.createTextNode(k)); perfBox.appendChild(x); }); P.appendChild(perfBox); P.appendChild(el('div', '', '')).style.height = '4px'; seg([['b', t('bench')]], null, function () { gear(false); bench().then(table); });
-  head('langT'); seg(LG.map(function (l, i) { return [l, NAMES[i]]; }), lang, function (l) { lang = l; root.lang = l; var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(history.state, '', u); paint(); note && note.place(true); }); P.scrollTop = top; hud();
+  head('langT'); seg(LG.map(function (l, i) { return [l, NAMES[i]]; }), lang, function (l) { lang = l; root.lang = l; var u = new URL(location.href); u.searchParams.set('lang', l); try { history.replaceState(history.state, '', u); } catch (e) { /* 주소를 바꿀 수 없는 틀 안 */ } paint(); note && note.place(true); }); P.scrollTop = top; hud();
 }
 TX.FPV = ['FPV', 'FPV', 'FPV', 'FPV', 'FPV'];
 function give(b, n) { W.USN_MP4.give(b, n); say(t('saved')); }

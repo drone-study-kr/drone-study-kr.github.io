@@ -12,6 +12,7 @@
 | `input.js` | 키보드·마우스·듀얼 조이스틱·게임패드·FPV 조종기 |
 | `studio.js` | `16:9`·`9:16`, `[FPV ON/OFF]` 안내, 한 장씩 뽑기, MP4 |
 | `earth.js` | One Earth · My Earth 좌표 |
+| `audio-bridge.js` | 이벤트 훅을 `USAN_AUDIO`의 소리 ID로 옮기는 표(쓸 때만 부른다) |
 | `usan-fpv.css` | 조이스틱과 안내 단추의 모양 |
 | `demo.html`, `demo/` | 시험 무대. `world.js`는 자료, `scene.js`는 그림, `demo.js`는 쪽 |
 | `tools/verify.js`, `tools/browser_check.py` | 수치 검사, 브라우저 검사 |
@@ -82,7 +83,7 @@ function frame(dt) { var P = E.update(dt); USAN_FPV.three(camera, P, 가로 / �
 
 ```js
 var off = E.on('onFootstep', function (e) { … });     // off() 로 그만 듣는다. '*' 이면 모두
-E.connect(USAN_AUDIO);                                // 같은 이름의 함수가 있으면 부르고, 없으면 USAN_AUDIO.emit(이름, 내용)
+E.connect(모듈);                                      // 같은 이름의 함수가 있으면 부르고, 없으면 모듈.emit(이름, 내용)
 ```
 
 모든 이벤트에 들어 있는 칸: `name`, `t`(세계의 초), `mode`, `scene`, `year`. 자리가 있는 것에는 `at` [x, y, z], `distance` m, `pan` -1 왼쪽~1 오른쪽, `delay` 소리가 닿기까지 초(우주는 0)가 더 있다.
@@ -103,7 +104,7 @@ E.connect(USAN_AUDIO);                                // 같은 이름의 함수
 
 | 가지 | 잇는 법 |
 |---|---|
-| `feat/usan-audio-v1` | `E.connect(모듈)`. 2027-01-02에는 원격에 이 가지가 없어 실제로 이어 보지 못했다. 이름이 다르면 `E.connect(모듈, { onHoofstep: '그쪽 이름' })` |
+| `feat/usan-audio-v1` | `audio-bridge.js`를 부르고 `USAN_FPV_AUDIO.link(E, USAN_AUDIO)` 한 줄. 그 모듈은 `play(ID)`·`stop(ID)`이므로 훅과 ID의 짝을 이 파일의 `TABLE`에 적었다: 질주 `war_horse_gallop`, 범선 `sea_wooden_hull`, 돛 `sea_sail_rope`, 장면 `ui_scene_transition`, 핀 `ui_map_pin`, 항해 `sea_ocean_swell`, 물속·우주 `science_deep_resonance`. 발소리에 맞는 ID는 없어 비워 두었다. 2027-01-02에는 그쪽에 소리 파일이 아직 없어 호출까지만 확인했다 |
 | `feat/audio-mixer` | 환경음은 `onEnvironmentChange`에서 고른다: `outdoor` → `waves`·`wind`, `underwater` → `deepsea`, `space` → `space` |
 | `feat/usan-engine-cinematic-core-gpt` | 그쪽은 `onHoofStep`이다. `E.connect(engine.hooks, { onHoofstep: 'onHoofStep' })`. 공통 칸(`t` `at` `distance` `pan` `delay` `energy`)은 뜻이 같다. `E.on('onHoofStep')`도 받는다 |
 | `feat/usan-physics-lite` | 배의 기울기는 공용 너울로 셈한다. 네 점 부력을 쓰려면 세계의 `water(x, z, t)`에 `Waves`의 높이를 넣는다 |
@@ -146,6 +147,23 @@ node --expose-gc assets/usan-fpv/tools/verify.js --long
 python3 assets/usan-fpv/tools/browser_check.py [ui|perf|shots]
 ```
 
-<!-- RESULT -->
+수치 검사(`verify.js --long`, 모드마다 30분 분량의 마구잡이 조종): 47항목 통과, 짚은 점 4,364,036개 가운데 관통 0. 브라우저에서 실제로 그린 삼각형을 광선으로 다시 재어 관통 0.
+
+실제 PC(GTX 1060 3GB · Windows · Chrome 156, 1920×1080)에서 한 장을 그리고 GPU가 끝날 때까지 기다린 시간이다. 60fps의 한 장은 16.7ms.
+
+| 모드 | 평균 ms | p95 ms | 배율 1.5의 p95 ms | 엔진만 ms | 그리기 횟수 | 삼각형 |
+|---|--:|--:|--:|--:|--:|--:|
+| WALK 야외 | 2.27 | 2.6 | 3.7 | 0.028 | 77 | 246,110 |
+| WALK 실내 | 2.86 | 3.6 | 5.7 | 0.037 | 75 | 241,932 |
+| FLIGHT 표준 | 2.60 | 3.0 | 4.3 | 0.024 | 89 | 240,787 |
+| RIDE 군마 | 2.53 | 2.9 | 5.0 | 0.027 | 79 | 241,116 |
+| RIDE 전차 | 2.65 | 3.0 | 4.9 | 0.030 | 91 | 253,038 |
+| VOYAGE 범선 | 3.01 | 3.4 | 5.2 | 0.034 | 97 | 312,654 |
+| VOYAGE 잠수함 | 2.69 | 2.9 | 4.5 | 0.026 | 108 | 246,989 |
+| SPACE | 1.11 | 1.5 | 2.2 | 0.019 | 19 | 91,188 |
+| CINEMATIC | 2.30 | 2.6 | 3.6 | 0.015 | 77 | 259,217 |
+
+브라우저 창이 가려져 있어 화면에 실제로 뜬 초당 장수는 재지 못했다. 자바스크립트 힙 27MB, 모드를 60번 더 바꿔도 모형과 무늬의 수는 그대로다.
+휴대폰을 흉내 낸 값(CPU 4배 느리게, `?q=low`)은 CPU 쪽만 p95 3.6~12.6ms이고, GPU 시간은 들어 있지 않다.
 
 확인하지 못한 것: 실제 휴대폰의 프레임 시간·발열·멀미, 실제 게임패드와 FPV 조종기. 기기에서는 `demo.html?bench=1`을 열면 모드마다 6초씩 재어 표로 보여 준다.

@@ -25,9 +25,9 @@ var SPEC = {
   FLIGHT: { agl: 2, min: 2, max: 40, radius: .8, styles: {
     cinema: { cruise: 8, max: 15, settle: .8, look: .20, turn: 45, bank: 5 }, standard: { cruise: 16, max: 28, settle: .55, look: .10, turn: 85, bank: 8 }, sport: { cruise: 30, max: 40, settle: .3, look: .05, turn: 130, bank: 12 } } },
   RIDE: { look: .07, turn: 62, slope: 34, mounts: {
-    horse: { eye: 2.45, pace: 3.6, boost: 10, settle: .8, wade: .9, body: [[0, 1.25, -1.05, .5], [0, 1.25, 0, .5], [0, 1.25, .85, .5], [0, 2.2, 0, .45]] },
-    camel: { eye: 2.95, pace: 1.6, boost: 4.6, settle: .8, wade: .9, body: [[0, 1.35, -1.25, .55], [0, 1.35, 0, .55], [0, 1.35, .95, .55], [0, 2.65, 0, .5]] },
-    chariot: { eye: 2.2, pace: 4, boost: 9, settle: .8, wade: .45, body: [[-.55, 1.2, -3.9, .5], [.55, 1.2, -3.9, .5], [-.55, 1.2, -2.6, .5], [.55, 1.2, -2.6, .5], [-.45, 1.05, 0, .7], [.45, 1.05, 0, .7], [0, 1.95, 0, .45]] } } },
+    horse: { eye: 2.45, pace: 3.6, boost: 10, settle: .8, wade: .9, body: [[0, 1.25, -1.05, .5], [0, 1.25, 0, .5], [0, 1.25, .85, .5], [0, 2.45, 0, .42]] },
+    camel: { eye: 2.95, pace: 1.6, boost: 4.6, settle: .8, wade: .9, body: [[0, 1.35, -1.25, .55], [0, 1.35, 0, .55], [0, 1.35, .95, .55], [0, 2.95, 0, .45]] },
+    chariot: { eye: 2.2, pace: 4, boost: 9, settle: .8, wade: .45, body: [[-.55, 1.2, -3.9, .5], [.55, 1.2, -3.9, .5], [-.55, 1.2, -2.6, .5], [.55, 1.2, -2.6, .5], [-.45, 1.05, 0, .7], [.45, 1.05, 0, .7], [0, 2.2, 0, .42]] } } },
   VOYAGE: { look: .10, crafts: {
     ship: { max: 6.5, settle: .8, turn: 9, draft: 2, stations: { bow: [.55, 4.45, -10.2], helm: [-1.5, 5.7, 5.2] }, body: [[0, 1.5, -13, 1.8], [0, 1.5, -9, 2.7], [0, 1.5, -3.5, 3.2], [0, 1.5, 2, 3.2], [0, 1.8, 7, 3.1], [0, 2.4, 11, 2.6], [.55, 6.1, -10.2, .6], [-1.5, 7.35, 5.2, .6]], keel: [[0, -15], [0, 13], [3, 0], [-3, 0], [0, 0], [2.6, -8], [-2.6, -8], [2.6, 8], [-2.6, 8]] },
     submarine: { max: 8, settle: .8, turn: 20, floor: 1.2, eye: [0, 1.5, -4.2], body: [[0, 0, -5, 1.9], [0, 0, 0, 2.1], [0, 0, 5, 1.9], [0, 1.5, -4.2, .8]] } } },
@@ -79,7 +79,7 @@ function ease(v, to, T, dt) { return to + (v - to) * Math.exp(-dt / T); }
 function glide(v, to, T, dt) { return to * dt + (v - to) * T * (1 - Math.exp(-dt / T)); }   /* 그동안 나아간 거리 */
 /* flat: 밀려날 때 가로로만 비킨다(걷기, 탈것, 배). land:false 이면 땅은 높이와 비탈로 따로 셈한다 */
 function body(list, flat) { return list.map(function (b) { return { x: b[0], y: b[1], z: b[2], r: b[3], flat: !!flat, land: !flat }; }); }
-var BODY = { walk: [.65, 1.15, 1.55].map(function (y) { return { x: 0, y: y, z: 0, r: SPEC.WALK.radius, flat: true }; }), air: [.65, 1.15, 1.55].map(function (y) { return { x: 0, y: y, z: 0, r: SPEC.WALK.radius }; }), fly: body([[0, 0, 0, SPEC.FLIGHT.radius]]), space: body([[0, 0, 0, SPEC.SPACE.radius]]) };
+var BODY = { walk: [.65, 1.15, 1.6].map(function (y) { return { x: 0, y: y, z: 0, r: SPEC.WALK.radius, flat: true }; }), air: [.65, 1.15, 1.6].map(function (y) { return { x: 0, y: y, z: 0, r: SPEC.WALK.radius }; }), fly: body([[0, 0, 0, SPEC.FLIGHT.radius]]), space: body([[0, 0, 0, SPEC.SPACE.radius]]) };
 Object.keys(SPEC.RIDE.mounts).forEach(function (k) { BODY[k] = body(SPEC.RIDE.mounts[k].body, true); }); Object.keys(SPEC.VOYAGE.crafts).forEach(function (k) { BODY[k] = body(SPEC.VOYAGE.crafts[k].body, k === 'ship'); });
 /* 걸음 → 박자. 자세를 그리는 쪽(USAN_MOTION)과 같은 위상이라 발이 닿는 순간과 소리가 맞는다 */
 var GAIT = {}; function gait(n) { return GAIT[n] || (GAIT[n] = MOTION.make(n)); }
