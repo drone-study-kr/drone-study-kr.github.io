@@ -1198,11 +1198,13 @@ function askFile(){msg.style.display='flex';msg.innerHTML='<div>엔진이 준비
   function take(f){if(!f)return;f.text().then(function(s){return JSON.parse(s);}).then(run).catch(fail);}
   msg.querySelector('input').addEventListener('change',function(e){take(e.target.files[0]);});
   addEventListener('dragover',function(e){e.preventDefault();});addEventListener('drop',function(e){e.preventDefault();take(e.dataTransfer.files[0]);});}
+/* ?timeline= 은 같은 출처의 대본만 받는다. 바깥 주소(//, data:, blob: 포함)는 무시하고 기본 대본을 쓴다 */
+function tlSrc(d){var q=new URLSearchParams(location.search).get('timeline');if(q)try{var u=new URL(q,location.href);if(u.protocol===location.protocol&&u.origin===location.origin)return u.href;}catch(e){}return d;}
 function start(){
   if(!window.__GEO||typeof window.earcut!=='function'){fail(new Error('discovery-geo.js가 같은 폴더에 있어야 합니다.'));return;}
   if(window.__SCENE_TIMELINE){run(window.__SCENE_TIMELINE);return;}
   var getTL=function(f){return fetch(f).then(function(r){if(!r.ok)throw 0;return r.json();});};
-  var qf=new URLSearchParams(location.search).get('timeline');
+  var qf=tlSrc('');
   if(qf){getTL(qf).then(run,askFile);return;}
   /* 언어 파일이 없으면 한국어 원본으로 안전 폴백 */
   getTL(TLFILE(LANG5)).catch(function(){if(LANG5==='ko')throw 0;return getTL(TLFILE('ko'));}).then(run,askFile);

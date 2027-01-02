@@ -462,14 +462,14 @@
  "ww2-3d.html": {
   "verdict": "PASS",
   "score": 92,
-  "hash": "d1313eb53e8f8961",
+  "hash": "c79c84c7e3d8516d",
   "date": "2027-01-02",
   "scenes": [
    92,
    96,
    95,
    94,
-   94,
+   93,
    98,
    86
   ],
