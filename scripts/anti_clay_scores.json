@@ -50,7 +50,7 @@
  "exploration-map.html": {
   "verdict": "PASS",
   "score": 96,
-  "hash": "c5659bbf4ddabd4a",
+  "hash": "2d6561bc39e8bec0",
   "date": "2027-01-02",
   "scenes": [
    96,
@@ -316,16 +316,16 @@
  "roman-empire-map.html": {
   "verdict": "PASS",
   "score": 93,
-  "hash": "405b3b0e58381a2d",
+  "hash": "2c759188be8dc5af",
   "date": "2027-01-02",
   "scenes": [
    92,
-   92,
-   94,
+   93,
+   93,
    95,
    94,
    94,
-   94
+   93
   ],
   "why": []
  },
@@ -446,15 +446,15 @@
  "ww1-map.html": {
   "verdict": "PASS",
   "score": 89,
-  "hash": "b13cf44aa2634a71",
+  "hash": "c1504bbdc2fee591",
   "date": "2027-01-02",
   "scenes": [
    96,
    96,
    92,
-   93,
+   94,
    92,
-   81,
+   80,
    95
   ],
   "why": []
