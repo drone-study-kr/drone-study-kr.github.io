@@ -10,7 +10,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')); CAP = 
 class Hd(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
 srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Hd, directory=ROOT)); threading.Thread(target=srv.serve_forever, daemon=True).start()
-URL = f'http://127.0.0.1:{srv.server_port}/one-earth/'; LANGS = ('ko', 'en', 'ja', 'zh-TW', 'zh-CN'); CATS = ('', 'literature', 'battle', 'science', 'exploration'); LAYERS = ('heritage', 'art', 'museum', 'landmark'); BUILDS = {'giza': (-2580, -2560), 'parthenon': (-447, -438), 'colosseum': (72, 80), 'pantheon': (118, 125), 'notredame': (1163, 1345), 'eiffel': (1887, 1889)}; bad, n = [], 0
+URL = f'http://127.0.0.1:{srv.server_port}/one-earth/'; LANGS = ('ko', 'en', 'ja', 'zh-TW', 'zh-CN'); CATS = ('', 'literature', 'battle', 'science', 'exploration'); LAYERS = ('heritage', 'art', 'museum', 'landmark', 'port'); BUILDS = {'giza': (-2580, -2560), 'parthenon': (-447, -438), 'colosseum': (72, 80), 'pantheon': (118, 125), 'notredame': (1163, 1345), 'eiffel': (1887, 1889)}; bad, n = [], 0
 def ok(name, v, info=''):
     global n; n += 1; print(('  ✓ ' if v else '  ✗ ') + name + (f'  [{info}]' if info not in ('', [], None) else ''), flush=True)
     if not v: bad.append(name)

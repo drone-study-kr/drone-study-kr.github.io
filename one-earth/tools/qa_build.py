@@ -7,12 +7,12 @@ for w, h, touch in SIZES:
     for l in LANGS:
         pg = page(w, h, 'lang=' + l, touch); pg.wait_for_function('document.getElementById("hint").hidden', timeout=60000); r = pg.evaluate(MEASURE)
         ok(f'{l} 탐험이 기본: 스위치, 재생 바가 보이고 겹침 0', clean(r) and pg.is_visible('#time') and pg.get_attribute('#mode [data-m=explore]', 'aria-checked') == 'true', why(r))
-        pg.click('#mode [data-m=travel]'); rest(pg); pg.wait_for_function('document.getElementById("hint").hidden', timeout=60000); pg.wait_for_timeout(300); r = pg.evaluate(MEASURE); v = pg.evaluate("OE.items.every(x=>x.vis===['heritage','art','museum'].includes(x.category))&&document.getElementById('time').hidden&&/mode=travel/.test(location.search)"); ok(f'{l} 여행: 문화재 · 명화 · 박물관 · 랜드마크만 남는다', clean(r) and v, why(r))
+        pg.click('#mode [data-m=travel]'); rest(pg); pg.wait_for_function('document.getElementById("hint").hidden', timeout=60000); pg.wait_for_timeout(300); r = pg.evaluate(MEASURE); v = pg.evaluate("OE.items.every(x=>x.vis===['heritage','art','museum','port'].includes(x.category))&&document.getElementById('time').hidden&&/mode=travel/.test(location.search)"); ok(f'{l} 여행: 문화재 · 명화 · 박물관 · 랜드마크 · 항구만 남는다', clean(r) and v, why(r))
         if l == 'ko': shot(pg, tag + '-7-travel.jpg')
         R = []
         for c in LAYERS:
             pg.evaluate("c=>{OE.layer('all',false);OE.layer(c,true)}", c); rest(pg); pg.evaluate("document.getElementById('hint').hidden=true"); pg.wait_for_timeout(150); r = pg.evaluate(MEASURE); v = pg.evaluate(VISL, c); (R.append([c, why(r), v]) if not (clean(r) and v) else None)
-        ok(f'{l} 층 4개를 하나씩 켜면 그것만 보인다', not R, R[:2])
+        ok(f'{l} 층 5개를 하나씩 켜면 그것만 보인다', not R, R[:2])
         pg.evaluate("OE.layer('all',false)"); rest(pg); r = pg.evaluate(MEASURE); ok(f'{l} 모두 끄면 0점, 안내 글이 뜬다', clean(r) and pg.evaluate("OE.items.every(x=>!x.vis)&&!document.getElementById('hint').hidden"), why(r))
         pg.evaluate("OE.layer('all',true);OE.mode('explore')"); rest(pg); pg.evaluate("document.getElementById('hint').hidden=true"); R = []
         for m in (BUILDS if l == 'ko' else ('giza', 'notredame', 'eiffel') if l in ('en', 'zh-TW') else ('parthenon', 'colosseum', 'pantheon')):
