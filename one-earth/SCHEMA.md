@@ -1,6 +1,6 @@
 # 좌표 메타 스키마 `usannote.place/1`
 
-유적, 유물, 명화, 문학, 전투, 과학, 탐험을 지구본에 세우는 모든 항목이 따르는 표준이다. 기계가 읽는 정의는 `data/schema.json`, 검사는 `python3 one-earth/tools/check_items.py`이다.
+유적, 유물, 명화, 박물관, 문학, 전투, 과학, 탐험을 지구본에 세우는 모든 항목이 따르는 표준이다. 기계가 읽는 정의는 `data/schema.json`, 검사는 `python3 one-earth/tools/check_items.py`이다.
 
 **아래 여덟 칸은 모두 필수다. 좌표가 없는 항목은 실을 수 없다.**
 
@@ -10,12 +10,12 @@
 | `lat` | -90 ~ 90 | 위도(WGS 84, 도) |
 | `lon` | -180 ~ 180 | 경도(WGS 84, 도) |
 | `country` | ISO 3166-1 alpha-2 | **지금** 그 자리가 속한 나라. 바다는 `XZ`, 예루살렘은 `XJ` |
-| `category` | `heritage` `art` `literature` `battle` `science` `exploration` | 유적/건축, 그림/미술, 문학, 전투, 과학, 탐험 |
+| `category` | `heritage` `art` `literature` `battle` `science` `exploration` `museum` | 유적/건축, 그림/미술, 문학, 전투, 과학, 탐험, 박물관 |
 | `year` | 정수, 0 없음 | 차례를 세우는 해. 기원전은 음수. 문학은 첫 발표 연도, 건축은 완공 연도. 화면에는 이 숫자가 아니라 원본의 때를 적은 글을 보인다 |
 | `source` | `usn:<작품>#<장면>` 또는 `https://…` | 글과 연도를 확인할 수 있는 곳 |
 | `certainty` | `exact` `approx` `inferred` | 아래 표 |
 
-덧붙일 수 있는 칸: `fiction`(1이면 이야기가 지어낸 곳이거나 이야기 속 사건의 자리를 어림해 놓은 곳. 문학이면서 `inferred`인 항목에만 쓴다), `also`(함께 보여 줄 나라 목록), `m`(3D 모형 이름), `h`(여는 작품 주소), `noyear`(때를 적지 않음), `new`(사람의 확인을 기다리는 새 글).
+덧붙일 수 있는 칸: `fiction`(1이면 이야기가 지어낸 곳이거나 이야기 속 사건의 자리를 어림해 놓은 곳. 문학이면서 `inferred`인 항목에만 쓴다), `also`(함께 보여 줄 나라 목록), `lm`(여행 모드에서 '랜드마크'로 켜고 끄는 유적. 없으면 '문화재'), `m`(3D 모형 이름), `h`(여는 작품 주소), `noyear`(때를 적지 않음), `new`(사람의 확인을 기다리는 새 글).
 
 ## `certainty` — 좌표를 얼마나 믿을 수 있는가
 
@@ -30,7 +30,7 @@
 
 | 배지 | 조건 | 지금 |
 |---|---|---|
-| 실재 | `exact`, `approx` | 465점 |
+| 실재 | `exact`, `approx` | 474점 |
 | 추정 | `inferred` | 36점 |
 | 문학적 가상 | `inferred`이면서 `fiction` | 23점(`tools/build_items.py`의 `FICTION`. 설명 글에 그렇게 적혀 있는 것만 고른다) |
 
