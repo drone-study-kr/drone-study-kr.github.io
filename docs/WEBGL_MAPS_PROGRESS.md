@@ -11,8 +11,8 @@
 | # | 편 | 상태 | 커밋 | 장면 · 길(이동체가 있는 길) | 삼각형 최대 모바일 / PC | 그래픽 메모리(셈) 모바일 / PC | 글 한 장 이동 · 떨림 | 또렷한 길 최대 | 캡처 |
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | 알렉산드로스 | 완료 | 0c6ed41 | 8 · 35(35) | 440,232 / 914,274 | 26 / 82 MB | 19.9px · 0.36px | 3 | [모바일](webgl-maps/alexander-mobile.webp) · [PC](webgl-maps/alexander-pc.webp) |
-| 2 | 로마 제국 | 완료 | 이 커밋 | 10 · 17(17) | 450,240 / 909,876 | 29 / 83 MB | 20.0px · 0.35px | 4 | [모바일](webgl-maps/roman-empire-mobile.webp) · [PC](webgl-maps/roman-empire-pc.webp) |
-| 3 | 몽골 제국 | 대기 | | | | | | | |
+| 2 | 로마 제국 | 완료 | 017f2b0 | 10 · 17(17) | 450,240 / 909,876 | 29 / 83 MB | 20.0px · 0.35px | 4 | [모바일](webgl-maps/roman-empire-mobile.webp) · [PC](webgl-maps/roman-empire-pc.webp) |
+| 3 | 몽골 제국 | 완료 | 이 커밋 | 10 · 44(44) | 424,042 / 847,218 | 24 / 75 MB | 25.0px · 0.36px | 4 | [모바일](webgl-maps/mongol-empire-mobile.webp) · [PC](webgl-maps/mongol-empire-pc.webp) |
 | 4 | 십자군 | 대기 | | | | | | | |
 | 5 | 대항해시대 | 대기 | | | | | | | |
 | 6 | 한국사 | 대기 | | | | | | | |
