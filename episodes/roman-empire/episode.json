@@ -133,9 +133,7 @@
      [29.56,31.87,"동로마는 거의 천 년을 더 이어갑니다.","and the Eastern Empire lived on for nearly a thousand years.","東ローマはさらに千年近く続きます。","東羅馬又延續了將近一千年。","东罗马又延续了将近一千年。",4],
      [32.64,36.77,"1453년 5월 29일, 오스만 제국에 함락되며 끝납니다.","On May 29, 1453, it fell to the Ottomans, and that was the end.","1453年5月29日、オスマン帝国により陥落し、終わりを迎えます。","1453年5月29日被鄂圖曼帝國攻陷，就此終結。","1453年5月29日被奥斯曼帝国攻陷，就此终结。",5]]
    ]}, 
-  "narration": {"*": "../../audio/roman/scene-{nn}.mp3"},
-  "duckDb": -10,
-  "ambience": {"s": ["march", "march", "march", null, "march", "march", null, null, "siege", "siege"], "mute": {"siege": ["cannon"]}}
+  "narration": {"*": "../../audio/roman/scene-{nn}.mp3"}
  },
  "credit": {},
  "clean": {
