@@ -93,3 +93,5 @@ html.nogl :is(#gl,#labels,#hint){display:none!important}html.nogl #fail{top:calc
 /* 촬영 화면: 조작 요소를 모두 뺀다 */
 html.clean body::before{content:none}html.clean :is(#top,#cats,#lands,#hint,.usn-gear,.pane,#labels .c,#anchor,#perf){display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* 카드의 위인 초상화(assets/people/usn-people.js 의 줄) */
+#cF{clear:both;padding:2px 0 8px}#cF[hidden]{display:none}#cF h3{margin:10px 0 8px;font-size:13px;font-weight:600;line-height:1.35;color:var(--a,#E3B24A)}#cF .usn-pp-r{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}#cF .usn-pp-r img{width:60px;height:60px}
